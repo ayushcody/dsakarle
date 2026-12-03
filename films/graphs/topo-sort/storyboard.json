@@ -1,0 +1,134 @@
+{
+  "id": "graphs/topo-sort",
+  "kind": "short",
+  "title": "Topological sort (Kahn)",
+  "lesson": "graphs",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Six courses, and arrows that mean take this one first. A course can go only after everything pointing at it. Count the incoming edges of every node (indegree). Node 4 has 2, so it must wait for 2 others. Queue every node whose indegree is 0, because it waits on nobody. That is only node 0.",
+          "frames": [
+            0,
+            1
+          ],
+          "on_screen": "Title card; DAG of six courses; in-badges write on; node 4 compare-ringed; node 0 slides into the queue.",
+          "cues": {
+            "f0": "Node 4 has 2",
+            "r_indegree": "Count the incoming edges of every node (indegree)",
+            "r_seed": "Queue every node whose indegree is 0",
+            "f1": "That is only node 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Take and drop",
+      "chapter": "Take and drop",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Take a node off the front and add it to the order: that is 0. Now remove its outgoing edges: lower each neighbour’s indegree. Edge 0 to 1 takes node 1 from 1 down to 0. A neighbour that reaches indegree 0 joins the queue, so 1 joins. Edge 0 to 2 does the same for node 2. The queue now holds 1, 2.",
+          "frames": [
+            2,
+            6
+          ],
+          "on_screen": "0 moves from queue to order; the edge from 0 to 1 fades, in-badge on 1 goes 1 to 0 (flash); 1 enters queue; same for 2.",
+          "cues": {
+            "r_pop": "Take a node off the front and add it to the order",
+            "f2": "that is 0",
+            "r_drop": "remove its outgoing edges: lower each neighbour’s indegree",
+            "f3": "Edge 0 to 1",
+            "r_ready": "A neighbour that reaches indegree 0 joins the queue",
+            "f4": "so 1 joins",
+            "f5": "Edge 0 to 2",
+            "f6": "The queue now holds 1, 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Wait or join",
+      "chapter": "Wait or join",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Take 1. Edge 1 to 3 takes node 3 from 1 to 0, so 3 joins the queue behind 2. Now comes edge 1 to 4, and node 4 has indegree 2. Pause and guess. Does 4 join the queue?",
+          "frames": [
+            7,
+            9
+          ],
+          "predict": {
+            "frame": 9,
+            "tag": "joins-queue"
+          },
+          "on_screen": "1 leaves the queue for the order; node 3's badge hits 0 and it joins; node 4 is ringed with 'in 2'. Film holds on the predict.",
+          "cues": {
+            "f7": "Take 1",
+            "f8": "Edge 1 to 3",
+            "f9": "joins the queue behind 2"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "No. Node 4 goes from 2 to 1, so it still waits on 1 more. Take 2, and edge 2 to 4 brings node 4 to 0, so it joins: the queue is 3, 4. Fast-forward: take 3, and node 5 drops from 2 to 1. Take 4, and node 5 drops to 0, so 5 joins the queue.",
+          "frames": [
+            10,
+            18
+          ],
+          "on_screen": "A fast-forward step counter runs. Badge on 4: 2 to 1 (still waits), then 0; queue 3,4; node 5 badge 2, 1, 0; 5 enters the queue.",
+          "cues": {
+            "f10": "Node 4 goes from 2 to 1",
+            "f11": "Take 2",
+            "f12": "edge 2 to 4",
+            "f13": "the queue is 3, 4",
+            "f14": "take 3",
+            "f15": "node 5 drops from 2 to 1",
+            "f16": "Take 4",
+            "f17": "node 5 drops to 0",
+            "f18": "5 joins the queue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The order",
+      "chapter": "The order and cost",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Take 5. All 6 nodes are in the order: 0, 1, 2, 3, 4, 5. Every prerequisite comes before the node that needs it. If the queue ran dry first, the leftovers would be waiting on each other in a cycle, and the next track shows that. The cost is O of V plus E, because every node queues once and every edge is removed once. Your turn.",
+          "frames": [
+            19,
+            20
+          ],
+          "on_screen": "5 moves to the order; all six nodes get found marks; 'time O(V + E)' bar; end card.",
+          "cues": {
+            "f19": "Take 5",
+            "f20": "All 6 nodes are in the order",
+            "time": "O of V plus E",
+            "turn": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

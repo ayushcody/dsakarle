@@ -1,0 +1,320 @@
+{
+  "id": "graphs",
+  "kind": "lesson",
+  "title": "Graphs",
+  "lesson": "graphs",
+  "voice": "Charon",
+  "trace": {
+    "lists": "data/lists/trace.json",
+    "order": "data/order/trace.json",
+    "cycle": "data/cycle/trace.json",
+    "dijkstra": "data/dijkstra/trace.json",
+    "union-find": "data/union-find/trace.json",
+    "kruskal": "data/kruskal/trace.json"
+  },
+  "main_track": "order",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Your college lists six courses, and some say take this one first. Course 4 needs courses 1 and 2, and course 5 needs 3 and 4. In what order can you take every course? And what if two courses each demand the other?",
+          "numbers_ok": {
+            "1": {
+              "why": "'courses 1 and 2'",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "2": {
+              "why": "'courses 1 and 2'",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "3": {
+              "why": "'3 and 4'",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "4": {
+              "why": "'Course 4', hook paragraph",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "5": {
+              "why": "'course 5'",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "6": {
+              "why": "six courses, hook question",
+              "from": "lesson:hook.question"
+            }
+          },
+          "on_screen": "Hero line (Fraunces): 'Which course first?' Six course dots on graph paper, with sticky notes 'take this first'; a slow push in on courses 4 and 5.",
+          "cues": {
+            "hook": "six courses",
+            "two": "two courses each demand the other"
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Draw each course as a dot and each take-this-first rule as an arrow. Dots and arrows are a graph. A course with no arrows pointing into it has nothing left to wait for. So take it, erase its arrows, and see who is free next. If you run out of free courses early, the rest wait on each other in a loop: a cycle.",
+          "on_screen": "Dots and arrows draw in. A dot with no incoming arrow gets a found ring, its arrows fade, and the next dot lights. Then a three-dot loop turns error-coloured: 'cycle'.",
+          "cues": {
+            "aha": "Dots and arrows are a graph",
+            "free": "has nothing left to wait for",
+            "cycle": "a loop: a cycle"
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Graphs show up wherever things link to other things: roads, friends, web pages, dependencies. Build tools, for example, run their tasks in an order that respects dependencies, and that order is a topological sort. Kahn's algorithm, the method in this film, is a standard way to find it.",
+          "on_screen": "Simple line cards, no logos: 'roads', 'friends', 'web pages', 'build tasks'. The 'build tasks' card becomes a small arrow diagram with an order underneath.",
+          "cues": {
+            "uses": "roads, friends, web pages, dependencies",
+            "build": "Build tools, for example",
+            "kahn": "Kahn's algorithm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Think of cities joined by roads. Some roads go both ways, some are streets that go a single way, and a few cost more to drive. Unlike a tree there is no top city: roads can loop back. So a graph is things plus the links between them, usually stored as a list per node.",
+          "on_screen": "Line-art map of cities and roads: two-way roads, a one-way arrow, a loop-back road. The click sentence lands in Caveat: 'things plus the links between them'.",
+          "cues": {
+            "cities": "cities joined by roads",
+            "oneway": "streets that go a single way",
+            "click": "a list per node"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now the real picture. Node 3 has degree 3: it touches three roads. An edge is one road between two nodes. And below, the same graph as lists: row i holds the neighbours of node i, so node 3's list is 1, 2, 4. The first track, Build the lists, fills these rows edge by edge, in its own short.",
+          "still": "lesson:shape.scene",
+          "numbers_ok": {
+            "1": {
+              "why": "3's list: 1, 2, 4",
+              "from": "lesson:shape.callouts.2.text"
+            },
+            "2": {
+              "why": "3's list: 1, 2, 4",
+              "from": "lesson:shape.callouts.2.text"
+            },
+            "3": {
+              "why": "shape scene, node n3 degree 3",
+              "from": "lesson:shape.callouts.0.text"
+            },
+            "4": {
+              "why": "3's list: 1, 2, 4",
+              "from": "lesson:shape.callouts.2.text"
+            }
+          },
+          "on_screen": "The lesson's shape scene builds part by part: the nodes, node 3 focus-ringed; the list rows draw under it. Callouts write on: 'degree 3: three neighbours', 'an edge: one road', '3's list: 1, 2, 4'.",
+          "cues": {
+            "deg": "Node 3 has degree 3",
+            "edge": "An edge is one road",
+            "lists": "row i holds the neighbours of node i",
+            "short": "in its own short"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's order the six courses. Count the incoming edges of every node (indegree). Node 4 has 2. Queue every node whose indegree is 0: that is only node 0. Take a node off the front and add it to the order: 0. Edge 0 to 1 takes node 1 to 0, so 1 joins the queue. Edge 0 to 2 does the same, and the queue holds 1, 2.",
+          "track": "order",
+          "frames": [
+            0,
+            6
+          ],
+          "on_screen": "The Stage at 2x: the course graph with in-badges; node 4 ringed; 0 enters the queue, moves to the order; edges from 0 fade, badges drop, 1 and 2 join the queue.",
+          "cues": {
+            "r_indegree": "Count the incoming edges of every node (indegree)",
+            "f0": "Node 4 has 2",
+            "r_seed": "Queue every node whose indegree is 0",
+            "f1": "that is only node 0",
+            "r_pop": "Take a node off the front and add it to the order",
+            "f2": "0. Edge 0 to 1",
+            "f3": "takes node 1 to 0",
+            "f4": "so 1 joins the queue",
+            "f5": "Edge 0 to 2 does the same",
+            "f6": "the queue holds 1, 2"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Take 1. Edge 1 to 3 takes node 3 from 1 to 0, so 3 joins the queue behind 2. Now comes edge 1 to 4, and node 4 has indegree 2. Pause and guess. Does 4 join the queue?",
+          "track": "order",
+          "frames": [
+            7,
+            9
+          ],
+          "predict": {
+            "frame": 9,
+            "tag": "joins-queue"
+          },
+          "on_screen": "1 leaves the queue for the order; node 3's badge hits 0 and it joins; node 4 ringed with 'in 2'. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f7": "Take 1",
+            "f8": "Edge 1 to 3",
+            "f9": "joins the queue behind 2"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "No. Node 4 goes from 2 to 1, so it still waits. Take 2, and edge 2 to 4 brings node 4 to 0, so the queue is 3, 4. Fast-forward: take 3, and node 5 drops from 2 to 1. Take 4, and node 5 drops to 0, so 5 joins the queue. Take 5. All 6 nodes are in the order: 0, 1, 2, 3, 4, 5.",
+          "track": "order",
+          "frames": [
+            10,
+            20
+          ],
+          "on_screen": "A fast-forward step counter runs; badges on 4 and 5 count down; the queue shrinks; all six nodes get found marks and the order reads 0 to 5.",
+          "cues": {
+            "f10": "Node 4 goes from 2 to 1",
+            "f11": "Take 2",
+            "f12": "edge 2 to 4",
+            "f13": "the queue is 3, 4",
+            "f14": "take 3",
+            "f15": "node 5 drops from 2 to 1",
+            "f16": "Take 4",
+            "f17": "node 5 drops to 0",
+            "f18": "so 5 joins the queue",
+            "f19": "Take 5",
+            "f20": "All 6 nodes are in the order"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Spot the cycle",
+      "chapter": "Spot the cycle",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Now change the graph so that 3, 4 and 5 point round in a circle. The queue runs empty with only 3 of 6 nodes taken. Nodes 3, 4, 5 are stuck behind a cycle, so no valid order exists. Dijkstra, Union-Find and Kruskal each have their own track and short.",
+          "track": "cycle",
+          "frames": [
+            11,
+            11
+          ],
+          "numbers_ok": {
+            "5": {
+              "why": "node 5 in the cycle graph",
+              "from": "cycle:frames.11.say"
+            }
+          },
+          "on_screen": "The cycle track's final frame: nodes 3, 4, 5 in error role, order 0, 1, 2 in visited role. Then three small track chips slide in: Dijkstra, Union-Find, Kruskal.",
+          "cues": {
+            "circle": "3, 4 and 5 point round in a circle",
+            "f11": "only 3 of 6 nodes taken",
+            "chips": "Dijkstra, Union-Find and Kruskal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Reach for a graph when the problem is about things and the links between them, or when rules like A must come before B need an order. Not this: a top item with a single parent per item is a tree. And if walking through the graph is the whole job, that is the bfs-dfs lesson.",
+          "on_screen": "Problem cards sort into piles: 'A before B' and 'list of pairs' go to 'reach for it'; 'top item, single parent' and 'count the islands' go to 'not this'.",
+          "cues": {
+            "use": "rules like A must come before B",
+            "tree": "is a tree",
+            "walk": "the bfs-dfs lesson"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "Watch for these traps. First, LeetCode writes a prerequisite as a pair a, b, meaning take b first. That is the edge b to a, so flip the pair when you build the lists. Second, an undirected edge needs both lists. Store it in a single list, and the far end can never find the near end.",
+          "on_screen": "First trap: the pair [a, b] with an arrow drawn a to b in error role, then flipped to b to a in found role. Second trap: edge stored in a single row only, struck in error role; then both rows, found role.",
+          "cues": {
+            "flip": "flip the pair",
+            "both": "needs both lists"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Every node queues at most once and every edge is removed once, so the time is O of V plus E: V nodes, E edges. The adjacency list takes O of V plus E space too. A matrix takes V squared cells, which pays off only for small or crowded graphs.",
+          "on_screen": "Complexity bar: 'time O(V + E)', 'space O(V + E)'. A growth strip: doubling the edges doubles the work. A V-by-V grid appears dim beside it, labelled 'matrix'.",
+          "cues": {
+            "time": "the time is O of V plus E",
+            "space": "space too",
+            "matrix": "A matrix takes V squared cells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s08a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A graph is nodes plus edges, stored as a list of neighbours per node. Take a node with indegree 0, remove its edges, and repeat. If every node comes out you have an order, and if not, a cycle blocks the rest. Self-test: why does an undirected edge appear in both lists? Your turn: step through the course order, then try your own graph.",
+          "numbers_ok": {
+            "0": {
+              "why": "'indegree 0', template pseudocode",
+              "from": "lesson:template.pseudocode.1.text"
+            }
+          },
+          "on_screen": "Recap lines write on in Caveat. Self-test card. End card: 'Your turn.' / 'Step through it, then draw your own graph.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "turn": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}
