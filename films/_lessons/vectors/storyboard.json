@@ -22,6 +22,7 @@
           "narration": "Python's list dot append feels instant. Yet an array can't grow in place, because whatever sits next door may already belong to something else. So when 4 items fill a block of 4 and you call append, where does the new item go? And how can a million appends in a loop still feel fast?",
           "on_screen": "Hero line (Fraunces): 'Where does the new item go?' Four filled cells in a block of 4 drift in on graph paper; a neighbouring block (hatched, 'someone else's') sits right after; an append arrow stops at the wall.",
           "cues": {
+            "full": "4 items fill a block of 4",
             "hook": "where does the new item go",
             "loop": "a million appends"
           },
@@ -30,6 +31,21 @@
               "why": "hook paragraph 1",
               "from": "lesson:hook.paragraphs.0"
             }
+          },
+          "page": {
+            "title": "Where does the new item go?",
+            "hero": true,
+            "lines": [
+              {
+                "text": "4 items fill a block of 4",
+                "cue": "full"
+              },
+              {
+                "text": "A million appends, still fast",
+                "cue": "loop",
+                "hand": true
+              }
+            ]
           }
         },
         {
@@ -39,7 +55,9 @@
           "on_screen": "The full block slides into a block twice as long; the cells copy across (a short arrow burst); the new empty slots get a 'free' tag (Caveat). A bar: 'copy = n steps' then 'n free pushes'.",
           "cues": {
             "aha": "twice as big",
-            "cost": "amortised big O of 1"
+            "copy": "copies everything across once",
+            "free": "it buys that many free slots",
+            "amort": "amortised big O of 1"
           },
           "numbers_ok": {
             "2": {
@@ -50,22 +68,62 @@
               "why": "template time O(1)",
               "from": "lesson:template.time"
             }
+          },
+          "page": {
+            "title": "Move to a bigger block",
+            "lines": [
+              {
+                "text": "New block, twice as big",
+                "cue": "aha"
+              },
+              {
+                "text": "Copy everything across once",
+                "cue": "copy"
+              },
+              {
+                "text": "The copy buys free slots",
+                "cue": "free",
+                "hand": true
+              },
+              {
+                "text": "Amortised O(1) per push",
+                "cue": "amort"
+              }
+            ]
           }
         },
         {
           "id": "s01c",
           "speaker": "narrator",
-          "narration": "You use this every day. Python's list, C plus plus's vector and Java's ArrayList are all dynamic arrays: one contiguous block that tracks its size and its capacity. Reading by index stays big O of 1, and pushing at the end is amortised big O of 1.",
+          "narration": "You use this every day. Python's list, C plus plus's vector and Java's array list are all dynamic arrays: one contiguous block that tracks its size and its capacity. Reading by index stays big O of 1, and pushing at the end is amortised big O of 1.",
           "on_screen": "Simple labels side by side, 'list', 'vector', 'ArrayList', each over the same block drawing with a size marker and a capacity marker. No logos.",
           "cues": {
             "names": "Python's list",
-            "read": "Reading by index"
+            "read": "Reading by index",
+            "push": "pushing at the end"
           },
           "numbers_ok": {
             "1": {
               "why": "template time O(1), definition",
               "from": "lesson:template.time"
             }
+          },
+          "page": {
+            "title": "Dynamic arrays everywhere",
+            "lines": [
+              {
+                "text": "list, vector, ArrayList",
+                "cue": "names"
+              },
+              {
+                "text": "Read by index: O(1)",
+                "cue": "read"
+              },
+              {
+                "text": "Push at the end: amortised O(1)",
+                "cue": "push"
+              }
+            ]
           }
         }
       ]
@@ -82,8 +140,27 @@
           "narration": "Picture a family in a flat where you can't knock through the walls. When every room is taken, they don't squeeze in. They rent a flat twice as big, carry everything across, and hand back the old keys. Moving everyone costs as much as the family is big, but it buys that many spare rooms, so the next arrivals cost nothing extra.",
           "on_screen": "Line-art flat with rooms filled by stick people; a second flat twice as wide appears; people walk across; the old keys are handed back. The click sentence lands on screen: 'A move buys spare rooms.'",
           "cues": {
-            "flat": "a family in a flat",
+            "flat": "rent a flat twice as big",
+            "carry": "carry everything across",
             "click": "it buys that many spare rooms"
+          },
+          "page": {
+            "title": "A family in a flat",
+            "lines": [
+              {
+                "text": "Every room taken: rent twice the space",
+                "cue": "flat"
+              },
+              {
+                "text": "Carry everyone across once",
+                "cue": "carry"
+              },
+              {
+                "text": "A move buys spare rooms.",
+                "cue": "click",
+                "hand": true
+              }
+            ]
           }
         },
         {
@@ -94,8 +171,9 @@
           "on_screen": "The lesson's shape scene builds part by part: eight cells with 7 3 9 4 filled, then the size pointer at index 4. Callouts write on as named: 'used: size = 4', 'spare: capacity = 8', 'next push lands here'.",
           "cues": {
             "values": "Four values",
-            "size": "Size is 4",
-            "cap": "Capacity is 8"
+            "1": "Size is 4",
+            "size": "the next push lands at index 4",
+            "6": "Capacity is 8"
           }
         }
       ]
@@ -204,7 +282,36 @@
           "on_screen": "Problem cards sort into 'reach for it' and 'not this' piles: 'log lines that contain ERROR' -> vector; 'a fixed, known number of daily temperatures' -> array; 'count each word' -> hash map; 'splice into the middle of a long chain' -> linked list.",
           "cues": {
             "use": "When do you reach for a vector",
-            "not": "Not this"
+            "build": "build a list as you go",
+            "read": "read by position",
+            "not": "Not this",
+            "ll": "look at linked lists",
+            "hm": "Use a hash map"
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Build a list, length unknown",
+                "cue": "build"
+              },
+              {
+                "text": "Read by position, push at the end",
+                "cue": "read"
+              },
+              {
+                "text": "Not this",
+                "cue": "not"
+              },
+              {
+                "text": "Middle inserts: linked list",
+                "cue": "ll"
+              },
+              {
+                "text": "Lookup by value: hash map",
+                "cue": "hm"
+              }
+            ]
           }
         }
       ]
@@ -222,7 +329,9 @@
           "on_screen": "First trap: an arrow into the old block while the cells move away; the arrow turns error-red and shows a cross; re-fetched arrow turns found-green. Second trap: a staircase of copies for 'add one slot' struck in error, replaced by 'double' in found.",
           "cues": {
             "ptr": "a reallocation moves everything",
-            "one": "growing by one slot"
+            "fetch": "fetch it again",
+            "one": "growing by one slot",
+            "dbl": "Grow by any constant factor above 1"
           },
           "numbers_ok": {
             "2": {
@@ -233,6 +342,29 @@
               "why": "'above 1' and O(1), template note 2",
               "from": "lesson:template.notes.1"
             }
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "Resize moves everything",
+                "cue": "ptr"
+              },
+              {
+                "text": "Fetch the iterator again",
+                "cue": "fetch",
+                "hand": true
+              },
+              {
+                "text": "Grow by one: about n²/2 copies",
+                "cue": "one"
+              },
+              {
+                "text": "Double instead",
+                "cue": "dbl",
+                "hand": true
+              }
+            ]
           }
         }
       ]
@@ -250,6 +382,7 @@
           "on_screen": "Complexity bar: 'push O(1) amortised' with a strip of cheap pushes and one tall resize bar; 'space O(n)'.",
           "cues": {
             "most": "Most pushes",
+            "rs": "The push that resizes",
             "avg": "less than 2 n"
           },
           "numbers_ok": {
@@ -261,6 +394,24 @@
               "why": "less than 2n",
               "from": "lesson:template.notes.0"
             }
+          },
+          "page": {
+            "title": "What it costs",
+            "lines": [
+              {
+                "text": "Most pushes: one write",
+                "cue": "most"
+              },
+              {
+                "text": "Resize push: O(n)",
+                "cue": "rs"
+              },
+              {
+                "text": "Copies add up to under 2n",
+                "cue": "avg",
+                "hand": true
+              }
+            ]
           }
         }
       ]
@@ -278,6 +429,8 @@
           "on_screen": "Recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
           "cues": {
             "recap": "Let's recap",
+            "push": "A push writes at size",
+            "dbl": "double, copy, switch",
             "test": "Self-test",
             "end": "Your turn"
           },
@@ -290,6 +443,24 @@
               "why": "push 8 numbers, concept quiz 3",
               "from": "lesson:conceptQuiz.2.question"
             }
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "A push writes at size",
+                "cue": "push"
+              },
+              {
+                "text": "Full? Double, copy, switch.",
+                "cue": "dbl"
+              },
+              {
+                "text": "Capacity 1, push 8: how many copies?",
+                "cue": "test",
+                "hand": true
+              }
+            ]
           }
         }
       ]
