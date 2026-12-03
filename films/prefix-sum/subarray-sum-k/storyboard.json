@@ -1,0 +1,98 @@
+{
+  "id": "prefix-sum/subarray-sum-k",
+  "kind": "short",
+  "title": "Subarrays that sum to k",
+  "lesson": "prefix-sum",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01", "title": "The problem", "chapter": "The problem", "layout": "stage",
+      "beats": [
+        { "id": "s01a", "speaker": "narrator",
+          "narration": "Six numbers, some negative: 2, negative 3, 4, 1, negative 2, 3. How many stretches of neighbours add up to k, which is 3? Negatives break a sliding window, so use running sums. A stretch sums to k when two running sums differ by k. Keep a map of the running sums seen so far, and start with 0 seen once.",
+          "frames": [0, 0],
+          "on_screen": "Title card 'Subarrays that sum to k' fades to the stage; nums 2, negative 3, 4, 1, negative 2, 3 rise into cells; 'k = 3' in the margin; the map shows 0 seen once; count 0.",
+          "cues": {
+            "cells": "Six numbers",
+            "f0": "start with 0 seen once"
+          },
+          "numbers_ok": {
+            "2": { "why": "nums from the preset", "from": "trace:preset.value.nums" },
+            "3": { "why": "k and nums from the preset", "from": "trace:preset.value.k" },
+            "4": { "why": "nums from the preset", "from": "trace:preset.value.nums" },
+            "1": { "why": "nums from the preset", "from": "trace:preset.value.nums" },
+            "6": { "why": "six numbers (length of nums)", "from": "trace:preset.value.nums.length" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02", "title": "First numbers", "chapter": "Run, then look up", "layout": "stage",
+      "beats": [
+        { "id": "s02a", "speaker": "narrator",
+          "narration": "Add nums of i to the running sum, and it is 2. We need 2 minus 3, which is negative 1. The map has no negative 1, so no stretch ends here. Then Remember this running sum in the map. Next, add negative 3. The running sum is negative 1, and we need negative 4. Not there either.",
+          "frames": [1, 5],
+          "on_screen": "i steps to 0; running sum 2; need -1 shows in the focus colour; bucket 4 flashes empty (discarded); 2 is stored in bucket 2. Then i = 1, running sum -1, need -4, bucket 1 empty.",
+          "cues": {
+            "f1": "Add nums of i to the running sum",
+            "r_add": "Add nums of i to the running sum",
+            "f2": "We need 2 minus 3",
+            "f3": "Remember this running sum in the map",
+            "r_store": "Remember this running sum in the map",
+            "f4": "add negative 3",
+            "f5": "we need negative 4"
+          }
+        },
+        { "id": "s02b", "speaker": "narrator",
+          "narration": "Store negative 1, then add 4. The running sum is 3, so we need 3 minus 3, which is 0. Is 0 in the map? Remember, we put it there before the loop began, seen once. Does that mean a stretch ends right here? Pause and guess.",
+          "frames": [6, 7],
+          "predict": { "frame": 7, "tag": "seen-it" },
+          "on_screen": "negative 1 stored in bucket 4; i = 2; running sum 3; need 0. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f6": "Store negative 1",
+            "f7": "The running sum is 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03", "title": "The first match", "chapter": "A match", "layout": "stage",
+      "beats": [
+        { "id": "s03a", "speaker": "narrator",
+          "narration": "Yes. Look up running minus k: 0 is seen once, so plus 1. The count is 1. That stretch is 2, negative 3, 4, which adds up to 3. Store 3. Then add 1: the running sum is 4, we need 1, and it isn't there. Store 4. Faster now.",
+          "frames": [8, 12],
+          "on_screen": "Bucket for 0 lights as found, count becomes 1, the first three cells tint as the matching stretch; 3 stored; i = 3, running sum 4, need 1, empty; 4 stored.",
+          "cues": {
+            "f8": "so plus 1",
+            "f9": "Store 3",
+            "f10": "add 1",
+            "f11": "we need 1",
+            "f12": "Store 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04", "title": "The count", "chapter": "The count", "layout": "stage",
+      "beats": [
+        { "id": "s04a", "speaker": "narrator",
+          "narration": "Add negative 2: the running sum is 2, and we need negative 1. It's in the map, so the count is 2. Store 2, now seen twice. Last, add 3: the running sum is 5, we need 2, and 2 was seen twice, so the count is 4. Return the count. Four stretches add up to 3. One pass, big O of n on average. Your turn.",
+          "frames": [13, 19],
+          "on_screen": "Fast-forward mark; count 2, then 4; bucket 2 shows 2 times; Return the count lit. Complexity bar: 'time O(n) on average · space O(n)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f13": "Add negative 2",
+            "f14": "so the count is 2",
+            "f15": "now seen twice",
+            "f16": "add 3",
+            "f17": "so the count is 4",
+            "f18": "Return the count",
+            "r_done": "Return the count",
+            "f19": "Four stretches add up to 3",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

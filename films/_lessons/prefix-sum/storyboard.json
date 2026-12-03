@@ -1,0 +1,373 @@
+{
+  "id": "prefix-sum",
+  "kind": "lesson",
+  "title": "Prefix Sum",
+  "lesson": "prefix-sum",
+  "voice": "Charon",
+  "trace": {
+    "range-sum": "data/range-sum/trace.json",
+    "subarray-sum-k": "data/subarray-sum-k/trace.json"
+  },
+  "main_track": "range-sum",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A fitness app keeps your step count for every day of the year. How many steps between day 3 and day 20? Adding days 3 to 20 takes 18 additions, and the app gets asked thousands of times, re-adding the same days again and again. What if it wrote down a running total next to each day, once, in advance? Which two totals would a question need?",
+          "on_screen": "Hero line (Fraunces): 'Steps between day 3 and day 20?' A row of daily step counts drifts in on graph paper (slow push); a bracket over days 3 to 20 draws on; the same days tint again each time the question repeats.",
+          "cues": {
+            "hook": "How many steps between day 3 and day 20",
+            "slow": "takes 18 additions",
+            "idea": "wrote down a running total"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "hook question",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "20": {
+              "why": "hook question",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "18": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "2": {
+              "why": "'which two', hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the trick. The total at the end of the stretch contains everything before it. The total just before the stretch is exactly the part you don't want. So subtract it: total through day 20, minus total through day 2. That's one subtraction, whether the stretch is 18 days or 18,000.",
+          "on_screen": "Two running totals light up on a row of cells: 'through day 20' and 'through day 2'; the early part cancels (struck, faded); margin note 'one subtraction'. A small bar: 'one subtraction' stays the same height as the stretch grows.",
+          "cues": {
+            "aha": "The total at the end of the stretch contains everything before it",
+            "cost": "one subtraction, whether"
+          },
+          "numbers_ok": {
+            "20": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "2": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "18": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "18000": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "1": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "This idea turns up well beyond step counts. In image processing, the two-dimensional version is called a summed-area table, or integral image. The Viola-Jones face detector used it to total any rectangle of pixels in constant time. And with a hash map of earlier totals, it counts stretches that add up to k. You'll see that soon.",
+          "on_screen": "Simple line drawings: a small grayscale grid with a rectangle bracketed ('summed-area table'); then a row of numbers with two running totals and a map of buckets ('counts stretches that sum to k'). No logos.",
+          "cues": {
+            "sat": "summed-area table",
+            "vj": "Viola-Jones face detector",
+            "map": "hash map of earlier totals"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "two dimensions in the lesson definition",
+              "from": "lesson:mentalModel.definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Think of a car's odometer. It shows every kilometre the car has ever driven. To know how far one trip went, you don't replay the trip. Read the odometer at the end, read it at the start, and subtract. Each reading already contains everything before it, so the part you don't want cancels out. A prefix array is an odometer reading written next to every number.",
+          "on_screen": "Line-art odometer with a start reading and an end reading and a subtraction in Caveat; the click sentence lands on screen: 'Everything before the stretch cancels.' Then the readings become small cells written under a row of numbers.",
+          "cues": {
+            "odo": "a car's odometer",
+            "click": "the part you don't want cancels out"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one trip', the metaphor",
+              "from": "lesson:mentalModel.metaphor.0"
+            }
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now lay it over an array: 3, negative 1, 4, 1, 5, 9. Below it sits the prefix array, one cell longer: 0, 3, 2, 6, 7, 12, 21. To sum the stretch from index 2 to index 4, take the total up to here, 12, minus the total before the stretch, 2. That makes 10.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: nums, the bracket over indices 2 to 4 with l and r tags, then the prefix row with cells 2 and 5 marked. Callouts write on as named: 'total up to here', 'total before the stretch', '12 - 2 = 10'.",
+          "cues": {
+            "arr": "lay it over an array",
+            "prefix": "the prefix array",
+            "stretch": "To sum the stretch"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "nums",
+              "from": "lesson:shape.scene.parts.0.scene.cells"
+            },
+            "4": {
+              "why": "nums",
+              "from": "lesson:shape.scene.parts.0.scene.cells"
+            },
+            "1": {
+              "why": "nums",
+              "from": "lesson:shape.scene.parts.0.scene.cells"
+            },
+            "5": {
+              "why": "nums",
+              "from": "lesson:shape.scene.parts.0.scene.cells"
+            },
+            "9": {
+              "why": "nums",
+              "from": "lesson:shape.scene.parts.0.scene.cells"
+            },
+            "0": {
+              "why": "prefix",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "2": {
+              "why": "prefix",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "6": {
+              "why": "prefix",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "7": {
+              "why": "prefix",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "12": {
+              "why": "prefix",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "21": {
+              "why": "prefix",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "10": {
+              "why": "callout",
+              "from": "lesson:shape.callouts.0.text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run it on those numbers. First rule: Start prefix with a 0 in front. Then build. prefix 1 is 0 plus 3. Then 3 plus negative 1 is 2. Then 2 plus 4 is 6. Then 6 plus 1 is 7, and 7 plus 5 is 12. Last, 12 plus 9 is 21. One pass. Now, to sum index 2 to 4, which two cells do we subtract? Pause and guess.",
+          "track": "range-sum",
+          "frames": [
+            0,
+            6
+          ],
+          "predict": {
+            "frame": 6,
+            "tag": "which-cells"
+          },
+          "on_screen": "The Stage at 2x: rule rail lights Start prefix, then the build rule; i steps 0 to 5; prefix cells fill in 3, 2, 6, 7, 12, 21 (a fast-forward mark after the first three). Film holds on frame 6; the site overlays the predict card.",
+          "cues": {
+            "r_init": "Start prefix with a 0 in front",
+            "f0": "Start prefix with a 0 in front",
+            "f1": "prefix 1 is 0 plus 3",
+            "f2": "3 plus negative 1 is 2",
+            "f3": "2 plus 4 is 6",
+            "f4": "6 plus 1 is 7",
+            "f5": "7 plus 5 is 12",
+            "f6": "12 plus 9 is 21"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "The answer: take prefix 5, which is 12, and prefix 2, which is 2. Then 12 minus 2 is 10. The range includes index 4, so we reach one cell further. Next, sum 0 to 1: 2 minus 0 is 2, with no special case, thanks to the leading 0. Last, sum 3 to 5: 21 minus 6 is 15.",
+          "track": "range-sum",
+          "frames": [
+            7,
+            12
+          ],
+          "on_screen": "l = 2 and r = 4 tags; prefix cells 5 and 2 highlight; 12 - 2 = 10 in the margin; answer 10. Faster for the next two queries: answers 2 and 15.",
+          "cues": {
+            "f7": "take prefix 5, which is 12",
+            "f8": "Then 12 minus 2 is 10",
+            "f9": "Next, sum 0 to 1",
+            "f10": "2 minus 0 is 2",
+            "f11": "Last, sum 3 to 5",
+            "f12": "21 minus 6 is 15"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "The lesson has another run, in its own short: Subarrays that sum to k. A map of the running totals seen so far counts every stretch that adds up to k, even with negative numbers. On its example, the answer is four stretches. Watch it after this film.",
+          "on_screen": "Under the stage, a track chip slides in: 'Subarrays that sum to k'; a small map of buckets and a count of 4.",
+          "cues": {
+            "track": "Subarrays that sum to k",
+            "four": "four stretches"
+          },
+          "numbers_ok": {
+            "4": {
+              "why": "result of the second track",
+              "from": "subarray-sum-k:result"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for prefix sums? When you must answer many questions about the sum, count, or XOR of a stretch of an array that never changes. Or when a problem says subarray sums to k, divisible by k, or equal numbers of 0s and 1s. Not this: an array that changes between questions, because the prefix goes stale. And not a maximum, because you can't subtract a maximum out.",
+          "on_screen": "Problem cards sort into 'prefix sum' and 'not this' piles: 'many sums, array never changes' -> prefix sum; 'subarray sums to k' -> prefix sum; 'array updated between questions' -> not this; 'maximum of a stretch' -> not this.",
+          "cues": {
+            "use": "many questions about the sum",
+            "not": "Not this",
+            "max": "you can't subtract a maximum out"
+          },
+          "numbers_ok": {
+            "0": {
+              "why": "'0s and 1s' in useWhen",
+              "from": "lesson:recognise.useWhen.2"
+            },
+            "1": {
+              "why": "'0s and 1s' in useWhen",
+              "from": "lesson:recognise.useWhen.2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for traps. First, the off by one. The range is inclusive, so the right-hand cell is prefix of r plus 1, not prefix of r. Reach for prefix of r, and you drop the last number. Second, sums can outgrow a 32-bit integer on big inputs. Check the limits, and use a 64-bit type when they're large.",
+          "on_screen": "First trap: 'prefix[r]' drawn over the stretch, its bracket stops one cell short (error role), then 'prefix[r + 1]' covers it (found role). Second trap: a '32-bit' box overflowing (error), then a '64-bit' box (found).",
+          "cues": {
+            "off": "the off by one",
+            "big": "outgrow a 32-bit integer"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'prefix[r + 1]'",
+              "from": "lesson:template.notes.2"
+            },
+            "32": {
+              "why": "32-bit",
+              "from": "lesson:template.notes.5"
+            },
+            "64": {
+              "why": "64-bit",
+              "from": "lesson:template.notes.5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Building is one pass: big O of n time, plus big O of n space for the extra array. After that, each query is two lookups and a subtraction: big O of 1. So q queries cost about n plus q in total. Re-adding for every query costs up to n times q. You pay once, so more questions make it better.",
+          "on_screen": "Complexity bar: 'build O(n) \u00b7 query O(1) \u00b7 space O(n)'; a growth strip compares 'n + q' with 'n x q' as q grows.",
+          "cues": {
+            "build": "big O of n time",
+            "query": "big O of 1",
+            "total": "n plus q in total"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'two lookups'",
+              "from": "lesson:conceptQuiz.2.explanation"
+            },
+            "1": {
+              "why": "O(1) per query",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A prefix array has a leading 0, and each cell is the total of the numbers before it. The sum of l to r is prefix of r plus 1, minus prefix of l. Build it once, and every question is one subtraction. Self-test: what does the extra 0 at the front buy us? Your turn: step through it, then try your own input.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "0": {
+              "why": "leading 0",
+              "from": "lesson:template.pseudocode.0.text"
+            },
+            "1": {
+              "why": "n + 1 cells",
+              "from": "lesson:template.pseudocode.0.text"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
