@@ -1,0 +1,249 @@
+{
+  "id": "tries",
+  "kind": "lesson",
+  "title": "Tries",
+  "lesson": "tries",
+  "voice": "Charon",
+  "trace": {
+    "insert": "data/insert/trace.json",
+    "autocomplete": "data/autocomplete/trace.json",
+    "word-or-prefix": "data/word-or-prefix/trace.json"
+  },
+  "main_track": "insert",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Your phone's keyboard suggests cardigan the moment you type car. How can it find every word that starts with car without scanning the whole dictionary? A hash map can say whether car is a word, but it files car, card and cardigan in unrelated buckets. So give each word a route. Words that start the same share a path.",
+          "on_screen": "Hero line (Fraunces): 'How does it find every car word?' The letters c, a, r drift in on graph paper; a single road draws c, a, r and the words card and cardigan hang from its end.",
+          "cues": {
+            "hook": "suggests cardigan",
+            "slow": "scanning the whole dictionary",
+            "aha": "share a path"
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Tries show up wherever prefixes matter. Autocomplete is the classic case, and spell checkers can use them too. Routers also use tries, often compressed ones, to find the most specific matching route. Whatever the use, finding the prefix costs a step per letter, however many words are stored.",
+          "on_screen": "A few simple line drawings side by side: a keyboard with suggestions, a word with a squiggle, a fork in a road labelled 'route'. No logos.",
+          "cues": {
+            "uses": "wherever prefixes matter",
+            "routers": "Routers also use tries"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a hiking trail with a signpost at every fork. To reach cat, take the c road, then the a road, then the t road. Words that begin the same way walk the same road until it splits. A ring on a post means a word ends here. A trie is a tree of letters.",
+          "on_screen": "Line-art trail with signposts forking at c, a and t; a ring drawn on a single post; the click sentence lands on screen.",
+          "cues": {
+            "trail": "hiking trail",
+            "click": "A trie is a tree of letters"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Here is that picture for cat, car, card and dog. The root has no letters yet. The c road and the a road are shared by cat, car and card. The ring on car means a word ends there, even though card goes on below it.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: root, the shared c and a roads, the ring on car. Callouts write on as they are named.",
+          "cues": {
+            "root": "The root has no letters",
+            "shared": "shared by cat, car and card",
+            "ring": "The ring on car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's insert cat. No c edge leaves the root, so create a node. Step down to c. No a edge, so make a node for a. Step down to a. No t edge, so make a node for t. Step down to t. Ring it: cat is a word. Now car, back to the root. Is there already a c edge? Pause and guess.",
+          "frames": [
+            0,
+            11
+          ],
+          "predict": {
+            "frame": 11,
+            "tag": "reuse-or-create"
+          },
+          "on_screen": "The Stage at 2x: rule rail lights check, create, step, mark; c, a, t nodes appear; double ring on cat; nodes 1 to 4. Film holds on the root for car and the site overlays the predict card.",
+          "cues": {
+            "f0": "insert cat",
+            "f1": "No c edge leaves the root",
+            "f2": "so create a node",
+            "f3": "Step down to c",
+            "f4": "No a edge",
+            "f5": "make a node for a",
+            "f6": "Step down to a",
+            "f7": "No t edge",
+            "f8": "make a node for t",
+            "f9": "Step down to t",
+            "f10": "cat is a word",
+            "f11": "back to the root"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Yes, reuse it. Cat already built the c edge. Step down to c. The a edge is there too. Step down to a. But no r edge, so create r. Step down to r. Ring car. Two words now, sharing c and a.",
+          "frames": [
+            12,
+            19
+          ],
+          "on_screen": "The existing c edge lights as focus, not changed; the pointer steps c, a; a new r node flashes; ring on car; gauge shows words inserted 2.",
+          "cues": {
+            "f12": "Yes, reuse it",
+            "f13": "Step down to c",
+            "f14": "The a edge is there too",
+            "f15": "Step down to a",
+            "f16": "no r edge",
+            "f17": "create r",
+            "f18": "Step down to r",
+            "f19": "Ring car"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Fast-forward. Card and dog go the same way: reuse what is there, create only what is new. Card adds only d. Dog shares nothing. Done: four words in nine nodes, with thirteen letters typed. Five of them rode on shared edges.",
+          "frames": [
+            42,
+            42
+          ],
+          "on_screen": "Fast-forward mark with a small step counter; card's d branch and dog's branch grow quickly; all four words go found; margin note 'letters typed 13, shared 5'.",
+          "cues": {
+            "f42": "four words in nine nodes"
+          }
+        },
+        {
+          "id": "s03d",
+          "speaker": "narrator",
+          "narration": "The lesson has two more runs. In autocomplete, we follow the letters c, a, r, and stand on car. Car has a ring, so it counts as a word. Then we collect everything below: visit car, then visit card below it. That gives car and card.",
+          "track": "autocomplete",
+          "frames": [
+            6,
+            10
+          ],
+          "on_screen": "Track chip 'Autocomplete' slides in; the stage shows the end of that run: car found, then card, margin note 'found: car, card'.",
+          "cues": {
+            "f6": "stand on car",
+            "f7": "Car has a ring",
+            "f8": "visit car",
+            "f9": "then visit card",
+            "f10": "That gives car and card"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a trie? Listen for starts with, autocomplete, or a dictionary searched letter by letter. Not this: only asking whether an exact word is stored. A hash set answers that in a step, and uses far less memory.",
+          "on_screen": "Problem cards sort into a reach-for-it pile and a not-this pile: 'show words as the user types' goes to reach for it; 'is this exact word in the list?' goes to not this, with 'hash set' written beside it.",
+          "cues": {
+            "use": "Listen for starts with",
+            "not": "Not this"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch the ring. Search for ca on the same trie. Both letters match, but the node has no ring, so no word ends there. So ca is only the start of other words, and search says false. The end-of-word marker is not optional.",
+          "track": "word-or-prefix",
+          "frames": [
+            5,
+            6
+          ],
+          "on_screen": "Stage on the word-or-prefix run: the node ca flashes in the error role with 'no ring: not a word', then the answer false is written; a pencil note 'prefix is not a word'.",
+          "cues": {
+            "f5": "the node has no ring",
+            "f6": "search says false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Inserting, searching, or checking a prefix touches a node per letter. So a word of L letters costs big O of L, however many words are stored. Space is the honest price: every node carries its own children container, so a trie only saves memory when words really share starts.",
+          "on_screen": "Complexity bar: 'time O(L) per word' with a strip showing the cost follows the word length, not the number of words; 'space O(total letters)' with a note 'less when words share starts'.",
+          "cues": {
+            "time": "big O of L",
+            "space": "the honest price"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A trie is a tree of letters, one letter on each edge. Words that start the same share a path, and a ring marks where a word ends. Self-test: insert cat, then car, into an empty trie. How many nodes, counting the root? Your turn: step through the three runs, then type your own words.",
+          "on_screen": "Recap lines write on in Caveat. The self-test question appears in a card. End card: 'Your turn.' / 'Step through it, then try your own words.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one letter on each edge', the mental model",
+              "from": "lesson:conceptQuiz.0.explanation"
+            },
+            "3": {
+              "why": "three tracks in the lesson",
+              "from": "lesson:stage.tracks.length"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

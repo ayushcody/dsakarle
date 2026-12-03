@@ -1,0 +1,1847 @@
+{
+  "tracer": "tries/prefix-search",
+  "title": "Search & autocomplete",
+  "label": "Autocomplete",
+  "lesson": "tries",
+  "anchors": {
+    "start": "Start at the root",
+    "check": "Is there an edge for the next letter?",
+    "step": "Follow it to the child",
+    "verdict": "All letters matched: does this node end a word?",
+    "collect": "Prefix mode: collect every word below (depth-first)",
+    "done": "Return the result"
+  },
+  "vars": [
+    {
+      "name": "query",
+      "label": "query",
+      "role": "focus"
+    },
+    {
+      "name": "matched",
+      "label": "letters matched",
+      "role": "value"
+    },
+    {
+      "name": "words",
+      "label": "words found",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Autocomplete: prefix \"car\"",
+    "value": {
+      "words": [
+        "cat",
+        "car",
+        "card",
+        "dog"
+      ],
+      "query": "car",
+      "mode": "prefix"
+    }
+  },
+  "result": {
+    "found": true,
+    "words": [
+      "car",
+      "card"
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "",
+        "words": []
+      },
+      "say": "startsWith(\"car\"): start at the root and follow the letters one at a time.",
+      "at": "start",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Letters matched"
+      },
+      "predict": {
+        "tag": "edge-exists",
+        "kind": "choice",
+        "prompt": "We are at the root. Is there an edge 'c' leaving it?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "The stored word 'cat' starts with 'c', so its path uses that edge.",
+        "hint": "Look for a branch labelled 'c' below the root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "focus"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "",
+        "words": []
+      },
+      "say": "An edge 'c' leaves the root: some stored word starts with 'c'.",
+      "at": "check",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Letters matched"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "c",
+        "words": []
+      },
+      "say": "Follow the 'c' edge: we are now at 'c'.",
+      "at": "step",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Letters matched"
+      },
+      "predict": {
+        "tag": "edge-exists",
+        "kind": "choice",
+        "prompt": "We are at 'c'. Is there an edge 'a' leaving it?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "The stored word 'cat' starts with 'ca', so its path uses that edge.",
+        "hint": "Look for a branch labelled 'a' below 'c'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "c",
+        "words": []
+      },
+      "say": "An edge 'a' leaves 'c': some stored word starts with 'ca'.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Letters matched"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "ca",
+        "words": []
+      },
+      "say": "Follow the 'a' edge: we are now at 'ca'.",
+      "at": "step",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Letters matched"
+      },
+      "predict": {
+        "tag": "edge-exists",
+        "kind": "choice",
+        "prompt": "We are at 'ca'. Is there an edge 'r' leaving it?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "The stored word 'car' starts with 'car', so its path uses that edge.",
+        "hint": "Look for a branch labelled 'r' below 'ca'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "focus"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "ca",
+        "words": []
+      },
+      "say": "An edge 'r' leaves 'ca': some stored word starts with 'car'.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Letters matched"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "car",
+        "words": []
+      },
+      "say": "Follow the 'r' edge: we are now at 'car'.",
+      "at": "step",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Letters matched"
+      },
+      "predict": {
+        "tag": "is-word",
+        "kind": "choice",
+        "prompt": "We reached 'car'. Is 'car' a stored word or just a prefix?",
+        "options": [
+          "A stored word",
+          "Only a prefix"
+        ],
+        "answer": "A stored word",
+        "why": "'car' has a double ring, so it was stored as a word, even though card continue below it.",
+        "hint": "Look for the double ring on the node."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "found"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "query": "car",
+        "matched": "car",
+        "words": []
+      },
+      "say": "All 3 letters matched, so 'car' is a valid prefix. It is also a word itself.",
+      "at": "verdict",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Letters matched"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "found"
+          },
+          {
+            "id": "t-car",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-car",
+            "text": "found: car"
+          }
+        ]
+      },
+      "vars": {
+        "query": "car",
+        "matched": "car",
+        "words": [
+          "car"
+        ]
+      },
+      "say": "Visit 'car': it has a ring, so add it. Found so far: car.",
+      "at": "collect",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Letters matched"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-card",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "found"
+          },
+          {
+            "id": "t-card",
+            "role": "found"
+          },
+          {
+            "id": "t-card",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-car",
+            "text": "found: car, card"
+          }
+        ]
+      },
+      "vars": {
+        "query": "car",
+        "matched": "car",
+        "words": [
+          "car",
+          "card"
+        ]
+      },
+      "say": "Visit 'card': it has a ring, so add it. Found so far: car, card.",
+      "at": "collect",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Letters matched"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [],
+        "marks": [
+          {
+            "id": "t-car",
+            "role": "found"
+          },
+          {
+            "id": "t-card",
+            "role": "found"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-car",
+            "text": "found: car, card"
+          }
+        ]
+      },
+      "vars": {
+        "query": "car",
+        "matched": "car",
+        "words": [
+          "car",
+          "card"
+        ]
+      },
+      "say": "Autocomplete for \"car\": car, card. Reaching \"car\" took 3 steps, then we visited 2 nodes.",
+      "at": "done",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Letters matched"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "start",
+      "rule": "Start at the root",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for the next letter?",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "step",
+      "rule": "Follow it to the child",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for the next letter?",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "step",
+      "rule": "Follow it to the child",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for the next letter?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "step",
+      "rule": "Follow it to the child",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "verdict",
+      "rule": "All letters matched: does this node end a word?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "collect",
+      "rule": "Prefix mode: collect every word below (depth-first)",
+      "from": 8,
+      "to": 9
+    },
+    {
+      "at": "done",
+      "rule": "Return the result",
+      "from": 10,
+      "to": 10
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "edge-exists",
+      "kind": "choice",
+      "prompt": "We are at the root. Is there an edge 'c' leaving it?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "The stored word 'cat' starts with 'c', so its path uses that edge.",
+      "hint": "Look for a branch labelled 'c' below the root."
+    },
+    {
+      "frame": 2,
+      "tag": "edge-exists",
+      "kind": "choice",
+      "prompt": "We are at 'c'. Is there an edge 'a' leaving it?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "The stored word 'cat' starts with 'ca', so its path uses that edge.",
+      "hint": "Look for a branch labelled 'a' below 'c'."
+    },
+    {
+      "frame": 4,
+      "tag": "edge-exists",
+      "kind": "choice",
+      "prompt": "We are at 'ca'. Is there an edge 'r' leaving it?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "The stored word 'car' starts with 'car', so its path uses that edge.",
+      "hint": "Look for a branch labelled 'r' below 'ca'."
+    },
+    {
+      "frame": 6,
+      "tag": "is-word",
+      "kind": "choice",
+      "prompt": "We reached 'car'. Is 'car' a stored word or just a prefix?",
+      "options": [
+        "A stored word",
+        "Only a prefix"
+      ],
+      "answer": "A stored word",
+      "why": "'car' has a double ring, so it was stored as a word, even though card continue below it.",
+      "hint": "Look for the double ring on the node."
+    }
+  ]
+}
