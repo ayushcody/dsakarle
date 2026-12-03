@@ -1,0 +1,977 @@
+{
+  "tracer": "fast-and-slow-pointers/cycle",
+  "title": "Detect a cycle",
+  "label": "Detect a cycle",
+  "lesson": "fast-and-slow-pointers",
+  "anchors": {
+    "init": "Start slow and fast on the head",
+    "check": "Keep going while fast and fast.next exist",
+    "move": "slow takes 1 step, fast takes 2",
+    "meet": "If slow and fast are the same node, they met",
+    "done": "Return true if they met, false if fast ran out"
+  },
+  "vars": [
+    {
+      "name": "slow",
+      "label": "slow value",
+      "role": "ptrA"
+    },
+    {
+      "name": "fast",
+      "label": "fast value",
+      "role": "ptrB"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: 3, 2, 0, -4 loops back to 2",
+    "value": {
+      "values": [
+        3,
+        2,
+        0,
+        -4
+      ],
+      "pos": 1
+    }
+  },
+  "result": true,
+  "frames": [
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [],
+        "annotations": [
+          {
+            "target": "ptr:slow",
+            "text": "1 step a lap"
+          },
+          {
+            "target": "ptr:fast",
+            "text": "2 steps a lap"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 3
+      },
+      "say": "slow and fast both start on the head, 3. Each lap slow takes 1 step and fast takes 2.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Steps slow has taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 3
+      },
+      "say": "fast is on 3 and has a node after it, so fast can take two steps. Start a lap.",
+      "at": "check",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Steps slow has taken"
+      },
+      "predict": {
+        "tag": "where-fast-lands",
+        "kind": "cell",
+        "prompt": "slow is on 3, fast is on 3. fast takes two steps. Click the node fast lands on.",
+        "answer": "n2",
+        "why": "fast goes 3 to 2 to 0: two links ahead.",
+        "hint": "Follow the arrows twice from fast, one link at a time."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [],
+        "annotations": [
+          {
+            "target": "ptr:slow",
+            "text": "one step"
+          },
+          {
+            "target": "ptr:fast",
+            "text": "two steps"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 0
+      },
+      "say": "slow takes 1 step to 2. fast takes 2 steps to 0.",
+      "at": "move",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Steps slow has taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 0
+      },
+      "say": "slow is on 2 and fast is on 0: different nodes, so they have not met.",
+      "at": "meet",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Steps slow has taken"
+      },
+      "predict": {
+        "tag": "meet-or-null",
+        "kind": "choice",
+        "prompt": "slow is on 2, fast is on 0: not the same node. At the next loop test, does fast still have two nodes ahead?",
+        "options": [
+          "Still racing",
+          "Fast runs out"
+        ],
+        "answer": "Still racing",
+        "why": "On a loop every node has a next, so fast never runs out. It keeps coming round until it meets slow.",
+        "hint": "Does the list end in null, or do the arrows loop back?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 0
+      },
+      "say": "fast is on 0 and has a node after it, so fast can take two steps. Start a lap.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Steps slow has taken"
+      },
+      "predict": {
+        "tag": "where-fast-lands",
+        "kind": "cell",
+        "prompt": "slow is on 2, fast is on 0. fast takes two steps. Click the node fast lands on.",
+        "answer": "n1",
+        "why": "fast goes 0 to -4 to 2: two links ahead. At the tail, the next link loops back.",
+        "hint": "Follow the arrows twice from fast, one link at a time."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [],
+        "annotations": [
+          {
+            "target": "ptr:slow",
+            "text": "one step"
+          },
+          {
+            "target": "ptr:fast",
+            "text": "two steps"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 0,
+        "fast": 2
+      },
+      "say": "slow takes 1 step to 0. fast takes 2 steps to 2.",
+      "at": "move",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Steps slow has taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 0,
+        "fast": 2
+      },
+      "say": "slow is on 0 and fast is on 2: different nodes, so they have not met.",
+      "at": "meet",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Steps slow has taken"
+      },
+      "predict": {
+        "tag": "meet-or-null",
+        "kind": "choice",
+        "prompt": "slow is on 0, fast is on 2: not the same node. At the next loop test, does fast still have two nodes ahead?",
+        "options": [
+          "Still racing",
+          "Fast runs out"
+        ],
+        "answer": "Still racing",
+        "why": "On a loop every node has a next, so fast never runs out. It keeps coming round until it meets slow.",
+        "hint": "Does the list end in null, or do the arrows loop back?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 0,
+        "fast": 2
+      },
+      "say": "fast is on 2 and has a node after it, so fast can take two steps. Start a lap.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Steps slow has taken"
+      },
+      "predict": {
+        "tag": "where-fast-lands",
+        "kind": "cell",
+        "prompt": "slow is on 0, fast is on 2. fast takes two steps. Click the node fast lands on.",
+        "answer": "n3",
+        "why": "fast goes 2 to 0 to -4: two links ahead.",
+        "hint": "Follow the arrows twice from fast, one link at a time."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n3",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n3",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [],
+        "annotations": [
+          {
+            "target": "ptr:slow",
+            "text": "one step"
+          },
+          {
+            "target": "ptr:fast",
+            "text": "two steps"
+          }
+        ]
+      },
+      "vars": {
+        "slow": -4,
+        "fast": -4
+      },
+      "say": "slow takes 1 step to -4. fast takes 2 steps to -4.",
+      "at": "move",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Steps slow has taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n3",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n3",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n3",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "slow": -4,
+        "fast": -4
+      },
+      "say": "slow and fast are both on -4: fast has caught up with slow.",
+      "at": "meet",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Steps slow has taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 0
+          },
+          {
+            "id": "n3",
+            "value": -4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n3",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n3",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n3",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "slow": -4,
+        "fast": -4
+      },
+      "say": "A fast runner only catches a slow one on a loop. Return true: the list has a cycle.",
+      "at": "done",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Steps slow has taken"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start slow and fast on the head",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Keep going while fast and fast.next exist",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "move",
+      "rule": "slow takes 1 step, fast takes 2",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "meet",
+      "rule": "If slow and fast are the same node, they met",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "check",
+      "rule": "Keep going while fast and fast.next exist",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "move",
+      "rule": "slow takes 1 step, fast takes 2",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "meet",
+      "rule": "If slow and fast are the same node, they met",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Keep going while fast and fast.next exist",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "move",
+      "rule": "slow takes 1 step, fast takes 2",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "meet",
+      "rule": "If slow and fast are the same node, they met",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "done",
+      "rule": "Return true if they met, false if fast ran out",
+      "from": 10,
+      "to": 10
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "where-fast-lands",
+      "kind": "cell",
+      "prompt": "slow is on 3, fast is on 3. fast takes two steps. Click the node fast lands on.",
+      "answer": "n2",
+      "why": "fast goes 3 to 2 to 0: two links ahead.",
+      "hint": "Follow the arrows twice from fast, one link at a time."
+    },
+    {
+      "frame": 3,
+      "tag": "meet-or-null",
+      "kind": "choice",
+      "prompt": "slow is on 2, fast is on 0: not the same node. At the next loop test, does fast still have two nodes ahead?",
+      "options": [
+        "Still racing",
+        "Fast runs out"
+      ],
+      "answer": "Still racing",
+      "why": "On a loop every node has a next, so fast never runs out. It keeps coming round until it meets slow.",
+      "hint": "Does the list end in null, or do the arrows loop back?"
+    },
+    {
+      "frame": 4,
+      "tag": "where-fast-lands",
+      "kind": "cell",
+      "prompt": "slow is on 2, fast is on 0. fast takes two steps. Click the node fast lands on.",
+      "answer": "n1",
+      "why": "fast goes 0 to -4 to 2: two links ahead. At the tail, the next link loops back.",
+      "hint": "Follow the arrows twice from fast, one link at a time."
+    },
+    {
+      "frame": 6,
+      "tag": "meet-or-null",
+      "kind": "choice",
+      "prompt": "slow is on 0, fast is on 2: not the same node. At the next loop test, does fast still have two nodes ahead?",
+      "options": [
+        "Still racing",
+        "Fast runs out"
+      ],
+      "answer": "Still racing",
+      "why": "On a loop every node has a next, so fast never runs out. It keeps coming round until it meets slow.",
+      "hint": "Does the list end in null, or do the arrows loop back?"
+    },
+    {
+      "frame": 7,
+      "tag": "where-fast-lands",
+      "kind": "cell",
+      "prompt": "slow is on 0, fast is on 2. fast takes two steps. Click the node fast lands on.",
+      "answer": "n3",
+      "why": "fast goes 2 to 0 to -4: two links ahead.",
+      "hint": "Follow the arrows twice from fast, one link at a time."
+    }
+  ]
+}
