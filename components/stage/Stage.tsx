@@ -3,8 +3,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
 
+import { motion } from 'framer-motion'
+
+import { FilmStageView, WatchInFilmLink } from '@/components/film/FilmStageView'
 import { Callout, Chip, SegmentedControl, cn } from '@/components/ui'
+import type { Film } from '@/lib/content-schema'
 import { selectPredicts } from '@/lib/engine/select-predicts'
+import { STAGE_GOTO_EVENT } from '@/lib/film-events'
+import type { StageGotoDetail } from '@/lib/film-events'
+import { formatClock } from '@/lib/film-sync'
+import { fade } from '@/lib/motion'
 import type { StageMode } from '@/lib/engine/store'
 import type { AnyTracer, Frame } from '@/lib/engine/types'
 import { loadTracer } from '@/lib/tracers'
@@ -16,6 +24,9 @@ import { StageView } from './StageView'
 import { TrackPicker } from './TrackPicker'
 
 const NO_PREDICTS: number[] = []
+
+/** What the Stage shows: the film (when one exists), the guided run, or the learner's own input. */
+type StageViewMode = 'film' | StageMode
 
 function safeRun(tracer: AnyTracer, input: unknown): Frame[] | null {
   try {
@@ -33,16 +44,22 @@ function StageHeader({
   mode,
   onMode,
   showModes,
+  canPlay,
+  film,
   showPredict,
   predictPref,
 }: {
   tracks: StageProps['tracks']
   trackId: string
   onTrack: (id: string) => void
-  mode: StageMode
-  onMode: (m: StageMode) => void
+  mode: StageViewMode
+  onMode: (m: StageViewMode) => void
   showModes: boolean
-  /** Guided mode with questions to ask. */
+  /** "Try your own" is offered. */
+  canPlay: boolean
+  /** This track's short: adds "Film · m:ss" as the first option. */
+  film?: Film
+  /** Questions to ask in this view (guided run, or the film's predict pauses). */
   showPredict: boolean
   predictPref: MutableRefObject<boolean>
 }) {
@@ -51,12 +68,17 @@ function StageHeader({
 
   // A fresh store starts with predictions on; restore the learner's choice.
   useEffect(() => {
-    if (mode === 'guided') api.setPredictEnabled(predictPref.current)
+    if (mode !== 'playground') api.setPredictEnabled(predictPref.current)
   }, [api, mode, predictPref])
 
   const multi = tracks.length > 1
-  const predict = showPredict && mode === 'guided'
+  const predict = showPredict && mode !== 'playground'
   if (!multi && !showModes && !predict) return null
+
+  const options: Array<{ value: StageViewMode; label: string }> = []
+  if (film) options.push({ value: 'film', label: `Film · ${formatClock(film.duration)}` })
+  options.push({ value: 'guided', label: 'Watch it run' })
+  if (canPlay) options.push({ value: 'playground', label: 'Try your own' })
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
@@ -67,10 +89,7 @@ function StageHeader({
             aria-label="Mode"
             value={mode}
             onChange={onMode}
-            options={[
-              { value: 'guided', label: 'Watch it run' },
-              { value: 'playground', label: 'Try your own' },
-            ]}
+            options={options}
           />
         ) : null}
         {predict ? (
@@ -95,12 +114,19 @@ function StageHeader({
  * The interactive walkthrough: watch a real run frame by frame, predict the next
  * move, then try your own input. One store per Stage.
  */
-export function Stage({ tracks, playground, variant = 'lesson', code, onGuidedFinish, className }: StageProps) {
+export function Stage({ tracks, playground, variant = 'lesson', code, films, listen = false, onGuidedFinish, className }: StageProps) {
   const hero = variant === 'hero'
   const usable = useMemo(() => (hero ? tracks.slice(0, 1) : tracks), [hero, tracks])
 
   const [trackId, setTrackId] = useState(usable[0]?.id ?? '')
-  const [requestedMode, setMode] = useState<StageMode>('guided')
+  const [requestedMode, setMode] = useState<StageViewMode>('guided')
+  /** Handoffs between the film and the guided run: where to open, and a nonce to remount the store. */
+  const [entry, setEntry] = useState<{ frame: number; filmAt: number | null; autoStart: boolean; nonce: number }>({
+    frame: 0,
+    filmAt: null,
+    autoStart: false,
+    nonce: 0,
+  })
   const [tracers, setTracers] = useState<Record<string, AnyTracer>>({})
   const [loadError, setLoadError] = useState<string | null>(null)
   const [custom, setCustom] = useState<{ trackId: string; frames: Frame[] } | null>(null)
@@ -111,7 +137,10 @@ export function Stage({ tracks, playground, variant = 'lesson', code, onGuidedFi
 
   const track = usable.find((t) => t.id === trackId) ?? usable[0]
   const canPlay = playground && !hero
-  const mode: StageMode = canPlay ? requestedMode : 'guided'
+  const film = !hero && track ? films?.[track.tracer] : undefined
+  const view: StageViewMode =
+    requestedMode === 'playground' ? (canPlay ? 'playground' : 'guided') : requestedMode === 'film' ? (film ? 'film' : 'guided') : 'guided'
+  const mode: StageMode = view === 'playground' ? 'playground' : 'guided'
 
   // Load every track's tracer up front so switching tracks is instant.
   const tracerKey = usable.map((t) => t.tracer).join('|')
@@ -171,10 +200,46 @@ export function Stage({ tracks, playground, variant = 'lesson', code, onGuidedFi
     setFresh(false)
   }
 
-  const changeMode = (m: StageMode) => {
+  const changeMode = (m: StageViewMode) => {
     setMode(m)
     setFresh(false)
+    setEntry((e) => ({ frame: 0, filmAt: null, autoStart: false, nonce: e.nonce + 1 }))
   }
+
+  /** Film -> Stage: "Step through from here" lands on the same frame in Watch it run. */
+  const stepThrough = useCallback((frame: number) => {
+    setMode('guided')
+    setFresh(false)
+    setEntry((e) => ({ frame, filmAt: null, autoStart: false, nonce: e.nonce + 1 }))
+  }, [])
+
+  /** Stage -> film: "Watch this part in the film". */
+  const openFilmAt = useCallback((t: number) => {
+    setMode('film')
+    setEntry((e) => ({ frame: 0, filmAt: t, autoStart: true, nonce: e.nonce + 1 }))
+  }, [])
+
+  // On a lesson page, the explorable picture and the lesson film ask this Stage to show a frame.
+  const usableRef = useRef(usable)
+  usableRef.current = usable
+  useEffect(() => {
+    if (!listen) return
+    const on = (e: Event) => {
+      const detail = (e as CustomEvent<StageGotoDetail>).detail ?? {}
+      const next = detail.track ? usableRef.current.find((t) => t.id === detail.track) : undefined
+      if (next) {
+        setTrackId(next.id)
+        setCustom(null)
+      }
+      if (detail.mode === 'playground') {
+        setMode('playground')
+        setFresh(false)
+        setEntry((x) => ({ frame: 0, filmAt: null, autoStart: false, nonce: x.nonce + 1 }))
+      } else stepThrough(detail.frame ?? 0)
+    }
+    window.addEventListener(STAGE_GOTO_EVENT, on)
+    return () => window.removeEventListener(STAGE_GOTO_EVENT, on)
+  }, [listen, stepThrough])
 
   if (!track) return null
 
@@ -201,7 +266,42 @@ export function Stage({ tracks, playground, variant = 'lesson', code, onGuidedFi
   const mineHere = custom && custom.trackId === track.id ? custom : null
   const frames = mode === 'playground' && mineHere ? mineHere.frames : presetFrames
   // New runs inside a mode reload the store (StageProvider reacts to new frames) so the form keeps its state.
-  const providerKey = `${track.id}:${mode}`
+  const providerKey = `${track.id}:${view}:${entry.nonce}`
+  const filmPredicts = film?.predicts ?? []
+
+  const header = (
+    <StageHeader
+      tracks={usable}
+      trackId={track.id}
+      onTrack={changeTrack}
+      mode={view}
+      onMode={changeMode}
+      showModes={canPlay || Boolean(film)}
+      canPlay={canPlay}
+      film={film}
+      showPredict={!hero && (view === 'film' ? filmPredicts.length > 0 : predictAt.length > 0)}
+      predictPref={predictPref}
+    />
+  )
+
+  if (view === 'film' && film) {
+    return (
+      <StageProvider key={providerKey} frames={presetFrames} mode="guided" predictAt={filmPredicts.map((p) => p.frame)}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade} className={className}>
+          <FilmStageView
+            film={film}
+            tracer={tracer}
+            label={track.label}
+            header={header}
+            startAt={entry.filmAt}
+            autoStart={entry.autoStart}
+            onStepThrough={stepThrough}
+            onTryOwn={canPlay ? () => changeMode('playground') : undefined}
+          />
+        </motion.div>
+      </StageProvider>
+    )
+  }
 
   return (
     <StageProvider
@@ -210,39 +310,31 @@ export function Stage({ tracks, playground, variant = 'lesson', code, onGuidedFi
       mode={mode}
       predictAt={mode === 'guided' ? predictAt : NO_PREDICTS}
       autoPlay={mode === 'playground' && fresh}
+      initialIndex={mode === 'guided' ? entry.frame : 0}
     >
-      <StageView
-        tracer={tracer}
-        variant={variant}
-        className={className}
-        code={code?.[track.tracer]}
-        canTryOwn={canPlay}
-        onTryOwn={() => changeMode('playground')}
-        onFinish={handleFinish}
-        header={
-          <StageHeader
-            tracks={usable}
-            trackId={track.id}
-            onTrack={changeTrack}
-            mode={mode}
-            onMode={changeMode}
-            showModes={canPlay}
-            showPredict={!hero && predictAt.length > 0}
-            predictPref={predictPref}
-          />
-        }
-        playgroundSlot={
-          mode === 'playground' ? (
-            <PlaygroundInput
-              key={track.id}
-              tracer={tracer}
-              presetIndex={presetIndex}
-              initialValues={lastRaw.current[track.id]}
-              onRun={handleRun}
-            />
-          ) : null
-        }
-      />
+      <motion.div initial={entry.nonce > 0 ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={fade} className={className}>
+        <StageView
+          tracer={tracer}
+          variant={variant}
+          code={code?.[track.tracer]}
+          canTryOwn={canPlay}
+          onTryOwn={() => changeMode('playground')}
+          onFinish={handleFinish}
+          header={header}
+          footer={film && mode === 'guided' ? <WatchInFilmLink film={film} onOpen={openFilmAt} /> : null}
+          playgroundSlot={
+            mode === 'playground' ? (
+              <PlaygroundInput
+                key={track.id}
+                tracer={tracer}
+                presetIndex={presetIndex}
+                initialValues={lastRaw.current[track.id]}
+                onRun={handleRun}
+              />
+            ) : null
+          }
+        />
+      </motion.div>
     </StageProvider>
   )
 }

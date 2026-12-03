@@ -7,6 +7,7 @@ import { Stage } from '@/components/stage/Stage'
 import type { RenderedCodeProp } from '@/components/stage/contracts'
 import { cn, focusRing } from '@/components/ui'
 import { renderCode } from '@/lib/code/render'
+import { getFilms } from '@/lib/films'
 import { getVisual, visualEntries, visualNeighbours } from '@/lib/visualize'
 
 interface PageProps {
@@ -43,6 +44,7 @@ export default async function VisualPage({ params }: PageProps) {
     console.error(`[visualize/${entry.tracer}] could not render code:`, error)
   }
 
+  const films = getFilms([entry.tracer])
   const siblings = visualEntries().filter((e) => e.lessonSlug === entry.lessonSlug && e.tracer !== entry.tracer)
   const { prev, next } = visualNeighbours(entry.tracer)
 
@@ -83,7 +85,7 @@ export default async function VisualPage({ params }: PageProps) {
         Step with → or Next. When a question pops up, make your guess. Switch to “Try your own” to run it on your input.
       </p>
       <div className="mt-4">
-        <Stage tracks={[entry.track]} playground code={code} />
+        <Stage tracks={[entry.track]} playground code={code} films={films} />
       </div>
 
       {siblings.length > 0 ? (
