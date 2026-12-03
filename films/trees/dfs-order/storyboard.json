@@ -1,0 +1,167 @@
+{
+  "id": "trees/dfs-order",
+  "kind": "short",
+  "title": "Depth-first order",
+  "lesson": "trees",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here is a binary tree with six nodes, and the root is 7. We write every value into a list, depth first: go down a branch before coming back. Call dfs on the root. The call stack is 1 deep. Each node is written as its call starts. That is pre-order.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card fades to the Stage; the tree of six nodes settles with root 7 highlighted; the stack shows 7, 1 deep; the output row has six empty cells; the rule 'Call dfs on the root' lights.",
+          "cues": {
+            "r_init": "Call dfs on the root",
+            "f0": "The call stack is 1 deep"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Down the left",
+      "chapter": "Down the left",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Visit: write the node to the output. So 7 goes out at once. Go left to 2, 2 deep, and 2 is written. Go left again to 5, 3 deep, and 5 is written. The output is 7, 2, 5.",
+          "frames": [
+            1,
+            5
+          ],
+          "on_screen": "Rule 'Visit' lights; 7 drops into the output; focus steps to 2 (stack 7 > 2), then 5 (stack 7 > 2 > 5); output fills 7, then 7 2, then 7 2 5; the 'Nodes written' gauge ticks to 3.",
+          "cues": {
+            "r_visit": "Visit: write the node to the output",
+            "f1": "So 7 goes out at once",
+            "f2": "Go left to 2",
+            "f3": "and 2 is written",
+            "f4": "Go left again to 5",
+            "f5": "and 5 is written"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "the preset's node values",
+              "from": "trace:preset.value.values"
+            }
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Node 5 has no children. If the node is null, return: its left is null, so that call returns at once, and so does its right. We climb back up to 2. The output is 7, 2, 5. Which node is written next? Pause and guess.",
+          "frames": [
+            6,
+            8
+          ],
+          "predict": {
+            "frame": 8,
+            "tag": "next-visit"
+          },
+          "on_screen": "Rule 'If the node is null, return' lights twice; the stack shrinks from 7 > 2 > 5 to 7 > 2. The film holds on the last frame; the site overlays the predict card.",
+          "cues": {
+            "r_base": "If the node is null, return",
+            "f6": "its left is null",
+            "f7": "and so does its right",
+            "f8": "We climb back up to 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Back up, go right",
+      "chapter": "Back up, go right",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "The answer is 1. Go right from 2 to 1, and write it, since a node goes out as its call starts. Its left side is null, and so is its right. Now we climb back to 2, then back to 7. The output is 7, 2, 5, 1.",
+          "frames": [
+            9,
+            14
+          ],
+          "on_screen": "Focus steps to 1 (stack 7 > 2 > 1); 1 drops into the output; the stack unwinds to 7 as 1 and then 2 finish; output 7 2 5 1; the left half of the tree is now faded as done.",
+          "cues": {
+            "f9": "Go right from 2 to 1",
+            "f10": "and write it",
+            "f11": "Its left side is null",
+            "f12": "and so is its right",
+            "f13": "Now we climb back to 2",
+            "f14": "back to 7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The right side",
+      "chapter": "The right side",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Same story on the right, so we fast-forward. Go right to 9 and write it. Its left is null. Go right to 4, and write 4. Both of its sides are null. Then 4 finishes, and 9 finishes, back to 7.",
+          "frames": [
+            15,
+            23
+          ],
+          "on_screen": "A fast-forward mark and a step counter show while focus goes to 9, then 4; output grows to 7 2 5 1 9 4; the stack climbs to 3 deep then unwinds to 7.",
+          "cues": {
+            "f15": "Go right to 9",
+            "f16": "and write it",
+            "f17": "Its left is null",
+            "f18": "Go right to 4",
+            "f19": "and write 4",
+            "f20": "Both of its sides",
+            "f21": "are null",
+            "f22": "Then 4 finishes",
+            "f23": "and 9 finishes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The output",
+      "chapter": "The output",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "At last 7, the root, finishes, and the stack is empty. Pre-order wrote 7, 2, 5, 1, 9, 4. Each node is written once, so time is big O of n. The stack is as deep as the tree is tall: space is big O of h. Your turn.",
+          "frames": [
+            24,
+            25
+          ],
+          "on_screen": "The stack reads 'empty'; all six cells of the output are found; 'Nodes written 6 of 6'; 'Return the output' lights; time O(n) and space O(h) bars; end card: Your turn.",
+          "cues": {
+            "f24": "At last 7, the root, finishes",
+            "f25": "Pre-order wrote 7, 2, 5, 1, 9, 4"
+          },
+          "numbers_ok": {
+            "7": {
+              "why": "the preset's node values",
+              "from": "trace:preset.value.values"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

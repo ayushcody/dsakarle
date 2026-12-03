@@ -1,0 +1,3761 @@
+{
+  "tracer": "trees/dfs-order",
+  "title": "Depth-first order",
+  "label": "Depth-first: pre / in / post",
+  "lesson": "trees",
+  "anchors": {
+    "init": "Call dfs on the root",
+    "base": "If the node is null, return",
+    "visit": "Visit: write the node to the output",
+    "left": "Recurse into the left child",
+    "right": "Recurse into the right child",
+    "back": "Finish the call and return to the parent",
+    "done": "Return the output"
+  },
+  "vars": [
+    {
+      "name": "curr",
+      "label": "curr node",
+      "role": "focus"
+    },
+    {
+      "name": "depth",
+      "label": "stack depth",
+      "role": "value"
+    },
+    {
+      "name": "stack",
+      "label": "call stack",
+      "role": "value"
+    },
+    {
+      "name": "out",
+      "label": "output",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Pre-order: node first",
+    "value": {
+      "values": [
+        7,
+        2,
+        9,
+        5,
+        1,
+        null,
+        4
+      ],
+      "order": "pre"
+    }
+  },
+  "result": [
+    7,
+    2,
+    5,
+    1,
+    9,
+    4
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 7,
+        "depth": 1,
+        "stack": "7",
+        "out": []
+      },
+      "say": "Call dfs on the root, 7. The call stack is 1 deep.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 7,
+        "depth": 1,
+        "stack": "7",
+        "out": [
+          7
+        ]
+      },
+      "say": "Pre-order: write 7 now, before going down. Output: [7].",
+      "at": "visit",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes written"
+      },
+      "predict": {
+        "tag": "next-visit",
+        "kind": "cell",
+        "prompt": "Pre-order. Output so far: [7]. Click the node that is written next.",
+        "answer": "n1",
+        "why": "Pre-order writes a node the moment its call starts, so 2 goes out before anything below it.",
+        "hint": "Write first, then go down."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n1",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 2,
+        "depth": 2,
+        "stack": "7 > 2",
+        "out": [
+          7
+        ]
+      },
+      "say": "Go left from 7: dfs(2) is called, so the stack is 2 deep.",
+      "at": "left",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n1",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 2,
+        "depth": 2,
+        "stack": "7 > 2",
+        "out": [
+          7,
+          2
+        ]
+      },
+      "say": "Pre-order: write 2 now, before going down. Output: [7, 2].",
+      "at": "visit",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes written"
+      },
+      "predict": {
+        "tag": "next-visit",
+        "kind": "cell",
+        "prompt": "Pre-order. Output so far: [7, 2]. Click the node that is written next.",
+        "answer": "n3",
+        "why": "Pre-order writes a node the moment its call starts, so 5 goes out before anything below it.",
+        "hint": "Write first, then go down."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 5,
+        "depth": 3,
+        "stack": "7 > 2 > 5",
+        "out": [
+          7,
+          2
+        ]
+      },
+      "say": "Go left from 2: dfs(5) is called, so the stack is 3 deep.",
+      "at": "left",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 5,
+        "depth": 3,
+        "stack": "7 > 2 > 5",
+        "out": [
+          7,
+          2,
+          5
+        ]
+      },
+      "say": "Pre-order: write 5 now, before going down. Output: [7, 2, 5].",
+      "at": "visit",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:n3",
+                  "text": "left is null"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 5,
+        "depth": 3,
+        "stack": "7 > 2 > 5",
+        "out": [
+          7,
+          2,
+          5
+        ]
+      },
+      "say": "The left child of 5 is null, so that call returns at once. Still inside 5, 3 deep.",
+      "at": "base",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:n3",
+                  "text": "right is null"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 5,
+        "depth": 3,
+        "stack": "7 > 2 > 5",
+        "out": [
+          7,
+          2,
+          5
+        ]
+      },
+      "say": "The right child of 5 is null, so that call returns at once. Still inside 5, 3 deep.",
+      "at": "base",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 5,
+        "depth": 2,
+        "stack": "7 > 2",
+        "out": [
+          7,
+          2,
+          5
+        ]
+      },
+      "say": "Finished 5, so its call returns. Back up to 2: the stack is 2 deep.",
+      "at": "back",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes written"
+      },
+      "predict": {
+        "tag": "next-visit",
+        "kind": "cell",
+        "prompt": "Pre-order. Output so far: [7, 2, 5]. Click the node that is written next.",
+        "answer": "n4",
+        "why": "Pre-order writes a node the moment its call starts, so 1 goes out before anything below it.",
+        "hint": "Write first, then go down."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 1,
+        "depth": 3,
+        "stack": "7 > 2 > 1",
+        "out": [
+          7,
+          2,
+          5
+        ]
+      },
+      "say": "Go right from 2: dfs(1) is called, so the stack is 3 deep.",
+      "at": "right",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 1,
+        "depth": 3,
+        "stack": "7 > 2 > 1",
+        "out": [
+          7,
+          2,
+          5,
+          1
+        ]
+      },
+      "say": "Pre-order: write 1 now, before going down. Output: [7, 2, 5, 1].",
+      "at": "visit",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:n4",
+                  "text": "left is null"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 1,
+        "depth": 3,
+        "stack": "7 > 2 > 1",
+        "out": [
+          7,
+          2,
+          5,
+          1
+        ]
+      },
+      "say": "The left child of 1 is null, so that call returns at once. Still inside 1, 3 deep.",
+      "at": "base",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:n4",
+                  "text": "right is null"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 1,
+        "depth": 3,
+        "stack": "7 > 2 > 1",
+        "out": [
+          7,
+          2,
+          5,
+          1
+        ]
+      },
+      "say": "The right child of 1 is null, so that call returns at once. Still inside 1, 3 deep.",
+      "at": "base",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 1,
+        "depth": 2,
+        "stack": "7 > 2",
+        "out": [
+          7,
+          2,
+          5,
+          1
+        ]
+      },
+      "say": "Finished 1, so its call returns. Back up to 2: the stack is 2 deep.",
+      "at": "back",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n1",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 2,
+        "depth": 1,
+        "stack": "7",
+        "out": [
+          7,
+          2,
+          5,
+          1
+        ]
+      },
+      "say": "Finished 2, so its call returns. Back up to 7: the stack is 1 deep.",
+      "at": "back",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes written"
+      },
+      "predict": {
+        "tag": "next-visit",
+        "kind": "cell",
+        "prompt": "Pre-order. Output so far: [7, 2, 5, 1]. Click the node that is written next.",
+        "answer": "n2",
+        "why": "Pre-order writes a node the moment its call starts, so 9 goes out before anything below it.",
+        "hint": "Write first, then go down."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 9,
+        "depth": 2,
+        "stack": "7 > 9",
+        "out": [
+          7,
+          2,
+          5,
+          1
+        ]
+      },
+      "say": "Go right from 7: dfs(9) is called, so the stack is 2 deep.",
+      "at": "right",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 9,
+        "depth": 2,
+        "stack": "7 > 9",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9
+        ]
+      },
+      "say": "Pre-order: write 9 now, before going down. Output: [7, 2, 5, 1, 9].",
+      "at": "visit",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:n2",
+                  "text": "left is null"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 9,
+        "depth": 2,
+        "stack": "7 > 9",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9
+        ]
+      },
+      "say": "The left child of 9 is null, so that call returns at once. Still inside 9, 2 deep.",
+      "at": "base",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes written"
+      },
+      "predict": {
+        "tag": "next-visit",
+        "kind": "cell",
+        "prompt": "Pre-order. Output so far: [7, 2, 5, 1, 9]. Click the node that is written next.",
+        "answer": "n5",
+        "why": "Pre-order writes a node the moment its call starts, so 4 goes out before anything below it.",
+        "hint": "Write first, then go down."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n5",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n5",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 4,
+        "depth": 3,
+        "stack": "7 > 9 > 4",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9
+        ]
+      },
+      "say": "Go right from 9: dfs(4) is called, so the stack is 3 deep.",
+      "at": "right",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n5",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n5",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                4
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 4,
+        "depth": 3,
+        "stack": "7 > 9 > 4",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9,
+          4
+        ]
+      },
+      "say": "Pre-order: write 4 now, before going down. Output: [7, 2, 5, 1, 9, 4].",
+      "at": "visit",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n5",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n5",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:n5",
+                  "text": "left is null"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 4,
+        "depth": 3,
+        "stack": "7 > 9 > 4",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9,
+          4
+        ]
+      },
+      "say": "The left child of 4 is null, so that call returns at once. Still inside 4, 3 deep.",
+      "at": "base",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n5",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n5",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:n5",
+                  "text": "right is null"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 4,
+        "depth": 3,
+        "stack": "7 > 9 > 4",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9,
+          4
+        ]
+      },
+      "say": "The right child of 4 is null, so that call returns at once. Still inside 4, 3 deep.",
+      "at": "base",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n5",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "focus"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 4,
+        "depth": 2,
+        "stack": "7 > 9",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9,
+          4
+        ]
+      },
+      "say": "Finished 4, so its call returns. Back up to 9: the stack is 2 deep.",
+      "at": "back",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 9,
+        "depth": 1,
+        "stack": "7",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9,
+          4
+        ]
+      },
+      "say": "Finished 9, so its call returns. Back up to 7: the stack is 1 deep.",
+      "at": "back",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 7,
+        "depth": 0,
+        "stack": "empty",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9,
+          4
+        ]
+      },
+      "say": "Finished 7, the root. The call stack is empty.",
+      "at": "back",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 7,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 2,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 9,
+                  "children": [
+                    null,
+                    "n5"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n1",
+                  "role": "found"
+                },
+                {
+                  "id": "n2",
+                  "role": "found"
+                },
+                {
+                  "id": "n3",
+                  "role": "found"
+                },
+                {
+                  "id": "n4",
+                  "role": "found"
+                },
+                {
+                  "id": "n5",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output",
+            "scene": {
+              "kind": "array",
+              "label": "out",
+              "cells": [
+                7,
+                2,
+                5,
+                1,
+                9,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "depth": 0,
+        "stack": "empty",
+        "out": [
+          7,
+          2,
+          5,
+          1,
+          9,
+          4
+        ]
+      },
+      "say": "Done. Pre-order wrote [7, 2, 5, 1, 9, 4].",
+      "at": "done",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes written"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Call dfs on the root",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "visit",
+      "rule": "Visit: write the node to the output",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "left",
+      "rule": "Recurse into the left child",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "visit",
+      "rule": "Visit: write the node to the output",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "left",
+      "rule": "Recurse into the left child",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "visit",
+      "rule": "Visit: write the node to the output",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "base",
+      "rule": "If the node is null, return",
+      "from": 6,
+      "to": 7
+    },
+    {
+      "at": "back",
+      "rule": "Finish the call and return to the parent",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "right",
+      "rule": "Recurse into the right child",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "visit",
+      "rule": "Visit: write the node to the output",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "base",
+      "rule": "If the node is null, return",
+      "from": 11,
+      "to": 12
+    },
+    {
+      "at": "back",
+      "rule": "Finish the call and return to the parent",
+      "from": 13,
+      "to": 14
+    },
+    {
+      "at": "right",
+      "rule": "Recurse into the right child",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "visit",
+      "rule": "Visit: write the node to the output",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "base",
+      "rule": "If the node is null, return",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "right",
+      "rule": "Recurse into the right child",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "visit",
+      "rule": "Visit: write the node to the output",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "base",
+      "rule": "If the node is null, return",
+      "from": 20,
+      "to": 21
+    },
+    {
+      "at": "back",
+      "rule": "Finish the call and return to the parent",
+      "from": 22,
+      "to": 24
+    },
+    {
+      "at": "done",
+      "rule": "Return the output",
+      "from": 25,
+      "to": 25
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "next-visit",
+      "kind": "cell",
+      "prompt": "Pre-order. Output so far: [7]. Click the node that is written next.",
+      "answer": "n1",
+      "why": "Pre-order writes a node the moment its call starts, so 2 goes out before anything below it.",
+      "hint": "Write first, then go down."
+    },
+    {
+      "frame": 3,
+      "tag": "next-visit",
+      "kind": "cell",
+      "prompt": "Pre-order. Output so far: [7, 2]. Click the node that is written next.",
+      "answer": "n3",
+      "why": "Pre-order writes a node the moment its call starts, so 5 goes out before anything below it.",
+      "hint": "Write first, then go down."
+    },
+    {
+      "frame": 8,
+      "tag": "next-visit",
+      "kind": "cell",
+      "prompt": "Pre-order. Output so far: [7, 2, 5]. Click the node that is written next.",
+      "answer": "n4",
+      "why": "Pre-order writes a node the moment its call starts, so 1 goes out before anything below it.",
+      "hint": "Write first, then go down."
+    },
+    {
+      "frame": 14,
+      "tag": "next-visit",
+      "kind": "cell",
+      "prompt": "Pre-order. Output so far: [7, 2, 5, 1]. Click the node that is written next.",
+      "answer": "n2",
+      "why": "Pre-order writes a node the moment its call starts, so 9 goes out before anything below it.",
+      "hint": "Write first, then go down."
+    },
+    {
+      "frame": 17,
+      "tag": "next-visit",
+      "kind": "cell",
+      "prompt": "Pre-order. Output so far: [7, 2, 5, 1, 9]. Click the node that is written next.",
+      "answer": "n5",
+      "why": "Pre-order writes a node the moment its call starts, so 4 goes out before anything below it.",
+      "hint": "Write first, then go down."
+    }
+  ]
+}
