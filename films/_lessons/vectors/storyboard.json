@@ -1,0 +1,298 @@
+{
+  "id": "vectors",
+  "kind": "lesson",
+  "title": "Dynamic Arrays",
+  "lesson": "vectors",
+  "voice": "Charon",
+  "trace": {
+    "push": "data/push/trace.json",
+    "pop": "data/pop/trace.json"
+  },
+  "main_track": "push",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Python's list dot append feels instant. Yet an array can't grow in place, because whatever sits next door may already belong to something else. So when 4 items fill a block of 4 and you call append, where does the new item go? And how can a million appends in a loop still feel fast?",
+          "on_screen": "Hero line (Fraunces): 'Where does the new item go?' Four filled cells in a block of 4 drift in on graph paper; a neighbouring block (hatched, 'someone else's') sits right after; an append arrow stops at the wall.",
+          "cues": {
+            "hook": "where does the new item go",
+            "loop": "a million appends"
+          },
+          "numbers_ok": {
+            "4": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the answer. When the block is full, the list moves to a new block twice as big and copies everything across once. That copy costs as much as the list is long, but it buys that many free slots. So the next pushes are a single write each. Added up, under 2 extra steps per push: amortised big O of 1.",
+          "on_screen": "The full block slides into a block twice as long; the cells copy across (a short arrow burst); the new empty slots get a 'free' tag (Caveat). A bar: 'copy = n steps' then 'n free pushes'.",
+          "cues": {
+            "aha": "twice as big",
+            "cost": "amortised big O of 1"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "1": {
+              "why": "template time O(1)",
+              "from": "lesson:template.time"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "You use this every day. Python's list, C plus plus's vector and Java's ArrayList are all dynamic arrays: one contiguous block that tracks its size and its capacity. Reading by index stays big O of 1, and pushing at the end is amortised big O of 1.",
+          "on_screen": "Simple labels side by side, 'list', 'vector', 'ArrayList', each over the same block drawing with a size marker and a capacity marker. No logos.",
+          "cues": {
+            "names": "Python's list",
+            "read": "Reading by index"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "template time O(1), definition",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a family in a flat where you can't knock through the walls. When every room is taken, they don't squeeze in. They rent a flat twice as big, carry everything across, and hand back the old keys. Moving everyone costs as much as the family is big, but it buys that many spare rooms, so the next arrivals cost nothing extra.",
+          "on_screen": "Line-art flat with rooms filled by stick people; a second flat twice as wide appears; people walk across; the old keys are handed back. The click sentence lands on screen: 'A move buys spare rooms.'",
+          "cues": {
+            "flat": "a family in a flat",
+            "click": "it buys that many spare rooms"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Here's the picture. Four values, 7, 3, 9, 4, sit in a block of 8 slots. Size is 4: that's how many slots hold a real value, and the next push lands at index 4. Capacity is 8: that's the whole block, so 4 slots are spare room.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: eight cells with 7 3 9 4 filled, then the size pointer at index 4. Callouts write on as named: 'used: size = 4', 'spare: capacity = 8', 'next push lands here'.",
+          "cues": {
+            "values": "Four values",
+            "size": "Size is 4",
+            "cap": "Capacity is 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's push 6 numbers into capacity 4. The vector starts empty, size 0. Push 7: is there a free slot? Yes, so 7 goes straight in, and size is 1. The next pushes work the same way: a free slot, one write.",
+          "track": "push",
+          "frames": [
+            0,
+            2
+          ],
+          "on_screen": "The Stage at 2x, push track: rule rail lights Start, then the room check, then the write rule; size pointer 0 then 1; cell 0 flashes; gauge 0 to 1 of 4.",
+          "cues": {
+            "f0": "starts empty, size 0",
+            "f1": "Push 7",
+            "f2": "7 goes straight in"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "size after the first write, and 'one write'",
+              "from": "push:frames.2.vars.size"
+            }
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Skip ahead. Push 8 goes straight in too, and now size is 4, capacity 4. The block is full. Push 9. Is there a free slot? Does it write straight in, or must the vector grow first? Pause and guess.",
+          "track": "push",
+          "frames": [
+            7,
+            9
+          ],
+          "predict": {
+            "frame": 9,
+            "tag": "room-or-resize"
+          },
+          "on_screen": "Fast-forward mark 'step 2 to 7'; 8 flashes into slot 3; the gauge fills 4 of 4. Film holds on frame 9; the site overlays the predict card.",
+          "cues": {
+            "f7": "Skip ahead",
+            "f8": "straight in too",
+            "f9": "Push 9"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "No free slot, so the vector must move. It allocates a new array with capacity 8, twice as big, then copies each old element across: 7, 3, 5, then 8. That's 4 copies. Switch to the new array, free the old one. Capacity is 8, with 4 slots free. Then write 9 at index 4. That one push cost 5 steps.",
+          "track": "push",
+          "frames": [
+            10,
+            16
+          ],
+          "on_screen": "Composite scene: old array above, empty array of capacity 8 below; copy index i steps 0 to 3 at a quicker pace, copies counter 1 to 4; old array fades; 9 flashes into index 4; note 'that push cost 5 steps'.",
+          "cues": {
+            "f10": "No free slot",
+            "f11": "7",
+            "f12": "3",
+            "f13": "5",
+            "f14": "then 8",
+            "f15": "Switch to the new array",
+            "f16": "write 9 at index 4"
+          }
+        },
+        {
+          "id": "s03d",
+          "speaker": "narrator",
+          "narration": "In the end, 6 pushes cost 4 copies in total, under 2 times 6, so a push is big O of 1 on average. The lesson has one more track. In the Pop back short, a pop just lowers the size, and the vector shrinks only when it is mostly empty.",
+          "track": "push",
+          "frames": [
+            19,
+            19
+          ],
+          "on_screen": "Final frame: cells visited, gauge 6 of 8, copies 4. A small track chip slides in under the stage: 'Pop back'.",
+          "cues": {
+            "f19": "6 pushes cost 4 copies",
+            "pop": "In the Pop back short"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "template time O(1)",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a vector? When you build a list as you go and don't know its length, when you read by position and mostly add or remove at the end, or when you need a stack. Not this: inserting in the middle all the time, which shifts everything, so look at linked lists. Looking up by value? Use a hash map. Exact size known up front? A plain array will do.",
+          "on_screen": "Problem cards sort into 'reach for it' and 'not this' piles: 'log lines that contain ERROR' -> vector; 'a fixed, known number of daily temperatures' -> array; 'count each word' -> hash map; 'splice into the middle of a long chain' -> linked list.",
+          "cues": {
+            "use": "When do you reach for a vector",
+            "not": "Not this"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Two traps. First, a reallocation moves everything, so a pointer, reference or iterator you held now dangles. After a push, fetch it again. Second, growing by one slot instead of doubling copies everything on almost every push, about n squared over 2 copies. Grow by any constant factor above 1 and pushes stay amortised big O of 1.",
+          "on_screen": "First trap: an arrow into the old block while the cells move away; the arrow turns error-red and shows a cross; re-fetched arrow turns found-green. Second trap: a staircase of copies for 'add one slot' struck in error, replaced by 'double' in found.",
+          "cues": {
+            "ptr": "a reallocation moves everything",
+            "one": "growing by one slot"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "n squared over 2, template note 2",
+              "from": "lesson:template.notes.1"
+            },
+            "1": {
+              "why": "'above 1' and O(1), template note 2",
+              "from": "lesson:template.notes.1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Most pushes are one write. The push that resizes copies everything: big O of n. But over n pushes the copies add up to less than 2 n, so the average push is a small constant. Reading by index is big O of 1. Space is big O of n.",
+          "on_screen": "Complexity bar: 'push O(1) amortised' with a strip of cheap pushes and one tall resize bar; 'space O(n)'.",
+          "cues": {
+            "most": "Most pushes",
+            "avg": "less than 2 n"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "one write; read O(1)",
+              "from": "lesson:template.notes.3"
+            },
+            "2": {
+              "why": "less than 2n",
+              "from": "lesson:template.notes.0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A vector tracks its size and its capacity. A push writes at size, and grows only when full: double, copy, switch. That makes pushes amortised big O of 1. Self-test: start at capacity 1 and push 8 numbers, doubling whenever full. How many copies in total? Your turn: step through it, then try your own pushes.",
+          "on_screen": "Recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "capacity 1, concept quiz 3",
+              "from": "lesson:conceptQuiz.2.question"
+            },
+            "8": {
+              "why": "push 8 numbers, concept quiz 3",
+              "from": "lesson:conceptQuiz.2.question"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
