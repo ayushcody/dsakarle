@@ -1,0 +1,995 @@
+{
+  "tracer": "binary-search/first-true",
+  "title": "First position ≥ target",
+  "label": "First position ≥ target",
+  "lesson": "binary-search",
+  "anchors": {
+    "init": "Search [lo, hi) with hi = n, one past the end",
+    "mid": "Look at the middle: mid = lo + (hi − lo) / 2",
+    "check": "Is nums[mid] at least the target?",
+    "keep": "Yes: mid might be the answer, so hi = mid",
+    "skip": "No: mid is too small, so lo = mid + 1",
+    "done": "lo == hi is the first position that works"
+  },
+  "vars": [
+    {
+      "name": "lo",
+      "role": "ptrA"
+    },
+    {
+      "name": "hi",
+      "role": "ptrB"
+    },
+    {
+      "name": "mid",
+      "role": "focus"
+    },
+    {
+      "name": "target",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "First 5, with repeats",
+    "value": {
+      "nums": [
+        1,
+        3,
+        5,
+        5,
+        5,
+        8,
+        12,
+        15,
+        20
+      ],
+      "target": 5
+    }
+  },
+  "result": 2,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 9,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 9,
+        "mid": null,
+        "target": 5
+      },
+      "say": "Find the first number that is 5 or more. Search [lo, hi) = [0, 9); hi = 9 means \"maybe none is big enough\".",
+      "at": "init",
+      "gauge": {
+        "value": 9,
+        "max": 9,
+        "label": "Cells left to check"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 9,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 9,
+        "mid": 4,
+        "target": 5
+      },
+      "say": "mid = 0 + (9 − 0) / 2 = 4, the middle of indexes 0 to 8. It holds 5.",
+      "at": "mid",
+      "gauge": {
+        "value": 9,
+        "max": 9,
+        "label": "Cells left to check"
+      },
+      "predict": {
+        "tag": "which-half",
+        "kind": "choice",
+        "prompt": "nums[mid] = 5 and the target is 5. Where is the first number that is 5 or more?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Left half",
+        "why": "5 is already 5 or more, so the first such number is at mid or to its left.",
+        "hint": "Is nums[mid] big enough? Numbers only get bigger to the right."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 9,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "5 ≥ 5"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 9,
+        "mid": 4,
+        "target": 5
+      },
+      "say": "nums[4] = 5 is at least 5: big enough. The first such number is here or to the left.",
+      "at": "check",
+      "gauge": {
+        "value": 9,
+        "max": 9,
+        "label": "Cells left to check"
+      },
+      "predict": {
+        "tag": "boundary",
+        "kind": "choice",
+        "prompt": "nums[mid] = 5 is at least 5. Could mid itself be the answer?",
+        "options": [
+          "Yes — keep it (hi = mid)",
+          "No — skip it (lo = mid + 1)"
+        ],
+        "answer": "Yes — keep it (hi = mid)",
+        "why": "Index 4 might be the very first big-enough spot, so keep it: hi = mid, not mid − 1.",
+        "hint": "Only keep mid if nums[mid] is big enough."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 4,
+        "mid": 4,
+        "target": 5
+      },
+      "say": "Keep mid: it could be the first big-enough one, so hi = mid = 4. The right side can't beat it.",
+      "at": "keep",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Cells left to check"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 4,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 4,
+        "mid": 2,
+        "target": 5
+      },
+      "say": "mid = 0 + (4 − 0) / 2 = 2, the middle of indexes 0 to 3. It holds 5.",
+      "at": "mid",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Cells left to check"
+      },
+      "predict": {
+        "tag": "which-half",
+        "kind": "choice",
+        "prompt": "nums[mid] = 5 and the target is 5. Where is the first number that is 5 or more?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Left half",
+        "why": "5 is already 5 or more, so the first such number is at mid or to its left.",
+        "hint": "Is nums[mid] big enough? Numbers only get bigger to the right."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 4,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "5 ≥ 5"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 4,
+        "mid": 2,
+        "target": 5
+      },
+      "say": "nums[2] = 5 is at least 5: big enough. The first such number is here or to the left.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Cells left to check"
+      },
+      "predict": {
+        "tag": "boundary",
+        "kind": "choice",
+        "prompt": "nums[mid] = 5 is at least 5. Could mid itself be the answer?",
+        "options": [
+          "Yes — keep it (hi = mid)",
+          "No — skip it (lo = mid + 1)"
+        ],
+        "answer": "Yes — keep it (hi = mid)",
+        "why": "Index 2 might be the very first big-enough spot, so keep it: hi = mid, not mid − 1.",
+        "hint": "Only keep mid if nums[mid] is big enough."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 2,
+        "mid": 2,
+        "target": 5
+      },
+      "say": "Keep mid: it could be the first big-enough one, so hi = mid = 2. The right side can't beat it.",
+      "at": "keep",
+      "gauge": {
+        "value": 2,
+        "max": 9,
+        "label": "Cells left to check"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 2,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 2,
+        "mid": 1,
+        "target": 5
+      },
+      "say": "mid = 0 + (2 − 0) / 2 = 1, the middle of indexes 0 to 1. It holds 3.",
+      "at": "mid",
+      "gauge": {
+        "value": 2,
+        "max": 9,
+        "label": "Cells left to check"
+      },
+      "predict": {
+        "tag": "which-half",
+        "kind": "choice",
+        "prompt": "nums[mid] = 3 and the target is 5. Where is the first number that is 5 or more?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Right half",
+        "why": "3 is too small, and so is everything left of it. The first big-enough number is to the right.",
+        "hint": "Is nums[mid] big enough? Numbers only get bigger to the right."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 2,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "3 < 5"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 2,
+        "mid": 1,
+        "target": 5
+      },
+      "say": "nums[1] = 3 is below 5: too small, and so is everything to its left.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 9,
+        "label": "Cells left to check"
+      },
+      "predict": {
+        "tag": "boundary",
+        "kind": "choice",
+        "prompt": "nums[mid] = 3 is below 5. Could mid itself be the answer?",
+        "options": [
+          "Yes — keep it (hi = mid)",
+          "No — skip it (lo = mid + 1)"
+        ],
+        "answer": "No — skip it (lo = mid + 1)",
+        "why": "3 is too small to be the answer, so skip it: lo = mid + 1.",
+        "hint": "Only keep mid if nums[mid] is big enough."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": null,
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 2,
+        "hi": 2,
+        "mid": 1,
+        "target": 5
+      },
+      "say": "Skip mid: 3 is too small, so lo = mid + 1 = 2. Indexes 0 to 1 are out.",
+      "at": "skip",
+      "gauge": {
+        "value": 0,
+        "max": 9,
+        "label": "Cells left to check"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "window": null,
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 2,
+        "hi": 2,
+        "mid": 1,
+        "target": 5
+      },
+      "say": "lo meets hi at 2: nums[2] = 5 is the first number that is 5 or more. Return 2.",
+      "at": "done",
+      "gauge": {
+        "value": 0,
+        "max": 9,
+        "label": "Cells left to check"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Search [lo, hi) with hi = n, one past the end",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Is nums[mid] at least the target?",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "keep",
+      "rule": "Yes: mid might be the answer, so hi = mid",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Is nums[mid] at least the target?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "keep",
+      "rule": "Yes: mid might be the answer, so hi = mid",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Is nums[mid] at least the target?",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "skip",
+      "rule": "No: mid is too small, so lo = mid + 1",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "done",
+      "rule": "lo == hi is the first position that works",
+      "from": 10,
+      "to": 10
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "which-half",
+      "kind": "choice",
+      "prompt": "nums[mid] = 5 and the target is 5. Where is the first number that is 5 or more?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Left half",
+      "why": "5 is already 5 or more, so the first such number is at mid or to its left.",
+      "hint": "Is nums[mid] big enough? Numbers only get bigger to the right."
+    },
+    {
+      "frame": 2,
+      "tag": "boundary",
+      "kind": "choice",
+      "prompt": "nums[mid] = 5 is at least 5. Could mid itself be the answer?",
+      "options": [
+        "Yes — keep it (hi = mid)",
+        "No — skip it (lo = mid + 1)"
+      ],
+      "answer": "Yes — keep it (hi = mid)",
+      "why": "Index 4 might be the very first big-enough spot, so keep it: hi = mid, not mid − 1.",
+      "hint": "Only keep mid if nums[mid] is big enough."
+    },
+    {
+      "frame": 4,
+      "tag": "which-half",
+      "kind": "choice",
+      "prompt": "nums[mid] = 5 and the target is 5. Where is the first number that is 5 or more?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Left half",
+      "why": "5 is already 5 or more, so the first such number is at mid or to its left.",
+      "hint": "Is nums[mid] big enough? Numbers only get bigger to the right."
+    },
+    {
+      "frame": 5,
+      "tag": "boundary",
+      "kind": "choice",
+      "prompt": "nums[mid] = 5 is at least 5. Could mid itself be the answer?",
+      "options": [
+        "Yes — keep it (hi = mid)",
+        "No — skip it (lo = mid + 1)"
+      ],
+      "answer": "Yes — keep it (hi = mid)",
+      "why": "Index 2 might be the very first big-enough spot, so keep it: hi = mid, not mid − 1.",
+      "hint": "Only keep mid if nums[mid] is big enough."
+    },
+    {
+      "frame": 7,
+      "tag": "which-half",
+      "kind": "choice",
+      "prompt": "nums[mid] = 3 and the target is 5. Where is the first number that is 5 or more?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Right half",
+      "why": "3 is too small, and so is everything left of it. The first big-enough number is to the right.",
+      "hint": "Is nums[mid] big enough? Numbers only get bigger to the right."
+    },
+    {
+      "frame": 8,
+      "tag": "boundary",
+      "kind": "choice",
+      "prompt": "nums[mid] = 3 is below 5. Could mid itself be the answer?",
+      "options": [
+        "Yes — keep it (hi = mid)",
+        "No — skip it (lo = mid + 1)"
+      ],
+      "answer": "No — skip it (lo = mid + 1)",
+      "why": "3 is too small to be the answer, so skip it: lo = mid + 1.",
+      "hint": "Only keep mid if nums[mid] is big enough."
+    }
+  ]
+}
