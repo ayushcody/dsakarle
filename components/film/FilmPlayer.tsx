@@ -98,7 +98,8 @@ export function FilmPlayer({
   const rootRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const theme = useResolvedTheme()
-  const [quality, setQuality] = useState<'1080' | '720'>('720')
+  // Not rendered into the markup (the src is set imperatively), so reading the screen here is hydration-safe.
+  const [quality] = useState<'1080' | '720'>(() => pickQuality())
   const [playing, setPlaying] = useState(false)
   const [started, setStarted] = useState(false)
   const [ended, setEnded] = useState(false)
@@ -121,7 +122,6 @@ export function FilmPlayer({
   const activeChapter = chapterAt(chapters, time)
 
   useEffect(() => {
-    setQuality(pickQuality())
     setCc(readCaptionPref())
   }, [])
 
@@ -136,9 +136,12 @@ export function FilmPlayer({
     const current = v.getAttribute('src')
     if (current === src) return
     if (!current || v.readyState === 0) {
+      // Nothing loaded yet: just point at the new file, keeping a pending play() alive.
       const t = lastTimeRef.current
+      const pending = !v.paused
       v.setAttribute('src', src)
       if (t > 0) v.currentTime = t
+      if (pending) void v.play().catch(() => undefined)
       return
     }
     const t = v.currentTime
@@ -568,7 +571,7 @@ export function FilmPlayer({
           {byChapter.map((c) =>
             c.lines.length > 0 ? (
               <section key={c.index} aria-label={`Chapter ${c.index + 1}: ${c.title}`}>
-                <h4 className="t-eyebrow mb-1">{c.title}</h4>
+                <h3 className="t-eyebrow mb-1">{c.title}</h3>
                 <ul className="m-0 flex list-none flex-col p-0">
                   {c.lines.map((line) => (
                     <li key={`${line.t}-${line.text}`}>

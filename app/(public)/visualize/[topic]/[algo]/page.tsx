@@ -87,6 +87,8 @@ export default async function VisualPage({ params }: PageProps) {
         Step with → or Next. When a question pops up, make your guess. Switch to “Try your own” to run it on your input.
       </p>
       <div className="mt-4">
+        {/* The Stage's own headings ("The rules") are h3s: give them a section heading. */}
+        <h2 className="sr-only">Walkthrough</h2>
         <Stage tracks={[entry.track]} playground code={code} films={films} />
       </div>
 
