@@ -1,0 +1,141 @@
+{
+  "id": "graphs/dijkstra",
+  "kind": "short",
+  "title": "Dijkstra: cheapest routes",
+  "lesson": "graphs",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "What's the cheapest way from node 0 to every other town, when roads have different lengths? The source costs 0, every other node starts at infinity. Take the unsettled node with the smallest distance. Settle it: its distance is now final. Try each road out of it: is going through it cheaper? If cheaper, lower the neighbour’s distance. Repeat until no reachable node is left: dist holds the answers.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Dijkstra: cheapest routes' fades to the stage; six nodes and the weighted roads settle; node 0 badge 0, the rest ∞; dist array below. THE RULES rail writes in rule by rule as each is named; the first rule stays lit.",
+          "cues": {
+            "f0": "The source costs 0",
+            "r_init": "The source costs 0, every other node starts at",
+            "r_pick": "Take the unsettled node with the smallest distance",
+            "r_settle": "Settle it: its distance is now final",
+            "r_relax": "Try each road out of it: is going through it cheaper?",
+            "r_update": "If cheaper, lower the neighbour’s distance",
+            "r_finish": "no reachable node is left: dist holds the answers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Settle the source",
+      "chapter": "Settle the source",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Node 0 costs 0, so it goes first: settle it. Road 0 to 1 is length 4. 0 plus 4 is 4, which beats infinity, so node 1 costs 4. Road 0 to 2 is length 1, so node 2 costs 1. Which one gets settled next? Pause and guess.",
+          "frames": [
+            1,
+            6
+          ],
+          "on_screen": "Node 0 gets the visited mark; road 0 to 1 lights, badge on node 1 goes ∞ to 4; road 0 to 2 lights, badge on node 2 goes ∞ to 1; dist array 0, 4, 1, ∞, ∞, ∞. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Node 0 costs 0",
+            "f2": "settle it",
+            "f3": "Road 0 to 1 is length 4",
+            "f4": "so node 1 costs 4",
+            "f5": "Road 0 to 2 is length 1",
+            "f6": "so node 2 costs 1"
+          },
+          "predict": {
+            "frame": 6,
+            "tag": "next-settled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Detours win",
+      "chapter": "Detours win",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Node 2: it costs 1, the smallest. Settle it at cost 1. Road 2 to 1 is length 2: 1 plus 2 is 3, which beats 4, so node 1 drops from 4 to 3. Road 2 to 4 is length 8, so node 4 costs 9, for now.",
+          "frames": [
+            7,
+            12
+          ],
+          "on_screen": "Node 2 picked then marked settled; road 2 to 1 lights; node 1 badge 4 -> 3 (flash); road 2 to 4 lights; node 4 badge ∞ -> 9; dist array 0, 3, 1, ∞, 9, ∞.",
+          "cues": {
+            "f7": "it costs 1, the smallest",
+            "f8": "Settle it at cost 1",
+            "f9": "Road 2 to 1 is length 2",
+            "f10": "node 1 drops from 4 to 3",
+            "f11": "Road 2 to 4 is length 8",
+            "f12": "node 4 costs 9, for now"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Node 1 is next at 3, so settle node 1. Road 1 to 3 is length 5, so node 3 costs 8. Then node 3 is the smallest, so settle node 3 at 8. Road 3 to 4 gives 11, no better than 9, so keep 9. Road 3 to 5 gives 14, so node 5 costs 14.",
+          "frames": [
+            13,
+            21
+          ],
+          "on_screen": "A quicker pace with a small fast-forward mark in the corner; node 1 then node 3 settle; badges: node 3 8; road 3 to 4 tried and left alone (stays 9); node 5 badge 14.",
+          "cues": {
+            "f13": "Node 1 is next at 3",
+            "f14": "so settle node 1",
+            "f15": "Road 1 to 3 is length 5",
+            "f16": "so node 3 costs 8",
+            "f17": "Then node 3 is the smallest",
+            "f18": "settle node 3 at 8",
+            "f19": "Road 3 to 4",
+            "f20": "Road 3 to 5",
+            "f21": "so node 5 costs 14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Node 4 is next at 9. Settle it. Then node 5 at 14, and settle that too. Done. The cheapest costs from node 0 are 0, 3, 1, 8, 9, 14. With a heap, the work is about big O of E log V. Roads must never be negative. Your turn: step through it, then try your own roads.",
+          "frames": [
+            22,
+            26
+          ],
+          "on_screen": "Nodes 4 and 5 settle; every node visited; the cheapest-route roads highlighted found; dist 0, 3, 1, 8, 9, 14. Complexity bar: 'about O(E log V) with a heap'. End card: 'Your turn.' / 'Step through it, then try your own roads.'",
+          "cues": {
+            "f22": "Node 4 is next at 9",
+            "f23": "Settle it",
+            "f24": "Then node 5 at 14",
+            "f25": "settle that too",
+            "f26": "The cheapest costs from node 0",
+            "cost": "big O of E log V",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

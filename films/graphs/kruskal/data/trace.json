@@ -1,0 +1,5041 @@
+{
+  "tracer": "graphs/kruskal",
+  "title": "Kruskal: cheapest edges, no cycles",
+  "label": "Kruskal: cheapest edges, no cycles",
+  "lesson": "graphs",
+  "anchors": {
+    "init": "Sort the edges by weight; every node is its own set",
+    "consider": "Take the next cheapest edge",
+    "find": "find the set (root) of both ends",
+    "skip": "Same set: the edge would make a cycle, skip it",
+    "take": "Different sets: take the edge and merge them",
+    "done": "Stop at n - 1 edges and return the total weight"
+  },
+  "vars": [
+    {
+      "name": "edge",
+      "label": "edge",
+      "role": "focus"
+    },
+    {
+      "name": "ra",
+      "label": "root of one end",
+      "role": "ptrA"
+    },
+    {
+      "name": "rb",
+      "label": "root of other end",
+      "role": "ptrB"
+    },
+    {
+      "name": "taken",
+      "label": "edges taken",
+      "role": "value"
+    },
+    {
+      "name": "total",
+      "label": "total weight",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Cheapest edges, skipping cycles",
+    "value": {
+      "n": 6,
+      "edges": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          4,
+          5,
+          5
+        ]
+      ]
+    }
+  },
+  "result": 13,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s2"
+                },
+                {
+                  "id": "n3",
+                  "text": "s3"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": null,
+        "ra": null,
+        "rb": null,
+        "taken": 0,
+        "total": 0
+      },
+      "say": "Sort the 8 edges by weight, cheapest first. Every node starts in its own set.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "compare"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s2"
+                },
+                {
+                  "id": "n3",
+                  "text": "s3"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-2:1",
+        "ra": null,
+        "rb": null,
+        "taken": 0,
+        "total": 0
+      },
+      "say": "Next cheapest edge is 1-2 with weight 1. Does it join two different sets?",
+      "at": "consider",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Edges taken"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Edge 1-2 (weight 1) is next. Take this edge, or would it make a cycle?",
+        "options": [
+          "Skip it (cycle)",
+          "Take it"
+        ],
+        "answer": "Take it",
+        "why": "1 and 2 sit in different sets, so this edge connects two separate pieces without a loop.",
+        "hint": "Check whether the two ends already share a set. Same set means a cycle."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "compare"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s2"
+                },
+                {
+                  "id": "n3",
+                  "text": "s3"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-2:1",
+        "ra": 1,
+        "rb": 2,
+        "taken": 0,
+        "total": 0
+      },
+      "say": "find(1) = 1 and find(2) = 2: different roots, so the sets are separate.",
+      "at": "find",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "changed"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s3"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-2:1",
+        "ra": 1,
+        "rb": 2,
+        "taken": 1,
+        "total": 1
+      },
+      "say": "Take 1-2: merge set 2 into set 1. Total weight is now 1.",
+      "at": "take",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "compare"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s3"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-3:2",
+        "ra": null,
+        "rb": null,
+        "taken": 1,
+        "total": 1
+      },
+      "say": "Next cheapest edge is 1-3 with weight 2. Does it join two different sets?",
+      "at": "consider",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Edges taken"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Edge 1-3 (weight 2) is next. Take this edge, or would it make a cycle?",
+        "options": [
+          "Skip it (cycle)",
+          "Take it"
+        ],
+        "answer": "Take it",
+        "why": "1 and 3 sit in different sets, so this edge connects two separate pieces without a loop.",
+        "hint": "Check whether the two ends already share a set. Same set means a cycle."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "compare"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s3"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-3:2",
+        "ra": 1,
+        "rb": 3,
+        "taken": 1,
+        "total": 1
+      },
+      "say": "find(1) = 1 and find(3) = 3: different roots, so the sets are separate.",
+      "at": "find",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "changed"
+                },
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s1"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-3:2",
+        "ra": 1,
+        "rb": 3,
+        "taken": 2,
+        "total": 3
+      },
+      "say": "Take 1-3: merge set 3 into set 1. Total weight is now 3.",
+      "at": "take",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "compare"
+                },
+                {
+                  "id": "n4",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s1"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "3-4:2",
+        "ra": null,
+        "rb": null,
+        "taken": 2,
+        "total": 3
+      },
+      "say": "Next cheapest edge is 3-4 with weight 2. Does it join two different sets?",
+      "at": "consider",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Edges taken"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Edge 3-4 (weight 2) is next. Take this edge, or would it make a cycle?",
+        "options": [
+          "Skip it (cycle)",
+          "Take it"
+        ],
+        "answer": "Take it",
+        "why": "3 and 4 sit in different sets, so this edge connects two separate pieces without a loop.",
+        "hint": "Check whether the two ends already share a set. Same set means a cycle."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "compare"
+                },
+                {
+                  "id": "n4",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s1"
+                },
+                {
+                  "id": "n4",
+                  "text": "s4"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "3-4:2",
+        "ra": 1,
+        "rb": 4,
+        "taken": 2,
+        "total": 3
+      },
+      "say": "find(3) = 1 and find(4) = 4: different roots, so the sets are separate.",
+      "at": "find",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "changed"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s1"
+                },
+                {
+                  "id": "n4",
+                  "text": "s1"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "3-4:2",
+        "ra": 1,
+        "rb": 4,
+        "taken": 3,
+        "total": 5
+      },
+      "say": "Take 3-4: merge set 4 into set 1. Total weight is now 5.",
+      "at": "take",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "compare"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s1"
+                },
+                {
+                  "id": "n4",
+                  "text": "s1"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-2:3",
+        "ra": null,
+        "rb": null,
+        "taken": 3,
+        "total": 5
+      },
+      "say": "Next cheapest edge is 0-2 with weight 3. Does it join two different sets?",
+      "at": "consider",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Edges taken"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Edge 0-2 (weight 3) is next. Take this edge, or would it make a cycle?",
+        "options": [
+          "Skip it (cycle)",
+          "Take it"
+        ],
+        "answer": "Take it",
+        "why": "0 and 2 sit in different sets, so this edge connects two separate pieces without a loop.",
+        "hint": "Check whether the two ends already share a set. Same set means a cycle."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "compare"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s1"
+                },
+                {
+                  "id": "n2",
+                  "text": "s1"
+                },
+                {
+                  "id": "n3",
+                  "text": "s1"
+                },
+                {
+                  "id": "n4",
+                  "text": "s1"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-2:3",
+        "ra": 0,
+        "rb": 1,
+        "taken": 3,
+        "total": 5
+      },
+      "say": "find(0) = 0 and find(2) = 1: different roots, so the sets are separate.",
+      "at": "find",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "changed"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-2:3",
+        "ra": 0,
+        "rb": 1,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "Take 0-2: merge set 1 into set 0. Total weight is now 8.",
+      "at": "take",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "focus"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "compare"
+                },
+                {
+                  "id": "n1",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-1:4",
+        "ra": null,
+        "rb": null,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "Next cheapest edge is 0-1 with weight 4. Does it join two different sets?",
+      "at": "consider",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Edge 0-1 (weight 4) is next. Take this edge, or would it make a cycle?",
+        "options": [
+          "Skip it (cycle)",
+          "Take it"
+        ],
+        "answer": "Skip it (cycle)",
+        "why": "0 and 1 are already connected through cheaper edges, so adding 0-1 would close a loop.",
+        "hint": "Check whether the two ends already share a set. Same set means a cycle."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "focus"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "compare"
+                },
+                {
+                  "id": "n1",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-1:4",
+        "ra": 0,
+        "rb": 0,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "find(0) = 0 and find(1) = 0: same root, so 0 and 1 are already connected.",
+      "at": "find",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "error"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "error"
+                },
+                {
+                  "id": "n1",
+                  "role": "error"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-1:4",
+        "ra": 0,
+        "rb": 0,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "Skip 0-1: it would make a cycle inside set 0.",
+      "at": "skip",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4,
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "compare"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "2-3:4",
+        "ra": null,
+        "rb": null,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "Next cheapest edge is 2-3 with weight 4. Does it join two different sets?",
+      "at": "consider",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Edge 2-3 (weight 4) is next. Take this edge, or would it make a cycle?",
+        "options": [
+          "Take it",
+          "Skip it (cycle)"
+        ],
+        "answer": "Skip it (cycle)",
+        "why": "2 and 3 are already connected through cheaper edges, so adding 2-3 would close a loop.",
+        "hint": "Check whether the two ends already share a set. Same set means a cycle."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4,
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "compare"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "2-3:4",
+        "ra": 0,
+        "rb": 0,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "find(2) = 0 and find(3) = 0: same root, so 2 and 3 are already connected.",
+      "at": "find",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4,
+                  "role": "error"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "error"
+                },
+                {
+                  "id": "n3",
+                  "role": "error"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "2-3:4",
+        "ra": 0,
+        "rb": 0,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "Skip 2-3: it would make a cycle inside set 0.",
+      "at": "skip",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "compare"
+                },
+                {
+                  "id": "n5",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "4-5:5",
+        "ra": null,
+        "rb": null,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "Next cheapest edge is 4-5 with weight 5. Does it join two different sets?",
+      "at": "consider",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Edge 4-5 (weight 5) is next. Take this edge, or would it make a cycle?",
+        "options": [
+          "Skip it (cycle)",
+          "Take it"
+        ],
+        "answer": "Take it",
+        "why": "4 and 5 sit in different sets, so this edge connects two separate pieces without a loop.",
+        "hint": "Check whether the two ends already share a set. Same set means a cycle."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "compare"
+                },
+                {
+                  "id": "n5",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s5"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "4-5:5",
+        "ra": 0,
+        "rb": 5,
+        "taken": 4,
+        "total": 8
+      },
+      "say": "find(4) = 0 and find(5) = 5: different roots, so the sets are separate.",
+      "at": "find",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5,
+                  "role": "found"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "changed"
+                },
+                {
+                  "id": "n5",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s0"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "pointers": [
+                {
+                  "name": "edge",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "4-5:5",
+        "ra": 0,
+        "rb": 5,
+        "taken": 5,
+        "total": 13
+      },
+      "say": "Take 4-5: merge set 5 into set 0. Total weight is now 13.",
+      "at": "take",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Graph: numbers on the lines are weights; s<k> is the set a node belongs to",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 3,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "weight": 4,
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 7
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "weight": 5,
+                  "role": "found"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n1",
+                  "role": "found"
+                },
+                {
+                  "id": "n2",
+                  "role": "found"
+                },
+                {
+                  "id": "n3",
+                  "role": "found"
+                },
+                {
+                  "id": "n4",
+                  "role": "found"
+                },
+                {
+                  "id": "n5",
+                  "role": "found"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "s0"
+                },
+                {
+                  "id": "n1",
+                  "text": "s0"
+                },
+                {
+                  "id": "n2",
+                  "text": "s0"
+                },
+                {
+                  "id": "n3",
+                  "text": "s0"
+                },
+                {
+                  "id": "n4",
+                  "text": "s0"
+                },
+                {
+                  "id": "n5",
+                  "text": "s0"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "edges, cheapest first",
+              "cells": [
+                "1-2 (1)",
+                "1-3 (2)",
+                "3-4 (2)",
+                "0-2 (3)",
+                "0-1 (4)",
+                "2-3 (4)",
+                "4-5 (5)",
+                "3-5 (7)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": null,
+        "ra": null,
+        "rb": null,
+        "taken": 5,
+        "total": 13
+      },
+      "say": "5 edges connect all 6 nodes, so the 1 unchecked edge is not needed. Minimum weight: 13.",
+      "at": "done",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Edges taken"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Sort the edges by weight; every node is its own set",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "consider",
+      "rule": "Take the next cheapest edge",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "find",
+      "rule": "find the set (root) of both ends",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "take",
+      "rule": "Different sets: take the edge and merge them",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "consider",
+      "rule": "Take the next cheapest edge",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "find",
+      "rule": "find the set (root) of both ends",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "take",
+      "rule": "Different sets: take the edge and merge them",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "consider",
+      "rule": "Take the next cheapest edge",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "find",
+      "rule": "find the set (root) of both ends",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "take",
+      "rule": "Different sets: take the edge and merge them",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "consider",
+      "rule": "Take the next cheapest edge",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "find",
+      "rule": "find the set (root) of both ends",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "take",
+      "rule": "Different sets: take the edge and merge them",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "consider",
+      "rule": "Take the next cheapest edge",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "find",
+      "rule": "find the set (root) of both ends",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "skip",
+      "rule": "Same set: the edge would make a cycle, skip it",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "consider",
+      "rule": "Take the next cheapest edge",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "find",
+      "rule": "find the set (root) of both ends",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "skip",
+      "rule": "Same set: the edge would make a cycle, skip it",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "consider",
+      "rule": "Take the next cheapest edge",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "find",
+      "rule": "find the set (root) of both ends",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "take",
+      "rule": "Different sets: take the edge and merge them",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "done",
+      "rule": "Stop at n - 1 edges and return the total weight",
+      "from": 22,
+      "to": 22
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Edge 1-2 (weight 1) is next. Take this edge, or would it make a cycle?",
+      "options": [
+        "Skip it (cycle)",
+        "Take it"
+      ],
+      "answer": "Take it",
+      "why": "1 and 2 sit in different sets, so this edge connects two separate pieces without a loop.",
+      "hint": "Check whether the two ends already share a set. Same set means a cycle."
+    },
+    {
+      "frame": 4,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Edge 1-3 (weight 2) is next. Take this edge, or would it make a cycle?",
+      "options": [
+        "Skip it (cycle)",
+        "Take it"
+      ],
+      "answer": "Take it",
+      "why": "1 and 3 sit in different sets, so this edge connects two separate pieces without a loop.",
+      "hint": "Check whether the two ends already share a set. Same set means a cycle."
+    },
+    {
+      "frame": 7,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Edge 3-4 (weight 2) is next. Take this edge, or would it make a cycle?",
+      "options": [
+        "Skip it (cycle)",
+        "Take it"
+      ],
+      "answer": "Take it",
+      "why": "3 and 4 sit in different sets, so this edge connects two separate pieces without a loop.",
+      "hint": "Check whether the two ends already share a set. Same set means a cycle."
+    },
+    {
+      "frame": 10,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Edge 0-2 (weight 3) is next. Take this edge, or would it make a cycle?",
+      "options": [
+        "Skip it (cycle)",
+        "Take it"
+      ],
+      "answer": "Take it",
+      "why": "0 and 2 sit in different sets, so this edge connects two separate pieces without a loop.",
+      "hint": "Check whether the two ends already share a set. Same set means a cycle."
+    },
+    {
+      "frame": 13,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Edge 0-1 (weight 4) is next. Take this edge, or would it make a cycle?",
+      "options": [
+        "Skip it (cycle)",
+        "Take it"
+      ],
+      "answer": "Skip it (cycle)",
+      "why": "0 and 1 are already connected through cheaper edges, so adding 0-1 would close a loop.",
+      "hint": "Check whether the two ends already share a set. Same set means a cycle."
+    },
+    {
+      "frame": 16,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Edge 2-3 (weight 4) is next. Take this edge, or would it make a cycle?",
+      "options": [
+        "Take it",
+        "Skip it (cycle)"
+      ],
+      "answer": "Skip it (cycle)",
+      "why": "2 and 3 are already connected through cheaper edges, so adding 2-3 would close a loop.",
+      "hint": "Check whether the two ends already share a set. Same set means a cycle."
+    },
+    {
+      "frame": 19,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Edge 4-5 (weight 5) is next. Take this edge, or would it make a cycle?",
+      "options": [
+        "Skip it (cycle)",
+        "Take it"
+      ],
+      "answer": "Take it",
+      "why": "4 and 5 sit in different sets, so this edge connects two separate pieces without a loop.",
+      "hint": "Check whether the two ends already share a set. Same set means a cycle."
+    }
+  ]
+}

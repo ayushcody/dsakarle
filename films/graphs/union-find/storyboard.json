@@ -1,0 +1,129 @@
+{
+  "id": "graphs/union-find",
+  "kind": "short",
+  "title": "Union-Find: who is connected?",
+  "lesson": "graphs",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Every node alone",
+      "chapter": "Every node alone",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Six people, and pairs of friends arrive one at a time. Who is connected to whom? Every node starts as its own group, its own parent. find: follow parent pointers up to the root. Path compression: point everything we passed at the root. Same root for both nodes: already connected, skip. Different roots: hang the smaller group under the bigger. After all pairs, the roots left are the groups.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Union-Find: who is connected?' fades to the stage; six nodes each pointing at themselves, six groups; parent array 0 to 5. THE RULES rail writes in rule by rule as each is named; the first rule stays lit.",
+          "cues": {
+            "f0": "Six people",
+            "r_init": "Every node starts as its own group, its own parent",
+            "r_find": "find: follow parent pointers up to the root",
+            "r_compress": "Path compression: point everything we passed at the root",
+            "r_same": "Same root for both nodes: already connected, skip",
+            "r_union": "Different roots: hang the smaller group under the bigger",
+            "r_finish": "After all pairs, the roots left are the groups"
+          },
+          "numbers_ok": {
+            "6": {
+              "why": "six people, nodes 0 to 5",
+              "from": "trace:preset.value.n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "First merges",
+      "chapter": "First merges",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "First pair, 0 and 1. The find of 0 is 0, and the find of 1 is 1. Different roots, so hang root 1 under root 0. Pair 2 and 3 goes the same way: find of 2 is 2, find of 3 is 3, so 3 hangs under 2. Now 0 and 2. Both are roots, so hang root 2 under root 0. Next pair, 3 and 4. Which root do you reach from 3? Pause and guess.",
+          "frames": [
+            1,
+            9
+          ],
+          "on_screen": "Pair 0 and 1: finds light each node as a root, arrow from 1 to 0, group size 2, groups counter 6 to 5. Pair 2 and 3: arrow from 3 to 2. Pair 0 and 2: arrow from 2 to 0, group of four under 0. Film holds on the last frame of the beat; the site overlays the predict card.",
+          "cues": {
+            "f1": "The find of 0 is 0",
+            "f2": "the find of 1 is 1",
+            "f3": "hang root 1 under root 0",
+            "f4": "find of 2 is 2",
+            "f5": "find of 3 is 3",
+            "f6": "3 hangs under 2",
+            "f7": "Now 0 and 2",
+            "f8": "Both are roots",
+            "f9": "hang root 2 under root 0"
+          },
+          "predict": {
+            "frame": 9,
+            "tag": "find-root"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Find and compress",
+      "chapter": "Find and compress",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "The root is 0. From 3 you go to 2, then to 0. Path compression fixes that: 3 now points straight at 0. Then 4 is a root, and roots 0 and 4 differ, so 4 hangs under 0. Group size 5, 2 groups left. Last here, 1 and 4. Both climb up to 0. Same root, so they're already connected. Skip.",
+          "frames": [
+            10,
+            16
+          ],
+          "on_screen": "Arrows from 3 to 2 to 0 light up; then the arrow from 3 is redrawn straight to 0 (compress flash); node 4 joins under 0; finds from 1 and 4 both end at 0; the skip note 'already connected'.",
+          "cues": {
+            "f10": "go to 2, then to 0",
+            "f11": "3 now points straight at 0",
+            "f12": "4 is a root",
+            "f13": "4 hangs under 0",
+            "f14": "1 and 4",
+            "f15": "Both climb up to 0",
+            "f16": "already connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "One group",
+      "chapter": "One group",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Last pair, 5 and 4. Node 5 is its own root, and 4 climbs to 0, so hang root 5 under root 0. Group size 6, 1 group left. One group, 0 through 5. With size and compression, a find is almost constant time, big O of alpha of n, the inverse Ackermann function. Your turn: step through it, then try your own pairs.",
+          "frames": [
+            17,
+            20
+          ],
+          "on_screen": "Node 5 joins under 0; every arrow points at 0; groups counter shows 1; parent array 0, 0, 0, 0, 0, 0. Complexity note: 'almost constant per find'. End card: 'Your turn.' / 'Step through it, then try your own pairs.'",
+          "cues": {
+            "f17": "Last pair, 5 and 4",
+            "f18": "4 climbs to 0",
+            "f19": "hang root 5 under root 0",
+            "f20": "One group, 0 through 5",
+            "cost": "almost constant time",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}
