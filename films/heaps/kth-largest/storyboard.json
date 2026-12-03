@@ -1,0 +1,141 @@
+{
+  "id": "heaps/kth-largest",
+  "kind": "short",
+  "title": "K-th largest",
+  "lesson": "heaps",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Find the 4th largest of nine numbers: 3, 2, 3, 1, 2, 4, 5, 5, 6. Keep a min-heap that never holds more than 4 numbers, so it only remembers the biggest ones. Start with an empty min-heap. Push the next number from the stream. More than k numbers? Pop the smallest.",
+          "frames": [
+            0,
+            0
+          ],
+          "numbers_ok": {
+            "9": {
+              "why": "nine numbers in the preset stream",
+              "from": "trace:preset.value.nums.length"
+            }
+          },
+          "on_screen": "Title card 'K-th largest' fades to the stage; the stream 3 2 3 1 2 4 5 5 6 sits above an empty heap; 'k = 4' in the margin; THE RULES rail writes in rule by rule.",
+          "cues": {
+            "f0": "Start with an empty min-heap",
+            "r_init": "Start with an empty min-heap",
+            "r_push": "Push the next number from the stream",
+            "r_pop": "More than k numbers? Pop the smallest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Fill to k",
+      "chapter": "Fill to k",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Push 3, then 2, then 3, then 1. After four pushes the heap is full, and its root, 1, is the smallest of the four. Push 2 next, and now the heap holds 5, one more than k. That's too many. Pause and guess: what happens before the next number?",
+          "frames": [
+            1,
+            5
+          ],
+          "predict": {
+            "frame": 5,
+            "tag": "push-then-pop"
+          },
+          "on_screen": "Each number drops from the stream into the heap and settles; the 'kth' var reads 1 on frame 4; the stream cursor moves; frame 5 shows five numbers and k = 4 in the margin. On frame 5 the film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Push 3",
+            "f2": "then 2",
+            "f3": "then 3",
+            "f4": "then 1",
+            "f5": "Push 2 next"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Evict the smallest",
+      "chapter": "Evict the smallest",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Pop the smallest, which is 1. The root, 2, is now the 4th largest so far. Next, push 4, and the heap is too big again, so pop the smallest, 2. Then push 5, and pop 2 again. Now the root is 3. The small numbers keep getting evicted, and the heap never holds more than 5 at once.",
+          "frames": [
+            6,
+            10
+          ],
+          "on_screen": "A quicker pace. The root lifts out each time the heap holds 5; 'kth' var changes 2, 2, 3; each pop is followed by a push from the stream.",
+          "cues": {
+            "f6": "Pop the smallest, which is 1",
+            "f7": "push 4",
+            "f8": "pop the smallest, 2",
+            "f9": "Then push 5",
+            "f10": "and pop 2 again"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The last numbers",
+      "chapter": "The last numbers",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Push another 5, and pop the smallest, which is 3. The root is still 3. A single number is left. Push 6, and pop the smallest, 3 again. Now the heap holds 4, 5, 5 and 6, and its root, 4, is the 4th largest of everything seen. Every number that got evicted was too small to matter.",
+          "frames": [
+            11,
+            14
+          ],
+          "on_screen": "Quick pace with a fast-forward mark; two more push and pop pairs; on the final frame the heap cells 4 5 5 6 turn found and kth reads 4.",
+          "cues": {
+            "f11": "Push another 5",
+            "f12": "pop the smallest, which is 3",
+            "f13": "Push 6",
+            "f14": "pop the smallest, 3 again"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "The stream is over. The heap holds the 4 largest, and its root, 4, is the 4th largest. Return 4. The weakest of the group sits on top, ready to be evicted. Each number costs big O of log k, so the whole run is big O of n log k time and big O of k space. Your turn: change k and watch.",
+          "frames": [
+            15,
+            15
+          ],
+          "on_screen": "Root 4 found with a check; 'Return the k-th largest' lit; complexity bar 'time O(n log k) · space O(k)'. End card: 'Your turn.' / 'Change k and watch.'",
+          "cues": {
+            "f15": "The stream is over",
+            "cost": "big O of n log k",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}
