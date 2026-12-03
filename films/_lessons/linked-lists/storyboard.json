@@ -1,0 +1,314 @@
+{
+  "id": "linked-lists",
+  "kind": "lesson",
+  "title": "Linked Lists",
+  "lesson": "linked-lists",
+  "voice": "Charon",
+  "trace": {
+    "traverse": "data/traverse/trace.json",
+    "insert": "data/insert/trace.json",
+    "delete": "data/delete/trace.json",
+    "reverse": "data/reverse/trace.json",
+    "merge": "data/merge/trace.json"
+  },
+  "main_track": "reverse",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A treasure hunt gives you the first clue, and every clue tells you only where the next clue is hidden. Now you want a new clue between clue 2 and clue 3. In a row of boxes, you would shift every later clue along. Here, only two notes change. Which two?",
+          "on_screen": "Hero line (Fraunces): 'Slip a clue into the hunt'. A chain of clue cards on graph paper, each with an arrow to the next (slow push); a gap opens between the second and third cards with a question mark.",
+          "cues": {
+            "chain": "every clue tells you only where the next clue is hidden",
+            "hook": "Which two?"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "3": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the idea. The order lives in the arrows, not in the places. Write the new clue so it points at clue 3, then change clue 2 to point at the new clue. Nothing else moves, however long the hunt is. Finding the spot still means following clues from the start, but the change itself is two writes.",
+          "on_screen": "The new card points at clue three (Caveat note 'write this first'); then the arrow from clue two re-aims at the new card ('then this'). Margin note: 'two writes, nothing else moves'.",
+          "cues": {
+            "aha": "The order lives in the arrows",
+            "two": "the change itself is two writes"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "hook aha",
+              "from": "lesson:hook.aha"
+            },
+            "2": {
+              "why": "hook aha",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "You will meet this in real systems. A common way to build an LRU cache pairs a hash map with a doubly linked list. The Linux kernel ships its own linked-list code too. Even so, its documentation cautions that lists often perform poorly, and that an array is usually better when it will do.",
+          "on_screen": "Simple line drawings side by side, no logos: a hash map pointing into a chain of nodes ('LRU cache'), and a chain of nodes labelled 'kernel lists'. A Caveat note: 'often, not always'.",
+          "cues": {
+            "lru": "LRU cache pairs a hash map",
+            "kernel": "The Linux kernel ships its own linked-list code"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a train. Each carriage hooks to the carriage behind it by a coupling. You hold only the front carriage. To reach carriage 5, you walk through 1, 2, 3 and 4. To add a carriage in the middle, you unhook one coupling and hook in two. A node knows only its value and who comes next, so changing a next link is changing the order.",
+          "on_screen": "Line-art train: carriages with cargo and one coupling each; a hand holds the front carriage; a new carriage slides in between two, one coupling unhooks and two hook in. The click sentence lands: 'Changing a next link is changing the order.'",
+          "cues": {
+            "train": "Picture a train",
+            "click": "changing a next link is changing the order"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "train metaphor",
+              "from": "lesson:mentalModel.metaphor"
+            },
+            "2": {
+              "why": "train metaphor",
+              "from": "lesson:mentalModel.metaphor"
+            },
+            "3": {
+              "why": "train metaphor",
+              "from": "lesson:mentalModel.metaphor"
+            },
+            "4": {
+              "why": "train metaphor",
+              "from": "lesson:mentalModel.metaphor"
+            },
+            "5": {
+              "why": "train metaphor",
+              "from": "lesson:mentalModel.metaphor"
+            }
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now the picture, with real values: 12, 7, 31, 5. Each box is a node, holding a value and a next link. The first node is the head, and it is the only node you hold on to. The last node's next link is null, which marks the end. To go anywhere, you follow the arrows from the head.",
+          "on_screen": "The lesson's shape scene builds part by part: the nodes, the arrows, the head tag. Callouts write on as named: 'value', 'next link', 'end: null'.",
+          "cues": {
+            "values": "real values: 12, 7, 31, 5",
+            "head": "The first node is the head",
+            "null": "which marks the end"
+          },
+          "numbers_ok": {
+            "12": {
+              "why": "shape scene nodes",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "7": {
+              "why": "shape scene nodes",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "31": {
+              "why": "shape scene nodes",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "5": {
+              "why": "shape scene nodes",
+              "from": "lesson:shape.scene.nodes"
+            }
+          },
+          "still": "lesson:shape.scene"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's reverse a list: 1, 2, 3, 4. Prev starts as null, and curr starts at the head. First, save the way on: nxt is 2. Flip the arrow, so 1 points at null. Slide forward: prev is 1, curr is 2. Save again: nxt marks 3. Now, after the flip, which node does 2 point at? Pause and guess.",
+          "track": "reverse",
+          "frames": [
+            0,
+            4
+          ],
+          "predict": {
+            "frame": 4,
+            "tag": "where-does-curr-next-point"
+          },
+          "on_screen": "The Stage at 2x: the rule rail lights save, flip, advance; nxt tag on 2; the arrow out of 1 flips to null; prev slides to 1, curr to 2; nxt tag on 3. The film holds; the site overlays the predict card (click a node).",
+          "cues": {
+            "f0": "Prev starts as null",
+            "f1": "save the way on: nxt is 2",
+            "f2": "so 1 points at null",
+            "f3": "prev is 1, curr is 2",
+            "f4": "nxt marks 3"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Faster now. 2 points back at 1, and we slide: prev on 2, curr on 3. Save 4, then 3 points back at 2. Slide: prev on 3, curr on 4. Nxt is null, and 4 points back at 3. Prev lands on 4, curr is null, and the loop stops.",
+          "track": "reverse",
+          "frames": [
+            5,
+            13
+          ],
+          "on_screen": "Fast-forward mark with a running step counter. Arrows flip one by one; prev and curr slide right; curr ends as null; gauge 'Links flipped 4 of 4'.",
+          "cues": {
+            "f5": "2 points back at 1",
+            "f6": "prev on 2, curr on 3",
+            "f7": "Save 4",
+            "f8": "3 points back at 2",
+            "f9": "prev on 3, curr on 4",
+            "f10": "Nxt is null",
+            "f11": "4 points back at 3",
+            "f12": "Prev lands on 4",
+            "f13": "the loop stops"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Done. Prev is the new head, 4, and the list now reads 4, 3, 2, 1. Nothing was copied, and no value moved. We only turned arrows around, one node at a time, in a single pass over the list.",
+          "track": "reverse",
+          "frames": [
+            14,
+            14
+          ],
+          "on_screen": "Nodes read 4, 3, 2, 1 with the head on 4 (found role); the rail lights 'Return prev (the new head)'.",
+          "cues": {
+            "f14": "the list now reads 4, 3, 2, 1"
+          }
+        },
+        {
+          "id": "s03d",
+          "speaker": "narrator",
+          "narration": "The other tracks each have their own short. Traverse walks the list and adds up the values. Insert slides a new node in after a position. Delete bypasses a node, with a dummy in front of the head. And merge weaves two sorted lists into a single list.",
+          "on_screen": "Small track chips slide in under the stage: 'Traverse', 'Insert', 'Delete', 'Merge two sorted lists'.",
+          "cues": {
+            "traverse": "Traverse walks the list",
+            "insert": "Insert slides a new node",
+            "delete": "Delete bypasses a node",
+            "merge": "merge weaves"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "merge example, 'two sorted linked lists'",
+              "from": "lesson:examples.1.problem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a linked list? When the problem hands you a head instead of an array, or you insert and delete in the middle and already hold the spot. Not this: the k-th element fast, which an array gives you, or a lookup by value, which is a hash map's job. A loop, or the middle, calls for fast and slow pointers.",
+          "on_screen": "Problem cards sort into the 'reach for it' and 'not this' piles: 'reverse a list in place' -> linked list; 'read the k-th item, again and again' -> array; 'does the list contain a cycle?' -> fast and slow pointers.",
+          "cues": {
+            "use": "When do you reach for a linked list",
+            "not": "Not this"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for traps. Flip curr dot next before saving nxt, and you lose the rest of the list, because nothing points at it any more. And when you insert, set the new node's link first. Overwrite curr dot next first, and the rest is gone. Save first, then rewire. Also check for null before you read next.",
+          "on_screen": "First trap: pseudocode 'curr.next = prev' with the arrow to the rest of the list snapping off, nodes greyed (error role); fixed by writing 'nxt = curr.next' first (found role). Second trap: the insert's writes swapped, then put in the right order.",
+          "cues": {
+            "save": "Flip curr dot next before saving nxt",
+            "order": "set the new node's link first",
+            "null": "check for null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Walking the list touches every node once, so traversing, searching and reversing are big O of n. Once you stand on the right node, an insert or a delete is a couple of link writes, big O of 1. The reversal needs only three pointers, so it uses big O of 1 space.",
+          "on_screen": "Complexity bar: 'walk: time O(n)', 'insert or delete at the spot: O(1)', 'reverse: space O(1)'.",
+          "cues": {
+            "time": "big O of n",
+            "spot": "big O of 1",
+            "space": "big O of 1 space"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1), template.space",
+              "from": "lesson:template.space"
+            },
+            "3": {
+              "why": "'Keep three pointers', reverse approach",
+              "from": "lesson:examples.0.approach"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A node holds a value and a next link, and the order lives in the links. Rewiring a few links beats shifting a whole row, but finding the spot means walking from the head. Self-test: why do you set node dot next first when you insert? Your turn: step through each run, then try your own list.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through each run, then try your own list.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}
