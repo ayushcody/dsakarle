@@ -1,0 +1,144 @@
+{
+  "id": "two-pointers/dedupe",
+  "kind": "short",
+  "title": "Same-direction pointers",
+  "lesson": "two-pointers",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are ten numbers, sorted: 0, 0, 1, 1, 1, 2, 2, 3, 3, 4. Keep each value once, in place, with no extra array. slow marks the last unique number kept. fast reads the next number. Is nums of fast different from nums of slow? New number: move slow on and copy it there. Then return how many unique numbers there are.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Same-direction pointers' fades to the stage; nums 0 0 1 1 1 2 2 3 3 4 rise into cells; slow tag on the first 0; gauge 'Unique numbers kept' shows 1. THE RULES rail writes in rule by rule as each is named.",
+          "cues": {
+            "cells": "ten numbers",
+            "f0": "slow marks the last unique number kept",
+            "r_init": "slow marks the last unique number kept",
+            "r_read": "fast reads the next number",
+            "r_compare": "Is nums of fast different from nums of slow",
+            "r_write": "New number: move slow on and copy it there",
+            "r_done": "return how many unique numbers there are"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Read and compare",
+      "chapter": "Read and compare",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "fast moves to index 1 and reads 0. slow is on 0. Compare the number under fast with the number under slow. Same number, so it's a duplicate: skip it. Then fast reads 1, at index 2, while slow is still on 0. Write it or skip it? Pause and guess.",
+          "frames": [
+            1,
+            3
+          ],
+          "predict": {
+            "frame": 3,
+            "tag": "write-or-skip"
+          },
+          "on_screen": "fast tag steps to index 1; compare marks on both 0s; the duplicate goes discarded; fast steps to index 2 and holds. Film holds on frame 3; the site overlays the predict card.",
+          "cues": {
+            "f1": "fast moves to index 1 and reads 0",
+            "f2": "it's a duplicate",
+            "f3": "Then fast reads 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Write or skip",
+      "chapter": "Write or skip",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Write it. 1 is different from slow's 0, so it's new. slow steps to index 1 and 1 is copied there. Fast reads 1 again: a duplicate, skip. Reads 1 once more: duplicate, skip. Then fast reads 2, and it's new. slow steps to index 2, and 2 is copied there.",
+          "frames": [
+            4,
+            12
+          ],
+          "on_screen": "cell at index 1 flashes (changed) as 1 is copied over; gauge 1 -> 2; two skipped 1s go discarded; compare marks on slow and fast; cell at index 2 flashes as 2 is copied; gauge 3.",
+          "cues": {
+            "f4": "1 is different from slow's 0",
+            "f5": "slow steps to index 1",
+            "f6": "Fast reads 1 again",
+            "f7": "a duplicate, skip",
+            "f8": "Reads 1 once more",
+            "f9": "duplicate, skip",
+            "f10": "Then fast reads 2",
+            "f11": "and it's new",
+            "f12": "slow steps to index 2"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Fast-forward. Fast reads 2 again, so skip it. Fast reads 3 and it's new, so slow steps to index 3 and 3 is copied. Fast reads 3 again, so skip that too. Fast reads 4, new again, so slow steps to index 4 and 4 is copied. Same two moves, every time.",
+          "frames": [
+            13,
+            22
+          ],
+          "on_screen": "A quicker pace with a small fast-forward mark in the corner; copies flash at index 3 and index 4; gauge 4, then 5; skipped duplicates fade.",
+          "cues": {
+            "f13": "Fast reads 2 again",
+            "f14": "so skip it",
+            "f15": "Fast reads 3 and",
+            "f16": "it's new",
+            "f17": "slow steps to index 3",
+            "f18": "Fast reads 3 again",
+            "f19": "skip that too",
+            "f20": "Fast reads 4",
+            "f21": "new again",
+            "f22": "slow steps to index 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. slow is on index 4, so the first 5 slots hold the unique numbers: 0, 1, 2, 3, 4. Return 5. Each number was read once by fast and written at most once. That's big O of n time, and big O of 1 space, because it all happens in place. Your turn: step through it, then try your own numbers.",
+          "frames": [
+            23,
+            23
+          ],
+          "on_screen": "Cells 0 to 4 turn found with a check; the rest fade; gauge 5 of 10; 'Return how many unique numbers there are' lit. Complexity bar: 'time O(n) · space O(1)'. End card: 'Your turn.'",
+          "cues": {
+            "f23": "the first 5 slots hold the unique numbers",
+            "cost": "big O of n time",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1) from the lesson template",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

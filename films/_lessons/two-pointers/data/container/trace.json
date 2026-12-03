@@ -1,0 +1,1981 @@
+{
+  "tracer": "two-pointers/container-water",
+  "title": "Container with most water",
+  "label": "Container with most water",
+  "lesson": "two-pointers",
+  "anchors": {
+    "init": "Put left at the start and right at the end",
+    "measure": "Area = shorter wall × width",
+    "record": "Keep the largest area",
+    "move-left": "Left wall is shorter: move left forward",
+    "move-right": "Right wall is shorter (or equal): move right back",
+    "done": "Return the largest area"
+  },
+  "vars": [
+    {
+      "name": "left",
+      "role": "ptrA"
+    },
+    {
+      "name": "right",
+      "role": "ptrB"
+    },
+    {
+      "name": "area",
+      "role": "value"
+    },
+    {
+      "name": "best",
+      "label": "most water",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: nine walls",
+    "value": {
+      "heights": [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+      ]
+    }
+  },
+  "result": 49,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "left": 0,
+        "right": 8,
+        "area": null,
+        "best": 0
+      },
+      "say": "Start with the widest container: left on 1, right on 7. We want the most water.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 8,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 8"
+          }
+        ]
+      },
+      "vars": {
+        "left": 0,
+        "right": 8,
+        "area": 8,
+        "best": 0
+      },
+      "say": "min(1, 7) × width 8 = 8. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 8 and the best so far is 0. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "8 is more than 0, so it becomes the best.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 8,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 8"
+          }
+        ]
+      },
+      "vars": {
+        "left": 0,
+        "right": 8,
+        "area": 8,
+        "best": 8
+      },
+      "say": "8 is the first container, so best is 8.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 1, right wall is 7. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move left →",
+        "why": "The left wall (1) is the shorter one and caps the water. Moving the taller wall could never help, so move left.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 8,
+        "area": 8,
+        "best": 8
+      },
+      "say": "The left wall 1 is shorter than 7. Drop it, move left on to 8.",
+      "at": "move-left"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 8,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 49"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 8,
+        "area": 49,
+        "best": 8
+      },
+      "say": "min(8, 7) × width 7 = 49. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 49 and the best so far is 8. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "49 is more than 8, so it becomes the best.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 8,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 49"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 8,
+        "area": 49,
+        "best": 49
+      },
+      "say": "49 beats 8 — the new best.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 8, right wall is 7. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move right ←",
+        "why": "The right wall (7) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 7,
+        "area": 49,
+        "best": 49
+      },
+      "say": "The right wall 7 is shorter than 8. Drop it, move right back to 3.",
+      "at": "move-right"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 18"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 7,
+        "area": 18,
+        "best": 49
+      },
+      "say": "min(8, 3) × width 6 = 18. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 18 and the best so far is 49. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "18 is less than 49, so the best stays.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 18"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 7,
+        "area": 18,
+        "best": 49
+      },
+      "say": "18 is less than the best of 49, so the best stays.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 8, right wall is 3. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move right ←",
+        "why": "The right wall (3) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 6,
+        "area": 18,
+        "best": 49
+      },
+      "say": "The right wall 3 is shorter than 8. Drop it, move right back to 8.",
+      "at": "move-right"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 40"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 6,
+        "area": 40,
+        "best": 49
+      },
+      "say": "min(8, 8) × width 5 = 40. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 40 and the best so far is 49. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "40 is less than 49, so the best stays.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 40"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 6,
+        "area": 40,
+        "best": 49
+      },
+      "say": "40 is less than the best of 49, so the best stays.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 8, right wall is 8. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move right ←",
+        "why": "The walls are equal at 8. Either one caps the water; the code moves right.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 6,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 5,
+        "area": 40,
+        "best": 49
+      },
+      "say": "Both walls are 8. Drop the right one, move right back to 4.",
+      "at": "move-right"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 16"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 5,
+        "area": 16,
+        "best": 49
+      },
+      "say": "min(8, 4) × width 4 = 16. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 16 and the best so far is 49. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "16 is less than 49, so the best stays.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 16"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 5,
+        "area": 16,
+        "best": 49
+      },
+      "say": "16 is less than the best of 49, so the best stays.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 8, right wall is 4. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move right ←",
+        "why": "The right wall (4) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 4,
+        "area": 16,
+        "best": 49
+      },
+      "say": "The right wall 4 is shorter than 8. Drop it, move right back to 5.",
+      "at": "move-right"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 15"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 4,
+        "area": 15,
+        "best": 49
+      },
+      "say": "min(8, 5) × width 3 = 15. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 15 and the best so far is 49. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "15 is less than 49, so the best stays.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 15"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 4,
+        "area": 15,
+        "best": 49
+      },
+      "say": "15 is less than the best of 49, so the best stays.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 8, right wall is 5. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move right ←",
+        "why": "The right wall (5) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 3,
+        "area": 15,
+        "best": 49
+      },
+      "say": "The right wall 5 is shorter than 8. Drop it, move right back to 2.",
+      "at": "move-right"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 4"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 3,
+        "area": 4,
+        "best": 49
+      },
+      "say": "min(8, 2) × width 2 = 4. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 4 and the best so far is 49. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "4 is less than 49, so the best stays.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 4"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 3,
+        "area": 4,
+        "best": 49
+      },
+      "say": "4 is less than the best of 49, so the best stays.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 8, right wall is 2. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move right ←",
+        "why": "The right wall (2) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 2,
+        "area": 4,
+        "best": 49
+      },
+      "say": "The right wall 2 is shorter than 8. Drop it, move right back to 6.",
+      "at": "move-right"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 6"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 2,
+        "area": 6,
+        "best": 49
+      },
+      "say": "min(8, 6) × width 1 = 6. The shorter wall caps the water.",
+      "at": "measure",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "This container holds 6 and the best so far is 49. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "6 is less than 49, so the best stays.",
+        "hint": "Bigger is better here. Compare the area with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "area 6"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 2,
+        "area": 6,
+        "best": 49
+      },
+      "say": "6 is less than the best of 49, so the best stays.",
+      "at": "record",
+      "predict": {
+        "tag": "which-pointer-moves",
+        "kind": "choice",
+        "prompt": "Left wall is 8, right wall is 6. Which pointer moves?",
+        "options": [
+          "Move left →",
+          "Move right ←"
+        ],
+        "answer": "Move right ←",
+        "why": "The right wall (6) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+        "hint": "Which wall limits the water? Move that one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 1,
+        "area": 6,
+        "best": 49
+      },
+      "say": "The right wall 6 is shorter than 8. Drop it, move right back to 8.",
+      "at": "move-right"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "height",
+        "cells": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "window": {
+          "start": 1,
+          "end": 8
+        },
+        "marks": [
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 8,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 1,
+        "area": 6,
+        "best": 49
+      },
+      "say": "The pointers met. The most water any container holds is 49, between heights 8 and 7.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Put left at the start and right at the end",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "move-left",
+      "rule": "Left wall is shorter: move left forward",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "move-right",
+      "rule": "Right wall is shorter (or equal): move right back",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "move-right",
+      "rule": "Right wall is shorter (or equal): move right back",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "move-right",
+      "rule": "Right wall is shorter (or equal): move right back",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "move-right",
+      "rule": "Right wall is shorter (or equal): move right back",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "move-right",
+      "rule": "Right wall is shorter (or equal): move right back",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "move-right",
+      "rule": "Right wall is shorter (or equal): move right back",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "measure",
+      "rule": "Area = shorter wall × width",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "record",
+      "rule": "Keep the largest area",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "move-right",
+      "rule": "Right wall is shorter (or equal): move right back",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "done",
+      "rule": "Return the largest area",
+      "from": 25,
+      "to": 25
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 8 and the best so far is 0. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "8 is more than 0, so it becomes the best.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 2,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 1, right wall is 7. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move left →",
+      "why": "The left wall (1) is the shorter one and caps the water. Moving the taller wall could never help, so move left.",
+      "hint": "Which wall limits the water? Move that one."
+    },
+    {
+      "frame": 4,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 49 and the best so far is 8. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "49 is more than 8, so it becomes the best.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 5,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 8, right wall is 7. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move right ←",
+      "why": "The right wall (7) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+      "hint": "Which wall limits the water? Move that one."
+    },
+    {
+      "frame": 7,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 18 and the best so far is 49. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "18 is less than 49, so the best stays.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 8,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 8, right wall is 3. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move right ←",
+      "why": "The right wall (3) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+      "hint": "Which wall limits the water? Move that one."
+    },
+    {
+      "frame": 10,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 40 and the best so far is 49. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "40 is less than 49, so the best stays.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 11,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 8, right wall is 8. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move right ←",
+      "why": "The walls are equal at 8. Either one caps the water; the code moves right.",
+      "hint": "Which wall limits the water? Move that one."
+    },
+    {
+      "frame": 13,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 16 and the best so far is 49. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "16 is less than 49, so the best stays.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 14,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 8, right wall is 4. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move right ←",
+      "why": "The right wall (4) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+      "hint": "Which wall limits the water? Move that one."
+    },
+    {
+      "frame": 16,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 15 and the best so far is 49. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "15 is less than 49, so the best stays.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 17,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 8, right wall is 5. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move right ←",
+      "why": "The right wall (5) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+      "hint": "Which wall limits the water? Move that one."
+    },
+    {
+      "frame": 19,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 4 and the best so far is 49. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "4 is less than 49, so the best stays.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 20,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 8, right wall is 2. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move right ←",
+      "why": "The right wall (2) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+      "hint": "Which wall limits the water? Move that one."
+    },
+    {
+      "frame": 22,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "This container holds 6 and the best so far is 49. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "6 is less than 49, so the best stays.",
+      "hint": "Bigger is better here. Compare the area with the best."
+    },
+    {
+      "frame": 23,
+      "tag": "which-pointer-moves",
+      "kind": "choice",
+      "prompt": "Left wall is 8, right wall is 6. Which pointer moves?",
+      "options": [
+        "Move left →",
+        "Move right ←"
+      ],
+      "answer": "Move right ←",
+      "why": "The right wall (6) is the shorter one and caps the water. Moving the taller wall could never help, so move right.",
+      "hint": "Which wall limits the water? Move that one."
+    }
+  ]
+}

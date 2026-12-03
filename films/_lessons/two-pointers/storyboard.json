@@ -1,0 +1,338 @@
+{
+  "id": "two-pointers",
+  "kind": "lesson",
+  "title": "Two Pointers",
+  "lesson": "two-pointers",
+  "voice": "Charon",
+  "trace": {
+    "converging": "data/converging/trace.json",
+    "same-direction": "data/same-direction/trace.json",
+    "container": "data/container/trace.json"
+  },
+  "main_track": "converging",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "You have an 18 dollar gift card and a shop's price list, sorted from cheapest to priciest: 1, 2, 4, 6, 8, 10, 15. Which two items cost exactly 18 together, without trying every pair? Trying every pair works, but a hundred prices make 4,950 pairs. But this list is sorted, and that's a clue. Take the cheapest and the priciest: 1 plus 15 is 16, not enough. What does that tell you about the 1?",
+          "on_screen": "Hero line (Fraunces): 'Which two cost exactly $18?' The sorted price row drifts in on graph paper (slow push). The cheapest and priciest cells get brackets; '1 + 15 = 16' writes on in Caveat; the 1 gets a question mark.",
+          "cues": {
+            "hook": "Which two items cost exactly 18",
+            "slow": "a hundred prices make 4,950 pairs",
+            "clue": "this list is sorted"
+          },
+          "numbers_ok": {
+            "18": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "1": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "2": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "4": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "6": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "8": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "10": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "15": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "100": {
+              "why": "'a hundred prices', hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "4950": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "16": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the idea. The 1 is out. Even next to the priciest item, it falls short, so it can't be in any answer. One look throws away an item and all of its pairs. Keep checking the two ends and dropping one, and the answer turns up in a single pass. That's at most n minus 1 checks, instead of about n squared over 2.",
+          "on_screen": "The 1 fades to the discarded role with a strike; its pairs (faint lines to every other cell) vanish at once. Margin note: 'one look, one item gone'. A small bar: 'n squared / 2' shrinks to 'n - 1'.",
+          "cues": {
+            "aha": "The 1 is out",
+            "cost": "at most n minus 1 checks"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "2": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "This isn't only for shopping. Merging sorted lists works the same way, with a pointer in each list, advancing whichever front item is smaller. And checking a palindrome means walking a pointer in from each end and comparing. Same picture, different jobs.",
+          "on_screen": "Simple line drawings side by side: sorted rows with a pointer on each front item ('merge'), and a word with a pointer on each end ('palindrome'). No logos.",
+          "cues": {
+            "merge": "Merging sorted lists",
+            "pal": "checking a palindrome"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture two friends at opposite ends of a bookshelf, with the books sorted from cheapest to priciest. Together they must pick two books that cost exactly your budget. If the two books cost too little, the friend on the cheap end steps toward the middle. If they cost too much, the friend on the pricey end does. Sorted order makes every move safe.",
+          "on_screen": "Line-art bookshelf with books by height; two friend silhouettes at the ends. The first steps in when the books cost too little, the other when too much (Caveat notes). The click sentence lands: 'Sorted order makes every move safe.'",
+          "cues": {
+            "friends": "two friends at opposite ends of a bookshelf",
+            "click": "Sorted order makes every move safe"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'Two friends', 'two books', metaphor",
+              "from": "lesson:mentalModel.metaphor.0"
+            }
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now lay that over an array: 1, 2, 4, 6, 8, 10, 15. Left starts on the smallest number, at the front. Right starts on the largest, at the back. The window between them is what's still in play. Each step, move the one that helps. Pointers never move backwards.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: cells, then the window bracket over every cell, then the left and right pointer tags. Callouts write on as named: 'smallest', 'largest', 'move the one that helps'.",
+          "cues": {
+            "window": "The window between them",
+            "right": "Right starts on the largest",
+            "left": "Left starts on the smallest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run it with a target of 18. Left sits on 1, right on 15. 1 plus 15 is 16: too small, and 15 is the biggest partner 1 could get, so drop 1. Left moves to 2. Then 2 plus 15 is 17, still too small. Drop 2, and left moves on to 4. Now 4 plus 15 is 19, over 18. Which pointer moves? Pause and guess.",
+          "track": "converging",
+          "frames": [
+            0,
+            5
+          ],
+          "predict": {
+            "frame": 5,
+            "tag": "which-pointer-moves"
+          },
+          "on_screen": "The Stage at 2x: rule rail lights the compare rule, then the move-left rule; sums 16, 17, 19; cells 1 and 2 go discarded as left steps to 4. Film holds on frame 5; the site overlays the predict card.",
+          "cues": {
+            "f0": "Left sits on 1, right on 15",
+            "f1": "1 plus 15 is 16",
+            "f2": "so drop 1",
+            "f3": "2 plus 15 is 17",
+            "f4": "Drop 2",
+            "f5": "4 plus 15 is 19"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Right moves. 19 is too big, and 4 is the smallest partner 15 could get, so drop 15. Right goes back to 10. Then 4 plus 10 is 14, too small, so drop 4. Next, 6 plus 10 is 16, still too small, so drop 6. Now 8 plus 10 is 18. That equals the target, so 8 and 10 are the pair.",
+          "track": "converging",
+          "frames": [
+            6,
+            12
+          ],
+          "on_screen": "Right steps back and 15 goes discarded; sums 14, 16, 18; 4 and 6 go discarded as left steps to 8; at the end cells 8 and 10 turn found. A small fast-forward mark on frames 7 to 10.",
+          "cues": {
+            "f6": "drop 15",
+            "f7": "4 plus 10 is 14",
+            "f8": "so drop 4",
+            "f9": "6 plus 10 is 16",
+            "f10": "so drop 6",
+            "f11": "8 plus 10 is 18",
+            "f12": "8 and 10 are the pair"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Return 5 and 6: the positions of 8 and 10, counting from 1. More shapes have their own shorts. Same-direction pointers remove duplicates in place: slow keeps the unique numbers, and fast reads ahead. And container with most water uses the same two ends to find a best area of 49.",
+          "track": "converging",
+          "frames": [
+            13,
+            13
+          ],
+          "on_screen": "Result [5, 6] on the stage, cells 8 and 10 found with a check. Then two small track chips slide in under the stage: 'Same direction' and 'Container with most water'.",
+          "cues": {
+            "f13": "Return 5 and 6",
+            "dedupe": "Same-direction pointers remove duplicates",
+            "water": "container with most water"
+          },
+          "numbers_ok": {
+            "49": {
+              "why": "container track result",
+              "from": "container:result"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for two pointers? When the data is sorted, and you need a pair that hits a target. When you compare the two ends of something, like a palindrome. Or when the problem says in place. Not this: an unsorted array where you need the original positions, which is a hash map. A stretch whose size depends on a rule is a sliding window.",
+          "on_screen": "Problem cards sort into two piles, 'reach for it' and 'not this': 'pair adds to a target, sorted' -> two pointers; 'is it a palindrome' -> two pointers; 'indices in an unsorted array' -> hash map; 'longest stretch with a rule' -> sliding window.",
+          "cues": {
+            "use": "When the data is sorted",
+            "not": "Not this"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'the two ends', useWhen",
+              "from": "lesson:recognise.useWhen.1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for these traps. First, unsorted input. The whole argument rests on sorted order. Without it, a move can drop the very number you needed. Sorting first costs big O of n log n, and scrambles the original positions. Second, moving the wrong pointer. Too small means move left. Too big means move right. Swap them, and you drop numbers that could still be in the answer.",
+          "on_screen": "First trap: an unsorted row; a move strikes out a cell (error role) that was part of the answer; the answer marker shows a cross. Second trap: the rule 'too small: move left' swapped to 'too small: move right' (error role), then corrected (found role).",
+          "cues": {
+            "sorted": "unsorted input",
+            "wrong": "moving the wrong pointer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Each step moves one pointer inward, so there are at most n minus 1 steps: big O of n time. Double the list, and the work about doubles. Only a few variables are kept, so it's big O of 1 space. Compare trying every pair, which grows like n squared over 2.",
+          "on_screen": "Complexity bar: 'time O(n)' with a growth strip (n doubles, work about doubles); 'space O(1)'. A dashed ghost bar 'n squared / 2' towers behind.",
+          "cues": {
+            "time": "big O of n time",
+            "space": "big O of 1 space"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "n - 1 steps",
+              "from": "lesson:template.notes.1"
+            },
+            "2": {
+              "why": "n squared over 2",
+              "from": "lesson:hook.aha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. Pointers start at the two ends of a sorted list. Too small: move left. Too big: move right. Every step drops a number for good, so one pass is enough. Self-test: the pointers are on the ends of 1, 3, 5, 8, and the target is 10. 1 plus 8 is 9. What happens next? Your turn: step through it, then try your own input.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.1.question"
+            },
+            "3": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.1.question"
+            },
+            "5": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.1.question"
+            },
+            "8": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.1.question"
+            },
+            "10": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.1.question"
+            },
+            "9": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.1.question"
+            },
+            "2": {
+              "why": "'the two ends'",
+              "from": "lesson:recognise.useWhen.1"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
