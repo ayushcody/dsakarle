@@ -1,0 +1,253 @@
+{
+  "id": "searching",
+  "kind": "lesson",
+  "title": "Searching",
+  "lesson": "searching",
+  "voice": "Charon",
+  "trace": {
+    "search": "data/search/trace.json",
+    "min": "data/min/trace.json"
+  },
+  "main_track": "search",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Finding a friend's number takes a couple of seconds in your phone, and ages in a drawer of loose paper slips. Why, when the question is the same? Your contacts are in alphabetical order: jump to P, and Priya is right there. On 500 shuffled slips, any slip could be right, so in the worst case you read all 500.",
+          "on_screen": "Hero line (Fraunces): 'Why is a drawer slow?' A phone contact list (alphabetical, a P marker) beside a drawer of loose slips on graph paper; the slips are read in turn, a counter climbs toward 500.",
+          "cues": {
+            "hook": "a couple of seconds in your phone",
+            "slow": "you read all 500"
+          },
+          "numbers_ok": {
+            "500": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "The question didn't change. The storage did. Sorted data lets each look cross out a whole chunk. An index lets you jump straight to the spot. Loose data gives you nothing but the scan. So choosing a search means reading how the data is stored.",
+          "on_screen": "Small labelled shelves draw on: 'loose: scan', 'sorted: halve', 'indexed: jump'. Margin note (Caveat): 'read the storage'.",
+          "cues": {
+            "aha": "The storage did",
+            "three": "Loose data gives you nothing but the scan"
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "You meet each of these in everyday tools. Python's built-in dict is a hash table, which jumps to a key. Python's bisect module halves a sorted list. And Java's TreeMap keeps its keys in order with a balanced tree, called a red-black tree. Different storage, different search.",
+          "on_screen": "Simple line cards, no logos: 'dict -> hash table', 'bisect -> sorted list, halved', 'TreeMap -> balanced tree, in order'.",
+          "cues": {
+            "dict": "Python's built-in dict is a hash table",
+            "bisect": "bisect module halves a sorted list",
+            "tree": "Java's TreeMap keeps its keys in order"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Think of finding a book in a house. Books piled on the floor mean you read every spine. Books on a shelf in title order mean you open the middle and ignore the wrong half. A catalogue saying shelf 4, slot 12 means you walk straight there. So before you pick a search, ask how the data is stored: raw means scan it, sorted means halve it, hashed means jump to it.",
+          "on_screen": "Line-art: a pile of books on the floor (spine scan), a shelf with a bracket halving (title order), a catalogue card 'shelf 4, slot 12' with an arrow. The click sentence lands on screen.",
+          "cues": {
+            "house": "finding a book in a house",
+            "click": "ask how the data is stored"
+          },
+          "numbers_ok": {
+            "4": {
+              "why": "metaphor 2",
+              "from": "lesson:mentalModel.metaphor.1"
+            },
+            "12": {
+              "why": "metaphor 2",
+              "from": "lesson:mentalModel.metaphor.1"
+            }
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now the picture: a sorted list that was rotated, 4, 5, 6, 7, 0, 1, 2. It climbs, drops once where it wraps, then climbs again. lo sits at the start, hi at the end, and mid checks the middle. Around mid, the left half, 4 to 7, is in order. Some half always is, and that is the whole trick.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: cells, lo and hi pointers, mid; callouts write on as named: 'check the middle', 'this half is in order', 'the drop: where it wraps'.",
+          "cues": {
+            "cells": "a sorted list that was rotated",
+            "mid": "mid checks the middle",
+            "half": "the left half, 4 to 7, is in order",
+            "drop": "drops once where it wraps"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run it on a longer list, looking for 2: 6, 7, 8, 1, 2, 3, 4, 5. lo is 0 and hi is 7. Middle is index 3, and it holds 1. That's not 2. nums of lo is 6, nums of mid is 1. Which half is in order? Pause and guess.",
+          "frames": [
+            0,
+            2
+          ],
+          "predict": {
+            "frame": 2,
+            "tag": "which-half-sorted"
+          },
+          "on_screen": "The Stage at 2x: nums rise into cells, lo at 0, hi at 7; mid lands on 3; cell 3 takes the compare mark. Film holds on frame 2; the site overlays the predict card.",
+          "cues": {
+            "f0": "looking for 2",
+            "f1": "Middle is index 3",
+            "f2": "Which half is in order"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "The right half. 6 is bigger than 1, so the drop is on the left, and the right half, 1 to 5, is sorted. 2 sits between 1 and 5, so keep it: lo becomes mid plus 1, which is 4. Indexes 0 to 3 are out.",
+          "frames": [
+            3,
+            5
+          ],
+          "on_screen": "cells 3 to 7 take the compare mark; lo steps to 4; cells 0 to 3 fade to discarded.",
+          "cues": {
+            "f3": "the right half, 1 to 5, is sorted",
+            "f4": "2 sits between 1 and 5",
+            "f5": "lo becomes mid plus 1"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Again: mid is index 5, and it holds 3. That's not 2. The left half is in order, since nums of lo is 2, and 2 fits inside it. So hi becomes 4. Only index 4 is left, and it holds 2. Found 2 at index 4, after 3 rounds, among 8 cells. The lesson's second track finds the smallest number in a rotated list. It has its own short.",
+          "frames": [
+            6,
+            13
+          ],
+          "on_screen": "Second round at a quicker pace with a fast-forward mark; hi steps to 4; cells 5 to 7 fade; lo, hi, mid meet on index 4; cell 4 found with a check. Then a track chip slides in: 'Find the minimum'.",
+          "cues": {
+            "f6": "mid is index 5, and it holds 3",
+            "f7": "That's not 2",
+            "f8": "The left half is in order",
+            "f9": "2 fits inside it",
+            "f10": "So hi becomes 4",
+            "f11": "Only index 4 is left",
+            "f12": "and it holds 2",
+            "f13": "Found 2 at index 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "How do you choose? Unsorted, and you look once or twice: just scan it, because sorting first costs more. Sorted, or a rotation of a sorted list: halve it. Many lookups and no need for order: a hash map. Lookups plus order, like the next bigger value, while items come and go: a balanced tree. Not this: halving an unsorted list or a linked list.",
+          "on_screen": "Problem cards sort into 'reach for it' and 'not this' piles: 'find an id in an unsorted log' -> scan; 'sorted order totals, first at least 500' -> binary search; 'is this id seen before' -> hash map; 'smallest price at least x, while prices change' -> balanced tree.",
+          "cues": {
+            "use": "Unsorted, and you look once or twice",
+            "not": "Not this"
+          },
+          "numbers_ok": {
+            "500": {
+              "why": "quiz item 2",
+              "from": "lesson:recognise.quiz.1.problem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for these traps. First, duplicates. Rotated search needs all values different. If nums of lo, mid and hi are equal, you can't tell which half is sorted, so the worst case becomes big O of n. Second, averages. A hash lookup is big O of 1 only on average, and a tree that isn't balanced can lean into a chain.",
+          "on_screen": "First trap: a list with lo, mid, hi all equal; a question mark where the sorted half should be (error role), then a single cell trimmed (found role). Second trap: a hash bucket with a long chain, and a tree leaning into a line.",
+          "cues": {
+            "dup": "Rotated search needs all values different",
+            "avg": "only on average"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "template.space",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? A scan is big O of n time. Binary search, rotated or not, is big O of log n time and big O of 1 space. A hash map is big O of 1 on average per lookup, with big O of n extra memory. A balanced tree is big O of log n per operation. Double a sorted list, and binary search needs about an extra round.",
+          "on_screen": "Complexity bars side by side: scan O(n), binary O(log n), hash O(1) average, balanced tree O(log n); a growth strip: n doubles, rounds go up by one step.",
+          "cues": {
+            "time": "big O of log n time",
+            "space": "big O of 1 space"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "template.space",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. Ask how the data is stored. Raw means scan, sorted means halve, hashed means jump, and a balanced tree keeps order too. In a rotated list, some half around mid is always in order: find it, then ask if the target is inside. Self-test: why do duplicates break log n? Your turn: step through it, then try your own input.",
+          "on_screen": "Recap lines write on (Caveat bullets). Self-test card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1215 @@
+{
+  "tracer": "searching/rotated-search",
+  "title": "Search a rotated array",
+  "label": "Search a rotated array",
+  "lesson": "searching",
+  "anchors": {
+    "init": "Start with the whole array: lo = 0, hi = n − 1",
+    "mid": "Look at the middle: mid = lo + (hi − lo) / 2",
+    "check": "Is nums[mid] the target? If so, return mid",
+    "which": "Which half is sorted? nums[lo] ≤ nums[mid] means the left",
+    "inside": "Does the target fall inside the sorted half?",
+    "go-left": "Keep the left half: hi = mid − 1",
+    "go-right": "Keep the right half: lo = mid + 1",
+    "done": "Return mid when found, or −1 once lo passes hi"
+  },
+  "vars": [
+    {
+      "name": "lo",
+      "role": "ptrA"
+    },
+    {
+      "name": "hi",
+      "role": "ptrB"
+    },
+    {
+      "name": "mid",
+      "role": "focus"
+    },
+    {
+      "name": "target",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Find 2, wrapped around",
+    "value": {
+      "nums": [
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "target": 2
+    }
+  },
+  "result": 4,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": null,
+        "target": 2
+      },
+      "say": "Look for 2 in a rotated sorted list of 8. Nothing is ruled out yet: lo = 0, hi = 7.",
+      "at": "init",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "target": 2
+      },
+      "say": "Middle of 0..7: mid = lo + (hi − lo) / 2 = 3, which holds 1.",
+      "at": "mid",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "1 ≠ 2"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "target": 2
+      },
+      "say": "nums[3] = 1 is not 2. Before dropping a half, which half around mid is in order?",
+      "at": "check",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "which-half-sorted",
+        "kind": "choice",
+        "prompt": "nums[lo] = 6 > nums[mid] = 1. Which half is sorted?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Right half",
+        "why": "6 is bigger than 1, so the drop is somewhere between lo and mid. That makes the right half the sorted one.",
+        "hint": "A rotated list falls only once. Which side of mid does that fall hide on?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:7",
+            "text": "sorted 1..5"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "target": 2
+      },
+      "say": "nums[lo] = 6 > nums[mid] = 1: the drop is on the left, so the right half 1..5 is sorted.",
+      "at": "which",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "go-where",
+        "kind": "choice",
+        "prompt": "The right half runs 1 to 5 in order. The target is 2. Which half do we keep?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Right half",
+        "why": "2 fits between 1 and 5, and that half is in order, so the target can only be in it.",
+        "hint": "Does 2 fall between 1 and 5?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "2 fits 1..5"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "target": 2
+      },
+      "say": "2 is between 1 and 5, so it can only be in the sorted right half. Keep that half.",
+      "at": "inside",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 3,
+        "target": 2
+      },
+      "say": "Keep the right half: lo = mid + 1 = 4. Indexes 0 to 3 are out of play.",
+      "at": "go-right",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "target": 2
+      },
+      "say": "Middle of indexes 4 to 7: mid = 5, which holds 3.",
+      "at": "mid",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:5",
+            "text": "3 ≠ 2"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "target": 2
+      },
+      "say": "nums[5] = 3 is not 2. Before dropping a half, which half around mid is in order?",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "sorted 2..3"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "target": 2
+      },
+      "say": "nums[lo] = 2 ≤ nums[mid] = 3: no drop between them, so the left half 2..3 is sorted.",
+      "at": "which",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "go-where",
+        "kind": "choice",
+        "prompt": "The left half runs 2 to 3 in order. The target is 2. Which half do we keep?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Left half",
+        "why": "2 fits between 2 and 3, and that half is in order, so the target can only be in it.",
+        "hint": "Does 2 fall between 2 and 3?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 7,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:5",
+            "text": "2 fits 2..3"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "target": 2
+      },
+      "say": "2 is between 2 and 3, so it can only be in the sorted left half. Keep that half.",
+      "at": "inside",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 4,
+        "mid": 5,
+        "target": 2
+      },
+      "say": "Keep the left half: hi = mid − 1 = 4. Indexes 5 to 7 are out of play.",
+      "at": "go-left",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 4,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 4,
+        "mid": 4,
+        "target": 2
+      },
+      "say": "Only index 4 is left: mid = 4, which holds 2.",
+      "at": "mid",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 4,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "2 = 2"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 4,
+        "mid": 4,
+        "target": 2
+      },
+      "say": "nums[4] = 2 is exactly 2 — found it!",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 4,
+        "mid": 4,
+        "target": 2
+      },
+      "say": "Found 2 at index 4 after 3 rounds. Return 4.",
+      "at": "done",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Candidates left"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with the whole array: lo = 0, hi = n − 1",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Is nums[mid] the target? If so, return mid",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "which",
+      "rule": "Which half is sorted? nums[lo] ≤ nums[mid] means the left",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "inside",
+      "rule": "Does the target fall inside the sorted half?",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "go-right",
+      "rule": "Keep the right half: lo = mid + 1",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Is nums[mid] the target? If so, return mid",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "which",
+      "rule": "Which half is sorted? nums[lo] ≤ nums[mid] means the left",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "inside",
+      "rule": "Does the target fall inside the sorted half?",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "go-left",
+      "rule": "Keep the left half: hi = mid − 1",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "check",
+      "rule": "Is nums[mid] the target? If so, return mid",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "done",
+      "rule": "Return mid when found, or −1 once lo passes hi",
+      "from": 13,
+      "to": 13
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "which-half-sorted",
+      "kind": "choice",
+      "prompt": "nums[lo] = 6 > nums[mid] = 1. Which half is sorted?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Right half",
+      "why": "6 is bigger than 1, so the drop is somewhere between lo and mid. That makes the right half the sorted one.",
+      "hint": "A rotated list falls only once. Which side of mid does that fall hide on?"
+    },
+    {
+      "frame": 3,
+      "tag": "go-where",
+      "kind": "choice",
+      "prompt": "The right half runs 1 to 5 in order. The target is 2. Which half do we keep?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Right half",
+      "why": "2 fits between 1 and 5, and that half is in order, so the target can only be in it.",
+      "hint": "Does 2 fall between 1 and 5?"
+    },
+    {
+      "frame": 8,
+      "tag": "go-where",
+      "kind": "choice",
+      "prompt": "The left half runs 2 to 3 in order. The target is 2. Which half do we keep?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Left half",
+      "why": "2 fits between 2 and 3, and that half is in order, so the target can only be in it.",
+      "hint": "Does 2 fall between 2 and 3?"
+    }
+  ]
+}

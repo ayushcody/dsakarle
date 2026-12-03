@@ -1,0 +1,908 @@
+{
+  "tracer": "searching/rotated-min",
+  "title": "Find the minimum",
+  "label": "Find the minimum",
+  "lesson": "searching",
+  "anchors": {
+    "init": "Start with the whole array: lo = 0, hi = n − 1",
+    "mid": "Look at the middle: mid = lo + (hi − lo) / 2",
+    "compare": "Compare nums[mid] with the last cell, nums[hi]",
+    "go-right": "Bigger than the end: the drop is right, so lo = mid + 1",
+    "go-left": "Smaller than the end: mid may be the minimum, so hi = mid",
+    "done": "lo == hi is the minimum: return nums[lo]"
+  },
+  "vars": [
+    {
+      "name": "lo",
+      "role": "ptrA"
+    },
+    {
+      "name": "hi",
+      "role": "ptrB"
+    },
+    {
+      "name": "mid",
+      "role": "focus"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic rotation",
+    "value": {
+      "nums": [
+        4,
+        5,
+        6,
+        7,
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "result": 0,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 6,
+        "mid": null
+      },
+      "say": "Find the smallest number in a rotated sorted list of 7. Search lo = 0 to hi = 6; nothing is ruled out yet.",
+      "at": "init",
+      "gauge": {
+        "value": 7,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 6,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 6,
+        "mid": 3
+      },
+      "say": "Middle of 0..6: mid = lo + (hi − lo) / 2 = 3, which holds 7. The last cell holds 2.",
+      "at": "mid",
+      "gauge": {
+        "value": 7,
+        "max": 7,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "min-side",
+        "kind": "choice",
+        "prompt": "nums[mid] = 7 and nums[hi] = 2. Where is the minimum?",
+        "options": [
+          "Right of mid",
+          "At mid or to its left"
+        ],
+        "answer": "Right of mid",
+        "why": "7 is bigger than the last cell 2, so the list must drop somewhere after index 3. The minimum is there.",
+        "hint": "The last cell is the yardstick: a number bigger than it must come before the drop."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 6,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "7 > 2"
+          },
+          {
+            "target": "cell:0",
+            "text": "left half sorted"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 6,
+        "mid": 3
+      },
+      "say": "nums[mid] = 7 is bigger than nums[hi] = 2: the drop is right of mid, and the minimum sits at the drop.",
+      "at": "compare",
+      "gauge": {
+        "value": 7,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 4,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 6,
+        "mid": 3
+      },
+      "say": "Mid can't be the minimum, since 2 is smaller: lo = mid + 1 = 4. Indexes 0 to 3 are out.",
+      "at": "go-right",
+      "gauge": {
+        "value": 3,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 4,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 6,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 6,
+        "mid": 5
+      },
+      "say": "Middle of indexes 4 to 6: mid = 5, which holds 1. The last cell holds 2.",
+      "at": "mid",
+      "gauge": {
+        "value": 3,
+        "max": 7,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "min-side",
+        "kind": "choice",
+        "prompt": "nums[mid] = 1 and nums[hi] = 2. Where is the minimum?",
+        "options": [
+          "Right of mid",
+          "At mid or to its left"
+        ],
+        "answer": "At mid or to its left",
+        "why": "1 is below 2, so mid..hi climbs with no drop. The minimum is mid itself or something to its left.",
+        "hint": "The last cell is the yardstick: a number bigger than it must come before the drop."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 4,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 6,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:5",
+            "text": "1 < 2"
+          },
+          {
+            "target": "cell:6",
+            "text": "right half sorted"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 6,
+        "mid": 5
+      },
+      "say": "nums[mid] = 1 is smaller than nums[hi] = 2: mid..hi climbs, so the minimum is mid or to its left.",
+      "at": "compare",
+      "gauge": {
+        "value": 3,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 4,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 5
+      },
+      "say": "Mid might be the minimum, so keep it: hi = mid = 5. Index 6 is out.",
+      "at": "go-left",
+      "gauge": {
+        "value": 2,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 4,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 5,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 4
+      },
+      "say": "Middle of indexes 4 to 5: mid = 4, which holds 0. The last cell holds 1.",
+      "at": "mid",
+      "gauge": {
+        "value": 2,
+        "max": 7,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "min-side",
+        "kind": "choice",
+        "prompt": "nums[mid] = 0 and nums[hi] = 1. Where is the minimum?",
+        "options": [
+          "Right of mid",
+          "At mid or to its left"
+        ],
+        "answer": "At mid or to its left",
+        "why": "0 is below 1, so mid..hi climbs with no drop. The minimum is mid itself or something to its left.",
+        "hint": "The last cell is the yardstick: a number bigger than it must come before the drop."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": {
+          "start": 4,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 5,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "0 < 1"
+          },
+          {
+            "target": "cell:5",
+            "text": "right half sorted"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 4
+      },
+      "say": "nums[mid] = 0 is smaller than nums[hi] = 1: mid..hi climbs, so the minimum is mid or to its left.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": null,
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 4,
+        "mid": 4
+      },
+      "say": "Mid might be the minimum, so keep it: hi = mid = 4. Index 5 is out.",
+      "at": "go-left",
+      "gauge": {
+        "value": 1,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "window": null,
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 4,
+        "mid": 4
+      },
+      "say": "lo meets hi at index 4: 0 is the minimum. Return 0.",
+      "at": "done",
+      "gauge": {
+        "value": 1,
+        "max": 7,
+        "label": "Candidates left"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with the whole array: lo = 0, hi = n − 1",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "compare",
+      "rule": "Compare nums[mid] with the last cell, nums[hi]",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "go-right",
+      "rule": "Bigger than the end: the drop is right, so lo = mid + 1",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "compare",
+      "rule": "Compare nums[mid] with the last cell, nums[hi]",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "go-left",
+      "rule": "Smaller than the end: mid may be the minimum, so hi = mid",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "compare",
+      "rule": "Compare nums[mid] with the last cell, nums[hi]",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "go-left",
+      "rule": "Smaller than the end: mid may be the minimum, so hi = mid",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "done",
+      "rule": "lo == hi is the minimum: return nums[lo]",
+      "from": 10,
+      "to": 10
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "min-side",
+      "kind": "choice",
+      "prompt": "nums[mid] = 7 and nums[hi] = 2. Where is the minimum?",
+      "options": [
+        "Right of mid",
+        "At mid or to its left"
+      ],
+      "answer": "Right of mid",
+      "why": "7 is bigger than the last cell 2, so the list must drop somewhere after index 3. The minimum is there.",
+      "hint": "The last cell is the yardstick: a number bigger than it must come before the drop."
+    },
+    {
+      "frame": 4,
+      "tag": "min-side",
+      "kind": "choice",
+      "prompt": "nums[mid] = 1 and nums[hi] = 2. Where is the minimum?",
+      "options": [
+        "Right of mid",
+        "At mid or to its left"
+      ],
+      "answer": "At mid or to its left",
+      "why": "1 is below 2, so mid..hi climbs with no drop. The minimum is mid itself or something to its left.",
+      "hint": "The last cell is the yardstick: a number bigger than it must come before the drop."
+    },
+    {
+      "frame": 7,
+      "tag": "min-side",
+      "kind": "choice",
+      "prompt": "nums[mid] = 0 and nums[hi] = 1. Where is the minimum?",
+      "options": [
+        "Right of mid",
+        "At mid or to its left"
+      ],
+      "answer": "At mid or to its left",
+      "why": "0 is below 1, so mid..hi climbs with no drop. The minimum is mid itself or something to its left.",
+      "hint": "The last cell is the yardstick: a number bigger than it must come before the drop."
+    }
+  ]
+}

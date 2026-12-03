@@ -1,0 +1,137 @@
+{
+  "id": "searching/rotated-search",
+  "kind": "short",
+  "title": "Search a rotated array",
+  "lesson": "searching",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here is a sorted list that someone rotated: 6, 7, 8, 1, 2, 3, 4, 5. Where is 2? Plain binary search breaks on the drop, so we add one question. Start with the whole array: lo equals 0, hi equals 7. Is nums of mid the target? If so, return mid. Otherwise, does the target fall inside the sorted half?",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Search a rotated array' fades to the stage; nums 6 7 8 1 2 3 4 5 rise into cells; the drop between 8 and 1 is marked in the margin (Caveat); target 2 in the variables; lo at index 0, hi at index 7. THE RULES rail writes in as the rules are named.",
+          "cues": {
+            "cells": "a sorted list that someone rotated",
+            "f0": "hi equals 7",
+            "r_check": "Is nums of mid the target? If so, return mid",
+            "r_inside": "does the target fall inside the sorted half"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "target from the preset",
+              "from": "trace:preset.value.target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Which half is sorted",
+      "chapter": "Which half is sorted",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Middle of 0 to 7 is index 3, and it holds 1. That is not 2. But before we drop a half, we ask which half around mid is in order. nums of lo is 6, and nums of mid is 1. Pause and guess: is the left half sorted, or the right?",
+          "frames": [
+            1,
+            2
+          ],
+          "predict": {
+            "frame": 2,
+            "tag": "which-half-sorted"
+          },
+          "on_screen": "mid pointer lands on index 3 (focus); 1 flashes; the compare mark lights cell 3 as nums of lo and nums of mid are named. Film holds on frame 2; the site overlays the predict card.",
+          "cues": {
+            "f1": "index 3, and it holds 1",
+            "f2": "which half around mid is in order"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "The right half. 6 is bigger than 1, so the list falls somewhere between lo and mid, and the right half, 1 to 5, is the sorted one. Does 2 fall inside it? Yes, 2 sits between 1 and 5. So keep it: lo becomes mid plus 1, which is 4. Indexes 0 to 3 are out of play.",
+          "frames": [
+            3,
+            5
+          ],
+          "on_screen": "cells 3 to 7 take the compare mark; then lo steps to index 4 and cells 0 to 3 fade to discarded; the search window shrinks to 4 through 7.",
+          "cues": {
+            "f3": "the right half, 1 to 5, is the sorted one",
+            "f4": "2 sits between 1 and 5",
+            "f5": "lo becomes mid plus 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Narrow in",
+      "chapter": "Narrow in",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Again: mid is index 5, and it holds 3. That is not 2. Which half is sorted? nums of lo is 2, no bigger than 3, so the left half is in order, and 2 fits inside it. Keep that half: hi becomes mid minus 1, which is 4. Only index 4 is left, so mid is 4, and it holds 2.",
+          "frames": [
+            6,
+            12
+          ],
+          "on_screen": "Second round at a quicker pace with a small fast-forward mark and a step counter; mid at index 5; cells 4 and 5 take the compare mark; hi steps to 4; cells 5 to 7 fade; lo, hi and mid meet on index 4.",
+          "cues": {
+            "f6": "mid is index 5, and it holds 3",
+            "f7": "That is not 2",
+            "f8": "so the left half is in order",
+            "f9": "2 fits inside it",
+            "f10": "hi becomes mid minus 1",
+            "f11": "Only index 4 is left",
+            "f12": "it holds 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Found it",
+      "chapter": "Found it",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Found 2 at index 4, after 3 rounds. Each round throws away about half the cells, so it costs big O of log n time and big O of 1 space. Repeated values can break this guarantee. Your turn: step through it, then try your own target.",
+          "frames": [
+            13,
+            13
+          ],
+          "on_screen": "Cell 4 found with a check, the rest discarded; 'Return mid' lit; result 4. Complexity bar: 'time O(log n) \u00b7 space O(1)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f13": "Found 2 at index 4",
+            "cost": "big O of log n",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1)",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
