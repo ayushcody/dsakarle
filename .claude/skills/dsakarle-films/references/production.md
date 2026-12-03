@@ -70,7 +70,7 @@ Complete `out/manifest.partial.json` with the CDN URLs and write `content/films/
 ## Finishing a film on the Mac (after Gate 1)
 The cloud pilot stops before voice. From the repo root on the Mac, for each approved film dir `F` (e.g. `films/sliding-window/max-sum-k`):
 1. **Pick the narrator (once):** voice the first beat of the pilot short with Charon and two other Gemini voices
-   (`make_audio.py F --voice <name> --only s01a`), listen, choose. Set `"voice"` in every storyboard if it isn't Charon.
+   (see `make_audio.py --help` for how it selects a voice and a single beat; the storyboard's `"voice"` field is what it reads), listen, choose. Set `"voice"` in every storyboard if it isn't Charon.
 2. **Voice:** `python3 ~/.claude/skills/learn-video/scripts/make_audio.py F` → `F/audio/*.wav`; then `words.py F` → `F/build/words/`.
    Read every transcript diff; reword and `--force <beat>` on misreads. Keep 150–165 wpm.
 3. **Build with real timings:** `node films/_kit/build-film.mjs F` (now `estimated: false`), `cd F/video && npx hyperframes lint && npx hyperframes check`.
