@@ -1,0 +1,4077 @@
+{
+  "tracer": "sliding-window/longest-unique",
+  "title": "Window with a set",
+  "label": "Longest without repeats",
+  "lesson": "sliding-window",
+  "anchors": {
+    "init": "Start with an empty window and an empty set",
+    "check": "Is s[right] already in the window?",
+    "shrink": "Drop s[left] from the window",
+    "expand": "Add s[right] to the window",
+    "record": "Keep the longest length seen",
+    "done": "Return the longest length"
+  },
+  "vars": [
+    {
+      "name": "right",
+      "role": "ptrB"
+    },
+    {
+      "name": "left",
+      "role": "ptrA"
+    },
+    {
+      "name": "seen",
+      "label": "letters in window",
+      "role": "value"
+    },
+    {
+      "name": "best",
+      "label": "longest length",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: abcabcbb",
+    "value": {
+      "s": "abcabcbb"
+    }
+  },
+  "result": 3,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": null,
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": -1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": -1,
+        "left": 0,
+        "seen": [],
+        "best": 0
+      },
+      "say": "Start with an empty window and an empty seen set. We want the longest stretch with no repeated letter.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": null,
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 0,
+        "left": 0,
+        "seen": [],
+        "best": 0
+      },
+      "say": "Is 'a' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'a'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'a' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 0,
+        "left": 0,
+        "seen": [
+          "a"
+        ],
+        "best": 0
+      },
+      "say": "'a' is new here, so add it. The window \"a\" is 1 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 1 long and the best so far is 0. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "1 is longer than 0, so it becomes the best.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 0,
+        "left": 0,
+        "seen": [
+          "a"
+        ],
+        "best": 1
+      },
+      "say": "Length 1 is the first window, so best is 1.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 1,
+        "left": 0,
+        "seen": [
+          "a"
+        ],
+        "best": 1
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'b' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 1,
+        "left": 0,
+        "seen": [
+          "a",
+          "b"
+        ],
+        "best": 1
+      },
+      "say": "'b' is new here, so add it. The window \"ab\" is 2 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 2 long and the best so far is 1. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "2 is longer than 1, so it becomes the best.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 1,
+        "left": 0,
+        "seen": [
+          "a",
+          "b"
+        ],
+        "best": 2
+      },
+      "say": "Length 2 beats 1 — the new best.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": "c",
+                "hash": 99,
+                "bucket": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 2,
+        "left": 0,
+        "seen": [
+          "a",
+          "b"
+        ],
+        "best": 2
+      },
+      "say": "Is 'c' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'c'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'c' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 2,
+        "left": 0,
+        "seen": [
+          "a",
+          "b",
+          "c"
+        ],
+        "best": 2
+      },
+      "say": "'c' is new here, so add it. The window \"abc\" is 3 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 3 long and the best so far is 2. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "3 is longer than 2, so it becomes the best.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 2,
+        "left": 0,
+        "seen": [
+          "a",
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Length 3 beats 2 — the new best.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 0,
+        "seen": [
+          "a",
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Is 'a' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'a'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Shrink from the left",
+        "why": "'a' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 1,
+                "end": 2
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 1,
+        "seen": [
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Yes — drop 'a' from the left and remove it from seen.",
+      "at": "shrink"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 1,
+                "end": 2
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 1,
+        "seen": [
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Is 'a' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'a'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'a' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 1,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 1,
+        "seen": [
+          "b",
+          "c",
+          "a"
+        ],
+        "best": 3
+      },
+      "say": "'a' is new here, so add it. The window \"bca\" is 3 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 3 long and the best so far is 3. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "3 only ties 3. It has to be longer to replace the best.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 1,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 1,
+        "seen": [
+          "b",
+          "c",
+          "a"
+        ],
+        "best": 3
+      },
+      "say": "Length 3 only ties the best of 3, so the earlier window stays.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 1,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 1,
+        "seen": [
+          "b",
+          "c",
+          "a"
+        ],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Shrink from the left",
+        "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 2,
+        "seen": [
+          "c",
+          "a"
+        ],
+        "best": 3
+      },
+      "say": "Yes — drop 'b' from the left and remove it from seen.",
+      "at": "shrink"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 2,
+        "seen": [
+          "c",
+          "a"
+        ],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'b' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 2,
+        "seen": [
+          "c",
+          "a",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "'b' is new here, so add it. The window \"cab\" is 3 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 3 long and the best so far is 3. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "3 only ties 3. It has to be longer to replace the best.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 2,
+        "seen": [
+          "c",
+          "a",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Length 3 only ties the best of 3, so the earlier window stays.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "c",
+                "hash": 99,
+                "bucket": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 2,
+        "seen": [
+          "c",
+          "a",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Is 'c' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'c'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Shrink from the left",
+        "why": "'c' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 3,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 3,
+        "seen": [
+          "a",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Yes — drop 'c' from the left and remove it from seen.",
+      "at": "shrink"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 3,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": "c",
+                "hash": 99,
+                "bucket": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 3,
+        "seen": [
+          "a",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Is 'c' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'c'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'c' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 3,
+        "seen": [
+          "a",
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "'c' is new here, so add it. The window \"abc\" is 3 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 3 long and the best so far is 3. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "3 only ties 3. It has to be longer to replace the best.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 3,
+        "seen": [
+          "a",
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Length 3 only ties the best of 3, so the earlier window stays.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 6,
+        "left": 3,
+        "seen": [
+          "a",
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Shrink from the left",
+        "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 6,
+        "left": 4,
+        "seen": [
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Yes — drop 'a' from the left and remove it from seen.",
+      "at": "shrink"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 6,
+        "left": 4,
+        "seen": [
+          "b",
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Shrink from the left",
+        "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 5,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 5,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 6,
+        "left": 5,
+        "seen": [
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Yes — drop 'b' from the left and remove it from seen.",
+      "at": "shrink"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 5,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 5,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 6,
+        "left": 5,
+        "seen": [
+          "c"
+        ],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'b' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 5,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 5,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 6,
+        "left": 5,
+        "seen": [
+          "c",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "'b' is new here, so add it. The window \"cb\" is 2 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 2 long and the best so far is 3. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "2 is shorter than 3, so the best stays.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 5,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 5,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 6,
+        "left": 5,
+        "seen": [
+          "c",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Length 2 is shorter than the best of 3, so the best stays.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 5,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 5,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  {
+                    "key": "c"
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 5,
+        "seen": [
+          "c",
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Shrink from the left",
+        "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 6,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 6,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 6,
+        "seen": [
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Yes — drop 'c' from the left and remove it from seen.",
+      "at": "shrink"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 6,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 6,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 6,
+        "seen": [
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Shrink from the left",
+        "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": null,
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 7,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 7,
+        "seen": [],
+        "best": 3
+      },
+      "say": "Yes — drop 'b' from the left. The window is empty now.",
+      "at": "shrink"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": null,
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 7,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": "b",
+                "hash": 98,
+                "bucket": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 7,
+        "seen": [],
+        "best": 3
+      },
+      "say": "Is 'b' already in the window?",
+      "at": "check",
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+        "options": [
+          "Keep expanding",
+          "Shrink from the left"
+        ],
+        "answer": "Keep expanding",
+        "why": "'b' is not in the window, so adding it keeps every letter unique.",
+        "hint": "Look at the letters inside the bracket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 7,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 7,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 7,
+        "seen": [
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "'b' is new here, so add it. The window \"b\" is 1 long.",
+      "at": "expand",
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window is 1 long and the best so far is 3. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "1 is shorter than 3, so the best stays.",
+        "hint": "Longer is better here. Compare the window length with the best."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 7,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "left",
+                  "index": 7,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "right",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 7,
+        "seen": [
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Length 1 is shorter than the best of 3, so the best stays.",
+      "at": "record"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c",
+                "b",
+                "b"
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: letters in the window",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": "b"
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "right": 7,
+        "left": 7,
+        "seen": [
+          "b"
+        ],
+        "best": 3
+      },
+      "say": "Done — the longest stretch with no repeats is \"abc\", 3 letters long.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty window and an empty set",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "shrink",
+      "rule": "Drop s[left] from the window",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "shrink",
+      "rule": "Drop s[left] from the window",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "shrink",
+      "rule": "Drop s[left] from the window",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "shrink",
+      "rule": "Drop s[left] from the window",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "shrink",
+      "rule": "Drop s[left] from the window",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 32,
+      "to": 32
+    },
+    {
+      "at": "shrink",
+      "rule": "Drop s[left] from the window",
+      "from": 33,
+      "to": 33
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 34,
+      "to": 34
+    },
+    {
+      "at": "shrink",
+      "rule": "Drop s[left] from the window",
+      "from": 35,
+      "to": 35
+    },
+    {
+      "at": "check",
+      "rule": "Is s[right] already in the window?",
+      "from": 36,
+      "to": 36
+    },
+    {
+      "at": "expand",
+      "rule": "Add s[right] to the window",
+      "from": 37,
+      "to": 37
+    },
+    {
+      "at": "record",
+      "rule": "Keep the longest length seen",
+      "from": 38,
+      "to": 38
+    },
+    {
+      "at": "done",
+      "rule": "Return the longest length",
+      "from": 39,
+      "to": 39
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'a'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'a' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 2,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 1 long and the best so far is 0. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "1 is longer than 0, so it becomes the best.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    },
+    {
+      "frame": 4,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'b' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 5,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 2 long and the best so far is 1. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "2 is longer than 1, so it becomes the best.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    },
+    {
+      "frame": 7,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'c'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'c' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 8,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 3 long and the best so far is 2. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "3 is longer than 2, so it becomes the best.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    },
+    {
+      "frame": 10,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'a'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Shrink from the left",
+      "why": "'a' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 12,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'a'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'a' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 13,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 3 long and the best so far is 3. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "3 only ties 3. It has to be longer to replace the best.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    },
+    {
+      "frame": 15,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Shrink from the left",
+      "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 17,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'b' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 18,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 3 long and the best so far is 3. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "3 only ties 3. It has to be longer to replace the best.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    },
+    {
+      "frame": 20,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'c'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Shrink from the left",
+      "why": "'c' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 22,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'c'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'c' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 23,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 3 long and the best so far is 3. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "3 only ties 3. It has to be longer to replace the best.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    },
+    {
+      "frame": 25,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Shrink from the left",
+      "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 27,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Shrink from the left",
+      "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 29,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'b' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 30,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 2 long and the best so far is 3. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "2 is shorter than 3, so the best stays.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    },
+    {
+      "frame": 32,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Shrink from the left",
+      "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 34,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Shrink from the left",
+      "why": "'b' is already inside the window, so a repeat would break the rule. Drop letters from the left first.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 36,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "Next letter is 'b'. Is it already in the window — expand or shrink?",
+      "options": [
+        "Keep expanding",
+        "Shrink from the left"
+      ],
+      "answer": "Keep expanding",
+      "why": "'b' is not in the window, so adding it keeps every letter unique.",
+      "hint": "Look at the letters inside the bracket."
+    },
+    {
+      "frame": 37,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window is 1 long and the best so far is 3. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "1 is shorter than 3, so the best stays.",
+      "hint": "Longer is better here. Compare the window length with the best."
+    }
+  ]
+}

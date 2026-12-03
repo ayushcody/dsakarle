@@ -1,0 +1,4709 @@
+{
+  "tracer": "sorting/heap-sort",
+  "title": "Heap sort",
+  "label": "Heap sort",
+  "lesson": "sorting",
+  "anchors": {
+    "build": "Build a max-heap: sift each parent down, last parent first",
+    "sift": "Compare a value with its bigger child",
+    "swap": "A smaller value swaps with the bigger child and sinks",
+    "extract": "Swap the root (the biggest) with the last heap cell",
+    "shrink": "The heap gives up that cell: it is sorted",
+    "done": "Every value is in place: sorted"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrA"
+    },
+    {
+      "name": "child",
+      "role": "ptrB"
+    },
+    {
+      "name": "size",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Six numbers, shuffled",
+    "value": {
+      "nums": [
+        4,
+        10,
+        3,
+        5,
+        1,
+        7
+      ]
+    }
+  },
+  "result": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    10
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h2",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h2",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                3,
+                5,
+                1,
+                7
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "child": null,
+        "size": 6
+      },
+      "say": "Build a max-heap. Start at the last parent, index 2 (3), and sift it down.",
+      "at": "build",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h2",
+                  "role": "focus"
+                },
+                {
+                  "id": "h5",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h2",
+                  "to": "h5",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h2",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h5",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                3,
+                5,
+                1,
+                7
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "child": 5,
+        "size": 6
+      },
+      "say": "3 has one child, 7. Compare with it.",
+      "at": "sift",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "3 is above its bigger child 7. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Swap and sink",
+        "why": "7 is bigger than 3, and a max-heap wants the bigger number higher up, so they swap.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h2",
+                  "role": "changed"
+                },
+                {
+                  "id": "h5",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h2",
+                  "to": "h5",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h5",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "child": null,
+        "size": 6
+      },
+      "say": "7 is bigger than 3, so they swap. 7 moves up to index 2, 3 sinks to index 5.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": null,
+        "size": 6
+      },
+      "say": "Heapify the next parent up, index 1 (10), and sift it down.",
+      "at": "build",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "bigger-child",
+        "kind": "cell",
+        "prompt": "10 has two children, 5 and 1. Click the child it should be compared with.",
+        "answer": "h3",
+        "why": "The bigger child, 5, is the one to compare with. If 10 sinks, 5 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "focus"
+                },
+                {
+                  "id": "h3",
+                  "role": "compare"
+                },
+                {
+                  "id": "h4",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h3",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h3",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": 3,
+        "size": 6
+      },
+      "say": "10 has children 5 and 1. The bigger one, 5, is the one to compare with.",
+      "at": "sift",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "10 is above its bigger child 5. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Stop: it stays",
+        "why": "Even the bigger child, 5, is smaller than 10, so 10 may stay where it is.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h3",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": 3,
+        "size": 6
+      },
+      "say": "5 is smaller than 10, so 10 stays at index 1. This sift is finished.",
+      "at": "sift",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": null,
+        "size": 6
+      },
+      "say": "Heapify the next parent up, index 0 (4), and sift it down.",
+      "at": "build",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "bigger-child",
+        "kind": "cell",
+        "prompt": "4 has two children, 10 and 7. Click the child it should be compared with.",
+        "answer": "h1",
+        "why": "The bigger child, 10, is the one to compare with. If 4 sinks, 10 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 10,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                },
+                {
+                  "id": "h2",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h1",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                10,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": 1,
+        "size": 6
+      },
+      "say": "4 has children 10 and 7. The bigger one, 10, is the one to compare with.",
+      "at": "sift",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "4 is above its bigger child 10. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Swap and sink",
+        "why": "10 is bigger than 4, and a max-heap wants the bigger number higher up, so they swap.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 10,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h1",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                10,
+                4,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": null,
+        "size": 6
+      },
+      "say": "10 is bigger than 4, so they swap. 10 moves up to index 0, 4 sinks to index 1.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "bigger-child",
+        "kind": "cell",
+        "prompt": "4 has two children, 5 and 1. Click the child it should be compared with.",
+        "answer": "h3",
+        "why": "The bigger child, 5, is the one to compare with. If 4 sinks, 5 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 10,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "focus"
+                },
+                {
+                  "id": "h3",
+                  "role": "compare"
+                },
+                {
+                  "id": "h4",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h3",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h3",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                10,
+                4,
+                7,
+                5,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": 3,
+        "size": 6
+      },
+      "say": "4 has children 5 and 1. The bigger one, 5, is the one to compare with.",
+      "at": "sift",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "4 is above its bigger child 5. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Swap and sink",
+        "why": "5 is bigger than 4, and a max-heap wants the bigger number higher up, so they swap.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 10,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "changed"
+                },
+                {
+                  "id": "h3",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h3",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h3",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                10,
+                5,
+                7,
+                4,
+                1,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "child": null,
+        "size": 6
+      },
+      "say": "5 is bigger than 4, so they swap. 5 moves up to index 1, 4 sinks to index 3.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 10,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h5",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                5,
+                7,
+                4,
+                1,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "child": null,
+        "size": 6
+      },
+      "say": "The root 10 is the biggest. Swap it with the last heap cell, index 5 (3).",
+      "at": "extract",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                5,
+                7,
+                4,
+                1,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": null,
+        "size": 5
+      },
+      "say": "10 is now in its final place at index 5. The heap shrinks to 5 values.",
+      "at": "shrink",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "bigger-child",
+        "kind": "cell",
+        "prompt": "3 has two children, 5 and 7. Click the child it should be compared with.",
+        "answer": "h2",
+        "why": "The bigger child, 7, is the one to compare with. If 3 sinks, 7 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                },
+                {
+                  "id": "h2",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h2",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h2",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                5,
+                7,
+                4,
+                1,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": 2,
+        "size": 5
+      },
+      "say": "3 has children 5 and 7. The bigger one, 7, is the one to compare with.",
+      "at": "sift",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "3 is above its bigger child 7. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Swap and sink",
+        "why": "7 is bigger than 3, and a max-heap wants the bigger number higher up, so they swap.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 7,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h2",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h2",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h2",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                7,
+                5,
+                3,
+                4,
+                1,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "child": null,
+        "size": 5
+      },
+      "say": "7 is bigger than 3, so they swap. 7 moves up to index 0, 3 sinks to index 2.",
+      "at": "swap",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h4",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                5,
+                3,
+                4,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "child": null,
+        "size": 5
+      },
+      "say": "The root 7 is the biggest. Swap it with the last heap cell, index 4 (1).",
+      "at": "extract",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                5,
+                3,
+                4,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": null,
+        "size": 4
+      },
+      "say": "7 is now in its final place at index 4. The heap shrinks to 4 values.",
+      "at": "shrink",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "bigger-child",
+        "kind": "cell",
+        "prompt": "1 has two children, 5 and 3. Click the child it should be compared with.",
+        "answer": "h1",
+        "why": "The bigger child, 5, is the one to compare with. If 1 sinks, 5 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                },
+                {
+                  "id": "h2",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h1",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                5,
+                3,
+                4,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": 1,
+        "size": 4
+      },
+      "say": "1 has children 5 and 3. The bigger one, 5, is the one to compare with.",
+      "at": "sift",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "1 is above its bigger child 5. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Swap and sink",
+        "why": "5 is bigger than 1, and a max-heap wants the bigger number higher up, so they swap.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 5,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 1,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h1",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                1,
+                3,
+                4,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": null,
+        "size": 4
+      },
+      "say": "5 is bigger than 1, so they swap. 5 moves up to index 0, 1 sinks to index 1.",
+      "at": "swap",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 5,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 1,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "focus"
+                },
+                {
+                  "id": "h3",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h3",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h3",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                1,
+                3,
+                4,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": 3,
+        "size": 4
+      },
+      "say": "1 has one child, 4. Compare with it.",
+      "at": "sift",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "1 is above its bigger child 4. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Swap and sink",
+        "why": "4 is bigger than 1, and a max-heap wants the bigger number higher up, so they swap.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 5,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "changed"
+                },
+                {
+                  "id": "h3",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h3",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h3",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                4,
+                3,
+                1,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "child": null,
+        "size": 4
+      },
+      "say": "4 is bigger than 1, so they swap. 4 moves up to index 1, 1 sinks to index 3.",
+      "at": "swap",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h3",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                4,
+                3,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "child": null,
+        "size": 4
+      },
+      "say": "The root 5 is the biggest. Swap it with the last heap cell, index 3 (1).",
+      "at": "extract",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                4,
+                3,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": null,
+        "size": 3
+      },
+      "say": "5 is now in its final place at index 3. The heap shrinks to 3 values.",
+      "at": "shrink",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "bigger-child",
+        "kind": "cell",
+        "prompt": "1 has two children, 4 and 3. Click the child it should be compared with.",
+        "answer": "h1",
+        "why": "The bigger child, 4, is the one to compare with. If 1 sinks, 4 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                },
+                {
+                  "id": "h2",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h1",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                4,
+                3,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": 1,
+        "size": 3
+      },
+      "say": "1 has children 4 and 3. The bigger one, 4, is the one to compare with.",
+      "at": "sift",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "1 is above its bigger child 4. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Swap and sink",
+        "why": "4 is bigger than 1, and a max-heap wants the bigger number higher up, so they swap.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h1",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                4,
+                1,
+                3,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "child": null,
+        "size": 3
+      },
+      "say": "4 is bigger than 1, so they swap. 4 moves up to index 0, 1 sinks to index 1.",
+      "at": "swap",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h2",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                1,
+                4,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "child": null,
+        "size": 3
+      },
+      "say": "The root 4 is the biggest. Swap it with the last heap cell, index 2 (3).",
+      "at": "extract",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    null
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                1,
+                4,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": null,
+        "size": 2
+      },
+      "say": "4 is now in its final place at index 2. The heap shrinks to 2 values.",
+      "at": "shrink",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    null
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h1",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                1,
+                4,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": 1,
+        "size": 2
+      },
+      "say": "3 has one child, 1. Compare with it.",
+      "at": "sift",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Values placed at the back"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "3 is above its bigger child 1. What happens next?",
+        "options": [
+          "Swap and sink",
+          "Stop: it stays"
+        ],
+        "answer": "Stop: it stays",
+        "why": "Even the bigger child, 1, is smaller than 3, so 3 may stay where it is.",
+        "hint": "Is the bigger child bigger than the value above it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    null
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "target": "h1",
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                1,
+                4,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "child",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": 1,
+        "size": 2
+      },
+      "say": "1 is smaller than 3, so 3 stays at index 0. This sift is finished.",
+      "at": "sift",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    null
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h1",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "child": null,
+        "size": 2
+      },
+      "say": "The root 3 is the biggest. Swap it with the last heap cell, index 1 (1).",
+      "at": "extract",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Max-heap (the sorted tail has left the tree)",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "child": null,
+        "size": 1
+      },
+      "say": "3 is now in its final place at index 1. The heap shrinks to 1 value.",
+      "at": "shrink",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Every value is in place",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 3,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 4,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 10,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "found"
+                },
+                {
+                  "id": "h1",
+                  "role": "found"
+                },
+                {
+                  "id": "h2",
+                  "role": "found"
+                },
+                {
+                  "id": "h3",
+                  "role": "found"
+                },
+                {
+                  "id": "h4",
+                  "role": "found"
+                },
+                {
+                  "id": "h5",
+                  "role": "found"
+                },
+                {
+                  "id": "h0",
+                  "role": "found"
+                },
+                {
+                  "id": "h1",
+                  "role": "found"
+                },
+                {
+                  "id": "h2",
+                  "role": "found"
+                },
+                {
+                  "id": "h3",
+                  "role": "found"
+                },
+                {
+                  "id": "h4",
+                  "role": "found"
+                },
+                {
+                  "id": "h5",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The whole array: bracket = heap, green = sorted",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                10
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "child": null,
+        "size": 0
+      },
+      "say": "Every value is in place: [1, 3, 4, 5, 7, 10]. Heap sort is done.",
+      "at": "done",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Values placed at the back"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "build",
+      "rule": "Build a max-heap: sift each parent down, last parent first",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "swap",
+      "rule": "A smaller value swaps with the bigger child and sinks",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "build",
+      "rule": "Build a max-heap: sift each parent down, last parent first",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 4,
+      "to": 5
+    },
+    {
+      "at": "build",
+      "rule": "Build a max-heap: sift each parent down, last parent first",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "swap",
+      "rule": "A smaller value swaps with the bigger child and sinks",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "swap",
+      "rule": "A smaller value swaps with the bigger child and sinks",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "extract",
+      "rule": "Swap the root (the biggest) with the last heap cell",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "shrink",
+      "rule": "The heap gives up that cell: it is sorted",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "swap",
+      "rule": "A smaller value swaps with the bigger child and sinks",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "extract",
+      "rule": "Swap the root (the biggest) with the last heap cell",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "shrink",
+      "rule": "The heap gives up that cell: it is sorted",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "swap",
+      "rule": "A smaller value swaps with the bigger child and sinks",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "swap",
+      "rule": "A smaller value swaps with the bigger child and sinks",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "extract",
+      "rule": "Swap the root (the biggest) with the last heap cell",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "shrink",
+      "rule": "The heap gives up that cell: it is sorted",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "swap",
+      "rule": "A smaller value swaps with the bigger child and sinks",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "extract",
+      "rule": "Swap the root (the biggest) with the last heap cell",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "shrink",
+      "rule": "The heap gives up that cell: it is sorted",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "sift",
+      "rule": "Compare a value with its bigger child",
+      "from": 27,
+      "to": 28
+    },
+    {
+      "at": "extract",
+      "rule": "Swap the root (the biggest) with the last heap cell",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "shrink",
+      "rule": "The heap gives up that cell: it is sorted",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "done",
+      "rule": "Every value is in place: sorted",
+      "from": 31,
+      "to": 31
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "3 is above its bigger child 7. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Swap and sink",
+      "why": "7 is bigger than 3, and a max-heap wants the bigger number higher up, so they swap.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 3,
+      "tag": "bigger-child",
+      "kind": "cell",
+      "prompt": "10 has two children, 5 and 1. Click the child it should be compared with.",
+      "answer": "h3",
+      "why": "The bigger child, 5, is the one to compare with. If 10 sinks, 5 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 4,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "10 is above its bigger child 5. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Stop: it stays",
+      "why": "Even the bigger child, 5, is smaller than 10, so 10 may stay where it is.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 6,
+      "tag": "bigger-child",
+      "kind": "cell",
+      "prompt": "4 has two children, 10 and 7. Click the child it should be compared with.",
+      "answer": "h1",
+      "why": "The bigger child, 10, is the one to compare with. If 4 sinks, 10 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 7,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "4 is above its bigger child 10. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Swap and sink",
+      "why": "10 is bigger than 4, and a max-heap wants the bigger number higher up, so they swap.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 8,
+      "tag": "bigger-child",
+      "kind": "cell",
+      "prompt": "4 has two children, 5 and 1. Click the child it should be compared with.",
+      "answer": "h3",
+      "why": "The bigger child, 5, is the one to compare with. If 4 sinks, 5 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 9,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "4 is above its bigger child 5. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Swap and sink",
+      "why": "5 is bigger than 4, and a max-heap wants the bigger number higher up, so they swap.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 12,
+      "tag": "bigger-child",
+      "kind": "cell",
+      "prompt": "3 has two children, 5 and 7. Click the child it should be compared with.",
+      "answer": "h2",
+      "why": "The bigger child, 7, is the one to compare with. If 3 sinks, 7 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 13,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "3 is above its bigger child 7. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Swap and sink",
+      "why": "7 is bigger than 3, and a max-heap wants the bigger number higher up, so they swap.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 16,
+      "tag": "bigger-child",
+      "kind": "cell",
+      "prompt": "1 has two children, 5 and 3. Click the child it should be compared with.",
+      "answer": "h1",
+      "why": "The bigger child, 5, is the one to compare with. If 1 sinks, 5 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 17,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "1 is above its bigger child 5. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Swap and sink",
+      "why": "5 is bigger than 1, and a max-heap wants the bigger number higher up, so they swap.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 19,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "1 is above its bigger child 4. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Swap and sink",
+      "why": "4 is bigger than 1, and a max-heap wants the bigger number higher up, so they swap.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 22,
+      "tag": "bigger-child",
+      "kind": "cell",
+      "prompt": "1 has two children, 4 and 3. Click the child it should be compared with.",
+      "answer": "h1",
+      "why": "The bigger child, 4, is the one to compare with. If 1 sinks, 4 moves up, and it is bigger than its sibling so the max-heap rule still holds.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 23,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "1 is above its bigger child 4. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Swap and sink",
+      "why": "4 is bigger than 1, and a max-heap wants the bigger number higher up, so they swap.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    },
+    {
+      "frame": 27,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "3 is above its bigger child 1. What happens next?",
+      "options": [
+        "Swap and sink",
+        "Stop: it stays"
+      ],
+      "answer": "Stop: it stays",
+      "why": "Even the bigger child, 1, is smaller than 3, so 3 may stay where it is.",
+      "hint": "Is the bigger child bigger than the value above it?"
+    }
+  ]
+}

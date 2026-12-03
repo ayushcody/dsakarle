@@ -1,0 +1,1408 @@
+{
+  "tracer": "sorting/bubble-sort",
+  "title": "Bubble sort",
+  "label": "Bubble sort",
+  "lesson": "sorting",
+  "anchors": {
+    "init": "Start with the unsorted row",
+    "pass": "Start a pass with swapped = false",
+    "compare": "Compare two neighbours",
+    "swap": "Swap them if the left is bigger",
+    "check": "End of pass: the biggest is settled",
+    "early": "No swap in a whole pass: stop early",
+    "done": "The row is sorted"
+  },
+  "vars": [
+    {
+      "name": "end",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "role": "ptrB"
+    },
+    {
+      "name": "swapped",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Early exit after three passes",
+    "value": {
+      "nums": [
+        5,
+        1,
+        4,
+        2,
+        8
+      ]
+    }
+  },
+  "result": [
+    1,
+    2,
+    4,
+    5,
+    8
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          5,
+          1,
+          4,
+          2,
+          8
+        ]
+      },
+      "vars": {
+        "end": null,
+        "j": null,
+        "swapped": null
+      },
+      "say": "Bubble sort compares neighbours and swaps any pair out of order. 5 numbers to sort.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          5,
+          1,
+          4,
+          2,
+          8
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": null,
+        "swapped": false
+      },
+      "say": "Pass 1: scan indices 0 to 4 and set swapped to false.",
+      "at": "pass",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          5,
+          1,
+          4,
+          2,
+          8
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": 0,
+        "swapped": false
+      },
+      "say": "Compare 5 at index 0 with 1 at index 1.",
+      "at": "compare",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 5 and 1. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Swap them",
+        "why": "5 is bigger than 1, so they are out of order. Swapping moves the bigger one right.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          5,
+          4,
+          2,
+          8
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          },
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": 0,
+        "swapped": true
+      },
+      "say": "5 is bigger than 1, so they swap. 5 moves one step right.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          5,
+          4,
+          2,
+          8
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": 1,
+        "swapped": true
+      },
+      "say": "Compare 5 at index 1 with 4 at index 2.",
+      "at": "compare",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 5 and 4. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Swap them",
+        "why": "5 is bigger than 4, so they are out of order. Swapping moves the bigger one right.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          5,
+          2,
+          8
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": 1,
+        "swapped": true
+      },
+      "say": "5 is bigger than 4, so they swap. 5 moves one step right.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          5,
+          2,
+          8
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": 2,
+        "swapped": true
+      },
+      "say": "Compare 5 at index 2 with 2 at index 3.",
+      "at": "compare",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 5 and 2. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Swap them",
+        "why": "5 is bigger than 2, so they are out of order. Swapping moves the bigger one right.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          2,
+          5,
+          8
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          },
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": 2,
+        "swapped": true
+      },
+      "say": "5 is bigger than 2, so they swap. 5 moves one step right.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          2,
+          5,
+          8
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": 3,
+        "swapped": true
+      },
+      "say": "Compare 5 at index 3 with 8 at index 4.",
+      "at": "compare",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 5 and 8. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Leave them",
+        "why": "5 is not bigger than 8, so this pair is already in order. Nothing to swap.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          2,
+          5,
+          8
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "end": 4,
+        "j": null,
+        "swapped": true
+      },
+      "say": "8 has bubbled to index 4 and stays. Swaps happened.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "sorted-yet",
+        "kind": "choice",
+        "prompt": "That pass is over. Can we stop, or is another pass needed?",
+        "options": [
+          "Yes, stop now",
+          "No, another pass"
+        ],
+        "answer": "No, another pass",
+        "why": "Something was swapped, so the row may still be out of order. Run another pass.",
+        "hint": "Did any swap happen during the pass?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          2,
+          5,
+          8
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "end": 3,
+        "j": null,
+        "swapped": false
+      },
+      "say": "Pass 2: scan indices 0 to 3 and set swapped to false.",
+      "at": "pass",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          2,
+          5,
+          8
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 3,
+        "j": 0,
+        "swapped": false
+      },
+      "say": "Compare 1 at index 0 with 4 at index 1.",
+      "at": "compare",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 1 and 4. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Leave them",
+        "why": "1 is not bigger than 4, so this pair is already in order. Nothing to swap.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          2,
+          5,
+          8
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 3,
+        "j": 1,
+        "swapped": false
+      },
+      "say": "Compare 4 at index 1 with 2 at index 2.",
+      "at": "compare",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 4 and 2. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Swap them",
+        "why": "4 is bigger than 2, so they are out of order. Swapping moves the bigger one right.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 3,
+        "j": 1,
+        "swapped": true
+      },
+      "say": "4 is bigger than 2, so they swap. 4 moves one step right.",
+      "at": "swap",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 3,
+        "j": 2,
+        "swapped": true
+      },
+      "say": "Compare 4 at index 2 with 5 at index 3.",
+      "at": "compare",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 4 and 5. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Leave them",
+        "why": "4 is not bigger than 5, so this pair is already in order. Nothing to swap.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 3,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "end": 3,
+        "j": null,
+        "swapped": true
+      },
+      "say": "5 has bubbled to index 3 and stays. Swaps happened.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "sorted-yet",
+        "kind": "choice",
+        "prompt": "That pass is over. Can we stop, or is another pass needed?",
+        "options": [
+          "Yes, stop now",
+          "No, another pass"
+        ],
+        "answer": "No, another pass",
+        "why": "Something was swapped, so the row may still be out of order. Run another pass.",
+        "hint": "Did any swap happen during the pass?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 3,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "end": 2,
+        "j": null,
+        "swapped": false
+      },
+      "say": "Pass 3: scan indices 0 to 2 and set swapped to false.",
+      "at": "pass",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 3,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 2,
+        "j": 0,
+        "swapped": false
+      },
+      "say": "Compare 1 at index 0 with 2 at index 1.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 1 and 2. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Leave them",
+        "why": "1 is not bigger than 2, so this pair is already in order. Nothing to swap.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 3,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "end": 2,
+        "j": 1,
+        "swapped": false
+      },
+      "say": "Compare 2 at index 1 with 4 at index 2.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "Neighbours 2 and 4. Does bubble sort swap them?",
+        "options": [
+          "Swap them",
+          "Leave them"
+        ],
+        "answer": "Leave them",
+        "why": "2 is not bigger than 4, so this pair is already in order. Nothing to swap.",
+        "hint": "Is the left number bigger than the right one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 2,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "end": 2,
+        "j": null,
+        "swapped": false
+      },
+      "say": "4 has bubbled to index 2 and stays. No swaps happened.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      },
+      "predict": {
+        "tag": "sorted-yet",
+        "kind": "choice",
+        "prompt": "That pass is over. Can we stop, or is another pass needed?",
+        "options": [
+          "Yes, stop now",
+          "No, another pass"
+        ],
+        "answer": "Yes, stop now",
+        "why": "Not a single swap happened, so every neighbour pair is in order. The row is sorted.",
+        "hint": "Did any swap happen during the pass?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "window": {
+          "start": 2,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "end": 2,
+        "j": null,
+        "swapped": false
+      },
+      "say": "A whole pass without a swap means every pair is in order, so we stop early.",
+      "at": "early",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "end": null,
+        "j": null,
+        "swapped": null
+      },
+      "say": "Sorted: [1, 2, 4, 5, 8] after 3 passes.",
+      "at": "done",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Numbers settled on the right"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with the unsorted row",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "pass",
+      "rule": "Start a pass with swapped = false",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "compare",
+      "rule": "Compare two neighbours",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "swap",
+      "rule": "Swap them if the left is bigger",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "compare",
+      "rule": "Compare two neighbours",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "swap",
+      "rule": "Swap them if the left is bigger",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "compare",
+      "rule": "Compare two neighbours",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "swap",
+      "rule": "Swap them if the left is bigger",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "compare",
+      "rule": "Compare two neighbours",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "check",
+      "rule": "End of pass: the biggest is settled",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "pass",
+      "rule": "Start a pass with swapped = false",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "compare",
+      "rule": "Compare two neighbours",
+      "from": 11,
+      "to": 12
+    },
+    {
+      "at": "swap",
+      "rule": "Swap them if the left is bigger",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "compare",
+      "rule": "Compare two neighbours",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "check",
+      "rule": "End of pass: the biggest is settled",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "pass",
+      "rule": "Start a pass with swapped = false",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "compare",
+      "rule": "Compare two neighbours",
+      "from": 17,
+      "to": 18
+    },
+    {
+      "at": "check",
+      "rule": "End of pass: the biggest is settled",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "early",
+      "rule": "No swap in a whole pass: stop early",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "done",
+      "rule": "The row is sorted",
+      "from": 21,
+      "to": 21
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 5 and 1. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Swap them",
+      "why": "5 is bigger than 1, so they are out of order. Swapping moves the bigger one right.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 4,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 5 and 4. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Swap them",
+      "why": "5 is bigger than 4, so they are out of order. Swapping moves the bigger one right.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 6,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 5 and 2. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Swap them",
+      "why": "5 is bigger than 2, so they are out of order. Swapping moves the bigger one right.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 8,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 5 and 8. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Leave them",
+      "why": "5 is not bigger than 8, so this pair is already in order. Nothing to swap.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 9,
+      "tag": "sorted-yet",
+      "kind": "choice",
+      "prompt": "That pass is over. Can we stop, or is another pass needed?",
+      "options": [
+        "Yes, stop now",
+        "No, another pass"
+      ],
+      "answer": "No, another pass",
+      "why": "Something was swapped, so the row may still be out of order. Run another pass.",
+      "hint": "Did any swap happen during the pass?"
+    },
+    {
+      "frame": 11,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 1 and 4. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Leave them",
+      "why": "1 is not bigger than 4, so this pair is already in order. Nothing to swap.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 12,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 4 and 2. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Swap them",
+      "why": "4 is bigger than 2, so they are out of order. Swapping moves the bigger one right.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 14,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 4 and 5. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Leave them",
+      "why": "4 is not bigger than 5, so this pair is already in order. Nothing to swap.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 15,
+      "tag": "sorted-yet",
+      "kind": "choice",
+      "prompt": "That pass is over. Can we stop, or is another pass needed?",
+      "options": [
+        "Yes, stop now",
+        "No, another pass"
+      ],
+      "answer": "No, another pass",
+      "why": "Something was swapped, so the row may still be out of order. Run another pass.",
+      "hint": "Did any swap happen during the pass?"
+    },
+    {
+      "frame": 17,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 1 and 2. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Leave them",
+      "why": "1 is not bigger than 2, so this pair is already in order. Nothing to swap.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 18,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "Neighbours 2 and 4. Does bubble sort swap them?",
+      "options": [
+        "Swap them",
+        "Leave them"
+      ],
+      "answer": "Leave them",
+      "why": "2 is not bigger than 4, so this pair is already in order. Nothing to swap.",
+      "hint": "Is the left number bigger than the right one?"
+    },
+    {
+      "frame": 19,
+      "tag": "sorted-yet",
+      "kind": "choice",
+      "prompt": "That pass is over. Can we stop, or is another pass needed?",
+      "options": [
+        "Yes, stop now",
+        "No, another pass"
+      ],
+      "answer": "Yes, stop now",
+      "why": "Not a single swap happened, so every neighbour pair is in order. The row is sorted.",
+      "hint": "Did any swap happen during the pass?"
+    }
+  ]
+}

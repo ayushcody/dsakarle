@@ -1,0 +1,151 @@
+{
+  "id": "sliding-window/min-len-target",
+  "kind": "short",
+  "title": "Variable-size window",
+  "lesson": "sliding-window",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are six numbers: 2, 3, 1, 2, 4, 3. What's the shortest stretch that adds up to 7 or more? Start with an empty window. Add nums of right to the window. Is the sum at least target? Record the window length if it's the shortest. Shrink from the left to find a shorter one. Then return the shortest length (or 0).",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Variable-size window' fades to the stage; nums 2 3 1 2 4 3 rise into cells; 'target = 7' written in the margin (Caveat); window sum gauge empty, shortest length shows a dash. THE RULES rail writes in rule by rule as each is named.",
+          "cues": {
+            "cells": "six numbers",
+            "target": "7 or more",
+            "f0": "Start with an empty window",
+            "r_init": "Start with an empty window",
+            "r_expand": "Add nums of right to the window",
+            "r_check": "Is the sum at least target?",
+            "r_record": "Record the window length if it's the shortest",
+            "r_shrink": "Shrink from the left to find a shorter one",
+            "r_done": "return the shortest length (or 0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Grow until it's big enough",
+      "chapter": "Grow until big enough",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Right adds 2, and the window is 2. Below 7, so keep adding. Right adds 3, and 2 plus 3 is 5. Still below 7. Right adds 1, and 2 plus 3 plus 1 is 6. Still short. Right adds 2, and the sum is 8. That's past the target. Expand, or shrink from the left? Pause and guess.",
+          "frames": [
+            1,
+            7
+          ],
+          "predict": {
+            "frame": 7,
+            "tag": "expand-or-shrink"
+          },
+          "on_screen": "right steps 0, 1, 2, 3; each new cell flashes; window bracket grows; sum gauge fills toward the target line: 2, 5, 6, 8. On frame 7 the gauge passes the line. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Right adds 2",
+            "f2": "Below 7, so keep adding",
+            "f3": "2 plus 3 is 5",
+            "f4": "Still below 7",
+            "f5": "2 plus 3 plus 1 is 6",
+            "f6": "Still short",
+            "f7": "the sum is 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Shrink and expand",
+      "chapter": "Shrink and expand",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "It's big enough, so record it, then shrink to look for a shorter one. The window is 4 long, the first that works, so the best length is 4. Left drops 2, and the sum is 6. Below 7 again.",
+          "frames": [
+            8,
+            11
+          ],
+          "on_screen": "gauge at 8 passes the target line; 'record' rule lit; shortest length shows 4; left steps to 1; the 2 strikes out; window sum 8 -> 6; gauge falls under the line.",
+          "cues": {
+            "f8": "It's big enough, so record it",
+            "f9": "the best length is 4",
+            "f10": "Left drops 2",
+            "f11": "Below 7 again"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Now it speeds up. Right adds 4, and the sum is 10. Length 4 only ties. Left drops 3, and the sum is 7. Length 3 is a new best. Left drops 1, and the sum is 6, so right adds 3. The sum is 9, and length 3 only ties. Left drops 2, and we're back to 7. Length 2 beats 3. Left drops 4, and the sum is 3, with nothing left to add.",
+          "frames": [
+            12,
+            27
+          ],
+          "on_screen": "A small fast-forward mark in the corner with a step counter; quick frames, no step numbers spelled out. Two new bests: shortest length flashes 3, then 2. Last frame: window is just the final 3, gauge well under the line.",
+          "cues": {
+            "f12": "Right adds 4",
+            "f13": "the sum is 10",
+            "f14": "only ties",
+            "f15": "Left drops 3",
+            "f16": "and the sum is 7",
+            "f17": "Length 3 is a new best",
+            "f18": "Left drops 1",
+            "f19": "and the sum is 6",
+            "f20": "so right adds 3",
+            "f21": "The sum is 9",
+            "f22": "length 3 only ties",
+            "f23": "Left drops 2",
+            "f24": "back to 7",
+            "f25": "Length 2 beats 3",
+            "f26": "Left drops 4",
+            "f27": "nothing left to add"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The shortest one",
+      "chapter": "The shortest one",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. The shortest window is 4, 3, just 2 numbers that add up to 7. Each number joins once and leaves at most once: big O of n time, big O of 1 space. Positive numbers make shrinking safe, since it always lowers the sum. Your turn: step through it.",
+          "frames": [
+            28,
+            28
+          ],
+          "on_screen": "Cells 4 and 5 found with a check; 'Return the shortest length' lit; shortest length 2. Complexity bar: 'time O(n) \u00b7 space O(1)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f28": "The shortest window is 4, 3",
+            "cost": "big O of n time",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1) from the lesson template",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
