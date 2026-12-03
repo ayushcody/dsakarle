@@ -1,0 +1,156 @@
+{
+  "id": "queues/window-max",
+  "kind": "short",
+  "title": "Window maximum (deque)",
+  "lesson": "queues",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Eight numbers, and a window 3 wide. What is the biggest number in each window? Keep a deque of indexes, biggest value at the front. Start with an empty deque of indexes. Push index i at the back. Pop from the back while it is smaller than nums of i. Index 0 is pushed. Now 3 arrives, and the back holds 1. Pop it or keep it? Pause and guess.",
+          "frames": [
+            0,
+            1
+          ],
+          "predict": {
+            "frame": 1,
+            "tag": "pop-back-or-keep"
+          },
+          "on_screen": "Title card fades to the stage: nums on top, the empty deque of indexes below; 'k = 3' in the margin; rules write in as named; frame 1: index 0 enters the deque. Film holds; the site overlays the predict card.",
+          "cues": {
+            "cells": "Eight numbers",
+            "f0": "Start with an empty deque of indexes",
+            "r_init": "Start with an empty deque of indexes",
+            "r_push": "Push index i at the back",
+            "r_pop-back": "Pop from the back while it is smaller than nums of i",
+            "f1": "Index 0 is pushed"
+          },
+          "numbers_ok": {
+            "8": {
+              "why": "how many numbers are in the preset",
+              "from": "trace:preset.value.nums.length"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Pop and push",
+      "chapter": "Pop and push",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Pop it. 1 is smaller than 3 and older, so it can never be a maximum. Push 3. Then minus 1 arrives. 3 is not smaller, so minus 1 waits behind it. Window is full: the front index holds the max. The front holds 3, so the first maximum is 3.",
+          "frames": [
+            2,
+            5
+          ],
+          "on_screen": "Index 0 fades (discarded) and leaves the back; index 1 enters; index 2 enters behind it; values read 3, minus 1; window 0 to 2 bracket; out = [3] with the 3 found.",
+          "cues": {
+            "f2": "1 is smaller than 3 and older",
+            "f3": "Push 3",
+            "f4": "minus 1 arrives",
+            "r_record": "Window is full: the front index holds the max",
+            "f5": "the first maximum is 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The front expires",
+      "chapter": "The front expires",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "The window slides on. The front is still inside, so it stays. Push minus 3, and the maximum is 3 again. Slide once more. Front index left the window? Pop it from the front. Index 1 slid out, so it goes. Now 5 arrives. It pops minus 3, then pops minus 1. Push 5, and the maximum is 5.",
+          "frames": [
+            6,
+            13
+          ],
+          "on_screen": "Window bracket moves 1 to 3, then 2 to 4; the front index 1 is struck out (discarded) and popped from the front; i=4 pops indexes 3 and 2 from the back; the deque holds just index 4; out = [3, 3, 5].",
+          "cues": {
+            "f6": "The front is still inside",
+            "f7": "Push minus 3",
+            "f8": "the maximum is 3 again",
+            "r_expire": "Front index left the window? Pop it from the front",
+            "f9": "Index 1 slid out",
+            "f10": "It pops minus 3",
+            "f11": "then pops minus 1",
+            "f12": "Push 5",
+            "f13": "the maximum is 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Fast-forward",
+      "chapter": "Fast-forward",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Fast-forward through the next few slides. The front stays, and 3 joins behind 5. The maximum is 5 again. The window moves, and the front stays once more. Then 6 arrives. It pops 3, then pops 5, because both are smaller. Push 6, and the maximum is 6.",
+          "frames": [
+            14,
+            21
+          ],
+          "on_screen": "A small fast-forward mark; the deque shows 5, 3 then empties to 6; i goes 5 then 6; out grows to [3, 3, 5, 5, 6].",
+          "cues": {
+            "f14": "The front stays",
+            "f15": "3 joins behind 5",
+            "f16": "The maximum is 5 again",
+            "f17": "the front stays once more",
+            "f18": "Then 6 arrives",
+            "f19": "then pops 5",
+            "f20": "Push 6",
+            "f21": "the maximum is 6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Last slide. The front is inside, then 7 arrives and pops 6. Push 7, and the maximum is 7. Return every window maximum: 3, 3, 5, 5, 6, 7. Each index is pushed once and popped at most once, so it is big O of n. The deque holds at most k indexes. Your turn.",
+          "frames": [
+            22,
+            26
+          ],
+          "on_screen": "The last window 5 to 7; 6 popped; 7 pushed; out = [3, 3, 5, 5, 6, 7] with all found marks; 'Return every window maximum' lit. Cost bar: 'time O(n) \u00b7 space O(k)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f22": "The front is inside",
+            "f23": "pops 6",
+            "f24": "Push 7",
+            "f25": "the maximum is 7",
+            "f26": "Return every window maximum",
+            "r_done": "Return every window maximum",
+            "cost": "big O of n",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}
