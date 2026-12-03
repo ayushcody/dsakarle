@@ -1,0 +1,360 @@
+{
+  "id": "dynamic-programming",
+  "kind": "lesson",
+  "title": "Dynamic Programming",
+  "lesson": "dynamic-programming",
+  "voice": "Charon",
+  "trace": {
+    "stairs": "data/stairs/trace.json",
+    "paths": "data/paths/trace.json",
+    "coins": "data/coins/trace.json",
+    "knapsack": "data/knapsack/trace.json",
+    "lcs": "data/lcs/trace.json",
+    "edit-distance": "data/edit-distance/trace.json",
+    "lis": "data/lis/trace.json"
+  },
+  "main_track": "stairs",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "How many different ways can you climb 10 stairs, if every move is 1 stair or 2 stairs? Try listing them. There are 89 routes in all, and each extra stair makes the list about 1.6 times longer. For 45 stairs, the count passes 1.8 billion. Counting routes by hand is hopeless.",
+          "on_screen": "Hero line (Fraunces): 'How many ways up 10 stairs?' A staircase drifts in on graph paper (slow push); a few routes draw on as 1 and 2 steps in different orders, then too many to draw; a counter climbs: 89, then '45 stairs: 1.8 billion'.",
+          "cues": {
+            "hook": "climb 10 stairs",
+            "growth": "about 1.6 times longer"
+          },
+          "numbers_ok": {
+            "10": {
+              "why": "the hook question",
+              "from": "lesson:hook.question"
+            },
+            "1": {
+              "why": "the hook question",
+              "from": "lesson:hook.question"
+            },
+            "2": {
+              "why": "the hook question",
+              "from": "lesson:hook.question"
+            },
+            "89": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "1.6": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "45": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "1.8": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Now look only at the last move. You reached stair 10 either from stair 9 with a 1-step, or from stair 8 with a 2-step. So the routes to stair 10 are the routes to stair 9 plus the routes to stair 8: 55 plus 34 is 89. Each answer reuses two smaller answers.",
+          "on_screen": "The staircase: two arrows into stair 10, one from stair 9 (1-step) and one from stair 8 (2-step); margin note 'routes(10) = routes(9) + routes(8)' (Caveat); the numbers 55 and 34 land, then 89.",
+          "cues": {
+            "last": "look only at the last move",
+            "aha": "55 plus 34 is 89"
+          },
+          "numbers_ok": {
+            "10": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "9": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "8": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "1": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "2": {
+              "why": "hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "55": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "34": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            },
+            "89": {
+              "why": "the aha",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "This idea sits behind tools you may use. Tools like diff compare files by finding the longest common subsequence of their lines. And edit distance, filled in with the same kind of table, is used in spelling correction and to compare DNA sequences. Both are in this lesson.",
+          "on_screen": "Simple line drawings side by side: text columns with matching lines joined ('diff'); a word with letters aligned and changes marked ('spelling'); a strand of letters A C G T. No logos.",
+          "cues": {
+            "diff": "Tools like diff",
+            "edit": "edit distance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Think of a spreadsheet. Each cell holds a formula that reads a couple of cells above it or to its left. You fill the sheet from the top-left corner, and every cell is computed exactly once. You never recompute. Solve each small version of the problem once, write the answer in a table, and build the bigger answers from the table.",
+          "on_screen": "Line-art spreadsheet with a formula bar showing a cell formula; arrows from the cells above and to the left into a third; the fill order sweeps from the top-left corner. The click sentence lands on screen: 'Solve once. Write it down. Read it back.'",
+          "cues": {
+            "sheet": "Think of a spreadsheet",
+            "click": "Solve each small version of the problem once"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Here is that sheet as a grid, counting paths. To fill the cell with the focus ring, read the cell above, which holds 4. Read the cell to the left, which holds 6. This cell is up plus left, so 4 plus 6 makes 10.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: the table, the filled cells, then the focus cell with its compare cells and arrows. Callouts write on as named: 'read the cell above', 'and the cell to the left', 'this cell = up + left'.",
+          "cues": {
+            "grid": "Here is that sheet as a grid",
+            "up": "read the cell above",
+            "left": "Read the cell to the left",
+            "sum": "up plus left"
+          },
+          "numbers_ok": {
+            "4": {
+              "why": "the cell above, in the shape scene",
+              "from": "lesson:shape.scene.rows"
+            },
+            "6": {
+              "why": "the cell to the left, in the shape scene",
+              "from": "lesson:shape.scene.rows"
+            },
+            "10": {
+              "why": "the hook question: 10 is also the sum 4 plus 6 in the shape scene's formula",
+              "from": "lesson:hook.question"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run the stairs. Make a table, one cell per stair, 0 to 10. dp of 0 is 1, and dp of 1 is 1. Now stair 2. Read the two cells you can come from: stair 1 and stair 0. Both hold 1. What goes in dp of 2? Pause and guess.",
+          "track": "stairs",
+          "frames": [
+            0,
+            2
+          ],
+          "predict": {
+            "frame": 2,
+            "tag": "next-value"
+          },
+          "on_screen": "The Stage at 2x: an empty row of 11 cells; the rule rail lights the table rule, then the base cases; cells 0 and 1 write 1; on frame 2 cell 2 gets the focus ring with arrows back to cells 1 and 0. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "one cell per stair, 0 to 10",
+            "f1": "dp of 0 is 1",
+            "f2": "Now stair 2",
+            "r_look": "Read the two cells you can come from"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "It's 2, because 1 plus 1 is 2. Stair 3 reads 2 and 1, and writes 3. Stair 4 reads 3 and 2, and writes 5. Stair 5 reads 5 and 3, and writes 8. Each number is written once, and never recomputed.",
+          "track": "stairs",
+          "frames": [
+            3,
+            9
+          ],
+          "on_screen": "Each stair: two arrows back, the new cell flashes (changed); the table grows 2, 3, 5, 8.",
+          "cues": {
+            "f3": "It's 2",
+            "f4": "Stair 3 reads 2 and 1",
+            "f5": "and writes 3",
+            "f6": "Stair 4 reads 3 and 2",
+            "f7": "and writes 5",
+            "f8": "Stair 5 reads 5 and 3",
+            "f9": "and writes 8"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Faster now. Stair 6 reads 8 and 5, and writes 13. Stair 7 reads 13 and 8, and writes 21. Stair 8 reads 21 and 13, and writes 34. Stair 9 reads 34 and 21, and writes 55. Stair 10 reads 55 and 34, and writes 89. That's the answer: 89 ways.",
+          "track": "stairs",
+          "frames": [
+            10,
+            20
+          ],
+          "on_screen": "A small fast-forward mark in the corner; arrows flick back two cells each stair; the table fills 13, 21, 34, 55, 89; the last cell turns found with a check; ways 89.",
+          "cues": {
+            "f10": "Stair 6 reads",
+            "f11": "writes 13",
+            "f12": "Stair 7 reads",
+            "f13": "writes 21",
+            "f14": "Stair 8 reads",
+            "f15": "writes 34",
+            "f16": "Stair 9 reads",
+            "f17": "writes 55",
+            "f18": "Stair 10 reads",
+            "f19": "writes 89",
+            "f20": "That's the answer: 89 ways"
+          }
+        },
+        {
+          "id": "s03d",
+          "speaker": "narrator",
+          "narration": "The same table works in more dimensions. Grid paths fill rows and columns. Coin change tries every coin and keeps the smaller. Knapsack takes or leaves each item. LCS matches strings, edit distance turns a word into another, and LIS finds the longest climb. Each has its own short.",
+          "on_screen": "Small track chips slide in under the stage, each as named: 'Stairs', 'Grid paths', 'Coin change', 'Knapsack', 'LCS', 'Edit distance', 'LIS'; the stairs chip is lit.",
+          "cues": {
+            "paths": "Grid paths fill rows and columns",
+            "coins": "Coin change tries every coin",
+            "knap": "Knapsack takes or leaves",
+            "lcs": "LCS matches strings",
+            "lis": "LIS finds the longest climb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a table? When the question asks how many ways, or the fewest or the most, and brute force would try an exponential number of options. Or when a big answer is built from smaller answers, and the same smaller question keeps coming back. Not this: if a local choice is provably safe, like the meeting that ends first, that's greedy. And if you must list every solution, use recursion.",
+          "on_screen": "Problem cards sort into a pile 'reach for it' and a pile 'not this': 'count the ways to climb n stairs' -> dynamic programming; 'attend the most meetings' -> greedy; 'list every subset' -> recursion.",
+          "cues": {
+            "use": "When do you reach for a table",
+            "not": "Not this"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Two traps. First, don't trust greedy. For 6 with coins 1, 3 and 4, the biggest coin first gives 4 plus 1 plus 1: 3 coins. But 3 plus 3 is only 2. Second, mind the order. If a cell reads a cell that isn't filled yet, the answer is wrong, not just slow.",
+          "on_screen": "First trap: coins 1, 3, 4 and amount 6; '4 + 1 + 1' (3 coins) drawn in the error role with a cross, then '3 + 3' (2 coins) in the found role. Second trap: a table with an arrow pointing at an empty cell, marked with the error role; then the fill order drawn row by row, left to right.",
+          "cues": {
+            "greedy": "don't trust greedy",
+            "order": "mind the order"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "coin change result",
+              "from": "coins:result"
+            },
+            "6": {
+              "why": "coin change amount",
+              "from": "coins:preset.value.amount"
+            },
+            "1": {
+              "why": "coins",
+              "from": "coins:preset.value.coins"
+            },
+            "3": {
+              "why": "coins",
+              "from": "coins:preset.value.coins"
+            },
+            "4": {
+              "why": "coins",
+              "from": "coins:preset.value.coins"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "The cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Time is the number of states times the work per state. The stairs table has n cells with constant work each, so big O of n. The grid has m times n cells, so big O of m times n. Coin change is amount times the number of coins. The table is the main memory, though the stairs only need the last two cells.",
+          "on_screen": "Complexity bars: 'stairs O(n)', 'grid O(m · n)', 'coins O(amount · coins)'; then a table icon for space, with a bracket over the last two stair cells.",
+          "cues": {
+            "time": "Time is the number of states",
+            "grid": "big O of m times n",
+            "space": "The table is the main memory"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'only need the last two cells', template note 2",
+              "from": "lesson:template.notes.2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. Solve each small version once, and write the answer in a table. Build each cell from cells that are already filled. Check the order before you code. Self-test: why does plain recursion for stairs get so slow around stair 40, and what does the table change? Your turn: step through it, then try your own input.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "40": {
+              "why": "concept quiz question 1",
+              "from": "lesson:conceptQuiz.0.question"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

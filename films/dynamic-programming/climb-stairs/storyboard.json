@@ -1,0 +1,143 @@
+{
+  "id": "dynamic-programming/climb-stairs",
+  "kind": "short",
+  "title": "One dimension: stairs",
+  "lesson": "dynamic-programming",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "How many different ways can you climb 10 stairs, if every move is 1 stair or 2? Counting routes by hand explodes. Make a table: dp of i, ways to reach stair i. One cell per stair, 0 to 10. We fill it left to right, and each cell is written just once.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card fades to the stage; an empty row of 11 cells labelled 0 to 10 draws on graph paper; n = 10 in the margin (Caveat); the 'Cells filled' gauge is empty. The first rule is lit.",
+          "cues": {
+            "f0": "One cell per stair, 0 to 10",
+            "r_init": "Make a table: dp of i, ways to reach stair i"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'1 stair or 2 stairs' in the hook question",
+              "from": "lesson:hook.question"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Base cases",
+      "chapter": "Base cases",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Two cells need no formula. Standing still is one way, so dp of 0 is 1. A single step is one way, so dp of 1 is 1. Now stair 2. Read the two cells you can come from: stair 1 and stair 0. Both hold 1. So what goes in dp of 2? Pause and guess.",
+          "frames": [
+            1,
+            2
+          ],
+          "predict": {
+            "frame": 2,
+            "tag": "next-value"
+          },
+          "on_screen": "cells 0 and 1 write 1 and settle; on frame 2 cell 2 gets the focus ring and arrows point back to cells 1 and 0, the one-step and two-steps variables show 1 and 1. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Standing still is one way",
+            "f2": "Now stair 2",
+            "r_look": "Read the two cells you can come from"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Fill the table",
+      "chapter": "Fill the table",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "It's 2, because 1 plus 1 is 2. Then stair 3 reads 2 and 1, and writes 3. Stair 4 reads 3 and 2, and writes 5. Stair 5 reads 5 and 3, and writes 8. Each number is written once and never recomputed.",
+          "frames": [
+            3,
+            9
+          ],
+          "on_screen": "cell 2 flashes 2; for each stair two arrows point back, the new cell flashes (changed) and the margin shows 'read two, write one'; table grows 2, 3, 5, 8.",
+          "cues": {
+            "f3": "It's 2",
+            "f4": "Then stair 3 reads 2 and 1",
+            "f5": "and writes 3",
+            "f6": "Stair 4 reads 3 and 2",
+            "f7": "and writes 5",
+            "f8": "Stair 5 reads 5 and 3",
+            "f9": "and writes 8"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Now it speeds up. Same move every time: read two cells, write their sum. Stair 6 is 8 plus 5, so 13. Stair 7 reads 13 and 8, and writes 21. Stair 8 reads 21 and 13, and writes 34. Stair 9 reads 34 and 21, and writes 55. Stair 10 reads 55 and 34, and writes 89.",
+          "frames": [
+            10,
+            19
+          ],
+          "on_screen": "A small fast-forward mark in the corner; the arrows flick back two cells each stair; the table fills 13, 21, 34, 55, 89.",
+          "cues": {
+            "f10": "Stair 6",
+            "f11": "so 13",
+            "f12": "Stair 7 reads",
+            "f13": "writes 21",
+            "f14": "Stair 8 reads",
+            "f15": "writes 34",
+            "f16": "Stair 9 reads",
+            "f17": "writes 55",
+            "f18": "Stair 10 reads",
+            "f19": "writes 89"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. dp of 10 is 89, so there are 89 ways to climb 10 stairs. Each cell was written once from two earlier cells, so the time is big O of n. Only the last two cells are ever read, so two variables would also do. Your turn: step through it, then try your own number of stairs.",
+          "frames": [
+            20,
+            20
+          ],
+          "on_screen": "Cell 10 turns found with a check; 'dp[n] is the answer' lit; ways 89. Complexity bar: 'time O(n)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f20": "dp of 10 is 89",
+            "cost": "big O of n",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'Only the last two cells' in the climb-stairs example approach",
+              "from": "lesson:examples.0.approach.3"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

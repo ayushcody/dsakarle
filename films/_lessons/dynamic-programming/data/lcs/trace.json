@@ -1,0 +1,4577 @@
+{
+  "tracer": "dynamic-programming/lcs",
+  "title": "Longest common subsequence",
+  "label": "LCS: matching two strings",
+  "lesson": "dynamic-programming",
+  "anchors": {
+    "init": "Make a table: dp[i][j] = LCS of a[:i] and b[:j]",
+    "base": "Row 0 and column 0 are 0: an empty word",
+    "check": "Look at the letters a[i − 1] and b[j − 1]",
+    "match": "Same letter: dp[i][j] = dp[i − 1][j − 1] + 1",
+    "mismatch": "Different: dp[i][j] = max(up, left)",
+    "trace": "Walk back from the corner to read out one LCS",
+    "done": "The bottom-right cell is the length"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "role": "ptrB"
+    },
+    {
+      "name": "diag",
+      "role": "value"
+    },
+    {
+      "name": "up",
+      "role": "value"
+    },
+    {
+      "name": "left",
+      "role": "value"
+    },
+    {
+      "name": "lcs",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "ABCB and BCAB",
+    "value": {
+      "a": "ABCB",
+      "b": "BCAB"
+    }
+  },
+  "result": 3,
+  "frames": [
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": ""
+      },
+      "say": "Compare \"ABCB\" and \"BCAB\". dp[i][j] = LCS length of the first i letters of a and the first j letters of b.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 4,
+            "role": "changed"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 4,
+            "c": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": ""
+      },
+      "say": "Row 0 and column 0 are 0: an empty word has nothing in common with anything.",
+      "at": "base",
+      "gauge": {
+        "value": 9,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 1,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "dp[1][1] looks at the letters A (row 1) and B (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 9,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[1][1] compares the letter A (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "A and B differ, so one of them is left out: max(up 0, left 0) = 0.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              1
+            ]
+          },
+          {
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 1,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "A ≠ B: drop one letter. dp[1][1] = max(0, 0) = 0.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 10,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 2,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "dp[1][2] looks at the letters A (row 1) and C (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 10,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[1][2] compares the letter A (row) with the letter C (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "A and C differ, so one of them is left out: max(up 0, left 0) = 0.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              2
+            ]
+          },
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 2,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "A ≠ C: drop one letter. dp[1][2] = max(0, 0) = 0.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 11,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 3,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "dp[1][3] looks at the letters A (row 1) and A (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 11,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[1][3] compares the letter A (row) with the letter A (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "Match: diagonal + 1",
+        "why": "A equals A, so both letters join the subsequence: dp[0][2] + 1 = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 3,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "A = A: both letters join the subsequence. dp[1][3] = 0 + 1 = 1.",
+      "at": "match",
+      "gauge": {
+        "value": 12,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 4,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 4,
+        "diag": 0,
+        "up": 0,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "dp[1][4] looks at the letters A (row 1) and B (column 4).",
+      "at": "check",
+      "gauge": {
+        "value": 12,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[1][4] compares the letter A (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "A and B differ, so one of them is left out: max(up 0, left 1) = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 4,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              4
+            ],
+            "to": [
+              1,
+              4
+            ]
+          },
+          {
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 4,
+        "diag": 0,
+        "up": 0,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "A ≠ B: drop one letter. dp[1][4] = max(0, 1) = 1.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 13,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "dp[2][1] looks at the letters B (row 2) and B (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 13,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[2][1] compares the letter B (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "Match: diagonal + 1",
+        "why": "B equals B, so both letters join the subsequence: dp[1][0] + 1 = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "diag": 0,
+        "up": 0,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "B = B: both letters join the subsequence. dp[2][1] = 0 + 1 = 1.",
+      "at": "match",
+      "gauge": {
+        "value": 14,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 2,
+        "diag": 0,
+        "up": 0,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "dp[2][2] looks at the letters B (row 2) and C (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 14,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[2][2] compares the letter B (row) with the letter C (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "B and C differ, so one of them is left out: max(up 0, left 1) = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              2
+            ]
+          },
+          {
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 2,
+        "diag": 0,
+        "up": 0,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "B ≠ C: drop one letter. dp[2][2] = max(0, 1) = 1.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 15,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 3,
+        "diag": 0,
+        "up": 1,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "dp[2][3] looks at the letters B (row 2) and A (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 15,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[2][3] compares the letter B (row) with the letter A (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "B and A differ, so one of them is left out: max(up 1, left 1) = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 3,
+        "diag": 0,
+        "up": 1,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "B ≠ A: drop one letter. dp[2][3] = max(1, 1) = 1.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 16,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 4,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 4,
+        "diag": 1,
+        "up": 1,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "dp[2][4] looks at the letters B (row 2) and B (column 4).",
+      "at": "check",
+      "gauge": {
+        "value": 16,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[2][4] compares the letter B (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "Match: diagonal + 1",
+        "why": "B equals B, so both letters join the subsequence: dp[1][3] + 1 = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 4,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              4
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 4,
+        "diag": 1,
+        "up": 1,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "B = B: both letters join the subsequence. dp[2][4] = 1 + 1 = 2.",
+      "at": "match",
+      "gauge": {
+        "value": 17,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 1,
+        "diag": 0,
+        "up": 1,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "dp[3][1] looks at the letters C (row 3) and B (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 17,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[3][1] compares the letter C (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "C and B differ, so one of them is left out: max(up 1, left 0) = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              3,
+              1
+            ]
+          },
+          {
+            "from": [
+              3,
+              0
+            ],
+            "to": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 1,
+        "diag": 0,
+        "up": 1,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "C ≠ B: drop one letter. dp[3][1] = max(1, 0) = 1.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 18,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "diag": 1,
+        "up": 1,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "dp[3][2] looks at the letters C (row 3) and C (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 18,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[3][2] compares the letter C (row) with the letter C (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "Match: diagonal + 1",
+        "why": "C equals C, so both letters join the subsequence: dp[2][1] + 1 = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "diag": 1,
+        "up": 1,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "C = C: both letters join the subsequence. dp[3][2] = 1 + 1 = 2.",
+      "at": "match",
+      "gauge": {
+        "value": 19,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 3,
+        "diag": 1,
+        "up": 1,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "dp[3][3] looks at the letters C (row 3) and A (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 19,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[3][3] compares the letter C (row) with the letter A (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "C and A differ, so one of them is left out: max(up 1, left 2) = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              3,
+              3
+            ]
+          },
+          {
+            "from": [
+              3,
+              2
+            ],
+            "to": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 3,
+        "diag": 1,
+        "up": 1,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "C ≠ A: drop one letter. dp[3][3] = max(1, 2) = 2.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 20,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 4,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 4,
+        "diag": 1,
+        "up": 2,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "dp[3][4] looks at the letters C (row 3) and B (column 4).",
+      "at": "check",
+      "gauge": {
+        "value": 20,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[3][4] compares the letter C (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "C and B differ, so one of them is left out: max(up 2, left 2) = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 4,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              4
+            ],
+            "to": [
+              3,
+              4
+            ]
+          },
+          {
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 4,
+        "diag": 1,
+        "up": 2,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "C ≠ B: drop one letter. dp[3][4] = max(2, 2) = 2.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 21,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "diag": 0,
+        "up": 1,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "dp[4][1] looks at the letters B (row 4) and B (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 21,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[4][1] compares the letter B (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "Match: diagonal + 1",
+        "why": "B equals B, so both letters join the subsequence: dp[3][0] + 1 = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              3,
+              0
+            ],
+            "to": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "diag": 0,
+        "up": 1,
+        "left": 0,
+        "lcs": ""
+      },
+      "say": "B = B: both letters join the subsequence. dp[4][1] = 0 + 1 = 1.",
+      "at": "match",
+      "gauge": {
+        "value": 22,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "diag": 1,
+        "up": 2,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "dp[4][2] looks at the letters B (row 4) and C (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 22,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[4][2] compares the letter B (row) with the letter C (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "B and C differ, so one of them is left out: max(up 2, left 1) = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              3,
+              2
+            ],
+            "to": [
+              4,
+              2
+            ]
+          },
+          {
+            "from": [
+              4,
+              1
+            ],
+            "to": [
+              4,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "diag": 1,
+        "up": 2,
+        "left": 1,
+        "lcs": ""
+      },
+      "say": "B ≠ C: drop one letter. dp[4][2] = max(2, 1) = 2.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 23,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "diag": 2,
+        "up": 2,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "dp[4][3] looks at the letters B (row 4) and A (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 23,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[4][3] compares the letter B (row) with the letter A (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "No match: max of up and left",
+        "why": "B and A differ, so one of them is left out: max(up 2, left 2) = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              4,
+              3
+            ]
+          },
+          {
+            "from": [
+              4,
+              2
+            ],
+            "to": [
+              4,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "diag": 2,
+        "up": 2,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "B ≠ A: drop one letter. dp[4][3] = max(2, 2) = 2.",
+      "at": "mismatch",
+      "gauge": {
+        "value": 24,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 4,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 4,
+        "diag": 2,
+        "up": 2,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "dp[4][4] looks at the letters B (row 4) and B (column 4).",
+      "at": "check",
+      "gauge": {
+        "value": 24,
+        "max": 25,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "match-or-max",
+        "kind": "choice",
+        "prompt": "dp[4][4] compares the letter B (row) with the letter B (column). How is it filled?",
+        "options": [
+          "Match: diagonal + 1",
+          "No match: max of up and left"
+        ],
+        "answer": "Match: diagonal + 1",
+        "why": "B equals B, so both letters join the subsequence: dp[3][3] + 1 = 3.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 4,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              4,
+              4
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 4,
+        "diag": 2,
+        "up": 2,
+        "left": 2,
+        "lcs": ""
+      },
+      "say": "B = B: both letters join the subsequence. dp[4][4] = 2 + 1 = 3.",
+      "at": "match",
+      "gauge": {
+        "value": 25,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 4,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": ""
+      },
+      "say": "The corner says the LCS has length 3. Walk back from it to read one out.",
+      "at": "trace",
+      "gauge": {
+        "value": 25,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 4,
+            "role": "found"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 3,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": "B"
+      },
+      "say": "B = B here, so B is in the LCS. Step diagonally. LCS so far: B.",
+      "at": "trace",
+      "gauge": {
+        "value": 25,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 4,
+            "role": "found"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "found"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": "B"
+      },
+      "say": "No match here; left (2) beats up (1), so step left.",
+      "at": "trace",
+      "gauge": {
+        "value": 25,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 4,
+            "role": "found"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "found"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "found"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": "CB"
+      },
+      "say": "C = C here, so C is in the LCS. Step diagonally. LCS so far: CB.",
+      "at": "trace",
+      "gauge": {
+        "value": 25,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 4,
+            "role": "found"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "found"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "found"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "found"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 0,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": "BCB"
+      },
+      "say": "B = B here, so B is in the LCS. Step diagonally. LCS so far: BCB.",
+      "at": "trace",
+      "gauge": {
+        "value": 25,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "colLabels": [
+          "",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "diag": null,
+        "up": null,
+        "left": null,
+        "lcs": "BCB"
+      },
+      "say": "The LCS has length 3: \"BCB\" is one of the longest.",
+      "at": "done",
+      "gauge": {
+        "value": 25,
+        "max": 25,
+        "label": "Cells filled"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Make a table: dp[i][j] = LCS of a[:i] and b[:j]",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "base",
+      "rule": "Row 0 and column 0 are 0: an empty word",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1] + 1",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1] + 1",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1] + 1",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1] + 1",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1] + 1",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "mismatch",
+      "rule": "Different: dp[i][j] = max(up, left)",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 32,
+      "to": 32
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1] + 1",
+      "from": 33,
+      "to": 33
+    },
+    {
+      "at": "trace",
+      "rule": "Walk back from the corner to read out one LCS",
+      "from": 34,
+      "to": 38
+    },
+    {
+      "at": "done",
+      "rule": "The bottom-right cell is the length",
+      "from": 39,
+      "to": 39
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[1][1] compares the letter A (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "A and B differ, so one of them is left out: max(up 0, left 0) = 0.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 4,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[1][2] compares the letter A (row) with the letter C (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "A and C differ, so one of them is left out: max(up 0, left 0) = 0.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 6,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[1][3] compares the letter A (row) with the letter A (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "Match: diagonal + 1",
+      "why": "A equals A, so both letters join the subsequence: dp[0][2] + 1 = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 8,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[1][4] compares the letter A (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "A and B differ, so one of them is left out: max(up 0, left 1) = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 10,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[2][1] compares the letter B (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "Match: diagonal + 1",
+      "why": "B equals B, so both letters join the subsequence: dp[1][0] + 1 = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 12,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[2][2] compares the letter B (row) with the letter C (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "B and C differ, so one of them is left out: max(up 0, left 1) = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 14,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[2][3] compares the letter B (row) with the letter A (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "B and A differ, so one of them is left out: max(up 1, left 1) = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 16,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[2][4] compares the letter B (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "Match: diagonal + 1",
+      "why": "B equals B, so both letters join the subsequence: dp[1][3] + 1 = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 18,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[3][1] compares the letter C (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "C and B differ, so one of them is left out: max(up 1, left 0) = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 20,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[3][2] compares the letter C (row) with the letter C (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "Match: diagonal + 1",
+      "why": "C equals C, so both letters join the subsequence: dp[2][1] + 1 = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 22,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[3][3] compares the letter C (row) with the letter A (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "C and A differ, so one of them is left out: max(up 1, left 2) = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 24,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[3][4] compares the letter C (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "C and B differ, so one of them is left out: max(up 2, left 2) = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 26,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[4][1] compares the letter B (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "Match: diagonal + 1",
+      "why": "B equals B, so both letters join the subsequence: dp[3][0] + 1 = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 28,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[4][2] compares the letter B (row) with the letter C (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "B and C differ, so one of them is left out: max(up 2, left 1) = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 30,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[4][3] compares the letter B (row) with the letter A (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "No match: max of up and left",
+      "why": "B and A differ, so one of them is left out: max(up 2, left 2) = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 32,
+      "tag": "match-or-max",
+      "kind": "choice",
+      "prompt": "dp[4][4] compares the letter B (row) with the letter B (column). How is it filled?",
+      "options": [
+        "Match: diagonal + 1",
+        "No match: max of up and left"
+      ],
+      "answer": "Match: diagonal + 1",
+      "why": "B equals B, so both letters join the subsequence: dp[3][3] + 1 = 3.",
+      "hint": "Are the two letters the same?"
+    }
+  ]
+}

@@ -1,0 +1,3864 @@
+{
+  "tracer": "dynamic-programming/edit-distance",
+  "title": "Edit distance",
+  "label": "Edit distance: insert, delete or replace",
+  "lesson": "dynamic-programming",
+  "anchors": {
+    "init": "Make a table: dp[i][j] = edits from a[:i] to b[:j]",
+    "base": "Row 0 and column 0: inserts or deletes only",
+    "check": "Look at the letters a[i − 1] and b[j − 1]",
+    "match": "Same letter: dp[i][j] = dp[i − 1][j − 1], free",
+    "edit": "Different: 1 + min(up, left, diagonal)",
+    "done": "The bottom-right cell is the distance"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "role": "ptrB"
+    },
+    {
+      "name": "diag",
+      "role": "value"
+    },
+    {
+      "name": "up",
+      "role": "value"
+    },
+    {
+      "name": "left",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "horse to ros",
+    "value": {
+      "a": "horse",
+      "b": "ros"
+    }
+  },
+  "result": 3,
+  "frames": [
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "diag": null,
+        "up": null,
+        "left": null
+      },
+      "say": "Turn \"horse\" into \"ros\". dp[i][j] = fewest edits to turn the first i letters of a into the first j letters of b.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "changed"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 4,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 5,
+            "c": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "diag": null,
+        "up": null,
+        "left": null
+      },
+      "say": "Row 0 and column 0 count the inserts or deletes needed to reach or leave an empty word.",
+      "at": "base",
+      "gauge": {
+        "value": 9,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 1,
+        "diag": 0,
+        "up": 1,
+        "left": 1
+      },
+      "say": "dp[1][1] looks at the letters h (row 1) and r (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 9,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[1][1] compares h (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "h and r differ, so one edit is needed: 1 + the smallest of 0, 1, 1 = 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            null,
+            null
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 1,
+        "diag": 0,
+        "up": 1,
+        "left": 1
+      },
+      "say": "h ≠ r: 1 + min(0, 1, 1) = 1. Best is to replace.",
+      "at": "edit",
+      "gauge": {
+        "value": 10,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            null,
+            null
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 2,
+        "diag": 1,
+        "up": 2,
+        "left": 1
+      },
+      "say": "dp[1][2] looks at the letters h (row 1) and o (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 10,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[1][2] compares h (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "h and o differ, so one edit is needed: 1 + the smallest of 1, 2, 1 = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            null
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 2,
+        "diag": 1,
+        "up": 2,
+        "left": 1
+      },
+      "say": "h ≠ o: 1 + min(1, 2, 1) = 2. Best is to replace.",
+      "at": "edit",
+      "gauge": {
+        "value": 11,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            null
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 3,
+        "diag": 2,
+        "up": 3,
+        "left": 2
+      },
+      "say": "dp[1][3] looks at the letters h (row 1) and s (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 11,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[1][3] compares h (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "h and s differ, so one edit is needed: 1 + the smallest of 2, 3, 2 = 3.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 3,
+        "diag": 2,
+        "up": 3,
+        "left": 2
+      },
+      "say": "h ≠ s: 1 + min(2, 3, 2) = 3. Best is to replace.",
+      "at": "edit",
+      "gauge": {
+        "value": 12,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "diag": 1,
+        "up": 1,
+        "left": 2
+      },
+      "say": "dp[2][1] looks at the letters o (row 2) and r (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 12,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[2][1] compares o (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "o and r differ, so one edit is needed: 1 + the smallest of 1, 1, 2 = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "diag": 1,
+        "up": 1,
+        "left": 2
+      },
+      "say": "o ≠ r: 1 + min(1, 1, 2) = 2. Best is to replace.",
+      "at": "edit",
+      "gauge": {
+        "value": 13,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 2,
+        "diag": 1,
+        "up": 2,
+        "left": 2
+      },
+      "say": "dp[2][2] looks at the letters o (row 2) and o (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 13,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[2][2] compares o (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "Copy the diagonal",
+        "why": "o equals o, so no edit is needed: dp[2][2] copies the diagonal, 1.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 2,
+        "diag": 1,
+        "up": 2,
+        "left": 2
+      },
+      "say": "o = o: no edit needed. dp[2][2] copies the diagonal, 1.",
+      "at": "match",
+      "gauge": {
+        "value": 14,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 3,
+        "diag": 2,
+        "up": 3,
+        "left": 1
+      },
+      "say": "dp[2][3] looks at the letters o (row 2) and s (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 14,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[2][3] compares o (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "o and s differ, so one edit is needed: 1 + the smallest of 2, 3, 1 = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 3,
+        "diag": 2,
+        "up": 3,
+        "left": 1
+      },
+      "say": "o ≠ s: 1 + min(2, 3, 1) = 2. Best is to insert.",
+      "at": "edit",
+      "gauge": {
+        "value": 15,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 1,
+        "diag": 2,
+        "up": 2,
+        "left": 3
+      },
+      "say": "dp[3][1] looks at the letters r (row 3) and r (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 15,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[3][1] compares r (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "Copy the diagonal",
+        "why": "r equals r, so no edit is needed: dp[3][1] copies the diagonal, 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 1,
+        "diag": 2,
+        "up": 2,
+        "left": 3
+      },
+      "say": "r = r: no edit needed. dp[3][1] copies the diagonal, 2.",
+      "at": "match",
+      "gauge": {
+        "value": 16,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "diag": 2,
+        "up": 1,
+        "left": 2
+      },
+      "say": "dp[3][2] looks at the letters r (row 3) and o (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 16,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[3][2] compares r (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "r and o differ, so one edit is needed: 1 + the smallest of 2, 1, 2 = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "diag": 2,
+        "up": 1,
+        "left": 2
+      },
+      "say": "r ≠ o: 1 + min(2, 1, 2) = 2. Best is to delete.",
+      "at": "edit",
+      "gauge": {
+        "value": 17,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 3,
+        "diag": 1,
+        "up": 2,
+        "left": 2
+      },
+      "say": "dp[3][3] looks at the letters r (row 3) and s (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 17,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[3][3] compares r (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "r and s differ, so one edit is needed: 1 + the smallest of 1, 2, 2 = 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 3,
+        "diag": 1,
+        "up": 2,
+        "left": 2
+      },
+      "say": "r ≠ s: 1 + min(1, 2, 2) = 2. Best is to replace.",
+      "at": "edit",
+      "gauge": {
+        "value": 18,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "diag": 3,
+        "up": 2,
+        "left": 4
+      },
+      "say": "dp[4][1] looks at the letters s (row 4) and r (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 18,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[4][1] compares s (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "s and r differ, so one edit is needed: 1 + the smallest of 3, 2, 4 = 3.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              3,
+              1
+            ],
+            "to": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "diag": 3,
+        "up": 2,
+        "left": 4
+      },
+      "say": "s ≠ r: 1 + min(3, 2, 4) = 3. Best is to delete.",
+      "at": "edit",
+      "gauge": {
+        "value": 19,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "diag": 2,
+        "up": 2,
+        "left": 3
+      },
+      "say": "dp[4][2] looks at the letters s (row 4) and o (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 19,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[4][2] compares s (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "s and o differ, so one edit is needed: 1 + the smallest of 2, 2, 3 = 3.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              3,
+              1
+            ],
+            "to": [
+              4,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "diag": 2,
+        "up": 2,
+        "left": 3
+      },
+      "say": "s ≠ o: 1 + min(2, 2, 3) = 3. Best is to replace.",
+      "at": "edit",
+      "gauge": {
+        "value": 20,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            null
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "diag": 2,
+        "up": 2,
+        "left": 3
+      },
+      "say": "dp[4][3] looks at the letters s (row 4) and s (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 20,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[4][3] compares s (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "Copy the diagonal",
+        "why": "s equals s, so no edit is needed: dp[4][3] copies the diagonal, 2.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 3,
+            "role": "found"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              3,
+              2
+            ],
+            "to": [
+              4,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "diag": 2,
+        "up": 2,
+        "left": 3
+      },
+      "say": "s = s: no edit needed. dp[4][3] copies the diagonal, 2.",
+      "at": "match",
+      "gauge": {
+        "value": 21,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 1,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 1,
+        "diag": 4,
+        "up": 3,
+        "left": 5
+      },
+      "say": "dp[5][1] looks at the letters e (row 5) and r (column 1).",
+      "at": "check",
+      "gauge": {
+        "value": 21,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[5][1] compares e (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "e and r differ, so one edit is needed: 1 + the smallest of 4, 3, 5 = 4.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              4,
+              1
+            ],
+            "to": [
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 1,
+        "diag": 4,
+        "up": 3,
+        "left": 5
+      },
+      "say": "e ≠ r: 1 + min(4, 3, 5) = 4. Best is to delete.",
+      "at": "edit",
+      "gauge": {
+        "value": 22,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 2,
+        "diag": 3,
+        "up": 3,
+        "left": 4
+      },
+      "say": "dp[5][2] looks at the letters e (row 5) and o (column 2).",
+      "at": "check",
+      "gauge": {
+        "value": 22,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[5][2] compares e (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "e and o differ, so one edit is needed: 1 + the smallest of 3, 3, 4 = 4.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            4,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              4,
+              1
+            ],
+            "to": [
+              5,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 2,
+        "diag": 3,
+        "up": 3,
+        "left": 4
+      },
+      "say": "e ≠ o: 1 + min(3, 3, 4) = 4. Best is to replace.",
+      "at": "edit",
+      "gauge": {
+        "value": 23,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            4,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 3,
+        "diag": 3,
+        "up": 2,
+        "left": 4
+      },
+      "say": "dp[5][3] looks at the letters e (row 5) and s (column 3).",
+      "at": "check",
+      "gauge": {
+        "value": 23,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "copy-or-edit",
+        "kind": "choice",
+        "prompt": "dp[5][3] compares e (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+        "options": [
+          "Copy the diagonal",
+          "1 + the smallest neighbour"
+        ],
+        "answer": "1 + the smallest neighbour",
+        "why": "e and s differ, so one edit is needed: 1 + the smallest of 3, 2, 4 = 3.",
+        "hint": "Are the two letters the same?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            4,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 4,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 4,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 5,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              4,
+              3
+            ],
+            "to": [
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 3,
+        "diag": 3,
+        "up": 2,
+        "left": 4
+      },
+      "say": "e ≠ s: 1 + min(3, 2, 4) = 3. Best is to delete.",
+      "at": "edit",
+      "gauge": {
+        "value": 24,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            4,
+            3
+          ]
+        ],
+        "rowLabels": [
+          "",
+          "h",
+          "o",
+          "r",
+          "s",
+          "e"
+        ],
+        "colLabels": [
+          "",
+          "r",
+          "o",
+          "s"
+        ],
+        "marks": [
+          {
+            "r": 5,
+            "c": 3,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "diag": null,
+        "up": null,
+        "left": null
+      },
+      "say": "The corner holds 3: \"horse\" turns into \"ros\" in 3 edits.",
+      "at": "done",
+      "gauge": {
+        "value": 24,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Make a table: dp[i][j] = edits from a[:i] to b[:j]",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "base",
+      "rule": "Row 0 and column 0: inserts or deletes only",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1], free",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1], free",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "match",
+      "rule": "Same letter: dp[i][j] = dp[i − 1][j − 1], free",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "check",
+      "rule": "Look at the letters a[i − 1] and b[j − 1]",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "edit",
+      "rule": "Different: 1 + min(up, left, diagonal)",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "done",
+      "rule": "The bottom-right cell is the distance",
+      "from": 32,
+      "to": 32
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[1][1] compares h (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "h and r differ, so one edit is needed: 1 + the smallest of 0, 1, 1 = 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 4,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[1][2] compares h (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "h and o differ, so one edit is needed: 1 + the smallest of 1, 2, 1 = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 6,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[1][3] compares h (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "h and s differ, so one edit is needed: 1 + the smallest of 2, 3, 2 = 3.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 8,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[2][1] compares o (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "o and r differ, so one edit is needed: 1 + the smallest of 1, 1, 2 = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 10,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[2][2] compares o (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "Copy the diagonal",
+      "why": "o equals o, so no edit is needed: dp[2][2] copies the diagonal, 1.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 12,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[2][3] compares o (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "o and s differ, so one edit is needed: 1 + the smallest of 2, 3, 1 = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 14,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[3][1] compares r (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "Copy the diagonal",
+      "why": "r equals r, so no edit is needed: dp[3][1] copies the diagonal, 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 16,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[3][2] compares r (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "r and o differ, so one edit is needed: 1 + the smallest of 2, 1, 2 = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 18,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[3][3] compares r (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "r and s differ, so one edit is needed: 1 + the smallest of 1, 2, 2 = 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 20,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[4][1] compares s (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "s and r differ, so one edit is needed: 1 + the smallest of 3, 2, 4 = 3.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 22,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[4][2] compares s (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "s and o differ, so one edit is needed: 1 + the smallest of 2, 2, 3 = 3.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 24,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[4][3] compares s (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "Copy the diagonal",
+      "why": "s equals s, so no edit is needed: dp[4][3] copies the diagonal, 2.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 26,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[5][1] compares e (row) with r (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "e and r differ, so one edit is needed: 1 + the smallest of 4, 3, 5 = 4.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 28,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[5][2] compares e (row) with o (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "e and o differ, so one edit is needed: 1 + the smallest of 3, 3, 4 = 4.",
+      "hint": "Are the two letters the same?"
+    },
+    {
+      "frame": 30,
+      "tag": "copy-or-edit",
+      "kind": "choice",
+      "prompt": "dp[5][3] compares e (row) with s (column). Copy the diagonal, or 1 + the smallest neighbour?",
+      "options": [
+        "Copy the diagonal",
+        "1 + the smallest neighbour"
+      ],
+      "answer": "1 + the smallest neighbour",
+      "why": "e and s differ, so one edit is needed: 1 + the smallest of 3, 2, 4 = 3.",
+      "hint": "Are the two letters the same?"
+    }
+  ]
+}

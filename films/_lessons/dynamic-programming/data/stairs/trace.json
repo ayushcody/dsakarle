@@ -1,0 +1,2201 @@
+{
+  "tracer": "dynamic-programming/climb-stairs",
+  "title": "Climbing stairs (1D)",
+  "label": "One dimension: stairs",
+  "lesson": "dynamic-programming",
+  "anchors": {
+    "init": "Make a table: dp[i] = ways to reach stair i",
+    "base": "Base cases: dp[0] = 1 and dp[1] = 1",
+    "look": "Read the two cells you can come from",
+    "fill": "dp[i] = dp[i − 1] + dp[i − 2]",
+    "done": "dp[n] is the answer"
+  },
+  "vars": [
+    {
+      "name": "n",
+      "role": "value"
+    },
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "one_step",
+      "role": "value"
+    },
+    {
+      "name": "two_steps",
+      "role": "value"
+    },
+    {
+      "name": "ways",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "10 stairs",
+    "value": {
+      "n": 10
+    }
+  },
+  "result": 89,
+  "frames": [
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": null,
+        "one_step": null,
+        "two_steps": null,
+        "ways": null
+      },
+      "say": "Make a table with one cell per stair, 0 to 10. dp[i] will hold the number of ways to reach stair i.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": null,
+        "one_step": null,
+        "two_steps": null,
+        "ways": null
+      },
+      "say": "dp[0] = 1 (standing still is one way) and dp[1] = 1 (a single step). Everything else builds on these.",
+      "at": "base",
+      "gauge": {
+        "value": 2,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              2
+            ]
+          },
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              2
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 2,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 2,
+        "one_step": 1,
+        "two_steps": 1,
+        "ways": null
+      },
+      "say": "To reach stair 2 you come from stair 1 (1 way) or stair 0 (1 way).",
+      "at": "look",
+      "gauge": {
+        "value": 2,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[1] = 1 and dp[0] = 1. What goes in dp[2]?",
+        "options": [
+          "3",
+          "2",
+          "1"
+        ],
+        "answer": "2",
+        "why": "Every way to reach stair 2 ends with a 1-step from 1 or a 2-step from 0, so you add the two counts: 1 + 1 = 2.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              2
+            ]
+          },
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              2
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 2,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 2,
+        "one_step": 1,
+        "two_steps": 1,
+        "ways": null
+      },
+      "say": "dp[2] = 1 + 1 = 2. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 3,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              0,
+              3
+            ]
+          },
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 3,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 3,
+        "one_step": 2,
+        "two_steps": 1,
+        "ways": null
+      },
+      "say": "To reach stair 3 you come from stair 2 (2 ways) or stair 1 (1 way).",
+      "at": "look",
+      "gauge": {
+        "value": 3,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[2] = 2 and dp[1] = 1. What goes in dp[3]?",
+        "options": [
+          "3",
+          "2",
+          "4"
+        ],
+        "answer": "3",
+        "why": "Every way to reach stair 3 ends with a 1-step from 2 or a 2-step from 1, so you add the two counts: 2 + 1 = 3.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              0,
+              3
+            ]
+          },
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 3,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 3,
+        "one_step": 2,
+        "two_steps": 1,
+        "ways": null
+      },
+      "say": "dp[3] = 2 + 1 = 3. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 4,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 4,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              0,
+              4
+            ]
+          },
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              0,
+              4
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 4,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 4,
+        "one_step": 3,
+        "two_steps": 2,
+        "ways": null
+      },
+      "say": "To reach stair 4 you come from stair 3 (3 ways) or stair 2 (2 ways).",
+      "at": "look",
+      "gauge": {
+        "value": 4,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[3] = 3 and dp[2] = 2. What goes in dp[4]?",
+        "options": [
+          "3",
+          "6",
+          "5"
+        ],
+        "answer": "5",
+        "why": "Every way to reach stair 4 ends with a 1-step from 3 or a 2-step from 2, so you add the two counts: 3 + 2 = 5.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 4,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              0,
+              4
+            ]
+          },
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              0,
+              4
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 4,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 4,
+        "one_step": 3,
+        "two_steps": 2,
+        "ways": null
+      },
+      "say": "dp[4] = 3 + 2 = 5. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 5,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 5,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              4
+            ],
+            "to": [
+              0,
+              5
+            ]
+          },
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              0,
+              5
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 5,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 5,
+        "one_step": 5,
+        "two_steps": 3,
+        "ways": null
+      },
+      "say": "To reach stair 5 you come from stair 4 (5 ways) or stair 3 (3 ways).",
+      "at": "look",
+      "gauge": {
+        "value": 5,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[4] = 5 and dp[3] = 3. What goes in dp[5]?",
+        "options": [
+          "9",
+          "8",
+          "5"
+        ],
+        "answer": "8",
+        "why": "Every way to reach stair 5 ends with a 1-step from 4 or a 2-step from 3, so you add the two counts: 5 + 3 = 8.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 5,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              4
+            ],
+            "to": [
+              0,
+              5
+            ]
+          },
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              0,
+              5
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 5,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 5,
+        "one_step": 5,
+        "two_steps": 3,
+        "ways": null
+      },
+      "say": "dp[5] = 5 + 3 = 8. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 6,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 5,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 6,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              5
+            ],
+            "to": [
+              0,
+              6
+            ]
+          },
+          {
+            "from": [
+              0,
+              4
+            ],
+            "to": [
+              0,
+              6
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 6,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 6,
+        "one_step": 8,
+        "two_steps": 5,
+        "ways": null
+      },
+      "say": "To reach stair 6 you come from stair 5 (8 ways) or stair 4 (5 ways).",
+      "at": "look",
+      "gauge": {
+        "value": 6,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[5] = 8 and dp[4] = 5. What goes in dp[6]?",
+        "options": [
+          "13",
+          "8",
+          "14"
+        ],
+        "answer": "13",
+        "why": "Every way to reach stair 6 ends with a 1-step from 5 or a 2-step from 4, so you add the two counts: 8 + 5 = 13.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 6,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              5
+            ],
+            "to": [
+              0,
+              6
+            ]
+          },
+          {
+            "from": [
+              0,
+              4
+            ],
+            "to": [
+              0,
+              6
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 6,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 6,
+        "one_step": 8,
+        "two_steps": 5,
+        "ways": null
+      },
+      "say": "dp[6] = 8 + 5 = 13. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 7,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 6,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 5,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 7,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              6
+            ],
+            "to": [
+              0,
+              7
+            ]
+          },
+          {
+            "from": [
+              0,
+              5
+            ],
+            "to": [
+              0,
+              7
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 7,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 7,
+        "one_step": 13,
+        "two_steps": 8,
+        "ways": null
+      },
+      "say": "To reach stair 7 you come from stair 6 (13 ways) or stair 5 (8 ways).",
+      "at": "look",
+      "gauge": {
+        "value": 7,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[6] = 13 and dp[5] = 8. What goes in dp[7]?",
+        "options": [
+          "13",
+          "22",
+          "21"
+        ],
+        "answer": "21",
+        "why": "Every way to reach stair 7 ends with a 1-step from 6 or a 2-step from 5, so you add the two counts: 13 + 8 = 21.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 7,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              6
+            ],
+            "to": [
+              0,
+              7
+            ]
+          },
+          {
+            "from": [
+              0,
+              5
+            ],
+            "to": [
+              0,
+              7
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 7,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 7,
+        "one_step": 13,
+        "two_steps": 8,
+        "ways": null
+      },
+      "say": "dp[7] = 13 + 8 = 21. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 8,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            null,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 7,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 6,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 8,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              7
+            ],
+            "to": [
+              0,
+              8
+            ]
+          },
+          {
+            "from": [
+              0,
+              6
+            ],
+            "to": [
+              0,
+              8
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 8,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 8,
+        "one_step": 21,
+        "two_steps": 13,
+        "ways": null
+      },
+      "say": "To reach stair 8 you come from stair 7 (21 ways) or stair 6 (13 ways).",
+      "at": "look",
+      "gauge": {
+        "value": 8,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[7] = 21 and dp[6] = 13. What goes in dp[8]?",
+        "options": [
+          "35",
+          "34",
+          "21"
+        ],
+        "answer": "34",
+        "why": "Every way to reach stair 8 ends with a 1-step from 7 or a 2-step from 6, so you add the two counts: 21 + 13 = 34.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            34,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 8,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              7
+            ],
+            "to": [
+              0,
+              8
+            ]
+          },
+          {
+            "from": [
+              0,
+              6
+            ],
+            "to": [
+              0,
+              8
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 8,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 8,
+        "one_step": 21,
+        "two_steps": 13,
+        "ways": null
+      },
+      "say": "dp[8] = 21 + 13 = 34. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 9,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            34,
+            null,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 8,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 7,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 9,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              8
+            ],
+            "to": [
+              0,
+              9
+            ]
+          },
+          {
+            "from": [
+              0,
+              7
+            ],
+            "to": [
+              0,
+              9
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 9,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 9,
+        "one_step": 34,
+        "two_steps": 21,
+        "ways": null
+      },
+      "say": "To reach stair 9 you come from stair 8 (34 ways) or stair 7 (21 ways).",
+      "at": "look",
+      "gauge": {
+        "value": 9,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[8] = 34 and dp[7] = 21. What goes in dp[9]?",
+        "options": [
+          "55",
+          "34",
+          "56"
+        ],
+        "answer": "55",
+        "why": "Every way to reach stair 9 ends with a 1-step from 8 or a 2-step from 7, so you add the two counts: 34 + 21 = 55.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            34,
+            55,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 9,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              8
+            ],
+            "to": [
+              0,
+              9
+            ]
+          },
+          {
+            "from": [
+              0,
+              7
+            ],
+            "to": [
+              0,
+              9
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 9,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 9,
+        "one_step": 34,
+        "two_steps": 21,
+        "ways": null
+      },
+      "say": "dp[9] = 34 + 21 = 55. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 10,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            34,
+            55,
+            null
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 9,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 8,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 10,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              9
+            ],
+            "to": [
+              0,
+              10
+            ]
+          },
+          {
+            "from": [
+              0,
+              8
+            ],
+            "to": [
+              0,
+              10
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 10,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 10,
+        "one_step": 55,
+        "two_steps": 34,
+        "ways": null
+      },
+      "say": "To reach stair 10 you come from stair 9 (55 ways) or stair 8 (34 ways).",
+      "at": "look",
+      "gauge": {
+        "value": 10,
+        "max": 11,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "dp[9] = 55 and dp[8] = 34. What goes in dp[10]?",
+        "options": [
+          "55",
+          "90",
+          "89"
+        ],
+        "answer": "89",
+        "why": "Every way to reach stair 10 ends with a 1-step from 9 or a 2-step from 8, so you add the two counts: 55 + 34 = 89.",
+        "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            34,
+            55,
+            89
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 10,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              9
+            ],
+            "to": [
+              0,
+              10
+            ]
+          },
+          {
+            "from": [
+              0,
+              8
+            ],
+            "to": [
+              0,
+              10
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "r": 0,
+            "c": 10,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": 10,
+        "one_step": 55,
+        "two_steps": 34,
+        "ways": null
+      },
+      "say": "dp[10] = 55 + 34 = 89. That is written once and never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 11,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            34,
+            55,
+            89
+          ]
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 10,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "n": 10,
+        "i": null,
+        "one_step": null,
+        "two_steps": null,
+        "ways": 89
+      },
+      "say": "dp[10] = 89: there are 89 ways to climb 10 stairs.",
+      "at": "done",
+      "gauge": {
+        "value": 11,
+        "max": 11,
+        "label": "Cells filled"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Make a table: dp[i] = ways to reach stair i",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "base",
+      "rule": "Base cases: dp[0] = 1 and dp[1] = 1",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "look",
+      "rule": "Read the two cells you can come from",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "fill",
+      "rule": "dp[i] = dp[i − 1] + dp[i − 2]",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "done",
+      "rule": "dp[n] is the answer",
+      "from": 20,
+      "to": 20
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[1] = 1 and dp[0] = 1. What goes in dp[2]?",
+      "options": [
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": "2",
+      "why": "Every way to reach stair 2 ends with a 1-step from 1 or a 2-step from 0, so you add the two counts: 1 + 1 = 2.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 4,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[2] = 2 and dp[1] = 1. What goes in dp[3]?",
+      "options": [
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": "3",
+      "why": "Every way to reach stair 3 ends with a 1-step from 2 or a 2-step from 1, so you add the two counts: 2 + 1 = 3.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 6,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[3] = 3 and dp[2] = 2. What goes in dp[4]?",
+      "options": [
+        "3",
+        "6",
+        "5"
+      ],
+      "answer": "5",
+      "why": "Every way to reach stair 4 ends with a 1-step from 3 or a 2-step from 2, so you add the two counts: 3 + 2 = 5.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 8,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[4] = 5 and dp[3] = 3. What goes in dp[5]?",
+      "options": [
+        "9",
+        "8",
+        "5"
+      ],
+      "answer": "8",
+      "why": "Every way to reach stair 5 ends with a 1-step from 4 or a 2-step from 3, so you add the two counts: 5 + 3 = 8.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 10,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[5] = 8 and dp[4] = 5. What goes in dp[6]?",
+      "options": [
+        "13",
+        "8",
+        "14"
+      ],
+      "answer": "13",
+      "why": "Every way to reach stair 6 ends with a 1-step from 5 or a 2-step from 4, so you add the two counts: 8 + 5 = 13.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 12,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[6] = 13 and dp[5] = 8. What goes in dp[7]?",
+      "options": [
+        "13",
+        "22",
+        "21"
+      ],
+      "answer": "21",
+      "why": "Every way to reach stair 7 ends with a 1-step from 6 or a 2-step from 5, so you add the two counts: 13 + 8 = 21.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 14,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[7] = 21 and dp[6] = 13. What goes in dp[8]?",
+      "options": [
+        "35",
+        "34",
+        "21"
+      ],
+      "answer": "34",
+      "why": "Every way to reach stair 8 ends with a 1-step from 7 or a 2-step from 6, so you add the two counts: 21 + 13 = 34.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 16,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[8] = 34 and dp[7] = 21. What goes in dp[9]?",
+      "options": [
+        "55",
+        "34",
+        "56"
+      ],
+      "answer": "55",
+      "why": "Every way to reach stair 9 ends with a 1-step from 8 or a 2-step from 7, so you add the two counts: 34 + 21 = 55.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    },
+    {
+      "frame": 18,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "dp[9] = 55 and dp[8] = 34. What goes in dp[10]?",
+      "options": [
+        "55",
+        "90",
+        "89"
+      ],
+      "answer": "89",
+      "why": "Every way to reach stair 10 ends with a 1-step from 9 or a 2-step from 8, so you add the two counts: 55 + 34 = 89.",
+      "hint": "Count the ways that end with a 1-step, then the ways that end with a 2-step."
+    }
+  ]
+}
