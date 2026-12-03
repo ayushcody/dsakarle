@@ -80,17 +80,25 @@ export function mountFilm(root, plan, opts = {}) {
     root.append(layer)
     const st = make(svg, { scale: 2, density: plan.density, paper: false, moveSeconds: TW })
     // One box and scale for every frame of the track (pure: layout code, no DOM measuring).
-    const { w, h, x0, x1, fit } = stageFit(st, tr.frames.map((f) => f.scene), LAYOUT.panel)
-    stages[k] = { layer, panel, holder, svg, slots, st, w, h, x0, x1, fit, tr, drawn: '' }
+    // The fit also sets the stage's text floor, so every label renders ≥ 32 px on the canvas.
+    const { w, h, x0, x1, y0, y1, fit } = stageFit(st, tr.frames.map((f) => f.scene), LAYOUT.panel)
+    stages[k] = { layer, panel, holder, svg, slots, st, w, h, x0, x1, y0, y1, fit, tr, drawn: '' }
   }
   // Stills (page beats that show one scene, e.g. the lesson's picture): full-width graph-paper card.
   const STILL = { x: LAYOUT.panel.x, y: LAYOUT.panel.y, w: LAYOUT.side.x + LAYOUT.side.w - LAYOUT.panel.x, h: LAYOUT.panel.h }
-  const stillStage = make(null, { scale: 2, density: plan.density, paper: false })
+  const stillStages = new Map() // one stage (and text floor) per still scene
   function stillNode(still, t) {
-    const f = stageFit(stillStage, [still.scene], STILL)
+    let ss = stillStages.get(still.scene)
+    if (!ss) {
+      const st = make(null, { scale: 2, density: plan.density, paper: false })
+      ss = { st, f: stageFit(st, [still.scene], STILL) }
+      stillStages.set(still.scene, ss)
+    }
+    const stillStage = ss.st
+    const f = ss.f
     const s = f.fit
     const ox = STILL.w / 2 - (s * (f.x0 + f.x1)) / 2
-    const oy = PANEL_PAD / 2 + (STILL.h - PANEL_FOOT) / 2 - (s * f.h) / 2
+    const oy = PANEL_PAD / 2 + (STILL.h - PANEL_FOOT) / 2 - (s * (f.y0 + f.y1)) / 2
     const r = stillStage.render(still.scene, still.scene, 1)
     const card = el('div', 'fk-abs fk-card fk-graph fk-panel', { left: `${STILL.x}px`, top: `${STILL.y}px`, width: `${STILL.w}px`, height: `${STILL.h}px` })
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -138,7 +146,7 @@ export function mountFilm(root, plan, opts = {}) {
     const s = S.fit * drift
     const cx = LAYOUT.panel.w / 2
     const cy = PANEL_PAD / 2 + (LAYOUT.panel.h - PANEL_FOOT) / 2
-    return { s, ox: cx - s * (S.x0 + S.x1) / 2, oy: cy - (s * S.h) / 2 }
+    return { s, ox: cx - s * (S.x0 + S.x1) / 2, oy: cy - s * (S.y0 + S.y1) / 2 }
   }
 
   function frameAt(k, t) {

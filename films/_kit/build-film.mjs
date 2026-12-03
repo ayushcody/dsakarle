@@ -48,31 +48,45 @@ export function wavDuration(file) {
 }
 
 /**
- * Stage text after the panel fit (film-stage texts() lists every <text> with its svg px). Text the site
- * marks exempt (index labels, badge glyphs) is skipped. Reported as warnings: the stage's own sizes
- * belong to film-stage.js, not to the storyboard.
+ * Stage text after the panel fit (film-stage texts() lists every <text> with its svg px; fit.js has already
+ * set the stage's text floor for this track's scale). Every stage text must be ≥ MIN_TEXT px on the
+ * canvas: the stage has no eyebrow-class text, so there is no exemption. Checks every frame a track shows
+ * and every still a page beat shows. Returns the failures (build-film throws on any).
  */
 async function auditStageText(stageSrc, plan) {
   const mod = await import(pathToFileURL(stageSrc).href)
   if (typeof mod.createStage !== 'function') throw new FilmError(`${stageSrc} does not export createStage`)
   const out = []
-  for (const [k, tr] of Object.entries(plan.tracks)) {
-    const st = mod.createStage(null, { scale: 2, density: plan.density, paper: false })
-    const scenes = tr.frames.map((f) => f.scene)
-    const { fit } = stageFit(st, scenes, LAYOUT.panel)
-    if (typeof st.texts !== 'function') continue
-    const shown = new Set((plan.frameEvents[k] || []).map((e) => e.frame))
+  const check = (st, scenes, fit, where) => {
     const small = new Map()
-    for (const n of shown) {
-      for (const tx of st.texts(scenes[n]) || []) {
+    for (const [n, sc] of scenes) {
+      for (const tx of st.texts(sc) || []) {
         const eff = tx.px * fit
-        if (tx.exempt || eff >= MIN_TEXT - 0.01) continue
+        if (eff >= MIN_TEXT - 0.01) continue
         const key = tx.what || 'text'
         const cur = small.get(key)
         if (!cur || eff < cur.px) small.set(key, { px: eff, text: tx.text, frame: n })
       }
     }
-    for (const [what, v] of small) out.push(`stage text "${what}" is ${v.px.toFixed(1)} px on screen (track ${k}, frame ${v.frame}, "${v.text}"; fit ${fit.toFixed(2)}): below ${MIN_TEXT} px`)
+    for (const [what, v] of small) out.push(`stage text "${what}" is ${v.px.toFixed(1)} px on screen (${where}, frame ${v.frame}, "${v.text}"; fit ${fit.toFixed(2)}): below ${MIN_TEXT} px`)
+  }
+  for (const [k, tr] of Object.entries(plan.tracks)) {
+    const st = mod.createStage(null, { scale: 2, density: plan.density, paper: false })
+    if (typeof st.texts !== 'function') continue
+    const scenes = tr.frames.map((f) => f.scene)
+    const { fit, ok } = stageFit(st, scenes, LAYOUT.panel)
+    if (!ok) out.push(`track ${k}: the scene is too dense to seat 32 px text in the stage panel (${LAYOUT.panel.w}×${LAYOUT.panel.h}); it needs fewer or shorter labels per frame, or a wider stage`)
+    const shown = [...new Set((plan.frameEvents[k] || []).map((e) => e.frame))].sort((a, b) => a - b)
+    check(st, shown.map((n) => [n, scenes[n]]), fit, `track ${k}`)
+  }
+  // page beats that show one scene (the runtime fits each still to the full-width card)
+  const STILL = { w: LAYOUT.side.x + LAYOUT.side.w - LAYOUT.panel.x, h: LAYOUT.panel.h }
+  for (const s of plan.segments) {
+    if (!s.still) continue
+    const st = mod.createStage(null, { scale: 2, density: plan.density, paper: false })
+    const { fit, ok } = stageFit(st, [s.still.scene], STILL)
+    if (!ok) out.push(`still in ${s.scene || 'page beat'}: the scene is too dense to seat 32 px text in the still card`)
+    check(st, [['still', s.still.scene]], fit, `still in ${s.scene || 'page beat'}`)
   }
   return out
 }
@@ -133,7 +147,8 @@ export async function buildFilm(filmDir, opts = {}) {
   // ---- stage renderer
   const stageSrc = opts.stage ? path.resolve(opts.stage) : path.join(KIT, 'film-stage.js')
   if (!existsSync(stageSrc)) throw new FilmError(`film-stage.js not found at ${stageSrc} (pass --stage <file> to use another renderer)`)
-  warnings.push(...(await auditStageText(stageSrc, plan)))
+  const textFails = await auditStageText(stageSrc, plan)
+  if (textFails.length) throw new FilmError(`text under ${MIN_TEXT} px on the 1920×1080 canvas:\n  ${textFails.join('\n  ')}`)
 
   // ---- write the HyperFrames project
   const video = path.join(filmDir, 'video')

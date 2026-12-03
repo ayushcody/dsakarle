@@ -61,18 +61,94 @@ function callSeed(id) {
 }
 
 // ---------------------------------------------------------------------------
-// Render context: collects text sizes (for the 32 px audit) and holds the id prefix.
+// Render context: collects text sizes (for the 32 px audit), the text floor and the id prefix.
 // ---------------------------------------------------------------------------
 
 let STAGE_COUNT = 0
 
-/** <text> with the site's attributes. `meta` marks exempt text (index labels) for the size audit. */
+/**
+ * Box recorder. While REC is set, every primitive drawn adds its box (in the coordinates of whoever set
+ * REC) to REC.boxes. One code path gives both the tight content bounds (fit.js crops to them) and the
+ * per-item boxes the collision pass uses. `aux` boxes (a tag's ring around its cell, a window's wash, a
+ * note's arrow) count for bounds but not for collisions, because they overlap their anchor on purpose.
+ */
+let REC = null
+function recBox(x0, y0, x1, y1, aux) {
+  if (!REC || (aux && !REC.aux)) return
+  const t = REC.tf
+  REC.boxes.push({
+    x0: t.x + t.s * Math.min(x0, x1),
+    y0: t.y + t.s * Math.min(y0, y1),
+    x1: t.x + t.s * Math.max(x0, x1),
+    y1: t.y + t.s * Math.max(y0, y1),
+  })
+}
+/** Runs fn with the recorder's transform moved by translate(dx dy) scale(s). */
+function withTf(dx, dy, s, fn) {
+  if (!REC) return fn()
+  const prev = REC.tf
+  REC.tf = { x: prev.x + prev.s * dx, y: prev.y + prev.s * dy, s: prev.s * s }
+  try {
+    return fn()
+  } finally {
+    REC.tf = prev
+  }
+}
+/** Box of an absolute M/L/Q/C path (the sketch.ts output), curves sampled rather than their control points. */
+function pathBox(d) {
+  const nums = String(d).match(/-?\d*\.?\d+(?:e-?\d+)?/gi)
+  const cmds = String(d).match(/[MLQCZ]/gi) || []
+  if (!nums) return null
+  const v = nums.map(Number)
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+  const add = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y) }
+  let i = 0
+  let cx = 0, cy = 0
+  for (const c of cmds) {
+    const C = c.toUpperCase()
+    if (C === 'Z') continue
+    if (C === 'M' || C === 'L') { cx = v[i]; cy = v[i + 1]; add(cx, cy); i += 2 }
+    else if (C === 'Q') {
+      const [qx, qy, ex, ey] = v.slice(i, i + 4)
+      for (const t of [0.25, 0.5, 0.75]) add((1 - t) ** 2 * cx + 2 * (1 - t) * t * qx + t * t * ex, (1 - t) ** 2 * cy + 2 * (1 - t) * t * qy + t * t * ey)
+      cx = ex; cy = ey; add(cx, cy); i += 4
+    } else if (C === 'C') {
+      const [ax, ay, bx, by, ex, ey] = v.slice(i, i + 6)
+      for (const t of [0.25, 0.5, 0.75]) {
+        const u = 1 - t
+        add(u ** 3 * cx + 3 * u * u * t * ax + 3 * u * t * t * bx + t ** 3 * ex, u ** 3 * cy + 3 * u * u * t * ay + 3 * u * t * t * by + t ** 3 * ey)
+      }
+      cx = ex; cy = ey; add(cx, cy); i += 6
+    }
+  }
+  return Number.isFinite(x0) ? { x0, y0, x1, y1 } : null
+}
+
+/** Advance-width factors (em) for the box estimates: font-metric-free, like the site's own layout code. */
+const EM = { mono: 0.6, sans: 0.55, hand: 0.42 }
+const emOf = (font) => (font === SANS ? EM.sans : font === HAND ? EM.hand : EM.mono)
+/** The size a text actually renders at: never below the stage's text floor (local layout px). */
+const fl = (ctx, fs) => Math.max(fs, (ctx && ctx.floor) || 0)
+/** Estimated width of a one-line text. */
+const textW = (str, fs, font = MONO) => String(str).length * fs * emOf(font)
+
+/** <text> with the site's attributes, raised to the text floor. Every stage text goes through here or is recorded alike. */
 function T(ctx, x, y, str, fs, o = {}) {
-  if (ctx.texts) ctx.texts.push({ text: String(str), px: fs * ctx.k, exempt: !!o.exempt, what: o.what || '' })
+  const size = fl(ctx, fs)
+  if (ctx.texts) ctx.texts.push({ text: String(str), px: size * ctx.k, exempt: false, what: o.what || '' })
+  if (REC) {
+    const w = textW(o.raw ? String(str).replace(/<[^>]*>/g, '') : str, size, o.font || MONO)
+    const ax = o.anchor === 'middle' ? x - w / 2 : o.anchor === 'end' ? x - w : x
+    const [t0, t1] = o.central ? [y - size * 0.5, y + size * 0.5] : [y - size * 0.78, y + size * 0.22]
+    if (o.transform && /rotate\(-?90\)/.test(o.transform)) {
+      // rotate(±90) about the origin of the text's own coords (x, y are 0 for the grid label)
+      recBox(t0, -(ax + w), t1, -ax)
+    } else recBox(ax, t0, ax + w, t1)
+  }
   const a = [`x="${num(x)}"`, `y="${num(y)}"`]
   if (o.anchor) a.push(`text-anchor="${o.anchor}"`)
   if (o.central) a.push('dominant-baseline="central"')
-  a.push(`font-size="${num(fs)}"`)
+  a.push(`font-size="${num(size)}"`)
   if (o.weight) a.push(`font-weight="${o.weight}"`)
   if (o.sw) a.push(`stroke-width="${o.sw}" stroke-linejoin="round"`)
   if (o.transform) a.push(`transform="${o.transform}"`)
@@ -80,7 +156,22 @@ function T(ctx, x, y, str, fs, o = {}) {
   return `<text ${a.join(' ')} style="${esc(style)}">${o.raw ? str : esc(str)}</text>`
 }
 
+function polyEl(points, fill) {
+  if (REC) {
+    const v = points.split(/[ ,]+/).map(Number)
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+    for (let i = 0; i + 1 < v.length; i += 2) { x0 = Math.min(x0, v[i]); x1 = Math.max(x1, v[i]); y0 = Math.min(y0, v[i + 1]); y1 = Math.max(y1, v[i + 1]) }
+    recBox(x0, y0, x1, y1)
+  }
+  return `<polygon points="${points}" style="fill:${esc(fill)}"/>`
+}
+
 function pathEl(d, o = {}) {
+  if (REC) {
+    const b = pathBox(d)
+    const pad = (o.sw || 1) / 2
+    if (b) recBox(b.x0 - pad, b.y0 - pad, b.x1 + pad, b.y1 + pad, o.aux)
+  }
   const a = [`d="${d}"`]
   a.push(`fill="${o.fill || 'none'}"`)
   if (o.sw !== undefined) a.push(`stroke-width="${num(o.sw)}"`)
@@ -101,6 +192,7 @@ function pathEl(d, o = {}) {
 }
 
 function rectEl(x, y, w, h, rx, o = {}) {
+  if (REC) recBox(x, y, x + Math.max(0, w), y + Math.max(0, h), o.aux)
   const a = [`x="${num(x)}"`, `y="${num(y)}"`, `width="${num(Math.max(0, w))}"`, `height="${num(Math.max(0, h))}"`]
   if (rx) a.push(`rx="${num(rx)}"`)
   if (o.fillAttr) a.push(`fill="${o.fillAttr}"`)
@@ -113,6 +205,7 @@ function rectEl(x, y, w, h, rx, o = {}) {
 }
 
 function circleEl(cx, cy, r, o = {}) {
+  if (REC) recBox(cx - r, cy - r, cx + r, cy + r, o.aux)
   const a = [`cx="${num(cx)}"`, `cy="${num(cy)}"`, `r="${num(r)}"`]
   if (o.fillAttr) a.push(`fill="${o.fillAttr}"`)
   if (o.sw !== undefined) a.push(`stroke-width="${num(o.sw)}"`)
@@ -187,6 +280,16 @@ function frameItem(key, owner, layer, x, y, o) {
 }
 
 function renderFrame(r, ctx) {
+  const { n } = r
+  // A centred rect frame draws in its own top-left coords; the recorder follows the same translate.
+  if (r.center && n.w !== undefined) {
+    const out = withTf(-n.w / 2, -n.h / 2, 1, () => frameBody(r, ctx))
+    return `<g transform="translate(${num(-n.w / 2)} ${num(-n.h / 2)})">${out}</g>` + renderOutsideCentred(r, ctx)
+  }
+  return frameBody(r, ctx)
+}
+
+function frameBody(r, ctx) {
   const { n, f, c, s } = r
   const rect = s.shape === 'rect'
   const b = rect ? { x: 0, y: 0, w: n.w, h: n.h } : { x: -n.r, y: -n.r, w: n.r * 2, h: n.r * 2 }
@@ -221,16 +324,19 @@ function renderFrame(r, ctx) {
         stroke: MV.discarded.stroke,
       }),
     )
+  // ✓ / ✕ badge on the corner: the disc grows with its glyph (glyph at the text floor, disc ≥ the site's r 8).
+  const gfs = fl(ctx, 11)
+  const br = Math.max(8, gfs * 0.72)
   const badgeCx = rect ? b.w - 2 : b.w / 2 - 4 + b.x
   const badgeCy = rect ? 2 : b.y + 4
   const badge = (glyph, cx, role) =>
-    circleEl(cx, badgeCy, 8, { fill: MV[role].stroke }) +
-    T(ctx, cx, badgeCy + 0.5, glyph, 11, { anchor: 'middle', central: true, weight: 700, fill: S.raised, exempt: true, what: 'badge glyph' })
-  if (f.found > 0) g += op(f.found, badge('✓', f.error > 0.5 ? badgeCx - 18 : badgeCx, 'found'))
+    circleEl(cx, badgeCy, br, { fill: MV[role].stroke }) +
+    T(ctx, cx, badgeCy + 0.5, glyph, 11, { anchor: 'middle', central: true, weight: 700, fill: S.raised, what: 'badge glyph' })
+  if (f.found > 0) g += op(f.found, badge('✓', f.error > 0.5 ? badgeCx - 2 * br - 2 : badgeCx, 'found'))
   if (f.error > 0) g += op(f.error, badge('✕', badgeCx, 'error'))
   let out = op(f.go, g)
   out += renderOutside(r, ctx, b)
-  return r.center && rect ? `<g transform="translate(${num(-n.w / 2)} ${num(-n.h / 2)})">${out}</g>` + renderOutsideCentred(r, ctx) : out
+  return out
 }
 
 /** Text drawn inside the ShapeFrame group (affected by its opacity). */
@@ -269,8 +375,11 @@ function renderKids(r, ctx, b) {
       const pruned = s.status === 'pruned'
       const pending = s.status === 'pending'
       const hasSecond = s.result !== '' || pruned
+      // two lines: the site's 36% / 72% rows, pushed apart when floored text would make them touch
+      const y1 = Math.min(n.h * 0.36, n.h / 2 - 0.56 * fl(ctx, n.font))
+      const y2 = Math.max(n.h * 0.72, n.h / 2 + 0.56 * fl(ctx, n.rfont))
       let g = xf(r, 'label', (label) =>
-        T(ctx, n.w / 2, hasSecond ? n.h * 0.36 : n.h / 2 + 0.5, label, n.font, {
+        T(ctx, n.w / 2, hasSecond ? y1 : n.h / 2 + 0.5, label, n.font, {
           anchor: 'middle',
           central: true,
           weight: 600,
@@ -282,9 +391,9 @@ function renderKids(r, ctx, b) {
         if (!res) return ''
         const tone = res.startsWith('✓') ? 'ok' : res.startsWith('✕') || res.startsWith('✗') ? 'bad' : 'plain'
         const fill = tone === 'ok' ? MV.found.text : tone === 'bad' ? MV.error.text : S.ink2
-        return T(ctx, n.w / 2, n.h * 0.72, res, n.rfont, { anchor: 'middle', central: true, weight: 600, fill, what: 'call result' })
+        return T(ctx, n.w / 2, y2, res, n.rfont, { anchor: 'middle', central: true, weight: 600, fill, what: 'call result' })
       })
-      if (pruned) g += T(ctx, n.w / 2, n.h * 0.72, 'pruned', n.rfont, { anchor: 'middle', central: true, fill: S.ink3, what: 'call pruned' })
+      if (pruned) g += T(ctx, n.w / 2, y2, 'pruned', n.rfont, { anchor: 'middle', central: true, fill: S.ink3, what: 'call pruned' })
       return g
     }
     case 'sbox':
@@ -302,25 +411,25 @@ function renderKids(r, ctx, b) {
   }
 }
 
-/** Text drawn beside the ShapeFrame group (not faded with it): index labels, bucket numbers, call badges. */
+/** Text drawn beside the ShapeFrame group (not faded with it): bucket numbers, call badges. */
 function renderOutside(r, ctx) {
   const { n, s } = r
   if (s.kid === 'cell' && s.index !== '')
-    return T(ctx, n.w / 2, n.h + 16, s.index, 11, { anchor: 'middle', fill: S.ink3, exempt: true, what: 'index label' })
+    return T(ctx, n.w / 2, n.h + 16 + (fl(ctx, 11) - 11) * 0.78, s.index, 11, { anchor: 'middle', fill: S.ink3, what: 'index label' })
   if (s.kid === 'bucket')
-    return T(ctx, -10, n.h / 2 + 0.5, s.index, 12, { anchor: 'end', central: true, weight: 600, fill: S.ink3, exempt: true, what: 'bucket index' })
-  if (s.kid === 'chip' && s.status === 'pruned')
+    return T(ctx, -10, n.h / 2 + 0.5, s.index, 12, { anchor: 'end', central: true, weight: 600, fill: S.ink3, what: 'bucket index' })
+  if (s.kid === 'chip' && s.status === 'pruned') {
+    const br = Math.max(8, fl(ctx, 11) * 0.72)
     return (
-      circleEl(n.w - 2, 2, 8, { fill: MV.error.stroke }) +
-      T(ctx, n.w - 2, 2.5, '✕', 11, { anchor: 'middle', central: true, weight: 700, fill: S.raised, exempt: true, what: 'badge glyph' })
+      circleEl(n.w - 2, 2, br, { fill: MV.error.stroke }) +
+      T(ctx, n.w - 2, 2.5, '✕', 11, { anchor: 'middle', central: true, weight: 700, fill: S.raised, what: 'badge glyph' })
     )
+  }
   return ''
 }
 
-/** Node id label (list nodes): relative to the node centre. */
-function renderOutsideCentred(r, ctx) {
-  const { n, s } = r
-  if (s.kid === 'node' && s.id) return T(ctx, 0, n.h / 2 + 16, s.id, 11, { anchor: 'middle', fill: S.ink3, exempt: true, what: 'node id' })
+/** Node-centred extras (none since node ids became their own items, see buildList). */
+function renderOutsideCentred() {
   return ''
 }
 
@@ -363,29 +472,36 @@ function tagItem(key, layer, t, withRing) {
   const below = t.role === 'ptrA'
   const ty = below ? t.y + 22 + t.offset : t.y - 8 - t.offset
   const n = {}
-  if (withRing && t.cellW !== undefined) Object.assign(n, { cw: t.cellW, ch: t.cellH })
-  return item('tag', key, key, layer, t.x, ty, n, {}, {}, { name: t.name, role: t.role, ring: withRing && t.cellW !== undefined ? 1 : 0 }, { xfade: true })
+  if (withRing && t.cellW !== undefined) Object.assign(n, { cw: t.cellW, ch: t.cellH, ry: 8 - 3 + (t.offset || 0) }) // ring round the cell, whatever the stack rank
+  return item('tag', key, key, layer, t.x, ty, n, {}, {}, { name: t.name, role: t.role, ring: withRing && t.cellW !== undefined ? 1 : 0 }, {
+    xfade: true,
+    sat: { dx: 0, dy: below ? 1 : -1, prio: 1, rank: t.offset || 0 },
+  })
 }
 
 function renderTag(r, ctx) {
   const { n, s } = r
   const vis = G.POINTER_VISUAL[s.role]
   const TRI = 8
+  const fs = fl(ctx, 12)
+  // Text grows away from the cell it points at: the gap to the triangle stays the site's.
   if (s.role === 'ptrA')
     return (
-      `<polygon points="0,0 ${-TRI * 0.75},${TRI} ${TRI * 0.75},${TRI}" style="fill:${esc(vis.fill)}"/>` +
-      T(ctx, 0, TRI + 13, s.name, 12, { anchor: 'middle', weight: 600, fill: vis.text, what: 'pointer tag' })
+      polyEl(`0,0 ${-TRI * 0.75},${TRI} ${TRI * 0.75},${TRI}`, vis.fill) +
+      T(ctx, 0, TRI + 13 + (fs - 12) * 0.78, s.name, 12, { anchor: 'middle', weight: 600, fill: vis.text, what: 'pointer tag' })
     )
   if (s.role === 'ptrB')
     return (
-      `<polygon points="0,0 ${-TRI * 0.75},${-TRI} ${TRI * 0.75},${-TRI}" style="fill:${esc(vis.fill)}"/>` +
+      polyEl(`0,0 ${-TRI * 0.75},${-TRI} ${TRI * 0.75},${-TRI}`, vis.fill) +
       T(ctx, 0, -TRI - 5, s.name, 12, { anchor: 'middle', weight: 600, fill: vis.text, what: 'pointer tag' })
     )
-  const pillW = Math.max(28, s.name.length * 7.4 + 14)
+  const pillH = Math.max(18, fs * 1.5)
+  const pillW = Math.max(28, textW(s.name, fs) + fs * 1.15)
   let g = ''
-  if (s.ring) g += rectEl(-n.cw / 2 - 3, 8 - 3, n.cw + 6, n.ch + 6, 9, { fillAttr: 'none', sw: RW, stroke: vis.stroke })
-  g += rectEl(-pillW / 2, -20, pillW, 18, 9, { sw: RW, fill: vis.fill, stroke: vis.stroke })
-  g += T(ctx, 0, -11, s.name, 12, { anchor: 'middle', central: true, weight: 600, fill: vis.text, what: 'pointer tag' })
+  // the ring stays round the cell when the collision pass has moved the tag (n.ry follows the move)
+  if (s.ring) g += rectEl(-n.cw / 2 - 3, n.ry ?? 8 - 3, n.cw + 6, n.ch + 6, 9, { fillAttr: 'none', sw: RW, stroke: vis.stroke, aux: true })
+  g += rectEl(-pillW / 2, -2 - pillH, pillW, pillH, pillH / 2, { sw: RW, fill: vis.fill, stroke: vis.stroke })
+  g += T(ctx, 0, -2 - pillH / 2, s.name, 12, { anchor: 'middle', central: true, weight: 600, fill: vis.text, what: 'pointer tag' })
   return g
 }
 
@@ -395,8 +511,10 @@ function textItem(key, layer, x, y, text, fs, look = {}) {
 }
 function renderText(r, ctx) {
   const { n, s } = r
+  // A label hung below its anchor keeps its top edge where the site put it and grows downwards.
+  const dy = s.grow === 'down' ? (fl(ctx, n.fs) - n.fs) * 0.78 : 0
   return xf(r, 'text', (text) =>
-    T(ctx, 0, 0, text, n.fs, {
+    T(ctx, 0, dy, text, n.fs, {
       anchor: s.anchor,
       central: !!s.central,
       weight: s.weight,
@@ -404,7 +522,6 @@ function renderText(r, ctx) {
       font: s.font,
       ls: s.ls,
       transform: s.rotate ? `rotate(${s.rotate})` : undefined,
-      exempt: !!s.exempt,
       what: s.what,
     }),
   )
@@ -447,7 +564,7 @@ const RENDER = {
     const { n } = r
     const lo = Math.min(n.x1, n.x2)
     const hi = Math.max(n.x1, n.x2)
-    const wash = rectEl(lo - 4, n.washY, hi - lo + 8, n.washH, 10, { fill: G.WINDOW_VISUAL.wash })
+    const wash = rectEl(lo - 4, n.washY, hi - lo + 8, n.washH, 10, { fill: G.WINDOW_VISUAL.wash, aux: true })
     const d = G.sketchBracket(lo, hi, n.y, { seed: 3, depth: 8, side: 'below' })
     return (
       op(r.reveal === undefined ? 1 : r.reveal, wash) +
@@ -455,17 +572,19 @@ const RENDER = {
     )
   },
   note(r, ctx) {
-    // primitives/Annotation.tsx
+    // primitives/Annotation.tsx (raised to the text floor; a note under the scene grows downwards)
     const { n, s } = r
     const lines = s.text.split('\n')
-    const fs = n.fs
+    const fs = fl(ctx, n.fs)
     const widest = Math.max(...lines.map((l) => l.length))
-    const textW = widest * fs * 0.42
+    const textW = widest * fs * EM.hand
     const textH = lines.length * fs * 1.05
     const x = n.x0
-    const y = n.y0
+    const under = s.tip && n.ty < n.y0
+    const y = n.y0 + (under ? (fs - n.fs) * 0.78 : 0)
     const cx = s.align === 'start' ? x + textW / 2 : s.align === 'end' ? x - textW / 2 : x
     if (ctx.texts) ctx.texts.push({ text: s.text, px: fs * ctx.k, exempt: false, what: 'note' })
+    recBox(cx - textW / 2, y - fs * 0.78, cx + textW / 2, y + textH - fs * 0.78)
     let g = `<text x="${num(x)}" y="${num(y)}" text-anchor="${s.align}" font-size="${num(fs)}" font-weight="500" style="${esc(st({ fill: S.ink2, 'font-family': HAND }))}">`
     lines.forEach((line, i) => {
       g += `<tspan x="${num(x)}" dy="${i === 0 ? 0 : num(fs * 1.05)}">${esc(line)}</tspan>`
@@ -483,6 +602,7 @@ const RENDER = {
         cap: 'round',
         marker: `url(#${ctx.pfx}-arrow-neutral)`,
         stroke: S.ink3,
+        aux: true,
       })
     }
     return g
@@ -514,8 +634,10 @@ const RENDER = {
   chipLabel(r, ctx) {
     // graph WeightChip / Badge: pill + mono text, origin = centre
     const { n, c, s } = r
+    // the pill grows around its text when the text is raised to the floor
+    const { w, h } = pillSize(n, s.text, fl(ctx, 11))
     return (
-      rectEl(-n.w / 2, -n.h / 2, n.w, n.h, n.h / 2, { sw: 1.2, fill: c.fill, stroke: c.stroke }) +
+      rectEl(-w / 2, -h / 2, w, h, h / 2, { sw: 1.2, fill: c.fill, stroke: c.stroke }) +
       xf(r, 'text', (text) => T(ctx, 0, 0.5, text, 11, { anchor: 'middle', central: true, weight: 600, fill: c.text, what: s.what }))
     )
   },
@@ -534,7 +656,7 @@ const RENDER = {
   topTag(r, ctx) {
     const vis = G.pointerVisual('ptrB')
     return (
-      `<polygon points="0,0 9,-6 9,6" style="fill:${esc(vis.fill)}"/>` +
+      polyEl('0,0 9,-6 9,6', vis.fill) +
       T(ctx, 14, 0.5, 'top', 12, { central: true, weight: 600, fill: vis.text, what: 'stack top tag' })
     )
   },
@@ -543,11 +665,17 @@ const RENDER = {
     const { n, s } = r
     const vis = G.pointerVisual(s.role)
     const up = s.side === 'below'
-    const tri = up ? '-3.5,2.5 3.5,2.5 0,-3' : '-3.5,-2.5 3.5,-2.5 0,3'
+    // pill, triangle and gaps scale with the text when it is raised to the floor
+    const fs = fl(ctx, 11)
+    const u = fs / 11
+    const tri = (up ? [-3.5, 2.5, 3.5, 2.5, 0, -3] : [-3.5, -2.5, 3.5, -2.5, 0, 3]).map((v, i) => num(v * u + (i % 2 ? 0.5 : 0))).join(' ').replace(/(\S+) (\S+)/g, '$1,$2')
+    const h = Math.max(n.h, fs * 1.45)
+    const w = Math.max(n.w, 17 * u + textW(s.name, fs) + 8 * u)
+    const l = -w / 2
     return (
-      rectEl(-n.w / 2, -n.h / 2, n.w, n.h, n.h / 2, { sw: 1.5, fill: S.raised, stroke: vis.stroke }) +
-      `<g transform="translate(${num(-n.w / 2 + 10)} 0.5)"><polygon points="${tri}" style="fill:${esc(vis.stroke)}"/></g>` +
-      T(ctx, -n.w / 2 + 17, 0.5, s.name, 11, { central: true, weight: 600, fill: vis.text, what: 'grid pointer flag' })
+      rectEl(l, -h / 2, w, h, h / 2, { sw: 1.5, fill: S.raised, stroke: vis.stroke }) +
+      withTf(l + 10 * u, 0, 1, () => polyEl(tri, vis.stroke)).replace('<polygon', `<polygon transform="translate(${num(l + 10 * u)} 0)"`) +
+      T(ctx, l + 17 * u, 0.5, s.name, 11, { central: true, weight: 600, fill: vis.text, what: 'grid pointer flag' })
     )
   },
   hashing(r, ctx) {
@@ -555,9 +683,11 @@ const RENDER = {
     const { n } = r
     return xf(r, 'sig', (sig) => {
       const [keyText, mid, bucketText] = sig.split('\u0001')
-      if (ctx.texts) ctx.texts.push({ text: `${keyText}${mid}${bucketText}`, px: n.fs * ctx.k, exempt: false, what: 'hashing line' })
+      const fs = fl(ctx, n.fs)
+      if (ctx.texts) ctx.texts.push({ text: `${keyText}${mid}${bucketText}`, px: fs * ctx.k, exempt: false, what: 'hashing line' })
+      recBox(0, -fs * 0.78, textW(`${keyText}${mid}${bucketText}`, fs), fs * 0.22)
       return (
-        `<text x="0" y="0" font-size="${num(n.fs)}" style="${esc(st({ fill: S.ink2, 'font-family': MONO }))}">` +
+        `<text x="0" y="0" font-size="${num(fs)}" style="${esc(st({ fill: S.ink2, 'font-family': MONO }))}">` +
         `<tspan font-weight="600" style="${esc(st({ fill: S.ink }))}">${esc(keyText)}</tspan>` +
         `<tspan>${esc(mid)}</tspan>` +
         `<tspan font-weight="700" style="${esc(st({ fill: G.pointerVisual('focus').text }))}">${esc(bucketText)}</tspan></text>`
@@ -605,23 +735,41 @@ function nodeItem(key, layer, cx, cy, o) {
 function buildArray(scene, L, density) {
   const items = []
   const w = L.window
-  if (w) items.push(item('window', 'window', 'window', 1, 0, 0, { x1: w.x1, x2: w.x2, y: w.y, washY: w.washY, washH: w.washH }, {}, {}, {}, { draw: true }))
+  if (w)
+    items.push(
+      item('window', 'window', 'window', 1, 0, 0, { x1: w.x1, x2: w.x2, y: w.y, washY: w.washY, washH: w.washH }, {}, {}, {}, { draw: true, sat: { dx: 0, dy: 1, prio: 2 } }),
+    )
   if (L.label)
     items.push(
-      textItem('label', 2, L.label.x, L.label.y, L.label.text, density === 'compact' ? 12 : 14, {
-        anchor: 'end',
-        central: 1,
-        weight: 600,
-        fill: S.ink2,
-        what: 'array label',
-      }),
+      Object.assign(
+        textItem('label', 2, L.label.x, L.label.y, L.label.text, density === 'compact' ? 12 : 14, {
+          anchor: 'end',
+          central: 1,
+          weight: 600,
+          fill: S.ink2,
+          what: 'array label',
+        }),
+        { sat: { dx: -1, dy: 0, prio: 1 } },
+      ),
     )
-  for (const c of L.cells) items.push(cellItem(`cell-${c.index}`, 3, c, { seed: c.index + 1, index: c.index }))
+  for (const c of L.cells) items.push(cellItem(`cell-${c.index}`, 3, c, { seed: c.index + 1 }))
+  // Index labels hang under their cells (the site draws them in Cell.tsx at y = h + 16); separate items so
+  // the collision pass can keep pointer tags and the window bracket clear of them once they are enlarged.
+  for (const c of L.cells) {
+    const it = textItem(`idx-${c.index}`, 3, c.x + c.w / 2, c.y + c.h + 16, c.index, 11, { anchor: 'middle', fill: S.ink3, grow: 'down', what: 'index label' })
+    it.owner = `cell-${c.index}`
+    it.sat = { dx: 0, dy: 1, prio: 0 }
+    items.push(it)
+  }
   if (L.addressRow) {
     const a = L.addressRow
-    items.push(textItem('addr-label', 4, a.labelX, a.y, 'addr', 10.5, { anchor: 'end', fill: S.ink3, exempt: 1, what: 'address' }))
-    for (const c of L.cells)
-      items.push(textItem(`addr-${c.index}`, 4, c.x + c.w / 2, a.y, c.address, 10.5, { anchor: 'middle', fill: S.ink3, exempt: 1, what: 'address' }))
+    const addr = (key, x, text, anchor) => {
+      const it = textItem(key, 4, x, a.y, text, 10.5, { anchor, fill: S.ink3, grow: 'down', what: 'address' })
+      it.sat = { dx: 0, dy: 1, prio: 0.5 }
+      return it
+    }
+    items.push(addr('addr-label', a.labelX, 'addr', 'end'))
+    for (const c of L.cells) items.push(addr(`addr-${c.index}`, c.x + c.w / 2, c.address, 'middle'))
   }
   for (const t of L.tags) items.push(tagItem(`ptr-${t.key}`, 5, t, true))
   return items
@@ -641,8 +789,14 @@ function buildList(scene, L) {
         center: true,
       }),
     )
-  for (const nd of L.nodes)
-    items.push(nodeItem(`node-${nd.id}`, 3, nd.cx, nd.cy, { w: nd.w, h: nd.h, value: nd.value, id: nd.id, marks: nd.marks, seed: G.hashSeed(nd.id) + 1 }))
+  for (const nd of L.nodes) {
+    items.push(nodeItem(`node-${nd.id}`, 3, nd.cx, nd.cy, { w: nd.w, h: nd.h, value: nd.value, marks: nd.marks, seed: G.hashSeed(nd.id) + 1 }))
+    // Node.tsx's id label under the node (y = h/2 + 16), as its own item for the collision pass
+    const id = textItem(`id-${nd.id}`, 3, nd.cx, nd.cy + nd.h / 2 + 16, nd.id, 11, { anchor: 'middle', fill: S.ink3, grow: 'down', what: 'node id' })
+    id.owner = `node-${nd.id}`
+    id.sat = { dx: 0, dy: 1, prio: 0 }
+    items.push(id)
+  }
   for (const t of L.tags) items.push(tagItem(`ptr-${t.key}`, 4, t, true))
   return items
 }
@@ -768,6 +922,11 @@ function buildGraph(scene, L) {
         { text: String(b.text), what: 'graph badge' },
       ),
     )
+    // grows away from its node
+    const vx = b.cx - nd.cx
+    const vy = b.cy - nd.cy
+    const len = Math.hypot(vx, vy) || 1
+    items[items.length - 1].sat = { dx: vx / len, dy: vy / len, prio: 1 }
   }
   for (const t of L.tags) items.push(tagItem(`ptr-${t.key}`, 6, t, false))
   return items
@@ -834,9 +993,11 @@ function buildStack(scene, L, density) {
   for (const s of L.slabs) items.push(cellItem(`slab-${s.index}`, 1, s, { seed: s.index + 1, rx: 7, fs: compact ? 15 : 18 }))
   for (const s of L.slabs)
     if (!s.ghost)
-      items.push(textItem(`idx-${s.index}`, 2, L.indexX, s.y + s.h / 2 + 0.5, s.index, 11, { anchor: 'end', central: 1, fill: S.ink3, exempt: 1, what: 'index label' }))
+      items.push(textItem(`idx-${s.index}`, 2, L.indexX, s.y + s.h / 2 + 0.5, s.index, 11, { anchor: 'end', central: 1, fill: S.ink3, what: 'index label' }))
   if (L.emptyLabel) items.push(textItem('empty', 2, L.emptyLabel.x, L.emptyLabel.y, 'empty', 12, { anchor: 'middle', central: 1, fill: S.ink3, what: 'stack empty' }))
-  items.push(textItem('footer', 2, L.footer.x, L.footer.y, L.footer.text, fs - 1, { anchor: 'middle', fill: S.ink3, what: 'stack footer' }))
+  const footer = textItem('footer', 2, L.footer.x, L.footer.y, L.footer.text, fs - 1, { anchor: 'middle', fill: S.ink3, grow: 'down', what: 'stack footer' })
+  footer.sat = { dx: 0, dy: 1, prio: 0 }
+  items.push(footer)
   if (L.topTag) items.push(item('topTag', 'top', 'top', 3, L.topTag.x, L.topTag.y))
   const inc = L.incoming
   if (inc) {
@@ -845,8 +1006,9 @@ function buildStack(scene, L, density) {
     const cell = cellItem(`${k}-cell`, 4, { ...inc.slab, value: inc.value, marks: ['focus'] }, { seed: 31, rx: 7, fs: compact ? 15 : 18 })
     cell.owner = k
     items.push(cell)
-    const cap = textItem(`${k}-cap`, 4, inc.caption.x, inc.caption.y, inc.caption.text, 11, { anchor: 'middle', weight: 600, fill: S.ink3, what: 'push/pop caption' })
+    const cap = textItem(`${k}-cap`, 4, inc.caption.x, inc.caption.y, inc.caption.text, 11, { anchor: 'middle', weight: 600, fill: S.ink3, grow: 'down', what: 'push/pop caption' })
     cap.owner = k
+    cap.sat = { dx: 0, dy: 1, prio: 0 }
     items.push(cap)
   }
   return items
@@ -856,9 +1018,21 @@ function buildGrid(scene, L, density) {
   const items = []
   const labelSize = density === 'compact' ? 10 : 11
   if (L.label)
-    items.push(textItem('label', 0, L.label.x, L.label.y, L.label.text, 12, { anchor: 'middle', central: 1, weight: 600, fill: S.ink2, rotate: -90, what: 'grid label' }))
-  for (const l of L.colLabels) items.push(textItem(l.key, 1, l.x, l.y, l.text, labelSize, { anchor: 'middle', fill: S.ink3, exempt: 1, what: 'column label' }))
-  for (const l of L.rowLabels) items.push(textItem(l.key, 1, l.x, l.y, l.text, labelSize, { anchor: 'end', central: 1, fill: S.ink3, exempt: 1, what: 'row label' }))
+    items.push(
+      Object.assign(textItem('label', 0, L.label.x, L.label.y, L.label.text, 12, { anchor: 'middle', central: 1, weight: 600, fill: S.ink2, rotate: -90, what: 'grid label' }), {
+        sat: { dx: -1, dy: 0, prio: 1 },
+      }),
+    )
+  for (const l of L.colLabels) {
+    const it = textItem(l.key, 1, l.x, l.y, l.text, labelSize, { anchor: 'middle', fill: S.ink3, what: 'column label' })
+    it.sat = { dx: 0, dy: -1, prio: 0 }
+    items.push(it)
+  }
+  for (const l of L.rowLabels) {
+    const it = textItem(l.key, 1, l.x, l.y, l.text, labelSize, { anchor: 'end', central: 1, fill: S.ink3, what: 'row label' })
+    it.sat = { dx: -1, dy: 0, prio: 0 }
+    items.push(it)
+  }
   for (const c of L.cells) {
     if (c.wall)
       items.push(
@@ -876,7 +1050,13 @@ function buildGrid(scene, L, density) {
   }
   for (const rg of L.rings) items.push(item('rring', rg.key, rg.key, 3, rg.x, rg.y, { w: rg.w, h: rg.h }))
   for (const a of L.arrows) items.push(arrowItem(`arrow-${a.key}`, `arrow-${a.key}`, 4, a.p0, a.p1, { curve: a.curve, role: 'compare', seed: a.seed, sw: 2 }))
-  for (const f of L.flags) items.push(item('flag', `ptr-${f.key}`, `ptr-${f.key}`, 5, f.x, f.y, { w: f.w, h: f.h }, {}, {}, { name: f.name, role: f.role, side: f.side }, { xfade: true }))
+  for (const f of L.flags)
+    items.push(
+      item('flag', `ptr-${f.key}`, `ptr-${f.key}`, 5, f.x, f.y, { w: f.w, h: f.h }, {}, {}, { name: f.name, role: f.role, side: f.side }, {
+        xfade: true,
+        sat: { dx: 0, dy: f.side === 'below' ? 1 : -1, prio: 1 },
+      }),
+    )
   return items
 }
 
@@ -897,12 +1077,565 @@ const BUILD = {
 
 const CAPTION_H = 18 // .t-caption line height
 const CAPTION_GAP = 6 // figcaption margin-bottom
+const CAPTION_FS = 13
+
+// ---------------------------------------------------------------------------
+// Text floor: collision pass
+// ---------------------------------------------------------------------------
+//
+// With a text floor the stage's small labels (pointer tags, index labels, badges, notes …) are drawn larger
+// than the site draws them, so they can run into each other. Shapes (cells, nodes, chips, slabs) keep the
+// site's layout exactly. Every label that hangs off a shape is a "satellite" with an outward direction
+// (sat: {dx, dy, prio}); the pass places satellites in a fixed order (nearest lane first: index labels, then
+// tags by stack rank, then window bracket, then notes) and slides each one outward along its direction
+// until its box clears every shape and every satellite placed before it. Boxes come from the same draw
+// code (the recorder), so the pass is a pure function of the layout and the floor.
+
+/** A weight chip / badge pill raised to font size fs: scaled as a whole (keeps the site's pill shape), then widened for its text. */
+function pillSize(n, text, fs) {
+  const k = Math.max(1, (fs * 1.4) / n.h)
+  const h = n.h * k
+  return { w: Math.max(n.w * k, textW(text, fs) + h * 0.7), h }
+}
+
+// ---------------------------------------------------------------------------
+// Text floor: shapes that hold text grow around it, and the layout re-spaces to keep the site's gaps
+// ---------------------------------------------------------------------------
+//
+// A cell / node / chip keeps the site's centre and only grows when its floored text would not fit inside
+// it (one size per kind, so a row of cells stays a row of equal cells; chips keep their own widths). When
+// grown shapes would close a gap the site left between two shapes, the whole layout is stretched — one
+// x factor and one y factor, the smallest that restore every such gap — so the picture keeps the site's
+// arrangement and proportions between shapes. Hash chains re-space inside their bucket instead (the
+// bucket row is already as wide as the stage). Everything else (links, edges, tags, labels, brackets,
+// notes) follows the shape it hangs off: a point outside a shape keeps its distance from the shape's
+// edge; a point inside keeps its relative position.
+
+const ATTACH = 48 // layout px: a point this close to a shape hangs off that shape
+
+function frameGeom(it) {
+  const n = it.n
+  if (it.t === 'chipLabel') return { cx: it.x, cy: it.y, w: n.w, h: n.h, pill: true }
+  if (n.r !== undefined) return { cx: it.x, cy: it.y, w: 2 * n.r, h: 2 * n.r, circle: true, r: n.r }
+  if (it.center) return { cx: it.x, cy: it.y, w: n.w, h: n.h }
+  return { cx: it.x + n.w / 2, cy: it.y + n.h / 2, w: n.w, h: n.h }
+}
+const geomBox = (g) => ({ x0: g.cx - g.w / 2, y0: g.cy - g.h / 2, x1: g.cx + g.w / 2, y1: g.cy + g.h / 2 })
+
+/** Size a text-holding shape needs for its text at the floor F (null: no text / nothing to hold). */
+function needOf(it, F) {
+  const { s, n } = it
+  if (it.t === 'chipLabel') return pillSize(n, s.text, Math.max(11, F))
+  const str = (v) => (v === null || v === undefined || v === '\u0000' ? '' : String(v))
+  switch (s.kid) {
+    // paddings are in text heights, so a shape still reads as a box round its text at any scale
+    case 'cell': {
+      const t = str(s.text)
+      return t ? { w: Math.max(textW(t, F) + 0.5 * F, 1.4 * F), h: 1.4 * F } : null
+    }
+    case 'node': {
+      const t = str(s.text)
+      if (!t) return null
+      if (s.shape === 'circle') return { r: Math.hypot(textW(t, F) / 2, F * 0.36) + 0.2 * F }
+      return { w: textW(t, F) + 0.6 * F, h: F * 1.4 }
+    }
+    case 'null':
+      return { w: textW('null', F) + 0.5 * F, h: F * 1.4 }
+    case 'chip': {
+      const two = s.result !== '' || s.status === 'pruned'
+      const lines = [s.label, s.result || (s.status === 'pruned' ? 'pruned' : '')]
+      return { w: Math.max(...lines.map((l) => textW(l, F))) + 0.6 * F, h: two ? F * 2.45 : F * 1.4 }
+    }
+    case 'sbox':
+      return { w: textW(s.label, F) + 0.6 * F, h: F * 1.3 }
+    case 'wall':
+      return { w: F * 1.2, h: F * 1.2 }
+    default:
+      return null
+  }
+  void n
+}
+
+/** New centre / size of every frame (key -> geom), from growth and the kind's re-spacing rule. */
+/**
+ * Call trees: the site's own placement rule (components/stage/scenes/kinds/call-tree layout: a call's
+ * subtree is as wide as its chip or its children side by side, whichever is wider; levels are one chip
+ * plus the level gap apart; the call-stack column sits right of the tree, boxes stacked up from its
+ * floor), run again with the chips and boxes grown for their floored text. Gaps are the site's.
+ */
+const CALL_METRICS = { comfortable: { chipGap: 14, levelGap: 34, colGap: 34, boxGap: 4, header: 24 }, compact: { chipGap: 10, levelGap: 26, colGap: 26, boxGap: 3, header: 20 } }
+function planCallTree(items, L, F, old, neu) {
+  const m0 = CALL_METRICS[L.density] || CALL_METRICS.comfortable
+  // the site's gaps, never closer than a fraction of a text height (so links and levels stay readable)
+  const m = { ...m0, chipGap: Math.max(m0.chipGap, 0.25 * F), levelGap: Math.max(m0.levelGap, 0.45 * F), colGap: Math.max(m0.colGap, 0.5 * F) }
+  const chips = L.chips
+  if (!chips.length && !L.stack.boxes.length) return null
+  const it0 = chips.length ? items.find((it) => it.key === `call-${chips[0].id}`) : null
+  const dy0 = it0 ? it0.y - chips[0].y : 0 // the note band shift
+  const H = Math.max(L.chips[0]?.h || 0, ...chips.map((c) => neu.get(`call-${c.id}`).h))
+  for (const c of chips) neu.get(`call-${c.id}`).h = H
+  const w = (id) => neu.get(`call-${id}`).w
+  const kids = new Map()
+  const roots = []
+  const byId = new Map(chips.map((c) => [c.id, c]))
+  for (const c of chips) {
+    if (c.parent && byId.has(c.parent)) {
+      if (!kids.has(c.parent)) kids.set(c.parent, [])
+      kids.get(c.parent).push(c.id)
+    } else roots.push(c.id)
+  }
+  const span = new Map()
+  const subW = (id) => {
+    const ks = kids.get(id) || []
+    const total = ks.reduce((a, k) => a + subW(k), 0) + Math.max(0, ks.length - 1) * m.chipGap
+    const v = Math.max(w(id), total)
+    span.set(id, v)
+    return v
+  }
+  const left0 = chips.length ? Math.min(...chips.map((c) => c.x)) : 0
+  const padTop = chips.length ? Math.min(...chips.map((c) => c.y)) : 0
+  let x = left0
+  let maxDepth = 0
+  const place = (id, left) => {
+    const c = byId.get(id)
+    const g = neu.get(`call-${id}`)
+    g.cx = left + span.get(id) / 2
+    g.cy = dy0 + padTop + c.depth * (H + m.levelGap) + H / 2
+    maxDepth = Math.max(maxDepth, c.depth)
+    const ks = kids.get(id) || []
+    const total = ks.reduce((a, k) => a + span.get(k), 0) + Math.max(0, ks.length - 1) * m.chipGap
+    let kx = left + (span.get(id) - total) / 2
+    for (const k of ks) {
+      place(k, kx)
+      kx += span.get(k) + m.chipGap
+    }
+  }
+  roots.forEach((r, i) => {
+    subW(r)
+    if (i) x += m.chipGap * 2
+    place(r, x)
+    x += span.get(r)
+  })
+  const treeRight = chips.length ? x : left0
+  const treeH = chips.length ? (maxDepth + 1) * H + maxDepth * m.levelGap : 0
+  // the column: boxes one width (their widest label, or the header if wider), stacked up from the floor
+  const col = L.stack
+  const boxes = col.boxes.map((b) => neu.get(`stk-${b.id}`))
+  const headerLines = wrapWords(col.header.text, F, Math.max(col.boxes[0]?.w || 0, ...boxes.map((g) => g.w)))
+  const colW = Math.max(col.box.w, ...boxes.map((g) => g.w), ...headerLines.map((l) => textW(l, F) + 8))
+  const bh = Math.max(0, ...boxes.map((g) => g.h))
+  const headerH = Math.max(m.header, headerLines.length * F * 1.2 + 4)
+  const rows = Math.max(1, boxes.length)
+  const boxH = bh || Math.max(col.empty ? col.empty.h : 26, F * 1.3)
+  const colH = headerH + rows * boxH + (rows - 1) * m.boxGap + 8
+  const floorY = dy0 + padTop + Math.max(treeH, colH)
+  const colX = Math.max(col.box.x, treeRight + m.colGap)
+  col.boxes.forEach((b, j) => {
+    const g = neu.get(`stk-${b.id}`)
+    g.w = colW
+    g.h = boxH
+    g.cx = colX + colW / 2
+    g.cy = floorY - 6 - (j + 1) * boxH - j * m.boxGap + boxH / 2
+  })
+  return { colX, colW, floorY, colTop: floorY - colH, headerLines, headerH, boxH, top: dy0 + padTop, colGap: m.colGap }
+}
+
+function planFrames(items, kind, F, L) {
+  const frames = items.filter((it) => it.t === 'frame' || it.t === 'chipLabel')
+  const old = new Map(frames.map((it) => [it.key, frameGeom(it)]))
+  // containers (a hash bucket holds its chain) neither grow nor count as neighbours
+  const contains = (a, b) => a.cx - a.w / 2 <= b.cx - b.w / 2 && a.cx + a.w / 2 >= b.cx + b.w / 2 && a.cy - a.h / 2 <= b.cy - b.h / 2 && a.cy + a.h / 2 >= b.cy + b.h / 2
+  const container = new Set(frames.filter((a) => frames.some((b) => b !== a && contains(old.get(a.key), old.get(b.key)))).map((a) => a.key))
+  // growth: one size per class (kid + shape); chips and rect nodes keep their own widths
+  const cls = (it) => (it.t === 'chipLabel' ? `pill|${it.key}` : `${it.s.kid}|${it.s.shape}`)
+  const classNeed = new Map()
+  for (const it of frames) {
+    if (container.has(it.key)) continue
+    const nd = needOf(it, F)
+    if (!nd) continue
+    const c = classNeed.get(cls(it)) || { w: 0, h: 0, r: 0 }
+    classNeed.set(cls(it), { w: Math.max(c.w, nd.w || 0), h: Math.max(c.h, nd.h || 0), r: Math.max(c.r, nd.r || 0) })
+  }
+  const neu = new Map()
+  for (const it of frames) {
+    const g = old.get(it.key)
+    const c = classNeed.get(cls(it))
+    if (!c || container.has(it.key)) {
+      neu.set(it.key, { ...g })
+      continue
+    }
+    if (g.circle) {
+      const r = Math.max(g.r, c.r)
+      neu.set(it.key, { ...g, r, w: 2 * r, h: 2 * r })
+    } else {
+      const own = needOf(it, F)
+      const perItem = it.t === 'chipLabel' || it.s.kid === 'chip' || (it.s.kid === 'node' && kind === 'hash-map')
+      const w = Math.max(g.w, perItem ? (own ? own.w : 0) : c.w)
+      neu.set(it.key, { ...g, w, h: Math.max(g.h, c.h) })
+    }
+  }
+  if (kind === 'hash-map') {
+    // re-space each chain from its first entry, keeping the site's gap between entries
+    const rows = new Map()
+    for (const it of frames) {
+      if (container.has(it.key) || it.s.kid !== 'node') continue
+      const g = old.get(it.key)
+      const k = Math.round(g.cy)
+      if (!rows.has(k)) rows.set(k, [])
+      rows.get(k).push(it.key)
+    }
+    for (const keys of rows.values()) {
+      keys.sort((a, b) => old.get(a).cx - old.get(b).cx)
+      let cursor = null
+      let prevOld = null
+      for (const k of keys) {
+        const o = old.get(k)
+        const g = neu.get(k)
+        // keep the site's gap, but never less than one text height: the chain link arrow lives there
+        const gap = prevOld ? Math.max(o.cx - o.w / 2 - (prevOld.cx + prevOld.w / 2), F) : 0
+        const left = cursor === null ? o.cx - o.w / 2 : cursor + gap
+        g.cx = left + g.w / 2
+        cursor = left + g.w
+        prevOld = o
+      }
+    }
+    return { old, neu, sx: 1, sy: 1, container }
+  }
+  if (kind === 'call-tree' && L) {
+    const col = planCallTree(items, L, F, old, neu)
+    return { old, neu, sx: 1, sy: 1, col, container }
+  }
+  // stretch: the smallest x / y factors that give back every gap the site left between two shapes
+  let sx = 1
+  let sy = 1
+  // pills (edge weights, badges) are not shapes to space out: badges slide off their node in the collision
+  // pass; an edge weight needs its edge long enough to sit between its two nodes (below)
+  const keys = frames.map((f) => f.key).filter((k) => !container.has(k) && !old.get(k).pill)
+  for (let i = 0; i < keys.length; i++) {
+    for (let j = i + 1; j < keys.length; j++) {
+      const a = old.get(keys[i])
+      const b = old.get(keys[j])
+      const ga = Math.abs(b.cx - a.cx) - (a.w + b.w) / 2 // site gap along x
+      const gb = Math.abs(b.cy - a.cy) - (a.h + b.h) / 2
+      if (ga < 0 && gb < 0) continue // overlapping on the site (e.g. an incoming slab): not a gap to keep
+      const na = neu.get(keys[i])
+      const nb = neu.get(keys[j])
+      if (ga >= gb) {
+        const d = Math.abs(b.cx - a.cx)
+        if (d > 1e-6) sx = Math.max(sx, ((na.w + nb.w) / 2 + Math.max(ga, 0)) / d)
+      } else {
+        const d = Math.abs(b.cy - a.cy)
+        if (d > 1e-6) sy = Math.max(sy, ((na.h + nb.h) / 2 + Math.max(gb, 0)) / d)
+      }
+    }
+  }
+  // an edge weight sits on its edge between the two nodes: the edge must leave room for it (one factor
+  // for both axes, so the edge keeps its direction)
+  for (const it of items) {
+    if (it.t !== 'chipLabel' || !it.key.startsWith('w-')) continue
+    const e = items.find((x) => x.key === `edge-${it.key.slice(2)}`)
+    if (!e) continue
+    const near = (x, y) => {
+      let best = null
+      let bd = Infinity
+      for (const k of keys) {
+        const g = old.get(k)
+        const d = Math.hypot(g.cx - x, g.cy - y) - g.w / 2
+        if (d < bd) [best, bd] = [k, d]
+      }
+      return best
+    }
+    const ka = near(e.n.x1, e.n.y1)
+    const kb = near(e.n.x2, e.n.y2)
+    if (!ka || !kb || ka === kb) continue
+    const a = old.get(ka)
+    const b = old.get(kb)
+    const L0 = Math.hypot(b.cx - a.cx, b.cy - a.cy)
+    if (L0 < 1e-6) continue
+    const ux = Math.abs(b.cx - a.cx) / L0
+    const uy = Math.abs(b.cy - a.cy) / L0
+    const pc = neu.get(it.key)
+    const along = (g) => g.w * ux + g.h * uy // extent of a box along the edge
+    const siteFree = L0 - along(a) / 2 - along(b) / 2 - along(old.get(it.key))
+    const need = (along(neu.get(ka)) + along(neu.get(kb))) / 2 + along(pc) + Math.max(0, siteFree)
+    const f = need / L0
+    sx = Math.max(sx, f)
+    sy = Math.max(sy, f)
+  }
+  for (const [k, g] of neu) {
+    g.cx = old.get(k).cx * sx
+    g.cy = old.get(k).cy * sy
+  }
+  return { old, neu, sx, sy, container }
+}
+
+function deform(items, kind, F, L) {
+  const { old, neu, sx, sy, col, container: planContainers = new Set() } = planFrames(items, kind, F, L)
+  const changed = [...neu].some(([k, g]) => {
+    const o = old.get(k)
+    return Math.abs(o.cx - g.cx) > 1e-6 || Math.abs(o.cy - g.cy) > 1e-6 || Math.abs(o.w - g.w) > 1e-6 || Math.abs(o.h - g.h) > 1e-6
+  })
+  if (!changed && !col) return
+  const frames = [...old.keys()]
+  // the shape a point hangs off: nearest by distance outside the shape, then the smaller shape
+  function anchorOf(x, y) {
+    let best = null
+    let bd = Infinity
+    let ba = Infinity
+    // a point hangs off the shape next to it rather than the container round both (a chain link's end
+    // belongs to the next entry, not to the bucket); containers only catch points near nothing else
+    for (const k of [...frames.filter((f) => !planContainers.has(f)), ...frames.filter((f) => planContainers.has(f))]) {
+      if (old.get(k).pill) continue
+      if (best !== null && planContainers.has(k) && bd <= ATTACH) break
+      const b = geomBox(old.get(k))
+      const d = Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1))
+      const area = (b.x1 - b.x0) * (b.y1 - b.y0)
+      if (d < bd - 1e-9 || (Math.abs(d - bd) < 1e-9 && area < ba)) {
+        best = k
+        bd = d
+        ba = area
+      }
+    }
+    return bd <= ATTACH ? best : null
+  }
+  function mapPoint(x, y, k = anchorOf(x, y)) {
+    if (k === null) return [x * sx, y * sy]
+    const o = old.get(k)
+    const g = neu.get(k)
+    const dx = x - o.cx
+    const dy = y - o.cy
+    if (o.circle) {
+      const d = Math.hypot(dx, dy)
+      if (d < 1e-9) return [g.cx, g.cy]
+      const nd = d >= o.r ? g.r + (d - o.r) : (d * g.r) / o.r
+      return [g.cx + (dx / d) * nd, g.cy + (dy / d) * nd]
+    }
+    const ax = (v, a, b) => (Math.abs(v) >= a / 2 ? Math.sign(v) * (b / 2 + Math.abs(v) - a / 2) : (v * b) / a)
+    return [g.cx + ax(dx, o.w, g.w), g.cy + ax(dy, o.h, g.h)]
+  }
+  const pt = (n, kx, ky) => {
+    const [x, y] = mapPoint(n[kx], n[ky])
+    n[kx] = x
+    n[ky] = y
+  }
+  if (col) {
+    // the call-stack column's own pieces follow the re-placed column
+    for (const it of [...items]) {
+      if (it.key === 'divider') {
+        it.n = { ...it.n, x1: col.colX - col.colGap / 2, x2: col.colX - col.colGap / 2, y1: col.top, y2: col.floorY }
+        it.skip = true
+      } else if (it.key === 'floor') {
+        it.n = { ...it.n, x1: col.colX - 4, x2: col.colX + col.colW + 4, y1: col.floorY, y2: col.floorY }
+        it.skip = true
+      } else if (it.key === 'stack-header') {
+        it.x = col.colX + col.colW / 2
+        it.y = col.colTop + F * 0.6 + 2
+        it.s = { ...it.s, text: col.headerLines[0] }
+        it.skip = true
+        col.headerLines.slice(1).forEach((line, j) => {
+          const { text: _first, ...look } = it.s
+          const more = textItem(`stack-header-${j + 1}`, it.layer, it.x, it.y + (j + 1) * F * 1.2, line, it.n.fs, look)
+          more.owner = it.owner
+          more.skip = true
+          more.i = it.i + 0.1 * (j + 1)
+          items.push(more)
+        })
+      } else if (it.key === 'stack-empty') {
+        it.x = col.colX + col.colW / 2
+        it.y = col.floorY - 6 - col.boxH / 2
+        it.skip = true
+      }
+    }
+  }
+  for (const it of items) {
+    if (it.skip) {
+      delete it.skip
+      continue
+    }
+    switch (it.t) {
+      case 'frame': {
+        const g = neu.get(it.key)
+        const n = { ...it.n }
+        if (n.r !== undefined) {
+          n.r = g.r
+          it.x = g.cx
+          it.y = g.cy
+        } else {
+          n.w = g.w
+          n.h = g.h
+          it.x = it.center ? g.cx : g.cx - g.w / 2
+          it.y = it.center ? g.cy : g.cy - g.h / 2
+        }
+        it.n = n
+        break
+      }
+      case 'chipLabel': {
+        const g = neu.get(it.key)
+        it.x = g.cx
+        it.y = g.cy
+        break
+      }
+      case 'arrow':
+      case 'line': {
+        const n = { ...it.n }
+        pt(n, 'x1', 'y1')
+        pt(n, 'x2', 'y2')
+        it.n = n
+        break
+      }
+      case 'tedge': {
+        const n = { ...it.n }
+        const mx = (n.x1 + n.x2) / 2
+        const my = (n.y1 + n.y2) / 2
+        pt(n, 'x1', 'y1')
+        pt(n, 'x2', 'y2')
+        n.lx = (n.x1 + n.x2) / 2 + (n.lx - mx)
+        n.ly = (n.y1 + n.y2) / 2 + (n.ly - my)
+        it.n = n
+        break
+      }
+      case 'window': {
+        const n = { ...it.n }
+        const midY = n.washY + n.washH / 2
+        const [x1] = mapPoint(n.x1, midY)
+        const [x2] = mapPoint(n.x2, midY)
+        const [, wy0] = mapPoint((n.x1 + n.x2) / 2, n.washY)
+        const [, wy1] = mapPoint((n.x1 + n.x2) / 2, n.washY + n.washH)
+        const [, y] = mapPoint((n.x1 + n.x2) / 2, n.y)
+        Object.assign(n, { x1, x2, y, washY: wy0, washH: wy1 - wy0 })
+        it.n = n
+        break
+      }
+      case 'note': {
+        const n = { ...it.n }
+        const [x0, y0] = mapPoint(n.x0, n.y0, anchorOf(n.tx, n.ty))
+        const [tx, ty] = mapPoint(n.tx, n.ty)
+        Object.assign(n, { x0, y0, tx, ty })
+        it.n = n
+        break
+      }
+      case 'container': {
+        const n = { ...it.n }
+        const [left, top] = mapPoint(n.left, n.top)
+        const [right, floor] = mapPoint(n.right, n.floor)
+        Object.assign(n, { left, top, right, floor })
+        it.n = n
+        break
+      }
+      case 'rring': {
+        const k = anchorOf(it.x + it.n.w / 2, it.y + it.n.h / 2)
+        if (k !== null) {
+          const g = neu.get(k)
+          it.x = g.cx - g.w / 2
+          it.y = g.cy - g.h / 2
+          it.n = { ...it.n, w: g.w, h: g.h }
+        }
+        break
+      }
+      case 'ring':
+      case 'sketchCircle': {
+        const k = anchorOf(it.x, it.y)
+        if (k !== null) {
+          const o = old.get(k)
+          const g = neu.get(k)
+          it.n = { ...it.n, r: it.n.r + (g.w - o.w) / 2 }
+          it.x = g.cx
+          it.y = g.cy
+        } else [it.x, it.y] = [it.x * sx, it.y * sy]
+        break
+      }
+      case 'tag': {
+        // a tag hangs off the shape under its x (its anchor point is the shape's top / bottom edge)
+        const k = anchorOf(it.x, it.y)
+        ;[it.x, it.y] = mapPoint(it.x, it.y, k)
+        if (k !== null && it.n.cw !== undefined) {
+          const o = old.get(k)
+          const g = neu.get(k)
+          it.n = { ...it.n, cw: g.w, ch: g.h }
+          if (it.n.ry !== undefined) it.n.ry = g.cy - g.h / 2 - 3 - it.y
+          void o
+        }
+        break
+      }
+      case 'paper':
+        break
+      default:
+        ;[it.x, it.y] = mapPoint(it.x, it.y)
+    }
+  }
+}
+
+const SAT_GAP = 3 // layout px kept between a moved label and what it cleared
+
+/** Boxes an item draws (leaf-local layout px). `aux` adds the boxes that overlap their anchor on purpose. */
+function itemBoxes(it, floor, aux = false) {
+  const prev = REC
+  REC = { tf: { x: 0, y: 0, s: 1 }, boxes: [], aux }
+  try {
+    renderStates(staticItems([it]), { pfx: 'b', k: 1, texts: null, floor })
+    return REC.boxes
+  } finally {
+    REC = prev
+  }
+}
+const unionBox = (bs) =>
+  bs.length ? bs.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), y0: Math.min(u.y0, b.y0), x1: Math.max(u.x1, b.x1), y1: Math.max(u.y1, b.y1) })) : null
+const hit = (a, b, g) => a.x0 < b.x1 + g && a.x1 > b.x0 - g && a.y0 < b.y1 + g && a.y1 > b.y0 - g
+const SOLID = new Set(['frame', 'text', 'tag', 'chipLabel', 'flag', 'container', 'topTag', 'hashing', 'note'])
+
+function moveItem(it, dx, dy) {
+  if (it.t === 'note') {
+    it.n = { ...it.n, x0: it.n.x0 + dx, y0: it.n.y0 + dy }
+  } else if (it.t === 'window') {
+    it.n = { ...it.n, y: it.n.y + dy }
+  } else if (it.t === 'tag' && it.n.ry !== undefined) {
+    it.x += dx
+    it.y += dy
+    it.n = { ...it.n, ry: it.n.ry - dy }
+  } else {
+    it.x += dx
+    it.y += dy
+  }
+  it.moved = { dx: (it.moved?.dx || 0) + dx, dy: (it.moved?.dy || 0) + dy }
+}
+
+function relax(items, floor) {
+  const fixed = []
+  for (const it of items) {
+    if (it.sat || !SOLID.has(it.t)) continue
+    const bs = itemBoxes(it, floor)
+    if (bs.length) fixed.push(...bs)
+  }
+  const sats = items
+    .filter((it) => it.sat)
+    .map((it, i) => ({ it, i }))
+    .sort((a, b) => a.it.sat.prio - b.it.sat.prio || (a.it.sat.rank || 0) - (b.it.sat.rank || 0) || a.i - b.i)
+  const placed = []
+  for (const { it } of sats) {
+    const { dx, dy } = it.sat
+    for (let guard = 0; guard < 80; guard++) {
+      const box = unionBox(itemBoxes(it, floor))
+      if (!box) break
+      const other = fixed.find((b) => hit(box, b, SAT_GAP)) || placed.find((b) => hit(box, b, SAT_GAP))
+      if (!other) break
+      // exact slide for axis-aligned directions, small steps otherwise
+      let step = 2
+      if (dx === 0 && dy > 0) step = other.y1 + SAT_GAP - box.y0 + 0.01
+      else if (dx === 0 && dy < 0) step = box.y1 - (other.y0 - SAT_GAP) + 0.01
+      else if (dy === 0 && dx > 0) step = other.x1 + SAT_GAP - box.x0 + 0.01
+      else if (dy === 0 && dx < 0) step = box.x1 - (other.x0 - SAT_GAP) + 0.01
+      moveItem(it, dx * step, dy * step)
+    }
+    const bs = itemBoxes(it, floor)
+    placed.push(...bs)
+  }
+}
 
 /** One leaf scene (SceneFrame): paper, the layout shifted by the note band, then notes. */
 function leafPicture(scene, cfg) {
   const L = G.layoutScene(scene, cfg.density)
   const notes = [...(scene.annotations || []), ...(cfg.notes || [])]
-  const plan = G.planNotes(scene, L, notes, cfg.density, { minTopRows: cfg.minNoteRows })
+  const plan = G.planNotes(scene, L, notes, cfg.density, { minTopRows: cfg.floor ? 0 : cfg.minNoteRows })
   const W = L.width
   const H = L.height + plan.top + plan.bottom
   const items = []
@@ -925,32 +1658,87 @@ function leafPicture(scene, cfg) {
         {},
         {},
         { text: nt.text, align: nt.align, tip: nt.tip ? 1 : 0 },
-        { xfade: true },
+        { xfade: true, sat: nt.tip ? { dx: 0, dy: nt.tip.y > nt.y ? -1 : 1, prio: 3 } : undefined },
       ),
     )
   items.forEach((it, i) => (it.i = i))
-  return { kind: scene.kind, w: W, h: H, items, layout: L, plan }
+  if (cfg.floor) {
+    deform(items, scene.kind, cfg.floor, L)
+    relax(items, cfg.floor)
+  }
+  return { kind: scene.kind, w: W, h: H, items, layout: L, plan, floor: cfg.floor || 0 }
+}
+
+/** Content box of a leaf picture (leaf-local layout px), from what it draws. */
+function leafBounds(p) {
+  const prev = REC
+  REC = { tf: { x: 0, y: 0, s: 1 }, boxes: [], aux: true }
+  try {
+    renderStates(staticItems(p.items.filter((it) => it.t !== 'paper')), { pfx: 'b', k: 1, texts: null, floor: p.floor })
+    return unionBox(REC.boxes) || { x0: 0, y0: 0, x1: p.w, y1: p.h }
+  } finally {
+    REC = prev
+  }
+}
+
+/** Greedy word wrap at an estimated width (sans advance), for part titles raised to the floor. */
+function wrapWords(text, fs, maxW) {
+  const words = String(text).split(/\s+/).filter(Boolean)
+  const lines = []
+  let cur = ''
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w
+    if (cur && textW(next, fs, SANS) > maxW) {
+      lines.push(cur)
+      cur = w
+    } else cur = next
+  }
+  if (cur) lines.push(cur)
+  return lines.length ? lines : ['']
 }
 
 /**
  * Mirrors CompositeScene.tsx: parts in a column (stretched figures, svg centred, caption on the left)
  * or a wrapping row (flex 1 1 280px). `cfg.width` is the container width in layout px; by default the
  * natural width (column: the widest part; row: all parts side by side, no shrinking).
+ * With a text floor, part titles are raised to it, wrap at the width of what the parts draw, and sit at
+ * the left edge of their part's drawing (the site's left edge is the Stage's, which the film crops away).
  */
 function picture(scene, cfg) {
   if (scene.kind !== 'composite') {
     const p = leafPicture(scene, cfg)
-    return { w: p.w, h: p.h, groups: [{ id: `0:${scene.kind}`, ox: 0, oy: 0, k: 1, pic: p }], top: [] }
+    return { w: p.w, h: p.h, groups: [{ id: `0:${scene.kind}`, ox: 0, oy: 0, k: 1, pic: p }], top: [], floor: p.floor }
   }
+  if (cfg.floor && cfg.track) return packedComposite(scene, cfg)
   const gap = cfg.density === 'compact' ? 12 : 20
   const parts = scene.parts.map((part) => leafPicture(part.scene, cfg))
+  const floor = cfg.floor || 0
+  const capFs = Math.max(CAPTION_FS, floor)
+  const pb = floor ? parts.map(leafBounds) : null
+  const wrapAt = floor ? Math.max(capFs * 12, ...pb.map((b) => b.x1 - b.x0)) : Infinity
+  const titleLines = scene.parts.map((part) => (part.title ? (floor ? wrapWords(part.title, capFs, wrapAt) : [part.title]) : []))
+  const lineH = floor ? capFs * 1.3 : CAPTION_H
   const groups = []
   const top = []
-  const capH = (i) => (scene.parts[i].title ? CAPTION_H + CAPTION_GAP : 0)
-  const caption = (i, x, y) => {
-    const t = scene.parts[i].title
-    if (!t) return
-    top.push(textItem(`title-${i}`, 0, x, y + 13.75, t, 13, { fill: S.ink2, font: SANS, weight: 500, ls: '0.13px', what: 'part title' }))
+  const capH = (i) => (titleLines[i].length ? titleLines[i].length * lineH + CAPTION_GAP : 0)
+  // a part keeps its site layout box, grown by whatever the floored labels push past it (never shrunk,
+  // so parts do not jump when a tag comes and goes inside the site's own lanes)
+  const dropTop = (i) => (floor ? Math.min(0, pb[i].y0) : 0)
+  const partH = (i, p) => (floor ? Math.max(p.h, pb[i].y1) : p.h) - dropTop(i)
+  const caption = (i, x, y, ox) => {
+    if (!titleLines[i].length) return
+    const cx = floor ? ox + pb[i].x0 : x
+    titleLines[i].forEach((line, j) =>
+      top.push(
+        textItem(`title-${i}-${j}`, 0, cx, y + 13.75 + (capFs - CAPTION_FS) * 0.78 + j * lineH, line, CAPTION_FS, {
+          fill: S.ink2,
+          font: SANS,
+          weight: 500,
+          ls: '0.13px',
+          what: 'part title',
+        }),
+      ),
+    )
   }
   let W
   let H = 0
@@ -959,20 +1747,23 @@ function picture(scene, cfg) {
     let y = 0
     parts.forEach((p, i) => {
       if (i > 0) y += gap
-      caption(i, 0, y)
-      y += capH(i)
       const k = Math.min(1, W / p.w)
-      groups.push({ id: `${i}:${p.kind}`, ox: (W - p.w * k) / 2, oy: y, k, pic: p })
-      y += p.h * k
+      const ox = (W - p.w * k) / 2
+      caption(i, 0, y, ox)
+      y += capH(i)
+      const d = dropTop(i)
+      groups.push({ id: `${i}:${p.kind}`, ox, oy: y - d * k, k, pic: p })
+      y += partH(i, p) * k
     })
     H = y
   } else if (cfg.width === undefined) {
     let x = 0
     parts.forEach((p, i) => {
       if (i > 0) x += gap
-      caption(i, x, 0)
-      groups.push({ id: `${i}:${p.kind}`, ox: x, oy: capH(i), k: 1, pic: p })
-      H = Math.max(H, capH(i) + p.h)
+      caption(i, x, 0, x)
+      const d = dropTop(i)
+      groups.push({ id: `${i}:${p.kind}`, ox: x, oy: capH(i) - d, k: 1, pic: p })
+      H = Math.max(H, capH(i) + partH(i, p))
       x += p.w
     })
     W = x
@@ -984,22 +1775,131 @@ function picture(scene, cfg) {
     for (let i = 0; i < parts.length; i += perLine) {
       const line = parts.slice(i, i + perLine)
       const partW = (W - gap * (line.length - 1)) / line.length
-      let lineH = 0
+      let lineH2 = 0
       line.forEach((p, j) => {
         const idx = i + j
         const fx = j * (partW + gap)
-        caption(idx, fx, y)
         const k = Math.min(1, partW / p.w)
-        groups.push({ id: `${idx}:${p.kind}`, ox: fx + (partW - p.w * k) / 2, oy: y + capH(idx), k, pic: p })
-        lineH = Math.max(lineH, capH(idx) + p.h * k)
+        const ox = fx + (partW - p.w * k) / 2
+        caption(idx, fx, y, ox)
+        const d = dropTop(idx)
+        groups.push({ id: `${idx}:${p.kind}`, ox, oy: y + capH(idx) - d * k, k, pic: p })
+        lineH2 = Math.max(lineH2, capH(idx) + partH(idx, p) * k)
       })
-      y += lineH
+      y += lineH2
       if (i + perLine < parts.length) y += gap
     }
     H = y
   }
   top.forEach((it, i) => (it.i = i))
-  return { w: W, h: H, groups, top }
+  return { w: W, h: H, groups, top, floor }
+}
+
+
+/**
+ * Film composite (text floor on, track known): each part is cropped to what it draws over the whole track
+ * (one stable box per part, so parts never jump between frames), and the parts are packed in whichever of
+ * three arrangements lets the track fill the panel best: the site's column, the site's row, or the first
+ * part beside a column of the rest. Ties keep the scene's own layout. Captions sit above their part, at
+ * its left edge, raised to the floor and wrapped at the part's width.
+ */
+function trackParts(cfg) {
+  const key = cfg.floor
+  if (cfg.trackParts && cfg.trackParts.floor === key) return cfg.trackParts
+  const capFs = Math.max(CAPTION_FS, cfg.floor)
+  const lineH = capFs * 1.3
+  const boxes = []
+  const titles = []
+  for (const sc of cfg.track) {
+    if (!sc || sc.kind !== 'composite') continue
+    sc.parts.forEach((part, i) => {
+      const b = leafBounds(leafPicture(part.scene, cfg))
+      const id = `${i}:${part.scene.kind}`
+      const u = boxes[i] && boxes[i].id === id ? boxes[i] : null
+      boxes[i] = u ? { id, x0: Math.min(u.x0, b.x0), y0: Math.min(u.y0, b.y0), x1: Math.max(u.x1, b.x1), y1: Math.max(u.y1, b.y1) } : { id, ...b }
+      if (part.title) titles[i] = part.title
+    })
+  }
+  const lines = boxes.map((b, i) => (titles[i] ? wrapWords(titles[i], capFs, Math.max(capFs * 10, b.x1 - b.x0)) : []))
+  cfg.trackParts = { floor: key, boxes, lines, capFs, lineH }
+  return cfg.trackParts
+}
+
+function arrange(sizes, how, gap) {
+  // sizes: [{w, h}] (caption included); returns slots [{x, y}] and the whole {W, H}
+  const slots = []
+  let W = 0
+  let H = 0
+  if (how === 'row') {
+    let x = 0
+    sizes.forEach((z, i) => {
+      if (i) x += gap
+      slots.push({ x, y: 0 })
+      x += z.w
+      H = Math.max(H, z.h)
+    })
+    W = x
+  } else if (how === 'split') {
+    const right = sizes.slice(1)
+    const rw = Math.max(0, ...right.map((z) => z.w))
+    const rh = right.reduce((a, z) => a + z.h, 0) + gap * Math.max(0, right.length - 1)
+    H = Math.max(sizes[0].h, rh)
+    slots.push({ x: 0, y: (H - sizes[0].h) / 2 })
+    let y = (H - rh) / 2
+    right.forEach((z) => {
+      slots.push({ x: sizes[0].w + gap + (rw - z.w) / 2, y })
+      y += z.h + gap
+    })
+    W = sizes[0].w + gap + rw
+  } else {
+    W = Math.max(0, ...sizes.map((z) => z.w))
+    let y = 0
+    sizes.forEach((z, i) => {
+      if (i) y += gap
+      slots.push({ x: (W - z.w) / 2, y })
+      y += z.h
+    })
+    H = y
+  }
+  return { slots, W, H }
+}
+
+function packedComposite(scene, cfg) {
+  const gap = (cfg.density === 'compact' ? 12 : 20) * 1.5
+  const tp = trackParts(cfg)
+  const parts = scene.parts.map((part) => leafPicture(part.scene, cfg))
+  const boxes = parts.map((p, i) => (tp.boxes[i] && tp.boxes[i].id === `${i}:${p.kind}` ? tp.boxes[i] : { id: `${i}:${p.kind}`, ...leafBounds(p) }))
+  const capH = (i) => ((tp.lines[i] || []).length ? tp.lines[i].length * tp.lineH + CAPTION_GAP : 0)
+  const sizes = boxes.map((b, i) => ({ w: b.x1 - b.x0, h: b.y1 - b.y0 + capH(i) }))
+  const own = scene.layout === 'row' ? 'row' : 'column'
+  const options = [own, own === 'row' ? 'column' : 'row', ...(sizes.length > 2 ? ['split'] : [])]
+  const aspect = cfg.aspect || 1.6
+  let best = null
+  for (const how of options) {
+    const a = arrange(sizes, how, gap)
+    const score = Math.min(aspect / Math.max(1, a.W), 1 / Math.max(1, a.H))
+    if (!best || score > best.score * 1.02) best = { ...a, how, score }
+  }
+  const groups = []
+  const top = []
+  parts.forEach((p, i) => {
+    const b = boxes[i]
+    const sl = best.slots[i]
+    groups.push({ id: `${i}:${p.kind}`, ox: sl.x - b.x0, oy: sl.y + capH(i) - b.y0, k: 1, pic: p })
+    ;(tp.lines[i] || []).forEach((line, j) =>
+      top.push(
+        textItem(`title-${i}-${j}`, 0, sl.x, sl.y + 13.75 + (tp.capFs - CAPTION_FS) * 0.78 + j * tp.lineH, line, CAPTION_FS, {
+          fill: S.ink2,
+          font: SANS,
+          weight: 500,
+          ls: '0.13px',
+          what: 'part title',
+        }),
+      ),
+    )
+  })
+  top.forEach((it, i) => (it.i = i))
+  return { w: best.W, h: best.H, groups, top, floor: cfg.floor, arrangement: best.how }
 }
 
 // ---------------------------------------------------------------------------
@@ -1091,7 +1991,7 @@ function renderStates(states, ctx) {
     r.t = r.it.t
     r.center = r.it.center
     r.xfade = r.it.xfade
-    const inner = RENDER[r.t](r, ctx)
+    const inner = withTf(r.x || 0, r.y || 0, 1, () => RENDER[r.t](r, ctx))
     if (!inner) continue
     const tr = r.x || r.y ? ` transform="translate(${num(r.x)} ${num(r.y)})"` : ''
     const opa = o < 0.999 ? ` opacity="${num(o)}"` : ''
@@ -1139,12 +2039,16 @@ export function createStage(svgEl, opts = {}) {
     paper: opts.paper !== false,
     width: opts.width,
     notes: opts.notes,
+    floor: Math.max(0, opts.textFloor ?? 0),
   }
   const moveSeconds = opts.moveSeconds ?? 0.6
   const tm = { fast: Math.min(1, 0.16 / moveSeconds), flash: Math.min(1, 0.3 / moveSeconds) }
   const pfx = opts.idPrefix ?? `fs${++STAGE_COUNT}`
-  const cache = new WeakMap()
+  // one picture cache per text floor (fit.js tries a few floors while it converges)
+  const caches = new Map()
   const pic = (scene) => {
+    let cache = caches.get(cfg.floor)
+    if (!cache) caches.set(cfg.floor, (cache = new WeakMap()))
     let v = cache.get(scene)
     if (!v) {
       v = picture(scene, cfg)
@@ -1167,12 +2071,13 @@ export function createStage(svgEl, opts = {}) {
     const h = lerp(A.h, B.h, ePos)
     const texts = audit ? [] : null
     let body = ''
-    const ctxFor = (k) => ({ pfx, k: scale * k, texts })
+    const ctxFor = (k) => ({ pfx, k: scale * k, texts, floor: B.floor / k })
     const rise = 12 / scale
     // groups (composite parts) by index + kind; unmatched groups cross-fade
     const aG = new Map(A.groups.map((g) => [g.id, g]))
     const bIds = new Set()
-    const wrap = (g, inner, o = 1) => {
+    const wrap = (g, fn, o = 1) => {
+      const inner = withTf(g.ox, g.oy, g.k, fn)
       const t = `translate(${num(g.ox)} ${num(g.oy)})${g.k !== 1 ? ` scale(${num(g.k)})` : ''}`
       return `<g transform="${t}"${o < 0.999 ? ` opacity="${num(o)}"` : ''}>${inner}</g>`
     }
@@ -1180,16 +2085,16 @@ export function createStage(svgEl, opts = {}) {
       bIds.add(gb.id)
       const ga = aG.get(gb.id)
       if (same || (ga && ga === gb)) {
-        body += wrap(gb, renderStates(staticItems(gb.pic.items), ctxFor(gb.k)))
+        body += wrap(gb, () => renderStates(staticItems(gb.pic.items), ctxFor(gb.k)))
       } else if (ga) {
         const g = { ox: lerp(ga.ox, gb.ox, ePos), oy: lerp(ga.oy, gb.oy, ePos), k: lerp(ga.k, gb.k, ePos) }
-        body += wrap(g, renderStates(blendItems(ga.pic.items, gb.pic.items, p, tm, rise / g.k), ctxFor(g.k)))
+        body += wrap(g, () => renderStates(blendItems(ga.pic.items, gb.pic.items, p, tm, rise / g.k), ctxFor(g.k)))
       } else if (eFast > 0) {
-        body += wrap(gb, renderStates(staticItems(gb.pic.items), ctxFor(gb.k)), eFast)
+        body += wrap(gb, () => renderStates(staticItems(gb.pic.items), ctxFor(gb.k)), eFast)
       }
     }
     if (!same)
-      for (const ga of A.groups) if (!bIds.has(ga.id) && eFast < 1) body += wrap(ga, renderStates(staticItems(ga.pic.items), ctxFor(ga.k)), 1 - eFast)
+      for (const ga of A.groups) if (!bIds.has(ga.id) && eFast < 1) body += wrap(ga, () => renderStates(staticItems(ga.pic.items), ctxFor(ga.k)), 1 - eFast)
     const topStates = same ? staticItems(B.top) : blendItems(A.top, B.top, p, tm, rise)
     body += renderStates(topStates, ctxFor(1))
     return { w: w * scale, h: h * scale, body: `${defs(pfx)}<g transform="scale(${num(scale)})">${body}</g>`, texts }
@@ -1213,6 +2118,18 @@ export function createStage(svgEl, opts = {}) {
     return { w: P.w * scale, h: P.h * scale }
   }
 
+  /** Tight box of everything this scene draws, in svg px: { x0, y0, x1, y1 } (may lie outside size()). */
+  function bounds(scene) {
+    const prev = REC
+    REC = { tf: { x: 0, y: 0, s: scale }, boxes: [], aux: true }
+    try {
+      render(scene, scene, 1)
+      return unionBox(REC.boxes) || { x0: 0, y0: 0, x1: size(scene).w, y1: size(scene).h }
+    } finally {
+      REC = prev
+    }
+  }
+
   /** 'cell:3' | 'node:n2' | 'ptr:left' | 'window' | 'bucket:1' (composite: optional 'p<i>:' prefix). */
   function target(scene, tgt) {
     const P = pic(scene)
@@ -1227,9 +2144,19 @@ export function createStage(svgEl, opts = {}) {
       const leaf = scene.kind === 'composite' ? scene.parts[Number(g.id.split(':')[0])].scene : scene
       const info = G.resolveTarget(leaf, g.pic.layout, t)
       if (!info) continue
-      const b = info.box
+      let b = { x: info.box.x, y: info.box.y + g.pic.plan.top, w: info.box.w, h: info.box.h }
+      // labels the floor enlarged or the collision pass moved: use what is drawn
+      const pm = /^ptr:(.+)$/.exec(t)
+      const own = pm ? g.pic.items.find((it) => it.key === `ptr-${pm[1]}`) : t === 'window' ? g.pic.items.find((it) => it.key === 'window') : null
+      if (own && g.pic.floor) {
+        const u = unionBox(itemBoxes(own, g.pic.floor, t === 'window'))
+        if (u) {
+          const v = t === 'window' ? { x0: Math.min(u.x0, b.x), y0: Math.min(u.y0, b.y), x1: Math.max(u.x1, b.x + b.w), y1: Math.max(u.y1, b.y + b.h) } : u
+          b = { x: v.x0, y: v.y0, w: v.x1 - v.x0, h: v.y1 - v.y0 }
+        }
+      }
       const k = g.k * scale
-      return { x: (g.ox + b.x * g.k) * scale, y: (g.oy + (b.y + g.pic.plan.top) * g.k) * scale, w: b.w * k, h: b.h * k }
+      return { x: (g.ox + b.x * g.k) * scale, y: (g.oy + b.y * g.k) * scale, w: b.w * k, h: b.h * k }
     }
     return null
   }
@@ -1239,5 +2166,35 @@ export function createStage(svgEl, opts = {}) {
     return render(scene, scene, 1, { audit: true }).texts
   }
 
-  return { draw, size, target, texts, render, scale, density }
+  /** Sets the text floor in layout px (0 = the site's own sizes). fit.js sets it from the final scale. */
+  function setTextFloor(px) {
+    cfg.floor = Math.max(0, Number(px) || 0)
+  }
+
+  /**
+   * Tells the stage every scene of the track and the panel's aspect (w / h), so composite parts get one
+   * stable box over the track and the arrangement that fills the panel best. fit.js calls it.
+   */
+  function setTrack(scenes, o = {}) {
+    cfg.track = Array.isArray(scenes) ? scenes : null
+    cfg.aspect = o.aspect
+    cfg.trackParts = null
+    caches.clear()
+  }
+
+  return {
+    draw,
+    size,
+    bounds,
+    target,
+    texts,
+    render,
+    setTextFloor,
+    setTrack,
+    get textFloor() {
+      return cfg.floor
+    },
+    scale,
+    density,
+  }
 }
