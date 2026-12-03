@@ -19,10 +19,10 @@ const norm = (w) => String(w).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p
 export const tokens = (text) => String(text || '').split(/\s+/).map(norm).filter(Boolean)
 
 /** Index of the first occurrence of `phrase`'s tokens inside `hay` (array of normalised tokens), or -1. */
-export function findPhrase(hay, phrase) {
+export function findPhrase(hay, phrase, from = 0) {
   const ph = tokens(phrase)
   if (ph.length === 0) return -1
-  outer: for (let i = 0; i + ph.length <= hay.length; i++) {
+  outer: for (let i = Math.max(0, from); i + ph.length <= hay.length; i++) {
     for (let j = 0; j < ph.length; j++) if (hay[i + j] !== ph[j]) continue outer
     return i
   }
@@ -146,18 +146,35 @@ export function buildPlan(sb, traces, opts = {}) {
       }
       const t0 = t
       const audioStart = t0 + pre
+      // Frame cues are found in frame order, each after the previous frame's cue (as check-storyboard reads
+      // them), so a phrase that also occurs earlier ("save 1" after "save 1, 3") lands on the right words.
+      let frameFrom = 0
+      let prevFrame = null
       const cueTime = (phrase, name) => {
+        const isFrame = /^f\d+$/.test(name)
+        const from = isFrame ? frameFrom : 0
+        let i
         if (words && words.length) {
-          const i = findPhrase(words.map((w) => w.w), phrase)
+          const hay = words.map((w) => w.w)
+          i = findPhrase(hay, phrase, from)
+          if (i < 0 && from > 0 && findPhrase(hay, phrase) >= 0) { fail(`beat ${id}: cue ${name} is spoken before the cue of frame ${prevFrame} ("${phrase}")`); return null }
           if (i < 0) { fail(`beat ${id}: cue ${name} "${phrase}" is not in build/words/${id}.json`); return null }
-          return audioStart + words[i].start
+        } else {
+          i = findPhrase(toks, phrase, from)
+          if (i < 0 && from > 0 && findPhrase(toks, phrase) >= 0) { fail(`beat ${id}: cue ${name} is spoken before the cue of frame ${prevFrame} ("${phrase}")`); return null }
+          if (i < 0) { fail(`beat ${id}: cue ${name} "${phrase}" is not in the narration`); return null }
         }
-        const i = findPhrase(toks, phrase)
-        if (i < 0) { fail(`beat ${id}: cue ${name} "${phrase}" is not in the narration`); return null }
-        return audioStart + (wc ? (i / wc) * speech : 0)
+        if (isFrame) { frameFrom = i + 1; prevFrame = name.slice(1) }
+        return words && words.length ? audioStart + words[i].start : audioStart + (wc ? (i / wc) * speech : 0)
       }
       const cues = {}
-      for (const [name, phrase] of Object.entries(beat.cues || {})) {
+      const cueEntries = Object.entries(beat.cues || {})
+      const frameNo = (n) => Number(/^f(\d+)$/.exec(n)?.[1])
+      const ordered = [
+        ...cueEntries.filter(([n]) => /^f\d+$/.test(n)).sort((a, b) => frameNo(a[0]) - frameNo(b[0])),
+        ...cueEntries.filter(([n]) => !/^f\d+$/.test(n)),
+      ]
+      for (const [name, phrase] of ordered) {
         const ct = cueTime(phrase, name)
         if (ct !== null) { cues[name] = ct; sceneCues[name] = ct }
       }
@@ -225,7 +242,7 @@ export function buildPlan(sb, traces, opts = {}) {
       if (cues.cost !== undefined && !beat.cost) {
         const c = opts.cost || sb.cost
         if (!c) warnings.push(`beat ${id}: cue "cost" but no cost known (set storyboard.cost or the lesson template)`)
-        else costs.push({ t0: r3(cues.cost), t1: r3(t1), time: c.time, space: c.space })
+        else costs.push({ t0: r3(cues.cost), t1: r3(t1), time: c.time, space: c.space, ...(layout === 'page' ? { page: true } : {}) })
       }
 
       // ---- notes, cost, page
@@ -239,7 +256,7 @@ export function buildPlan(sb, traces, opts = {}) {
       if (beat.cost) {
         const c = beat.cost === true ? opts.cost || sb.cost : beat.cost
         if (!c || (!c.time && !c.space)) fail(`beat ${id}: cost needs {time, space} (or storyboard.cost)`)
-        else costs.push({ t0: r3(c.cue && cues[c.cue] !== undefined ? cues[c.cue] : t0 + 0.3), t1: r3(t1), time: c.time, space: c.space })
+        else costs.push({ t0: r3(c.cue && cues[c.cue] !== undefined ? cues[c.cue] : t0 + 0.3), t1: r3(t1), time: c.time, space: c.space, ...(layout === 'page' ? { page: true } : {}) })
       }
       let still = null
       if (beat.still) {
@@ -291,7 +308,7 @@ export function buildPlan(sb, traces, opts = {}) {
           const l = typeof ln === 'string' ? { text: ln } : { ...ln }
           let at = s.t0 + 0.6 + (j / Math.max(1, arr.length)) * Math.max(0, end - s.t0 - 1.5)
           if (l.cue) { if (sceneCues[l.cue] === undefined) fail(`scene ${scene.id}: page line cue "${l.cue}" is not a cue in this scene`); else at = sceneCues[l.cue] }
-          return { text: l.text, hand: !!l.hand, t: r3(at) }
+          return { text: l.text, hand: !!l.hand, ...(l.heading ? { heading: true } : {}), ...(l.divider ? { divider: true } : {}), t: r3(at) }
         })
         const title = s.page.title ?? (s.still ? '' : scene.chapter ?? scene.title)
         segments.push({ type: 'page', t0: r3(s.t0), t1: r3(end), page: { eyebrow: s.page.eyebrow ?? (s.still ? scene.chapter ?? scene.title : undefined), title, hero: !!s.page.hero, lines }, still: s.still || null, scene: scene.id })

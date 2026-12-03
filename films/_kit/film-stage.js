@@ -34,6 +34,7 @@ const lerp = (a, b, t) => a + (b - a) * t
 const power3out = (t) => 1 - Math.pow(1 - clamp01(t), 4)
 /** GSAP power1.out (quadratic out). */
 const power1out = (t) => 1 - Math.pow(1 - clamp01(t), 2)
+const ease1 = power1out
 
 function num(v) {
   const r = Math.round(v * 100) / 100
@@ -328,7 +329,10 @@ function frameBody(r, ctx) {
   const gfs = fl(ctx, 11)
   const br = Math.max(8, gfs * 0.72)
   const badgeCx = rect ? b.w - 2 : b.w / 2 - 4 + b.x
-  const badgeCy = rect ? 2 : b.y + 4
+  // at the site's size the disc sits on the corner; raised to the floor it would cover the value, so it rises
+  // until its lower edge clears the value's top (the value is centred in the shape)
+  const siteCy = rect ? 2 : b.y + 4
+  const badgeCy = gfs > 11 ? Math.min(siteCy, (rect ? b.h / 2 : 0) - 0.42 * gfs - br - 1) : siteCy
   const badge = (glyph, cx, role) =>
     circleEl(cx, badgeCy, br, { fill: MV[role].stroke }) +
     T(ctx, cx, badgeCy + 0.5, glyph, 11, { anchor: 'middle', central: true, weight: 700, fill: S.raised, what: 'badge glyph' })
@@ -419,10 +423,13 @@ function renderOutside(r, ctx) {
   if (s.kid === 'bucket')
     return T(ctx, -10, n.h / 2 + 0.5, s.index, 12, { anchor: 'end', central: true, weight: 600, fill: S.ink3, what: 'bucket index' })
   if (s.kid === 'chip' && s.status === 'pruned') {
-    const br = Math.max(8, fl(ctx, 11) * 0.72)
+    const gfs = fl(ctx, 11)
+    const br = Math.max(8, gfs * 0.72)
+    // raised to the floor, the disc rises off the chip's label (as frameBody's ✓ / ✕ badges do)
+    const cy = gfs > 11 ? Math.min(2, -br * 0.6) : 2
     return (
-      circleEl(n.w - 2, 2, br, { fill: MV.error.stroke }) +
-      T(ctx, n.w - 2, 2.5, '✕', 11, { anchor: 'middle', central: true, weight: 700, fill: S.raised, what: 'badge glyph' })
+      circleEl(n.w - 2, cy, br, { fill: MV.error.stroke }) +
+      T(ctx, n.w - 2, cy + 0.5, '✕', 11, { anchor: 'middle', central: true, weight: 700, fill: S.raised, what: 'badge glyph' })
     )
   }
   return ''
@@ -575,7 +582,12 @@ const RENDER = {
     // primitives/Annotation.tsx (raised to the text floor; a note under the scene grows downwards)
     const { n, s } = r
     const lines = s.text.split('\n')
-    const fs = fl(ctx, n.fs)
+    // a picture's callouts may be drawn larger than the floor (n.ns: their size over the text floor)
+    const fs = Math.max(fl(ctx, n.fs), (ctx.floor || 0) * (n.ns || 1))
+    // write-on (ctx.noteP: text -> 0..1, the stills' callouts): the text is revealed left to right over the
+    // first 60%, then its arrow draws on. The box is recorded whatever the progress, so nothing moves.
+    const wp = ctx.noteP ? clamp01(ctx.noteP(s.text) / 0.6) : 1
+    const ap = ctx.noteP ? clamp01((ctx.noteP(s.text) - 0.4) / 0.6) : 1
     const widest = Math.max(...lines.map((l) => l.length))
     const textW = widest * fs * EM.hand
     const textH = lines.length * fs * 1.05
@@ -590,7 +602,17 @@ const RENDER = {
       g += `<tspan x="${num(x)}" dy="${i === 0 ? 0 : num(fs * 1.05)}">${esc(line)}</tspan>`
     })
     g += '</text>'
-    if (s.tip) {
+    if (wp <= 0) g = ''
+    else if (wp < 1) {
+      const id = `${ctx.pfx}-nw-${G.hashSeed(s.text)}`
+      const x0 = cx - textW / 2 - fs * 0.3
+      g = `<clipPath id="${id}"><rect x="${num(x0)}" y="${num(y - fs * 1.2)}" width="${num((textW + fs * 0.6) * ease1(wp))}" height="${num(textH + fs * 1.2)}"/></clipPath><g clip-path="url(#${id})">${g}</g>`
+    }
+    if (s.tip && ap <= 0) {
+      // reserve the arrow's box (bounds), draw nothing yet
+      const target = { x: n.tx, y: n.ty }
+      recBox(Math.min(target.x, cx), Math.min(target.y, y), Math.max(target.x, cx), Math.max(target.y, y), true)
+    } else if (s.tip) {
       const target = { x: n.tx, y: n.ty }
       const below = target.y > y
       const start = {
@@ -603,6 +625,7 @@ const RENDER = {
         marker: `url(#${ctx.pfx}-arrow-neutral)`,
         stroke: S.ink3,
         aux: true,
+        reveal: ap < 0.999 ? ap : undefined,
       })
     }
     return g
@@ -635,9 +658,9 @@ const RENDER = {
     // graph WeightChip / Badge: pill + mono text, origin = centre
     const { n, c, s } = r
     // the pill grows around its text when the text is raised to the floor
-    const { w, h } = pillSize(n, s.text, fl(ctx, 11))
+    const { w, h, rx } = pillSize(n, s.text, fl(ctx, 11), s.what)
     return (
-      rectEl(-w / 2, -h / 2, w, h, h / 2, { sw: 1.2, fill: c.fill, stroke: c.stroke }) +
+      rectEl(-w / 2, -h / 2, w, h, rx, { sw: 1.2, fill: c.fill, stroke: c.stroke }) +
       xf(r, 'text', (text) => T(ctx, 0, 0.5, text, 11, { anchor: 'middle', central: true, weight: 600, fill: c.text, what: s.what }))
     )
   },
@@ -863,7 +886,11 @@ function buildTree(scene, L) {
     if (nd.terminal)
       items.push(item('sketchCircle', `end-${nd.id}`, `node-${nd.id}`, 4, nd.cx, nd.cy, { r: nd.r + 5, sw: 1.6 }, {}, { stroke: S.ink2 }, { seed: G.hashSeed(nd.id) + 5 }))
   for (const g of L.rings) items.push(item('ring', g.key, g.key, 5, g.cx, g.cy, { r: g.r }, {}, { stroke: G.pointerVisual('focus').stroke }))
-  for (const t of L.tags) items.push(tagItem(`ptr-${t.key}`, 6, t, false))
+  for (const t of L.tags) {
+    const tg = tagItem(`ptr-${t.key}`, 6, t, false)
+    tg.node = t.nodeId // the node it hangs off (planFrames keeps a below-tag between its node and the children)
+    items.push(tg)
+  }
   return items
 }
 
@@ -1092,10 +1119,16 @@ const CAPTION_FS = 13
 // code (the recorder), so the pass is a pure function of the layout and the floor.
 
 /** A weight chip / badge pill raised to font size fs: scaled as a whole (keeps the site's pill shape), then widened for its text. */
-function pillSize(n, text, fs) {
+function pillSize(n, text, fs, what) {
+  if (what === 'edge weight') {
+    // an edge weight is a small square-cornered tag sitting on its edge, never a round pill: at the film's
+    // text floor a pill round one digit is as round and as big as a node, and reads as one
+    const h = Math.max(n.h, fs * 1.18)
+    return { w: Math.max(n.w, textW(text, fs) + fs * 0.5), h, rx: Math.min(h * 0.12, 3) }
+  }
   const k = Math.max(1, (fs * 1.4) / n.h)
   const h = n.h * k
-  return { w: Math.max(n.w * k, textW(text, fs) + h * 0.7), h }
+  return { w: Math.max(n.w * k, textW(text, fs) + h * 0.7), h, rx: h / 2 }
 }
 
 // ---------------------------------------------------------------------------
@@ -1125,7 +1158,7 @@ const geomBox = (g) => ({ x0: g.cx - g.w / 2, y0: g.cy - g.h / 2, x1: g.cx + g.w
 /** Size a text-holding shape needs for its text at the floor F (null: no text / nothing to hold). */
 function needOf(it, F) {
   const { s, n } = it
-  if (it.t === 'chipLabel') return pillSize(n, s.text, Math.max(11, F))
+  if (it.t === 'chipLabel') return pillSize(n, s.text, Math.max(11, F), s.what)
   const str = (v) => (v === null || v === undefined || v === '\u0000' ? '' : String(v))
   switch (s.kid) {
     // paddings are in text heights, so a shape still reads as a box round its text at any scale
@@ -1329,6 +1362,30 @@ function planFrames(items, kind, F, L) {
       }
     }
   }
+  // a tree's below-tag (ptrA, e.g. "root") hangs under its node, between that node and its children, as on the
+  // site: the levels must stay far enough apart for the floored tag to fit there (otherwise the collision pass
+  // would push it down past the children, under the wrong node)
+  if (kind === 'tree') {
+    for (const it of items) {
+      if (it.t !== 'tag' || it.s.role !== 'ptrA') continue
+      const ka = `node-${it.node}`
+      if (!it.node || !old.has(ka)) continue
+      const a = old.get(ka)
+      const na = neu.get(ka)
+      // the tag keeps its distance below the node (mapPoint); then its triangle and floored name
+      const depth = it.y - (a.cy + a.h / 2) + 8 + 13 + (F - 12) * 0.78 + 0.3 * F + SAT_GAP
+      const halfW = Math.max(textW(it.s.name, F) / 2, 8)
+      const tx = it.x - a.cx // the site sets the tag off the node's centre (clear of its edges)
+      for (const kb of keys) {
+        const b = old.get(kb)
+        const nb = neu.get(kb)
+        const d = b.cy - a.cy
+        if (kb === ka || d <= (a.h + b.h) / 2) continue
+        if (Math.abs((b.cx - a.cx) * sx - tx) >= halfW + nb.w / 2 + SAT_GAP) continue
+        sy = Math.max(sy, (na.h / 2 + depth + nb.h / 2) / d)
+      }
+    }
+  }
   // an edge weight sits on its edge between the two nodes: the edge must leave room for it (one factor
   // for both axes, so the edge keeps its direction)
   for (const it of items) {
@@ -1413,10 +1470,14 @@ function deform(items, kind, F, L) {
     const ax = (v, a, b) => (Math.abs(v) >= a / 2 ? Math.sign(v) * (b / 2 + Math.abs(v) - a / 2) : (v * b) / a)
     return [g.cx + ax(dx, o.w, g.w), g.cy + ax(dy, o.h, g.h)]
   }
-  const pt = (n, kx, ky) => {
-    const [x, y] = mapPoint(n[kx], n[ky])
-    n[kx] = x
-    n[ky] = y
+  // points in n are local to their item's own offset (it.x, it.y: e.g. the note band shift of a picture), while
+  // shapes are placed by theirs: map in the shapes' frame and come back
+  const pt = (n, kx, ky, it = null) => {
+    const ox = it ? it.x || 0 : 0
+    const oy = it ? it.y || 0 : 0
+    const [x, y] = mapPoint(n[kx] + ox, n[ky] + oy)
+    n[kx] = x - ox
+    n[ky] = y - oy
   }
   if (col) {
     // the call-stack column's own pieces follow the re-placed column
@@ -1478,8 +1539,8 @@ function deform(items, kind, F, L) {
       case 'arrow':
       case 'line': {
         const n = { ...it.n }
-        pt(n, 'x1', 'y1')
-        pt(n, 'x2', 'y2')
+        pt(n, 'x1', 'y1', it)
+        pt(n, 'x2', 'y2', it)
         it.n = n
         break
       }
@@ -1487,8 +1548,8 @@ function deform(items, kind, F, L) {
         const n = { ...it.n }
         const mx = (n.x1 + n.x2) / 2
         const my = (n.y1 + n.y2) / 2
-        pt(n, 'x1', 'y1')
-        pt(n, 'x2', 'y2')
+        pt(n, 'x1', 'y1', it)
+        pt(n, 'x2', 'y2', it)
         n.lx = (n.x1 + n.x2) / 2 + (n.lx - mx)
         n.ly = (n.y1 + n.y2) / 2 + (n.ly - my)
         it.n = n
@@ -1497,11 +1558,17 @@ function deform(items, kind, F, L) {
       case 'window': {
         const n = { ...it.n }
         const midY = n.washY + n.washH / 2
-        const [x1] = mapPoint(n.x1, midY)
-        const [x2] = mapPoint(n.x2, midY)
-        const [, wy0] = mapPoint((n.x1 + n.x2) / 2, n.washY)
-        const [, wy1] = mapPoint((n.x1 + n.x2) / 2, n.washY + n.washH)
-        const [, y] = mapPoint((n.x1 + n.x2) / 2, n.y)
+        const ox = it.x || 0
+        const oy = it.y || 0
+        const m = (x, y) => {
+          const [a, b] = mapPoint(x + ox, y + oy)
+          return [a - ox, b - oy]
+        }
+        const [x1] = m(n.x1, midY)
+        const [x2] = m(n.x2, midY)
+        const [, wy0] = m((n.x1 + n.x2) / 2, n.washY)
+        const [, wy1] = m((n.x1 + n.x2) / 2, n.washY + n.washH)
+        const [, y] = m((n.x1 + n.x2) / 2, n.y)
         Object.assign(n, { x1, x2, y, washY: wy0, washH: wy1 - wy0 })
         it.n = n
         break
@@ -1516,8 +1583,10 @@ function deform(items, kind, F, L) {
       }
       case 'container': {
         const n = { ...it.n }
-        const [left, top] = mapPoint(n.left, n.top)
-        const [right, floor] = mapPoint(n.right, n.floor)
+        const ox = it.x || 0
+        const oy = it.y || 0
+        const [left, top] = mapPoint(n.left + ox, n.top + oy).map((v, i) => v - (i ? oy : ox))
+        const [right, floor] = mapPoint(n.right + ox, n.floor + oy).map((v, i) => v - (i ? oy : ox))
         Object.assign(n, { left, top, right, floor })
         it.n = n
         break
@@ -1631,6 +1700,16 @@ function relax(items, floor) {
   }
 }
 
+/**
+ * The config a composite's part i draws with: extra notes (picture callouts) go to the part that owns each
+ * target, exactly as CompositeScene does (layout.ts assignNotesToParts), not to every part.
+ */
+function partCfg(cfg, scene, i) {
+  if (!cfg.notes || !cfg.notes.length) return cfg
+  if (!cfg.partNotes || cfg.partNotes.scene !== scene) cfg.partNotes = { scene, list: G.assignNotesToParts(scene.parts, cfg.notes, cfg.density) }
+  return { ...cfg, notes: cfg.partNotes.list[i] || [] }
+}
+
 /** One leaf scene (SceneFrame): paper, the layout shifted by the note band, then notes. */
 function leafPicture(scene, cfg) {
   const L = G.layoutScene(scene, cfg.density)
@@ -1654,7 +1733,7 @@ function leafPicture(scene, cfg) {
         90,
         0,
         0,
-        { x0: nt.x, y0: nt.y, tx: nt.tip ? nt.tip.x : 0, ty: nt.tip ? nt.tip.y : 0, fs: plan.fontSize },
+        { x0: nt.x, y0: nt.y, tx: nt.tip ? nt.tip.x : 0, ty: nt.tip ? nt.tip.y : 0, fs: plan.fontSize, ns: cfg.noteScale || 1 },
         {},
         {},
         { text: nt.text, align: nt.align, tip: nt.tip ? 1 : 0 },
@@ -1711,7 +1790,7 @@ function picture(scene, cfg) {
   }
   if (cfg.floor && cfg.track) return packedComposite(scene, cfg)
   const gap = cfg.density === 'compact' ? 12 : 20
-  const parts = scene.parts.map((part) => leafPicture(part.scene, cfg))
+  const parts = scene.parts.map((part, i) => leafPicture(part.scene, partCfg(cfg, scene, i)))
   const floor = cfg.floor || 0
   const capFs = Math.max(CAPTION_FS, floor)
   const pb = floor ? parts.map(leafBounds) : null
@@ -1813,7 +1892,7 @@ function trackParts(cfg) {
   for (const sc of cfg.track) {
     if (!sc || sc.kind !== 'composite') continue
     sc.parts.forEach((part, i) => {
-      const b = leafBounds(leafPicture(part.scene, cfg))
+      const b = leafBounds(leafPicture(part.scene, partCfg(cfg, sc, i)))
       const id = `${i}:${part.scene.kind}`
       const u = boxes[i] && boxes[i].id === id ? boxes[i] : null
       boxes[i] = u ? { id, x0: Math.min(u.x0, b.x0), y0: Math.min(u.y0, b.y0), x1: Math.max(u.x1, b.x1), y1: Math.max(u.y1, b.y1) } : { id, ...b }
@@ -1821,7 +1900,7 @@ function trackParts(cfg) {
     })
   }
   const lines = boxes.map((b, i) => (titles[i] ? wrapWords(titles[i], capFs, Math.max(capFs * 10, b.x1 - b.x0)) : []))
-  cfg.trackParts = { floor: key, boxes, lines, capFs, lineH }
+  cfg.trackParts = { floor: key, boxes, lines, titles, capFs, lineH }
   return cfg.trackParts
 }
 
@@ -1867,28 +1946,39 @@ function arrange(sizes, how, gap) {
 function packedComposite(scene, cfg) {
   const gap = (cfg.density === 'compact' ? 12 : 20) * 1.5
   const tp = trackParts(cfg)
-  const parts = scene.parts.map((part) => leafPicture(part.scene, cfg))
+  const parts = scene.parts.map((part, i) => leafPicture(part.scene, partCfg(cfg, scene, i)))
   const boxes = parts.map((p, i) => (tp.boxes[i] && tp.boxes[i].id === `${i}:${p.kind}` ? tp.boxes[i] : { id: `${i}:${p.kind}`, ...leafBounds(p) }))
-  const capH = (i) => ((tp.lines[i] || []).length ? tp.lines[i].length * tp.lineH + CAPTION_GAP : 0)
-  const sizes = boxes.map((b, i) => ({ w: b.x1 - b.x0, h: b.y1 - b.y0 + capH(i) }))
+  // titles wrap at their part's width; in a column nothing sits beside a part, so they may run the column's width
+  const colW = Math.max(0, ...boxes.map((b) => b.x1 - b.x0))
+  // (a part is centred in the column: its title has from the part's left edge to the column's right edge)
+  const colLines = boxes.map((b, i) => (tp.titles[i] ? wrapWords(tp.titles[i], tp.capFs, Math.max(tp.capFs * 10, (colW + b.x1 - b.x0) / 2)) : []))
+  const capOf = (lines) => (i) => ((lines[i] || []).length ? lines[i].length * tp.lineH + CAPTION_GAP : 0)
+  const sizesFor = (lines) => boxes.map((b, i) => ({ w: b.x1 - b.x0, h: b.y1 - b.y0 + capOf(lines)(i) }))
   const own = scene.layout === 'row' ? 'row' : 'column'
-  const options = [own, own === 'row' ? 'column' : 'row', ...(sizes.length > 2 ? ['split'] : [])]
+  const options = [own, own === 'row' ? 'column' : 'row', ...(boxes.length > 2 ? ['split'] : [])]
   const aspect = cfg.aspect || 1.6
   let best = null
   for (const how of options) {
-    const a = arrange(sizes, how, gap)
+    const lines = how === 'column' ? colLines : tp.lines
+    const a = arrange(sizesFor(lines), how, gap)
     const score = Math.min(aspect / Math.max(1, a.W), 1 / Math.max(1, a.H))
-    if (!best || score > best.score * 1.02) best = { ...a, how, score }
+    // the scene's own arrangement (the site's) wins unless another fills the panel clearly better
+    if (!best || score > best.score * (best.how === own ? 1.15 : 1.02)) best = { ...a, how, score, lines }
   }
+  const lines = best.lines
+  const capH = capOf(lines)
   const groups = []
   const top = []
   parts.forEach((p, i) => {
     const b = boxes[i]
     const sl = best.slots[i]
     groups.push({ id: `${i}:${p.kind}`, ox: sl.x - b.x0, oy: sl.y + capH(i) - b.y0, k: 1, pic: p })
-    ;(tp.lines[i] || []).forEach((line, j) =>
+    // the title sits over the left edge of what this frame draws (a list that grows from the middle of its
+    // track box would otherwise leave its title far away); it slides with the part from frame to frame
+    const capX = (lines[i] || []).length ? sl.x + Math.max(0, leafBounds(p).x0 - b.x0) : sl.x
+    ;(lines[i] || []).forEach((line, j) =>
       top.push(
-        textItem(`title-${i}-${j}`, 0, sl.x, sl.y + 13.75 + (tp.capFs - CAPTION_FS) * 0.78 + j * tp.lineH, line, CAPTION_FS, {
+        textItem(`title-${i}-${j}`, 0, capX, sl.y + 13.75 + (tp.capFs - CAPTION_FS) * 0.78 + j * tp.lineH, line, CAPTION_FS, {
           fill: S.ink2,
           font: SANS,
           weight: 500,
@@ -2029,6 +2119,9 @@ function defs(pfx) {
  *   width        composite container width in layout px (default: natural size, see picture()).
  *   moveSeconds  how long the caller's A->B move lasts; sets when colour (0.16 s) and flash (0.3 s) finish.
  *   idPrefix     prefix for <defs> ids (default: fs<n>, unique per createStage call).
+ *   notes        extra notes drawn as the site's picture draws its callouts ([{target, text}], planNotes;
+ *                a composite hands each to the part that owns its target).
+ *   noteScale    those notes' size over the text floor (e.g. 1.4: a 32 px floor gives ~45 px Caveat).
  */
 export function createStage(svgEl, opts = {}) {
   const scale = opts.scale ?? 2
@@ -2039,6 +2132,8 @@ export function createStage(svgEl, opts = {}) {
     paper: opts.paper !== false,
     width: opts.width,
     notes: opts.notes,
+    noteScale: opts.noteScale,
+    noteP: null,
     floor: Math.max(0, opts.textFloor ?? 0),
   }
   const moveSeconds = opts.moveSeconds ?? 0.6
@@ -2071,7 +2166,7 @@ export function createStage(svgEl, opts = {}) {
     const h = lerp(A.h, B.h, ePos)
     const texts = audit ? [] : null
     let body = ''
-    const ctxFor = (k) => ({ pfx, k: scale * k, texts, floor: B.floor / k })
+    const ctxFor = (k) => ({ pfx, k: scale * k, texts, floor: B.floor / k, noteP: cfg.noteP })
     const rise = 12 / scale
     // groups (composite parts) by index + kind; unmatched groups cross-fade
     const aG = new Map(A.groups.map((g) => [g.id, g]))
@@ -2182,9 +2277,15 @@ export function createStage(svgEl, opts = {}) {
     caches.clear()
   }
 
+  /** Write-on progress of the extra notes (fn: note text -> 0..1; null = all written). Layout never changes. */
+  function setNoteProgress(fn) {
+    cfg.noteP = typeof fn === 'function' ? fn : null
+  }
+
   return {
     draw,
     size,
+    setNoteProgress,
     bounds,
     target,
     texts,

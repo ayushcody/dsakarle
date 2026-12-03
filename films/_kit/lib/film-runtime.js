@@ -6,7 +6,7 @@
 
 import * as C from '../chrome.js'
 import { createStage } from '../film-stage.js'
-import { PANEL_FOOT, PANEL_PAD, stageFit } from './fit.js'
+import { PANEL_FOOT, PANEL_PAD, STILL_FIT, cardBox, cardHeight, predictLift, stageFit, stillStageOpts, trackCards } from './fit.js'
 
 const { LAYOUT, ease, clamp01 } = C
 
@@ -61,8 +61,12 @@ export function mountFilm(root, plan, opts = {}) {
   // ---- one persistent stage layer per track (the stage scene is drawn in place; chrome is rebuilt per frame)
   const stages = {}
   for (const [k, tr] of Object.entries(plan.tracks)) {
+    // panel (scene + rail beside it) or wide (scene across, rules and variables in a strip under it): build-film
+    // decided this per track (lib/fit.js planStage) and wrote it into the plan
+    const SL = (plan.stageLayout && plan.stageLayout[k]) || { layout: 'panel', panel: LAYOUT.panel, strip: null, pad: PANEL_PAD, foot: PANEL_FOOT, side: null }
+    const P = SL.panel
     const layer = el('div', 'fk-abs', { inset: '0', opacity: '0' })
-    const panel = el('div', 'fk-abs fk-card fk-graph fk-panel', { left: `${LAYOUT.panel.x}px`, top: `${LAYOUT.panel.y}px`, width: `${LAYOUT.panel.w}px`, height: `${LAYOUT.panel.h}px` })
+    const panel = el('div', 'fk-abs fk-card fk-graph fk-panel', { left: `${P.x}px`, top: `${P.y}px`, width: `${P.w}px`, height: `${P.h}px` })
     const holder = el('div', 'fk-abs', { left: '0', top: '0', transformOrigin: '0 0' })
     holder.setAttribute('data-layout-allow-overflow', '') // the layout box's empty margins are cropped by the panel
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -73,32 +77,54 @@ export function mountFilm(root, plan, opts = {}) {
     // Fixed slots, each replaced only when its own markup changes (see setKids).
     const chrome = el('div', 'fk-abs', { inset: '0' })
     const slots = { hdr: el('div'), rail: el('div'), vars: el('div'), fx: el('div') }
-    const side = el('div', 'fk-abs', { left: `${LAYOUT.side.x}px`, top: `${LAYOUT.side.y}px`, width: `${LAYOUT.side.w}px`, height: `${LAYOUT.side.h}px`, display: 'flex', flexDirection: 'column', gap: '40px' })
-    side.append(slots.rail, slots.vars)
-    chrome.append(slots.hdr, side, slots.fx)
+    if (SL.layout === 'wide') chrome.append(slots.hdr, slots.rail, slots.fx)
+    else {
+      const side = el('div', 'fk-abs', { left: `${LAYOUT.side.x}px`, top: `${LAYOUT.side.y}px`, width: `${LAYOUT.side.w}px`, height: `${LAYOUT.side.h}px`, display: 'flex', flexDirection: 'column', gap: '40px' })
+      side.append(slots.rail, slots.vars)
+      chrome.append(slots.hdr, side, slots.fx)
+    }
     layer.append(panel, chrome)
     root.append(layer)
     const st = make(svg, { scale: 2, density: plan.density, paper: false, moveSeconds: TW })
     // One box and scale for every frame of the track (pure: layout code, no DOM measuring).
     // The fit also sets the stage's text floor, so every label renders ≥ 32 px on the canvas.
-    const { w, h, x0, x1, y0, y1, fit } = stageFit(st, tr.frames.map((f) => f.scene), LAYOUT.panel)
-    stages[k] = { layer, panel, holder, svg, slots, st, w, h, x0, x1, y0, y1, fit, tr, drawn: '' }
+    // the build's fit (lib/fit.js planStage) when the plan carries it, else the same search here
+    const scenes = tr.frames.map((f) => f.scene)
+    let F0
+    if (SL.floor !== undefined && typeof st.setTextFloor === 'function') {
+      if (typeof st.setTrack === 'function') st.setTrack(scenes, { aspect: SL.aspect })
+      st.setTextFloor(SL.floor)
+      F0 = SL
+    } else F0 = stageFit(st, scenes, P, { pad: SL.pad, foot: SL.foot })
+    const { w, h, x0, x1, y0, y1, fit } = F0
+    // camera lifts: while a predict card shows, the scene rises just enough that the card covers none of it
+    const lifts = []
+    for (const c of trackCards(plan, k)) {
+      if (!c.frames.every((n) => tr.frames[n])) continue
+      const lf = predictLift(st, { x0, x1, y0, y1, fit }, SL, c.frames.map((n) => tr.frames[n].scene), cardHeight(SL, c.card))
+      if (lf && lf.dy < 0) lifts.push({ t0: c.t0, t1: c.t1, dy: lf.dy })
+    }
+    stages[k] = { layer, panel, holder, svg, slots, st, w, h, x0, x1, y0, y1, fit, tr, SL, lifts, drawn: '' }
   }
   // Stills (page beats that show one scene, e.g. the lesson's picture): full-width graph-paper card.
+  // The callouts are the stage's own notes, placed as the site's picture places them (ScenePicture → planNotes;
+  // a composite hands each to the part that owns its target), and each writes on at its cue.
   const STILL = { x: LAYOUT.panel.x, y: LAYOUT.panel.y, w: LAYOUT.side.x + LAYOUT.side.w - LAYOUT.panel.x, h: LAYOUT.panel.h }
-  const stillStages = new Map() // one stage (and text floor) per still scene
+  const stillStages = new Map() // one stage (and text floor) per still
   function stillNode(still, t) {
-    let ss = stillStages.get(still.scene)
+    let ss = stillStages.get(still)
     if (!ss) {
-      const st = make(null, { scale: 2, density: plan.density, paper: false })
-      ss = { st, f: stageFit(st, [still.scene], STILL) }
-      stillStages.set(still.scene, ss)
+      const st = make(null, stillStageOpts(plan, still))
+      ss = { st, f: stageFit(st, [still.scene], STILL, STILL_FIT) }
+      stillStages.set(still, ss)
     }
     const stillStage = ss.st
     const f = ss.f
     const s = f.fit
     const ox = STILL.w / 2 - (s * (f.x0 + f.x1)) / 2
-    const oy = PANEL_PAD / 2 + (STILL.h - PANEL_FOOT) / 2 - (s * (f.y0 + f.y1)) / 2
+    const oy = STILL_FIT.pad / 2 + (STILL.h - STILL_FIT.foot) / 2 - (s * (f.y0 + f.y1)) / 2
+    const at = new Map(still.callouts.map((c) => [c.text, c.t]))
+    if (stillStage.setNoteProgress) stillStage.setNoteProgress((text) => (at.has(text) ? (t - at.get(text)) / 0.6 : 1))
     const r = stillStage.render(still.scene, still.scene, 1)
     const card = el('div', 'fk-abs fk-card fk-graph fk-panel', { left: `${STILL.x}px`, top: `${STILL.y}px`, width: `${STILL.w}px`, height: `${STILL.h}px` })
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -111,19 +137,7 @@ export function mountFilm(root, plan, opts = {}) {
     svg.style.cssText = `left:0;top:0;overflow:visible;transform-origin:0 0;transform:translate(${ox}px, ${oy}px) scale(${s})`
     svg.innerHTML = r.body
     card.append(svg)
-    const out = [card]
-    const avoid = []
-    for (const c of still.callouts) {
-      const b = stillStage.target(still.scene, c.target)
-      if (!b) continue
-      const side = noteSide(still.scene, c.target, c.side)
-      const cb = { x: STILL.x + ox + s * b.x, y: STILL.y + oy + s * b.y, w: s * b.w, h: s * b.h }
-      const o = { side, tone: c.tone, dx: c.dx, dy: c.dy, bounds: STILL, avoid }
-      // Reserve the slot even before the note writes on, so notes never jump when a later one appears.
-      if (t < c.t) { avoid.push(C.notePlace(cb, c.text, o)); continue }
-      out.push(C.note(cb, c.text, { ...o, p: (t - c.t) / 0.6 }))
-    }
-    return out
+    return [card]
   }
 
   const overlay = el('div', 'fk-abs', { inset: '0' })
@@ -144,9 +158,16 @@ export function mountFilm(root, plan, opts = {}) {
     const run = stageRuns.find((r) => r.track === k && t >= r.t0 - XF && t < r.t1 + XF) || stageRuns.find((r) => r.track === k)
     const drift = run ? 1 + 0.015 * ease.inOut2((t - run.t0) / Math.max(1, run.t1 - run.t0)) : 1
     const s = S.fit * drift
-    const cx = LAYOUT.panel.w / 2
-    const cy = PANEL_PAD / 2 + (LAYOUT.panel.h - PANEL_FOOT) / 2
-    return { s, ox: cx - s * (S.x0 + S.x1) / 2, oy: cy - s * (S.y0 + S.y1) / 2 }
+    const cx = S.SL.panel.w / 2
+    const cy = S.SL.pad / 2 + (S.SL.panel.h - S.SL.foot) / 2
+    // pan up into place over 0.8 s ending as the card settles, hold, pan back over 0.8 s as it leaves (power2.inOut)
+    let lift = 0
+    for (const l of S.lifts) {
+      const a = ease.inOut2((t - (l.t0 - 0.5)) / 0.8)
+      const b = 1 - ease.inOut2((t - l.t1) / 0.8)
+      lift += l.dy * Math.max(0, Math.min(a, b))
+    }
+    return { s, ox: cx - s * (S.x0 + S.x1) / 2, oy: cy - s * (S.y0 + S.y1) / 2 + lift }
   }
 
   function frameAt(k, t) {
@@ -184,8 +205,15 @@ export function mountFilm(root, plan, opts = {}) {
       setKids(S.slots.hdr, [C.header(plan.eyebrow, seg ? seg.chapter : '')])
       const rr = (plan.railReveals || []).find((r) => r.track === k && t >= r.t0 && t < r.t1)
       const reveal = rr ? Object.fromEntries(Object.entries(rr.at).map(([a, at]) => [a, (t - at) / 0.5])) : undefined
-      setKids(S.slots.rail, [C.ruleRail(S.tr.anchors, frames[cur].at, { p: frames[prev].at === frames[cur].at ? 1 : since / 0.16, reveal })])
-      setKids(S.slots.vars, [C.varsPanel(S.tr.vars, frames[cur].vars, { prev: prev !== cur ? frames[prev].vars : null, since })])
+      const railP = frames[prev].at === frames[cur].at ? 1 : since / 0.16
+      const varsPrev = prev !== cur ? frames[prev].vars : null
+      if (S.SL.layout === 'wide') {
+        setKids(S.slots.rail, [C.stageStrip(S.SL.strip, S.tr.anchors, frames[cur].at, S.tr.vars, frames[cur].vars, { p: railP, reveal, prev: varsPrev, since })])
+      } else {
+        const sp = S.SL.side || {}
+        setKids(S.slots.rail, [C.ruleRail(S.tr.anchors, frames[cur].at, { p: railP, reveal, clamp: sp.clamp, tight: sp.tight })])
+        setKids(S.slots.vars, [C.varsPanel(S.tr.vars, frames[cur].vars, { prev: varsPrev, since, rowH: sp.rowH, cols: sp.cols > 1 })])
+      }
 
       // Margin notes point at targets in the current frame; predict card and cost bar sit under the scene.
       const fx = []
@@ -195,24 +223,33 @@ export function mountFilm(root, plan, opts = {}) {
         const box = S.st.target(frames[cur].scene, n.target)
         if (!box) continue
         const side = noteSide(frames[cur].scene, n.target, n.side)
-        const cb = { x: LAYOUT.panel.x + pl.ox + pl.s * box.x, y: LAYOUT.panel.y + pl.oy + pl.s * box.y, w: pl.s * box.w, h: pl.s * box.h }
-        const node = C.note(cb, n.text, { p: (t - n.t0) / 0.6, side, tone: n.tone, dx: n.dx, dy: n.dy, size: n.size, bounds: LAYOUT.panel, avoid })
+        const P = S.SL.panel
+        const cb = { x: P.x + pl.ox + pl.s * box.x, y: P.y + pl.oy + pl.s * box.y, w: pl.s * box.w, h: pl.s * box.h }
+        const node = C.note(cb, n.text, { p: (t - n.t0) / 0.6, side, tone: n.tone, dx: n.dx, dy: n.dy, size: n.size, bounds: P, avoid })
         node.style.opacity = String(t >= n.t1 ? 1 - ease.out1((t - n.t1) / XF) : 1)
         fx.push(node)
       }
+      // on the wide stage the card and the cost bar sit over the strip: the strip fades out under them
+      let cover = 0
       for (const q of plan.predicts) {
         if (q.track !== k || t < q.t0 || t >= q.t1 + XF) continue
-        const node = C.predictCard(q.prompt, q.options, { p: (t - q.t0) / 0.45 })
-        if (t >= q.t1) node.style.opacity = String(1 - ease.out1((t - q.t1) / XF))
+        const node = C.predictCard(q.prompt, q.options, { p: (t - q.t0) / 0.45, box: cardBox(S.SL) })
+        const o = t >= q.t1 ? 1 - ease.out1((t - q.t1) / XF) : ease.out3((t - q.t0) / 0.45)
+        if (t >= q.t1) node.style.opacity = String(o)
+        cover = Math.max(cover, o)
         fx.push(node)
       }
       for (const c of plan.costs) {
-        if (t < c.t0 || t >= c.t1 + XF) continue
-        const node = C.costBar(c.time, c.space, { p: (t - c.t0) / 0.8 })
+        if (c.page || t < c.t0 || t >= c.t1 + XF) continue
+        // a card under the scene, where the predict card goes (the scene lifts clear of it; wide: over the strip)
+        const st = S.SL.strip
+        const node = C.costBar(c.time, c.space, { p: (t - c.t0) / 0.8, box: cardBox(S.SL), card: true })
         if (t >= c.t1) node.style.opacity = String(1 - ease.out1((t - c.t1) / XF))
+        if (st) cover = Math.max(cover, t >= c.t1 ? 1 - ease.out1((t - c.t1) / XF) : ease.out3((t - c.t0) / 0.3))
         fx.push(node)
       }
       setKids(S.slots.fx, fx)
+      if (S.SL.layout === 'wide') S.slots.rail.style.opacity = String(1 - cover)
     }
 
     // ---- title, page and end segments (each draws itself with its own fade)
@@ -224,7 +261,11 @@ export function mountFilm(root, plan, opts = {}) {
       if (s.type === 'title') node = C.titleCard(plan.glyph, plan.eyebrow, plan.title, (t - s.t0) / Math.max(0.1, s.t1 - s.t0))
       else if (s.type === 'end') node = C.endCard((t - s.t0) / Math.max(0.1, s.t1 - s.t0))
       else if (s.still) node = [C.header(plan.eyebrow, s.page.eyebrow || ''), ...stillNode(s.still, t)]
-      else node = C.page(s.page, { p: (t - s.t0) / 0.5, lineT: s.page.lines.map((l) => (t - l.t) / 0.5) })
+      else {
+        // the cost card of a page beat sits in the page column, under its lines (cue "cost" or beat.cost)
+        const c = plan.costs.find((q) => q.page && t >= q.t0 && q.t0 >= s.t0 - 1e-6 && q.t0 < s.t1)
+        node = C.page(s.page, { p: (t - s.t0) / 0.5, lineT: s.page.lines.map((l) => (t - l.t) / 0.5), cost: c ? { time: c.time, space: c.space, p: (t - c.t0) / 0.8 } : undefined })
+      }
       const wrap = el('div', 'fk-abs', { inset: '0', opacity: String(a), background: 'var(--paper)' })
       wrap.append(...[node].flat())
       overlayKids.push(wrap)

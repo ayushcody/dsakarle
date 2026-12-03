@@ -14,7 +14,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { CHROME_CSS, LAYOUT, MIN_TEXT } from './chrome.js'
-import { stageFit } from './lib/fit.js'
+import { STILL_FIT, planStage, stageFit, stillStageOpts, trackCards } from './lib/fit.js'
 import { loadGlyph } from './lib/glyph.mjs'
 import { FilmError, buildPlan } from './lib/plan.mjs'
 
@@ -70,12 +70,18 @@ async function auditStageText(stageSrc, plan) {
     }
     for (const [what, v] of small) out.push(`stage text "${what}" is ${v.px.toFixed(1)} px on screen (${where}, frame ${v.frame}, "${v.text}"; fit ${fit.toFixed(2)}): below ${MIN_TEXT} px`)
   }
+  plan.stageLayout = {}
   for (const [k, tr] of Object.entries(plan.tracks)) {
     const st = mod.createStage(null, { scale: 2, density: plan.density, paper: false })
     if (typeof st.texts !== 'function') continue
     const scenes = tr.frames.map((f) => f.scene)
-    const { fit, ok } = stageFit(st, scenes, LAYOUT.panel)
-    if (!ok) out.push(`track ${k}: the scene is too dense to seat 32 px text in the stage panel (${LAYOUT.panel.w}×${LAYOUT.panel.h}); it needs fewer or shorter labels per frame, or a wider stage`)
+    // panel or wide stage, and the band kept clear under the scene for the predict card (lib/fit.js planStage)
+    const sl = planStage(st, tr, { cards: trackCards(plan, k) })
+    const { fit, ok } = sl
+    // the runtime places the stage from this (same numbers as the audit; no search in the browser)
+    plan.stageLayout[k] = { layout: sl.layout, panel: sl.panel, strip: sl.strip, pad: sl.pad, foot: sl.foot, side: sl.side, fit: sl.fit, floor: sl.floor, aspect: sl.aspect, w: sl.w, h: sl.h, x0: sl.x0, x1: sl.x1, y0: sl.y0, y1: sl.y1 }
+    if (!ok) out.push(`track ${k}: the scene is too dense to seat 32 px text even on the wide stage (${sl.panel.w}×${sl.panel.h}); it needs fewer or shorter labels per frame`)
+    if (sl.side && !sl.side.fits) out.push(`track ${k}: the rule rail and "what it remembers" do not fit the side column even with one-line rules and 48 px rows`)
     const shown = [...new Set((plan.frameEvents[k] || []).map((e) => e.frame))].sort((a, b) => a - b)
     check(st, shown.map((n) => [n, scenes[n]]), fit, `track ${k}`)
   }
@@ -83,8 +89,8 @@ async function auditStageText(stageSrc, plan) {
   const STILL = { w: LAYOUT.side.x + LAYOUT.side.w - LAYOUT.panel.x, h: LAYOUT.panel.h }
   for (const s of plan.segments) {
     if (!s.still) continue
-    const st = mod.createStage(null, { scale: 2, density: plan.density, paper: false })
-    const { fit, ok } = stageFit(st, [s.still.scene], STILL)
+    const st = mod.createStage(null, stillStageOpts(plan, s.still))
+    const { fit, ok } = stageFit(st, [s.still.scene], STILL, STILL_FIT)
     if (!ok) out.push(`still in ${s.scene || 'page beat'}: the scene is too dense to seat 32 px text in the still card`)
     check(st, [['still', s.still.scene]], fit, `still in ${s.scene || 'page beat'}`)
   }
@@ -131,7 +137,10 @@ export async function buildFilm(filmDir, opts = {}) {
   const lessonTitle = lesson?.meta?.title || humanise(sb.lesson)
   const eyebrow = sb.eyebrow ?? (sb.kind === 'lesson' ? 'Lesson' : lessonTitle)
   const tmpl = lesson?.template
-  const cost = sb.cost || (tmpl && (tmpl.time || tmpl.space) ? { time: tmpl.time, space: tmpl.space } : null)
+  // The lesson template's cost describes the lesson's template tracer. A lesson film uses it; a short uses it only when the
+  // short IS that tracer. Other shorts must give their own `cost` (with a source in research.md) or show no cost card.
+  const tmplFits = tmpl && (tmpl.time || tmpl.space) && (sb.kind === 'lesson' || !tmpl.tracer || tmpl.tracer === sb.id)
+  const cost = sb.cost || (tmplFits ? { time: tmpl.time, space: tmpl.space } : null)
   let glyph = null
   const warnings = []
   try {

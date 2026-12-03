@@ -34,6 +34,21 @@ export const LAYOUT = (() => {
 })()
 
 /**
+ * The wide stage (a scene too dense for the 62% panel): the scene takes the full safe width and the rule rail and
+ * "what it remembers" move to a strip under it (labels on the left, the rule stepper and the variables on the
+ * right). `stripH` comes from stripPlan (how many rows the rules and variables need).
+ */
+export function wideLayout(stripH) {
+  const x0 = SAFE.l
+  const w = CANVAS.w - SAFE.l - SAFE.r
+  const top = LAYOUT.panel.y
+  const bottom = CANVAS.h - SAFE.captionBand
+  const gap = 16
+  const panelH = bottom - top - gap - stripH
+  return { panel: { x: x0, y: top, w, h: panelH }, strip: { x: x0, y: top + panelH + gap, w, h: stripH } }
+}
+
+/**
  * Every on-screen font size the chrome uses, in canvas px. build-film.mjs checks these (and any
  * storyboard override) against the floor: 32 px, except eyebrow-class keys (24 px).
  */
@@ -48,15 +63,16 @@ export const TYPE = {
   varName: 32,
   varValue: 36,
   note: 52, // Caveat margin note
-  card: 40, // predict card prompt
-  cardOption: 34,
+  card: 36, // predict card prompt (it shares its first line with the "Pause and guess" eyebrow)
+  cardOption: 32,
   cost: 36,
   endTitle: 104,
   endLine: 40,
   wordmark: 32,
+  pageHeading: 26, // a group heading inside a page's lines ("Not this"): eyebrow class
 }
 /** Keys allowed to go down to 24 px. */
-export const EYEBROW_KEYS = new Set(['eyebrow'])
+export const EYEBROW_KEYS = new Set(['eyebrow', 'pageHeading'])
 export const MIN_TEXT = 32
 export const MIN_EYEBROW = 24
 
@@ -104,6 +120,15 @@ function h(tag, props = {}, ...kids) {
 const px = (n) => `${Math.round(n * 100) / 100}px`
 const box = (b) => ({ left: px(b.x), top: px(b.y), width: px(b.w), height: px(b.h) })
 
+/** Wide-stage strip metrics (canvas px). */
+export const STRIP = { pad: 12, labelW: 372, rowH: 46, gap: 6, varGap: 48 }
+
+// ---------------------------------------------------------------- text width estimates (never measured)
+
+/** Inter averages ~0.53 em per glyph in sentence case; JetBrains Mono is 0.6 em. Estimates err wide. */
+export const sansW = (text, size) => String(text).length * size * 0.53
+export const monoW = (text, size) => String(text).length * size * 0.6
+
 // ---------------------------------------------------------------- CSS (inlined into index.html by build-film)
 
 export const CHROME_CSS = `
@@ -129,19 +154,50 @@ export const CHROME_CSS = `
 .fk-vars dd .flash { position: absolute; inset: -6px -10px; border-radius: var(--r-cell); background: var(--role-changed); }
 .fk-vars dd .v { position: relative; }
 .fk-note { font: 500 ${TYPE.note}px/1.05 var(--font-hand); white-space: nowrap; }
-.fk-predict { background: var(--paper-sunken); border: 1px solid var(--rule-strong); border-radius: var(--r-card); padding: 28px 36px; }
-.fk-predict .q { font: 600 ${TYPE.card}px/1.25 var(--font-sans); color: var(--ink); margin: 10px 0 20px; }
-.fk-predict .opts { display: flex; gap: 16px; flex-wrap: wrap; }
-.fk-predict .opt { font: 500 ${TYPE.cardOption}px/1.2 var(--font-sans); color: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: var(--r-control); padding: 10px 18px; background: var(--paper-raised); }
+.fk-predict { background: var(--paper-sunken); border: 1px solid var(--rule-strong); border-radius: var(--r-card); padding: 20px 32px; }
+.fk-predict .q { font: 600 ${TYPE.card}px/1.25 var(--font-sans); color: var(--ink); margin: 0 0 14px; }
+.fk-predict .q .fk-eyebrow { display: inline; margin-right: 24px; }
+.fk-predict .opts { display: flex; gap: 12px; flex-wrap: wrap; }
+.fk-predict .opt { font: 500 ${TYPE.cardOption}px/1.2 var(--font-sans); color: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: var(--r-control); padding: 6px 14px; background: var(--paper-raised); }
 .fk-cost { display: flex; flex-direction: column; gap: 20px; }
 .fk-cost .r { display: grid; grid-template-columns: 150px 1fr 220px; align-items: center; gap: 24px; font: 500 ${TYPE.cost}px/1 var(--font-sans); color: var(--ink-2); }
 .fk-cost .bar { height: 14px; border-radius: 999px; background: var(--paper-sunken); border: 1px solid var(--rule); position: relative; overflow: hidden; }
 .fk-cost .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--coral); border-radius: 999px; }
 .fk-cost .o { font: 600 ${TYPE.cost}px/1 var(--font-mono); color: var(--ink); text-align: right; }
+.fk-cost.card { background: var(--paper-raised); border: 1px solid var(--rule-strong); border-radius: var(--r-card); padding: 20px 32px; }
+.fk-cost.stack .r { grid-template-columns: 150px 1fr; grid-template-areas: "l o" "b b"; row-gap: 14px; }
+.fk-cost.stack .r > :first-child { grid-area: l; }
+.fk-cost.stack .bar { grid-area: b; }
+.fk-cost.stack .o { grid-area: o; line-height: 1.2; text-align: left; }
 .fk-page h1 { font: 600 ${TYPE.page}px/1.12 var(--font-sans); letter-spacing: -0.015em; color: var(--ink); margin: 18px 0 36px; }
 .fk-page h1.hero { font: 600 ${TYPE.hero}px/1.04 var(--font-serif); font-variation-settings: "opsz" 144; letter-spacing: -0.02em; }
 .fk-page p { font: 500 ${TYPE.pageLine}px/1.4 var(--font-sans); color: var(--ink-2); margin: 0 0 22px; }
 .fk-page p.hand { font: 500 ${TYPE.note}px/1.15 var(--font-hand); color: var(--coral-ink); }
+.fk-page p.group { font: 600 ${TYPE.pageHeading}px/1.2 var(--font-sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3);
+  margin: 30px 0 14px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.fk-page p.group.first { margin-top: 0; padding-top: 0; border-top: 0; }
+.fk-page p.divided { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.fk-page .fk-cost { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.fk-rail.clamp li:not(.active) > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fk-rail.tight ol { gap: 2px; }
+.fk-rail.tight li { padding-top: 2px; padding-bottom: 2px; }
+.fk-vars.cols dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.fk-strip { display: grid; grid-template-columns: ${STRIP.labelW}px 1fr; row-gap: ${STRIP.gap}px; align-items: start; padding: ${STRIP.pad}px 0; border-top: 1px solid var(--rule); }
+.fk-strip .lab { min-height: ${STRIP.rowH}px; display: flex; align-items: center; }
+.fk-strip ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.fk-strip li { display: flex; align-items: center; gap: 16px; min-height: ${STRIP.rowH}px; padding: 0 12px; border-left: 4px solid transparent;
+  font: 500 ${TYPE.ruleNum}px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+.fk-strip li.past { color: var(--ink-2); }
+.fk-strip li.future { color: var(--ink-3); }
+.fk-strip li.active { border-left-color: var(--coral); color: var(--coral-ink); font-weight: 600; background: var(--paper-raised); }
+.fk-strip li.active .t { font: 600 ${TYPE.rule}px/1.3 var(--font-sans); }
+.fk-strip dl { margin: 0; display: flex; flex-wrap: wrap; column-gap: ${STRIP.varGap}px; }
+.fk-strip dl .v { display: flex; align-items: center; gap: 14px; min-height: ${STRIP.rowH}px; }
+.fk-strip dt { font: 500 ${TYPE.varName}px/1 var(--font-mono); color: var(--ink-3); display: flex; gap: 12px; align-items: baseline; white-space: nowrap; }
+.fk-strip dt .g { font-weight: 700; }
+.fk-strip dd { margin: 0; position: relative; font: 600 ${TYPE.varValue}px/1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fk-strip dd .flash { position: absolute; inset: -6px -10px; border-radius: var(--r-cell); background: var(--role-changed); }
+.fk-strip dd .v { position: relative; }
 `
 
 // ---------------------------------------------------------------- glyph tile (title card)
@@ -198,7 +254,8 @@ export function ruleRail(anchors, activeAt, opts = {}) {
   const ol = h('ol')
   entries.forEach(([id, text], i) => {
     const state = i === ai ? 'active' : ai >= 0 && i < ai ? 'past' : 'future'
-    const rv = opts.reveal && opts.reveal[id] !== undefined ? ease.out3(opts.reveal[id]) : 1
+    // the active rule always shows (a rule the narration names later than the frame that uses it is still on screen)
+    const rv = state !== 'active' && opts.reveal && opts.reveal[id] !== undefined ? ease.out3(opts.reveal[id]) : 1
     const li = h('li', { class: state, 'aria-current': state === 'active' ? 'step' : undefined, style: rv < 1 ? { opacity: rv, transform: `translateY(${(1 - rv) * 12}px)` } : undefined },
       h('span', { class: 'n', text: String(i + 1) }), h('span', { text }))
     if (state === 'active' && p < 1) {
@@ -209,7 +266,8 @@ export function ruleRail(anchors, activeAt, opts = {}) {
     }
     ol.append(li)
   })
-  return h('section', { class: 'fk-rail' }, h('h3', { class: 'fk-eyebrow', text: 'The rules', style: { marginBottom: '14px' } }), ol)
+  const cls = ['fk-rail', opts.clamp ? 'clamp' : '', opts.tight ? 'tight' : ''].filter(Boolean).join(' ')
+  return h('section', { class: cls }, h('h3', { class: 'fk-eyebrow', text: 'The rules', style: { marginBottom: '14px' } }), ol)
 }
 
 function showVal(v) {
@@ -227,6 +285,7 @@ export function varsPanel(varsSpec, values, opts = {}) {
   const prev = opts.prev
   const since = opts.since === undefined ? 1e9 : opts.since
   const dl = h('dl')
+  const rowStyle = opts.rowH ? { height: px(opts.rowH) } : undefined
   for (const spec of varsSpec || []) {
     const vis = VAR_VISUAL[spec.role] || VAR_VISUAL.value
     const shown = showVal(values?.[spec.name])
@@ -235,13 +294,134 @@ export function varsPanel(varsSpec, values, opts = {}) {
     const glyph = vis.cue && vis.cue.glyph
     // ★ (best) in --amber is 2.3:1 on paper; on video use the amber text token so the glyph reads.
     const glyphColor = spec.role === 'best' ? 'var(--amber-ink)' : vis.stroke
-    dl.append(h('div', { class: 'row' },
+    dl.append(h('div', { class: 'row', style: rowStyle },
       h('dt', {}, glyph ? h('span', { class: 'g', 'aria-hidden': 'true', text: glyph, style: { color: glyphColor } }) : null, h('span', { text: spec.label || spec.name })),
       h('dd', { style: { color: vis.text } },
         flash > 0 ? h('span', { class: 'flash', style: { opacity: flash } }) : null,
         h('span', { class: 'v', text: shown }))))
   }
-  return h('section', { class: 'fk-vars', 'aria-label': 'Variables' }, h('h3', { class: 'fk-eyebrow', text: 'What it remembers', style: { marginBottom: '12px' } }), dl)
+  return h('section', { class: opts.cols ? 'fk-vars cols' : 'fk-vars', 'aria-label': 'Variables' }, h('h3', { class: 'fk-eyebrow', text: 'What it remembers', style: { marginBottom: '12px' } }), dl)
+}
+
+/** The widest value each variable shows over `frames` (vars objects), as displayed. */
+function widestValues(varsSpec, framesVars) {
+  const out = {}
+  for (const spec of varsSpec || []) {
+    let w = showVal(null)
+    for (const v of framesVars || []) {
+      const t = showVal(v?.[spec.name])
+      if (t.length > w.length) w = t
+    }
+    out[spec.name] = w
+  }
+  return out
+}
+
+/**
+ * How the side column (rule rail over "what it remembers") fits its height, from text estimates only (no DOM
+ * measuring, so every frame of a track gets the same answer). Steps, in order, until it fits: rules that are
+ * not active keep to one line (ellipsis; the active rule always shows in full), the variables pair up in two
+ * columns when each fits half the width, rows get shorter (60 → 48 px), the rail's spacing tightens.
+ * Text never shrinks: every size stays at TYPE (≥ 32 px).
+ * @returns {clamp, tight, cols, rowH, fits}
+ */
+export function sidePlan(anchors, varsSpec, framesVars, side = LAYOUT.side) {
+  const entries = Array.isArray(anchors) ? anchors : Object.entries(anchors || {})
+  const textW = side.w - 24 - 28 - 18 // li padding + bar, number column, gap
+  const lineH = TYPE.rule * 1.3
+  const linesOf = (t) => Math.max(1, Math.ceil(sansW(t, TYPE.rule) / textW))
+  const maxLines = Math.max(1, ...entries.map(([, t]) => linesOf(t)))
+  const railH = (clamp, tight) => {
+    const pad = tight ? 4 : 12
+    const gap = tight ? 2 : 6
+    const body = clamp
+      ? (entries.length - 1) * (lineH + pad) + (maxLines * lineH + pad)
+      : entries.reduce((a, [, t]) => a + linesOf(t) * lineH + pad, 0)
+    return TYPE.eyebrow * 1.2 + 14 + body + gap * Math.max(0, entries.length - 1)
+  }
+  const n = (varsSpec || []).length
+  const widest = widestValues(varsSpec, framesVars)
+  const varW = (spec) => (VAR_VISUAL[spec.role]?.cue?.glyph ? TYPE.varName * 0.6 + 12 : 0) + monoW(spec.label || spec.name, TYPE.varName) + 16 + monoW(widest[spec.name], TYPE.varValue)
+  const pairOk = (varsSpec || []).every((spec) => varW(spec) <= (side.w - 32) / 2)
+  const varsH = (rowH, cols) => (n ? TYPE.eyebrow * 1.2 + 12 + 1 + Math.ceil(n / cols) * rowH : 0)
+  const total = (o) => railH(o.clamp, o.tight) + (n ? 40 + varsH(o.rowH, o.cols) : 0)
+  const steps = [
+    { clamp: false, tight: false, cols: 1, rowH: 60 },
+    { clamp: true, tight: false, cols: 1, rowH: 60 },
+    ...(pairOk ? [{ clamp: true, tight: false, cols: 2, rowH: 60 }] : []),
+    { clamp: true, tight: false, cols: pairOk ? 2 : 1, rowH: 48 },
+    { clamp: true, tight: true, cols: pairOk ? 2 : 1, rowH: 48 },
+  ]
+  for (const o of steps) if (total(o) <= side.h) return { ...o, fits: true }
+  return { ...steps[steps.length - 1], fits: false }
+}
+
+/**
+ * Rows the wide-stage strip needs: the rule stepper (numbers, the active rule's text beside its number) and the
+ * variables (wrapping), for the longest rule and the widest values the track shows. Text estimates only.
+ * @returns {ruleRows, varRows, h}
+ */
+export function stripPlan(anchors, varsSpec, framesVars, w = CANVAS.w - SAFE.l - SAFE.r) {
+  const entries = Array.isArray(anchors) ? anchors : Object.entries(anchors || {})
+  const inner = w - STRIP.labelW
+  const numW = monoW('0', TYPE.ruleNum) + 24 + 4 + 6
+  const longest = Math.max(0, ...entries.map(([, t]) => sansW(t, TYPE.rule)))
+  const ruleRow = entries.length * numW + 16 + longest
+  const ruleRows = ruleRow <= inner ? 1 : 2
+  const widest = widestValues(varsSpec, framesVars)
+  let rows = (varsSpec || []).length ? 1 : 0
+  let x = 0
+  for (const spec of varsSpec || []) {
+    const vw = (VAR_VISUAL[spec.role]?.cue?.glyph ? TYPE.varName * 0.6 + 12 : 0) + monoW(spec.label || spec.name, TYPE.varName) + 14 + monoW(widest[spec.name], TYPE.varValue)
+    if (x > 0 && x + STRIP.varGap + vw > inner) { rows++; x = vw } else x += (x > 0 ? STRIP.varGap : 0) + vw
+  }
+  const h = 2 * STRIP.pad + ruleRows * STRIP.rowH + (rows ? STRIP.gap + rows * STRIP.rowH : 0)
+  return { ruleRows, varRows: rows, h: Math.ceil(h) }
+}
+
+/**
+ * The wide stage's strip: "The rules" as a stepper (every rule's number in order; the active one carries the
+ * 4 px coral bar, its full text and weight 600; past numbers --ink-2, future --ink-3) and "What it remembers"
+ * as one wrapping row of name/value pairs (the same glyphs, colours and change flash as varsPanel).
+ * @param box {x, y, w, h} canvas px
+ */
+export function stageStrip(box, anchors, activeAt, varsSpec, values, opts = {}) {
+  const entries = Array.isArray(anchors) ? anchors : Object.entries(anchors || {})
+  const ai = entries.findIndex(([id]) => id === activeAt)
+  const p = opts.p === undefined ? 1 : clamp01(opts.p)
+  const ol = h('ol')
+  entries.forEach(([id, text], i) => {
+    const state = i === ai ? 'active' : ai >= 0 && i < ai ? 'past' : 'future'
+    // the active rule always shows (a rule the narration names later than the frame that uses it is still on screen)
+    const rv = state !== 'active' && opts.reveal && opts.reveal[id] !== undefined ? ease.out3(opts.reveal[id]) : 1
+    const li = h('li', { class: state, 'aria-current': state === 'active' ? 'step' : undefined, title: state === 'active' ? undefined : text, style: rv < 1 ? { opacity: rv } : undefined },
+      h('span', { class: 'n', text: String(i + 1) }), state === 'active' ? h('span', { class: 't', text }) : null)
+    if (state === 'active' && p < 1) {
+      li.style.borderLeftColor = 'var(--rule)'
+      li.style.position = 'relative'
+      li.append(h('i', { style: { position: 'absolute', left: '-4px', top: '0', width: '4px', height: `${ease.out3(p) * 100}%`, background: 'var(--coral)' } }))
+    }
+    ol.append(li)
+  })
+  const prev = opts.prev
+  const since = opts.since === undefined ? 1e9 : opts.since
+  const dl = h('dl')
+  for (const spec of varsSpec || []) {
+    const vis = VAR_VISUAL[spec.role] || VAR_VISUAL.value
+    const shown = showVal(values?.[spec.name])
+    const changed = prev && showVal(prev[spec.name]) !== shown
+    const flash = changed ? 0.85 * (1 - clamp01(since / 0.3)) : 0
+    const glyph = vis.cue && vis.cue.glyph
+    const glyphColor = spec.role === 'best' ? 'var(--amber-ink)' : vis.stroke
+    dl.append(h('div', { class: 'v' },
+      h('dt', {}, glyph ? h('span', { class: 'g', 'aria-hidden': 'true', text: glyph, style: { color: glyphColor } }) : null, h('span', { text: spec.label || spec.name })),
+      h('dd', { style: { color: vis.text } },
+        flash > 0 ? h('span', { class: 'flash', style: { opacity: flash } }) : null,
+        h('span', { class: 'v', text: shown }))))
+  }
+  const lab = (t) => h('div', { class: 'lab' }, h('h3', { class: 'fk-eyebrow', text: t }))
+  return h('section', { class: 'fk-abs fk-strip', 'aria-label': 'Rules and variables', style: box ? { left: px(box.x), top: px(box.y), width: px(box.w), height: px(box.h) } : undefined },
+    lab('The rules'), ol, ...((varsSpec || []).length ? [lab('What it remembers'), dl] : []))
 }
 
 /**
@@ -333,11 +513,31 @@ export function note(target, text, opts = {}) {
  */
 export function predictCard(prompt, options = [], opts = {}) {
   const a = ease.out3(opts.p === undefined ? 1 : opts.p)
-  const b = opts.box || { x: LAYOUT.panel.x + 48, y: LAYOUT.panel.y + LAYOUT.panel.h - 300, w: LAYOUT.panel.w - 96 }
-  return h('div', { class: 'fk-abs fk-predict', role: 'group', 'aria-label': 'Pause and guess', style: { left: px(b.x), top: px(b.y), width: px(b.w), opacity: a, transform: `translateY(${(1 - a) * 12}px)` } },
-    h('p', { class: 'fk-eyebrow', text: 'Pause and guess' }),
-    h('p', { class: 'q', text: prompt }),
+  const b = opts.box || predictBox(LAYOUT.panel)
+  // anchored by its bottom edge (b.bottom: canvas y), so its height never has to be measured
+  const pos = b.bottom !== undefined ? { bottom: px(CANVAS.h - b.bottom) } : { top: px(b.y) }
+  return h('div', { class: 'fk-abs fk-predict', role: 'group', 'aria-label': 'Pause and guess', style: { left: px(b.x), ...pos, width: px(b.w), opacity: a, transform: `translateY(${(1 - a) * 12}px)` } },
+    h('p', { class: 'q' }, h('span', { class: 'fk-eyebrow', text: 'Pause and guess' }), h('span', { text: prompt })),
     h('div', { class: 'opts' }, options.map((o, i) => h('span', { class: 'opt', text: `${String.fromCharCode(65 + i)}  ${o}` }))))
+}
+
+/** Where the predict card sits for a stage panel: across the panel's foot, its bottom 20 px above the panel's. */
+export function predictBox(panel) {
+  return { x: panel.x + 48, w: panel.w - 96, bottom: panel.y + panel.h - 20 }
+}
+
+/** Estimated height of a predict card of width w (the panel reserves this under the scene when they would meet). */
+export function predictHeight(prompt, options = [], w = LAYOUT.panel.w - 96) {
+  const inner = w - 64
+  // the eyebrow and the question share the first line
+  const qLines = Math.max(1, Math.ceil((sansW('Pause and guess', TYPE.eyebrow) * 1.25 + 24 + sansW(prompt, TYPE.card)) / inner))
+  let rows = options.length ? 1 : 0
+  let x = 0
+  for (const [i, o] of options.entries()) {
+    const ow = sansW(`${String.fromCharCode(65 + i)}  ${o}`, TYPE.cardOption) + 30
+    if (x > 0 && x + 12 + ow > inner) { rows++; x = ow } else x += (x > 0 ? 12 : 0) + ow
+  }
+  return Math.ceil(42 + qLines * TYPE.card * 1.25 + 14 + rows * (TYPE.cardOption * 1.2 + 14) + Math.max(0, rows - 1) * 12)
 }
 
 const COST_W = { 'O(1)': 0.06, 'O(log n)': 0.18, 'O(k)': 0.3, 'O(n)': 0.42, 'O(n log n)': 0.6, 'O(n·k)': 0.8, 'O(n*k)': 0.8, 'O(n^2)': 0.95, 'O(n²)': 0.95 }
@@ -351,15 +551,36 @@ export function costBar(time, space, opts = {}) {
     h('span', { text: label }),
     h('span', { class: 'bar' }, h('i', { style: { width: `${(COST_W[o] ?? 0.5) * 100 * p}%` } })),
     h('span', { class: 'o', text: o }))
+  const rows = [time ? row('Time', time) : null, space ? row('Space', space) : null]
+  // a long bound ("O(n) total, O(1) per lookup on average") gets its own line beside the label, the bar under both
+  const cls = [time, space].some((o) => o && String(o).length > 10) ? 'fk-cost stack' : 'fk-cost'
+  // in flow: inside a page column, under its lines (the page lays it out; no absolute box)
+  if (opts.flow) return h('div', { class: cls, style: { opacity: opts.opacity ?? 1 } }, ...rows)
   const b = opts.box || { x: LAYOUT.panel.x + 64, y: LAYOUT.panel.y + LAYOUT.panel.h - 200, w: LAYOUT.panel.w - 128 }
-  return h('div', { class: 'fk-abs fk-cost', style: { left: px(b.x), top: px(b.y), width: px(b.w) } },
-    time ? row('Time', time) : null, space ? row('Space', space) : null)
+  const pos = b.bottom !== undefined ? { bottom: px(CANVAS.h - b.bottom) } : { top: px(b.y) }
+  return h('div', { class: `fk-abs ${cls}${opts.card ? ' card' : ''}`, style: { left: px(b.x), ...pos, width: px(b.w) } }, ...rows)
+}
+
+/** Estimated height of a cost card of width w (as a card under the scene: padding and border included). */
+export function costHeight(time, space, w = LAYOUT.panel.w - 96) {
+  const stack = [time, space].some((o) => o && String(o).length > 10)
+  const inner = w - 64
+  const rowH = (o) => {
+    if (!stack) return TYPE.cost
+    const lines = Math.max(1, Math.ceil(monoW(o, TYPE.cost) / Math.max(1, inner - 150 - 24)))
+    return lines * TYPE.cost * 1.2 + 14 + 16
+  }
+  const rows = [time, space].filter(Boolean)
+  return Math.ceil(42 + rows.reduce((a, o) => a + rowH(o), 0) + 20 * Math.max(0, rows.length - 1))
 }
 
 /**
  * Full-width page (hook, metaphor, recognise, recap): eyebrow, heading (or a Fraunces hero line) and lines that
  * appear one by one. `lineT[i]` is each line's own progress (0..1); missing = shown.
- * @param pg {eyebrow?, title, hero?: boolean, lines?: Array<string | {text, hand?: boolean}>}
+ * @param pg {eyebrow?, title, hero?: boolean, lines?: Array<string | {text, hand?: boolean, heading?: boolean, divider?: boolean}>}
+ *   heading: the line is a group label ("Not this"), drawn eyebrow-style with a rule and space above it;
+ *   divider: a rule and space above an ordinary line (a group whose lines carry their own label)
+ * @param opts {p, lineT, cost: {time, space, p}} cost: the cost card, in flow under the lines
  */
 export function page(pg, opts = {}) {
   const p = opts.p === undefined ? 1 : opts.p
@@ -371,8 +592,13 @@ export function page(pg, opts = {}) {
   ;(pg.lines || []).forEach((ln, i) => {
     const l = typeof ln === 'string' ? { text: ln } : ln
     const q = ease.out3(lineT[i] === undefined ? 1 : lineT[i])
-    col.append(h('p', { class: l.hand ? 'hand' : undefined, text: l.text, style: { opacity: q, transform: `translateY(${(1 - q) * 12}px)` } }))
+    // a group heading ("Not this"): an eyebrow-style label with a rule and space above it, so the groups
+    // read apart by position and a line, not only by colour; the first line of a page needs no rule
+    // a divider: the same rule and space above a line whose own text names its group ("Not this: linked list")
+    const cls = l.heading ? `group${i === 0 ? ' first' : ''}` : [l.hand ? 'hand' : '', l.divider && i > 0 ? 'divided' : ''].filter(Boolean).join(' ') || undefined
+    col.append(h('p', { class: cls, role: l.heading ? 'heading' : undefined, 'aria-level': l.heading ? 3 : undefined, text: l.text, style: { opacity: q, transform: `translateY(${(1 - q) * 12}px)` } }))
   })
+  if (opts.cost) col.append(costBar(opts.cost.time, opts.cost.space, { p: opts.cost.p, flow: true, opacity: ease.out3(clamp01((opts.cost.p ?? 1) / 0.4)) }))
   return col
 }
 
