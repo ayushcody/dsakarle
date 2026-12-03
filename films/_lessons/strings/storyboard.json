@@ -23,7 +23,27 @@
           "on_screen": "Hero line (Fraunces): \"Is it the same backwards?\" A pair of phrases, Racecar! and race car, drift in on graph paper (slow push). Junk characters (capital, space, exclamation mark) are circled in the error role.",
           "cues": {
             "hook": "the same word backwards",
-            "copies": "builds new strings"
+            "copies": "builds new strings",
+            "nocopy": "no copies at all"
+          },
+          "page": {
+            "title": "Same word backwards?",
+            "hero": true,
+            "lines": [
+              {
+                "text": "Racecar!  and  race car",
+                "cue": "hook"
+              },
+              {
+                "text": "Filter, lower-case, reverse: new copies",
+                "cue": "copies"
+              },
+              {
+                "text": "Could it use no copies?",
+                "cue": "nocopy",
+                "hand": true
+              }
+            ]
           }
         },
         {
@@ -33,7 +53,9 @@
           "on_screen": "Pointer tags walk inward along a row of character cells; junk cells are hopped over. A small bar: \"copies\" falls away, leaving \"O(n) time\".",
           "cues": {
             "aha": "A string is just an array of characters",
-            "cost": "big O of n time"
+            "cost": "big O of n time",
+            "first": "Put one on the first character",
+            "hop": "Hop over anything that isn't a letter or digit"
           },
           "numbers_ok": {
             "1": {
@@ -44,6 +66,23 @@
               "why": "two pointers, the aha",
               "from": "lesson:hook.aha"
             }
+          },
+          "page": {
+            "title": "Two pointers, one pass",
+            "lines": [
+              {
+                "text": "A string is an array of characters",
+                "cue": "aha"
+              },
+              {
+                "text": "One on the first, one on the last",
+                "cue": "first"
+              },
+              {
+                "text": "Hop over junk, compare, step in",
+                "cue": "hop"
+              }
+            ]
           }
         },
         {
@@ -54,6 +93,19 @@
           "cues": {
             "dna": "In DNA, many restriction sites",
             "freq": "counting letters is the first step"
+          },
+          "page": {
+            "title": "Same trick, other places",
+            "lines": [
+              {
+                "text": "Many DNA restriction sites are palindromic",
+                "cue": "dna"
+              },
+              {
+                "text": "Counting letters starts frequency analysis",
+                "cue": "freq"
+              }
+            ]
           }
         }
       ]
@@ -83,6 +135,24 @@
               "why": "one per slot, the metaphor",
               "from": "lesson:mentalModel.metaphor.0"
             }
+          },
+          "page": {
+            "title": "A row of letter tiles",
+            "lines": [
+              {
+                "text": "Numbered slots, reach any tile",
+                "cue": "tiles"
+              },
+              {
+                "text": "Glued down: a change means a new row",
+                "cue": "glue"
+              },
+              {
+                "text": "Collect on a tray, glue once",
+                "cue": "tray",
+                "hand": true
+              }
+            ]
           }
         },
         {
@@ -92,8 +162,9 @@
           "still": "lesson:shape.scene",
           "on_screen": "The lesson shape scene builds part by part: nine cells, the left and right pointer tags, the compare marks on R and r, then the discarded space and exclamation mark. Callouts write on as named: \"R equals r, ignoring case\", \"spaces are skipped\", \"so is punctuation\".",
           "cues": {
-            "left": "Left starts on R",
-            "skip": "The space in the middle is skipped"
+            "0": "Left starts on R",
+            "4": "The space in the middle is skipped",
+            "8": "the exclamation mark at the end"
           }
         }
       ]
@@ -157,7 +228,14 @@
             "f8": "right moves in",
             "f9": "reads the same both ways"
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "s03x",
+      "title": "The other track",
+      "layout": "stage",
+      "beats": [
         {
           "id": "s03d",
           "speaker": "narrator",
@@ -194,13 +272,42 @@
           "on_screen": "Problem cards sort into two piles, \"reach for it\" and \"not this\": \"listen and silent, same letters?\" -> strings; \"longest substring with no repeats\" -> sliding window; \"does any word start with pre?\" -> trie. A fourth card, \"count each word in a log\", goes to hash maps.",
           "cues": {
             "use": "the question is about its letters",
-            "not": "Not this"
+            "not": "Not this",
+            "rearr": "Or when two words",
+            "sw": "use a sliding window",
+            "trie": "want a trie"
           },
           "numbers_ok": {
             "2": {
               "why": "two words, recognise useWhen item 2",
               "from": "lesson:recognise.useWhen.1"
             }
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Questions about letters or order",
+                "cue": "use"
+              },
+              {
+                "text": "Two words, same letters?",
+                "cue": "rearr"
+              },
+              {
+                "text": "Not this",
+                "cue": "not",
+                "hand": true
+              },
+              {
+                "text": "Longest stretch: sliding window",
+                "cue": "sw"
+              },
+              {
+                "text": "Prefix lookups: a trie",
+                "cue": "trie"
+              }
+            ]
           }
         }
       ]
@@ -214,11 +321,30 @@
         {
           "id": "s05a",
           "speaker": "narrator",
-          "narration": "Watch for copies. In Java, s plus equals ch in a loop copies everything built so far, so n appends cost about big O of n squared. Use a StringBuilder. In Python it can sometimes look fast, but don't count on it: collect the pieces and join once. Slicing copies too, so pass indexes instead, as the pointer solution does.",
+          "narration": "Watch for copies. In Java, s plus equals ch in a loop copies everything built so far, so n appends cost about big O of n squared. Use a string builder. In Python it can sometimes look fast, but don't count on it: collect the pieces and join once. Slicing copies too, so pass indexes instead, as the pointer solution does.",
           "on_screen": "First trap: a bar grows by copying every time (error role), triangle of copies, then a tray and a single join (found role). Second trap: s[a:b] inside a loop struck out (error), replaced by indexes a and b (found).",
           "cues": {
             "copies": "copies everything built so far",
-            "slice": "Slicing copies too"
+            "slice": "Slicing copies too",
+            "join": "collect the pieces and join once"
+          },
+          "page": {
+            "title": "Watch for copies",
+            "lines": [
+              {
+                "text": "Appending in a loop copies it all",
+                "cue": "copies"
+              },
+              {
+                "text": "Collect the pieces, join once",
+                "cue": "join",
+                "hand": true
+              },
+              {
+                "text": "Slicing copies too: use indexes",
+                "cue": "slice"
+              }
+            ]
           }
         }
       ]
@@ -235,14 +361,34 @@
           "narration": "What does it cost? The pointer check moves at least one pointer every step, and pointers only move inward, so it is big O of n time. It stores only left and right: big O of 1 extra space. Filter and reverse is also big O of n time, but it builds new strings, so it needs big O of n extra space.",
           "on_screen": "Complexity bar: time O(n) with a growth strip (the text doubles, the work about doubles); space O(1) for the indexes, against O(n) for the copied version.",
           "cues": {
-            "time": "big O of n time",
-            "space": "big O of 1 extra space"
+            "cost": "big O of n time",
+            "space": "big O of 1 extra space",
+            "inward": "pointers only move inward",
+            "builds": "builds new strings"
           },
           "numbers_ok": {
             "1": {
               "why": "at least one pointer moves, and O(1) space",
               "from": "lesson:template.notes.0"
             }
+          },
+          "page": {
+            "title": "What it costs",
+            "lines": [
+              {
+                "text": "Pointers only move inward",
+                "cue": "inward"
+              },
+              {
+                "text": "Extra space: just two indexes",
+                "cue": "space",
+                "hand": true
+              },
+              {
+                "text": "Copy version: builds new strings",
+                "cue": "builds"
+              }
+            ]
           }
         }
       ]
@@ -261,7 +407,9 @@
           "cues": {
             "recap": "Let's recap",
             "test": "Self-test",
-            "end": "Your turn"
+            "end": "Your turn",
+            "arr": "A string is an array of characters",
+            "skipj": "Skip what isn't a letter or digit"
           },
           "numbers_ok": {
             "1": {
@@ -272,6 +420,24 @@
               "why": "two pointers and two words",
               "from": "lesson:recognise.useWhen.1"
             }
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "A string is an array of characters",
+                "cue": "arr"
+              },
+              {
+                "text": "Skip junk, compare, step inward",
+                "cue": "skipj"
+              },
+              {
+                "text": "Why is the pointer check so lean?",
+                "cue": "test",
+                "hand": true
+              }
+            ]
           }
         }
       ]
