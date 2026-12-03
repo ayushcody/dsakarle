@@ -90,6 +90,8 @@ function StageHeader({
             value={mode}
             onChange={onMode}
             options={options}
+            // Three options must fit a phone on one line each: share the row, tighter padding.
+            className={options.length > 2 ? 'w-full sm:w-auto [&>button]:flex-1 [&>button]:whitespace-nowrap [&>button]:px-2 sm:[&>button]:flex-none sm:[&>button]:px-3.5' : undefined}
           />
         ) : null}
         {predict ? (

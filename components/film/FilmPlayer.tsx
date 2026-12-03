@@ -496,12 +496,6 @@ export function FilmPlayer({
         </div>
 
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <SegmentedControl
-            aria-label="Film speed"
-            value={speed}
-            onChange={setSpeed}
-            options={SPEEDS.map((s) => ({ value: s, label: `${s}×` }))}
-          />
           <Button variant="secondary" onClick={toggleCc} aria-pressed={cc} title="Captions (C)" aria-keyshortcuts="C" className={cn('!px-3', cc && '!border-coral-ink !text-coral-ink')}>
             CC
           </Button>
@@ -524,6 +518,12 @@ export function FilmPlayer({
           >
             <Icon d={fullscreen ? ICON_EXIT_FULL : ICON_FULL} />
           </Button>
+          <SegmentedControl
+            aria-label="Film speed"
+            value={speed}
+            onChange={setSpeed}
+            options={SPEEDS.map((s) => ({ value: s, label: `${s}×` }))}
+          />
         </div>
       </div>
 
