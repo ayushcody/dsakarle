@@ -1,0 +1,3600 @@
+{
+  "tracer": "graphs/union-find",
+  "title": "Union-Find: who is connected?",
+  "label": "Union-Find: who is connected?",
+  "lesson": "graphs",
+  "anchors": {
+    "init": "Every node starts as its own group (its own parent)",
+    "find": "find: follow parent pointers up to the root",
+    "compress": "Path compression: point everything we passed at the root",
+    "same": "Same root for both nodes: already connected, skip",
+    "union": "Different roots: hang the smaller group under the bigger",
+    "finish": "After all pairs, the roots left are the groups"
+  },
+  "vars": [
+    {
+      "name": "a",
+      "label": "first node",
+      "role": "ptrA"
+    },
+    {
+      "name": "b",
+      "label": "second node",
+      "role": "ptrB"
+    },
+    {
+      "name": "ra",
+      "label": "root of a",
+      "role": "ptrA"
+    },
+    {
+      "name": "rb",
+      "label": "root of b",
+      "role": "ptrB"
+    },
+    {
+      "name": "parent",
+      "role": "value"
+    },
+    {
+      "name": "components",
+      "label": "groups",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Friends join up",
+    "value": {
+      "n": 6,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    }
+  },
+  "result": {
+    "components": 1,
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": []
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": null,
+        "b": null,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": 6
+      },
+      "say": "6 nodes, 6 groups: every node is its own parent, a root of size 1.",
+      "at": "init",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 0,
+        "b": 1,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": 6
+      },
+      "say": "find(0): node 0 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "connected",
+        "kind": "choice",
+        "prompt": "0 is in the group of root 0. Is 1 already in that same group?",
+        "options": [
+          "No, different groups",
+          "Yes, same group"
+        ],
+        "answer": "No, different groups",
+        "why": "Walking up from 1 ends at 1, not 0. They are different groups, so this pair joins them.",
+        "hint": "Two nodes are connected exactly when they share a root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 0,
+        "b": 1,
+        "ra": 0,
+        "rb": null,
+        "parent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": 6
+      },
+      "say": "find(1): node 1 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n1",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                2,
+                3,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                2,
+                null,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 0,
+        "b": 1,
+        "ra": 0,
+        "rb": 1,
+        "parent": [
+          0,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": 5
+      },
+      "say": "Roots 0 and 1 differ: hang root 1 under root 0. Group size 2, 5 groups left.",
+      "at": "union",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                2,
+                3,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                2,
+                null,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 2,
+        "b": 3,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": 5
+      },
+      "say": "find(2): node 2 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "connected",
+        "kind": "choice",
+        "prompt": "2 is in the group of root 2. Is 3 already in that same group?",
+        "options": [
+          "No, different groups",
+          "Yes, same group"
+        ],
+        "answer": "No, different groups",
+        "why": "Walking up from 3 ends at 3, not 2. They are different groups, so this pair joins them.",
+        "hint": "Two nodes are connected exactly when they share a root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                2,
+                3,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                2,
+                null,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 2,
+        "b": 3,
+        "ra": 2,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": 5
+      },
+      "say": "find(3): node 3 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 1.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4.75,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n2",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "found"
+                },
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                2,
+                2,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                2,
+                null,
+                2,
+                null,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 2,
+        "b": 3,
+        "ra": 2,
+        "rb": 3,
+        "parent": [
+          0,
+          0,
+          2,
+          2,
+          4,
+          5
+        ],
+        "components": 4
+      },
+      "say": "Roots 2 and 3 differ: hang root 3 under root 2. Group size 2, 4 groups left.",
+      "at": "union",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 1.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4.75,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n2"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                2,
+                2,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                2,
+                null,
+                2,
+                null,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 0,
+        "b": 2,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          2,
+          2,
+          4,
+          5
+        ],
+        "components": 4
+      },
+      "say": "find(0): node 0 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "connected",
+        "kind": "choice",
+        "prompt": "0 is in the group of root 0. Is 2 already in that same group?",
+        "options": [
+          "Yes, same group",
+          "No, different groups"
+        ],
+        "answer": "No, different groups",
+        "why": "Walking up from 2 ends at 2, not 0. They are different groups, so this pair joins them.",
+        "hint": "Two nodes are connected exactly when they share a root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 1.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4.75,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n2"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                2,
+                2,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                2,
+                null,
+                2,
+                null,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 0,
+        "b": 2,
+        "ra": 0,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          2,
+          2,
+          4,
+          5
+        ],
+        "components": 4
+      },
+      "say": "find(2): node 2 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 1.75,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4.75,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0",
+                  "role": "changed"
+                },
+                {
+                  "from": "n3",
+                  "to": "n2"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                2,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                4,
+                null,
+                null,
+                null,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 0,
+        "b": 2,
+        "ra": 0,
+        "rb": 2,
+        "parent": [
+          0,
+          0,
+          0,
+          2,
+          4,
+          5
+        ],
+        "components": 3
+      },
+      "say": "Roots 0 and 2 differ: hang root 2 under root 0. Group size 4, 3 groups left.",
+      "at": "union",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "find-root",
+        "kind": "cell",
+        "prompt": "Next pair: 3-4. Follow the parent pointers up from 3. Which root do you reach?",
+        "answer": "n0",
+        "why": "Each step moves to the parent until a node points to itself. That node, 0, is the root of 3's group.",
+        "hint": "Keep following the arrows upward until you reach the top node."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 1.75,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4.75,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0",
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "focus"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                },
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                2,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                4,
+                null,
+                null,
+                null,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 4,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          2,
+          4,
+          5
+        ],
+        "components": 3
+      },
+      "say": "find(3): follow the pointers 3 → 2 → 0. The root is 0.",
+      "at": "find",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "changed"
+                },
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                4,
+                null,
+                null,
+                null,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 4,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          5
+        ],
+        "components": 3
+      },
+      "say": "Path compression: 3 now points straight at 0. Next lookups take one hop.",
+      "at": "compress",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "connected",
+        "kind": "choice",
+        "prompt": "3 is in the group of root 0. Is 4 already in that same group?",
+        "options": [
+          "No, different groups",
+          "Yes, same group"
+        ],
+        "answer": "No, different groups",
+        "why": "Walking up from 4 ends at 4, not 0. They are different groups, so this pair joins them.",
+        "hint": "Two nodes are connected exactly when they share a root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.25,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                4,
+                null,
+                null,
+                null,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 4,
+        "ra": 0,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          5
+        ],
+        "components": 3
+      },
+      "say": "find(4): node 4 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "bigger-root",
+        "kind": "cell",
+        "prompt": "Roots 0 (size 4) and 4 (size 1) are different groups. Which root stays on top?",
+        "answer": "n0",
+        "why": "The bigger group keeps its root, so fewer nodes get one level deeper. Root 0 wins.",
+        "hint": "Hang the smaller tree under the bigger one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.88,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                5,
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 4,
+        "ra": 0,
+        "rb": 4,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "components": 2
+      },
+      "say": "Roots 0 and 4 differ: hang root 4 under root 0. Group size 5, 2 groups left.",
+      "at": "union",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "find-root",
+        "kind": "cell",
+        "prompt": "Next pair: 1-4. Follow the parent pointers up from 1. Which root do you reach?",
+        "answer": "n0",
+        "why": "Each step moves to the parent until a node points to itself. That node, 0, is the root of 1's group.",
+        "hint": "Keep following the arrows upward until you reach the top node."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.88,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0",
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                5,
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 1,
+        "b": 4,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "components": 2
+      },
+      "say": "find(1): follow the pointers 1 → 0. The root is 0.",
+      "at": "find",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "connected",
+        "kind": "choice",
+        "prompt": "1 is in the group of root 0. Is 4 already in that same group?",
+        "options": [
+          "No, different groups",
+          "Yes, same group"
+        ],
+        "answer": "Yes, same group",
+        "why": "Walking up from 4 also ends at 0. One group, so this pair adds nothing new.",
+        "hint": "Two nodes are connected exactly when they share a root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.88,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "focus"
+                },
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                5,
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 1,
+        "b": 4,
+        "ra": 0,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "components": 2
+      },
+      "say": "find(4): follow the pointers 4 → 0. The root is 0.",
+      "at": "find",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.88,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                },
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                5,
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 1,
+        "b": 4,
+        "ra": 0,
+        "rb": 0,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "components": 2
+      },
+      "say": "Both roots are 0, so 1 and 4 are already connected. Skip this pair.",
+      "at": "same",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.88,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n5",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                5,
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 4,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "components": 2
+      },
+      "say": "find(5): node 5 points to itself, so it is a root.",
+      "at": "find",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "connected",
+        "kind": "choice",
+        "prompt": "5 is in the group of root 5. Is 4 already in that same group?",
+        "options": [
+          "No, different groups",
+          "Yes, same group"
+        ],
+        "answer": "No, different groups",
+        "why": "Walking up from 4 ends at 0, not 5. They are different groups, so this pair joins them.",
+        "hint": "Two nodes are connected exactly when they share a root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 1.88,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 0
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "focus"
+                },
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                5,
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 4,
+        "ra": 5,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "components": 2
+      },
+      "say": "find(4): follow the pointers 4 → 0. The root is 0.",
+      "at": "find",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Groups"
+      },
+      "predict": {
+        "tag": "bigger-root",
+        "kind": "cell",
+        "prompt": "Roots 5 (size 1) and 0 (size 5) are different groups. Which root stays on top?",
+        "answer": "n0",
+        "why": "The bigger group keeps its root, so fewer nodes get one level deeper. Root 0 wins.",
+        "hint": "Hang the smaller tree under the bigger one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 2.5,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0"
+                },
+                {
+                  "from": "n5",
+                  "to": "n0",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n5",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                6,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 4,
+        "ra": 5,
+        "rb": 0,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "components": 1
+      },
+      "say": "Roots 5 and 0 differ: hang root 5 under root 0. Group size 6, 1 group left.",
+      "at": "union",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Groups"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Groups as trees: an arrow points from a node to its parent, the top node is the root",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 2.5,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1.25,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 2.5,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3.75,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 5,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n1",
+                  "to": "n0"
+                },
+                {
+                  "from": "n2",
+                  "to": "n0"
+                },
+                {
+                  "from": "n3",
+                  "to": "n0"
+                },
+                {
+                  "from": "n4",
+                  "to": "n0"
+                },
+                {
+                  "from": "n5",
+                  "to": "n0"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "parent",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "size",
+              "cells": [
+                6,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": null,
+        "b": null,
+        "ra": null,
+        "rb": null,
+        "parent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "components": 1
+      },
+      "say": "All pairs are processed. 1 group: {0, 1, 2, 3, 4, 5}.",
+      "at": "finish",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Groups"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Every node starts as its own group (its own parent)",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "find",
+      "rule": "find: follow parent pointers up to the root",
+      "from": 1,
+      "to": 2
+    },
+    {
+      "at": "union",
+      "rule": "Different roots: hang the smaller group under the bigger",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "find",
+      "rule": "find: follow parent pointers up to the root",
+      "from": 4,
+      "to": 5
+    },
+    {
+      "at": "union",
+      "rule": "Different roots: hang the smaller group under the bigger",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "find",
+      "rule": "find: follow parent pointers up to the root",
+      "from": 7,
+      "to": 8
+    },
+    {
+      "at": "union",
+      "rule": "Different roots: hang the smaller group under the bigger",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "find",
+      "rule": "find: follow parent pointers up to the root",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "compress",
+      "rule": "Path compression: point everything we passed at the root",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "find",
+      "rule": "find: follow parent pointers up to the root",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "union",
+      "rule": "Different roots: hang the smaller group under the bigger",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "find",
+      "rule": "find: follow parent pointers up to the root",
+      "from": 14,
+      "to": 15
+    },
+    {
+      "at": "same",
+      "rule": "Same root for both nodes: already connected, skip",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "find",
+      "rule": "find: follow parent pointers up to the root",
+      "from": 17,
+      "to": 18
+    },
+    {
+      "at": "union",
+      "rule": "Different roots: hang the smaller group under the bigger",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "finish",
+      "rule": "After all pairs, the roots left are the groups",
+      "from": 20,
+      "to": 20
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "connected",
+      "kind": "choice",
+      "prompt": "0 is in the group of root 0. Is 1 already in that same group?",
+      "options": [
+        "No, different groups",
+        "Yes, same group"
+      ],
+      "answer": "No, different groups",
+      "why": "Walking up from 1 ends at 1, not 0. They are different groups, so this pair joins them.",
+      "hint": "Two nodes are connected exactly when they share a root."
+    },
+    {
+      "frame": 4,
+      "tag": "connected",
+      "kind": "choice",
+      "prompt": "2 is in the group of root 2. Is 3 already in that same group?",
+      "options": [
+        "No, different groups",
+        "Yes, same group"
+      ],
+      "answer": "No, different groups",
+      "why": "Walking up from 3 ends at 3, not 2. They are different groups, so this pair joins them.",
+      "hint": "Two nodes are connected exactly when they share a root."
+    },
+    {
+      "frame": 7,
+      "tag": "connected",
+      "kind": "choice",
+      "prompt": "0 is in the group of root 0. Is 2 already in that same group?",
+      "options": [
+        "Yes, same group",
+        "No, different groups"
+      ],
+      "answer": "No, different groups",
+      "why": "Walking up from 2 ends at 2, not 0. They are different groups, so this pair joins them.",
+      "hint": "Two nodes are connected exactly when they share a root."
+    },
+    {
+      "frame": 9,
+      "tag": "find-root",
+      "kind": "cell",
+      "prompt": "Next pair: 3-4. Follow the parent pointers up from 3. Which root do you reach?",
+      "answer": "n0",
+      "why": "Each step moves to the parent until a node points to itself. That node, 0, is the root of 3's group.",
+      "hint": "Keep following the arrows upward until you reach the top node."
+    },
+    {
+      "frame": 11,
+      "tag": "connected",
+      "kind": "choice",
+      "prompt": "3 is in the group of root 0. Is 4 already in that same group?",
+      "options": [
+        "No, different groups",
+        "Yes, same group"
+      ],
+      "answer": "No, different groups",
+      "why": "Walking up from 4 ends at 4, not 0. They are different groups, so this pair joins them.",
+      "hint": "Two nodes are connected exactly when they share a root."
+    },
+    {
+      "frame": 12,
+      "tag": "bigger-root",
+      "kind": "cell",
+      "prompt": "Roots 0 (size 4) and 4 (size 1) are different groups. Which root stays on top?",
+      "answer": "n0",
+      "why": "The bigger group keeps its root, so fewer nodes get one level deeper. Root 0 wins.",
+      "hint": "Hang the smaller tree under the bigger one."
+    },
+    {
+      "frame": 13,
+      "tag": "find-root",
+      "kind": "cell",
+      "prompt": "Next pair: 1-4. Follow the parent pointers up from 1. Which root do you reach?",
+      "answer": "n0",
+      "why": "Each step moves to the parent until a node points to itself. That node, 0, is the root of 1's group.",
+      "hint": "Keep following the arrows upward until you reach the top node."
+    },
+    {
+      "frame": 14,
+      "tag": "connected",
+      "kind": "choice",
+      "prompt": "1 is in the group of root 0. Is 4 already in that same group?",
+      "options": [
+        "No, different groups",
+        "Yes, same group"
+      ],
+      "answer": "Yes, same group",
+      "why": "Walking up from 4 also ends at 0. One group, so this pair adds nothing new.",
+      "hint": "Two nodes are connected exactly when they share a root."
+    },
+    {
+      "frame": 17,
+      "tag": "connected",
+      "kind": "choice",
+      "prompt": "5 is in the group of root 5. Is 4 already in that same group?",
+      "options": [
+        "No, different groups",
+        "Yes, same group"
+      ],
+      "answer": "No, different groups",
+      "why": "Walking up from 4 ends at 0, not 5. They are different groups, so this pair joins them.",
+      "hint": "Two nodes are connected exactly when they share a root."
+    },
+    {
+      "frame": 18,
+      "tag": "bigger-root",
+      "kind": "cell",
+      "prompt": "Roots 5 (size 1) and 0 (size 5) are different groups. Which root stays on top?",
+      "answer": "n0",
+      "why": "The bigger group keeps its root, so fewer nodes get one level deeper. Root 0 wins.",
+      "hint": "Hang the smaller tree under the bigger one."
+    }
+  ]
+}

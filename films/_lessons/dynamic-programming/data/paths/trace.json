@@ -1,0 +1,1714 @@
+{
+  "tracer": "dynamic-programming/unique-paths",
+  "title": "Grid paths (2D)",
+  "label": "Two dimensions: grid paths",
+  "lesson": "dynamic-programming",
+  "anchors": {
+    "init": "Make an m × n table: dp[r][c] = paths to cell (r, c)",
+    "base": "First row and first column are 1: only one straight path",
+    "look": "Read the cell above and the cell to the left",
+    "fill": "dp[r][c] = up + left",
+    "done": "The bottom-right cell is the answer"
+  },
+  "vars": [
+    {
+      "name": "m",
+      "role": "value"
+    },
+    {
+      "name": "n",
+      "role": "value"
+    },
+    {
+      "name": "r",
+      "role": "ptrA"
+    },
+    {
+      "name": "c",
+      "role": "ptrB"
+    },
+    {
+      "name": "up",
+      "role": "value"
+    },
+    {
+      "name": "left",
+      "role": "value"
+    },
+    {
+      "name": "ways",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "3 × 4 grid",
+    "value": {
+      "m": 3,
+      "n": 4
+    }
+  },
+  "result": 10,
+  "frames": [
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": null,
+        "c": null,
+        "up": null,
+        "left": null,
+        "ways": null
+      },
+      "say": "Make an empty 3 × 4 table. dp[r][c] will count the paths from the top-left to cell (r, c).",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 12,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": null,
+        "c": null,
+        "up": null,
+        "left": null,
+        "ways": null
+      },
+      "say": "The first row and first column can only be reached by going straight, so each cell there is 1.",
+      "at": "base",
+      "gauge": {
+        "value": 6,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "which-cells",
+        "kind": "cell",
+        "prompt": "Next is dp[1][1] (row 1, column 1). It adds two neighbours. Click the one directly above it.",
+        "answer": "0,1",
+        "why": "Paths can only move right or down, so a path into (1, 1) came from (0, 1) above or from (1, 0) on the left.",
+        "hint": "Moving down means the previous cell was one row up."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              1
+            ]
+          },
+          {
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0,1",
+            "text": "up"
+          },
+          {
+            "target": "cell:1,0",
+            "text": "left"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 1,
+        "c": 1,
+        "up": 1,
+        "left": 1,
+        "ways": null
+      },
+      "say": "dp[1][1] reads the cell above (1) and the cell to its left (1).",
+      "at": "look",
+      "gauge": {
+        "value": 6,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "The cell above holds 1 and the cell to the left holds 1. What goes in dp[1][1]?",
+        "options": [
+          "3",
+          "2",
+          "1"
+        ],
+        "answer": "2",
+        "why": "Each path into (1, 1) comes from above or from the left, and the two groups never overlap: 1 + 1 = 2.",
+        "hint": "Paths arrive from exactly two places. Count both groups."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              1
+            ]
+          },
+          {
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 1,
+        "c": 1,
+        "up": 1,
+        "left": 1,
+        "ways": null
+      },
+      "say": "dp[1][1] = 1 + 1 = 2. Written once, never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 7,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "which-cells",
+        "kind": "cell",
+        "prompt": "Next is dp[1][2] (row 1, column 2). It adds two neighbours. Click the one directly above it.",
+        "answer": "0,2",
+        "why": "Paths can only move right or down, so a path into (1, 2) came from (0, 2) above or from (1, 1) on the left.",
+        "hint": "Moving down means the previous cell was one row up."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              2
+            ]
+          },
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0,2",
+            "text": "up"
+          },
+          {
+            "target": "cell:1,1",
+            "text": "left"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 1,
+        "c": 2,
+        "up": 1,
+        "left": 2,
+        "ways": null
+      },
+      "say": "dp[1][2] reads the cell above (1) and the cell to its left (2).",
+      "at": "look",
+      "gauge": {
+        "value": 7,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "The cell above holds 1 and the cell to the left holds 2. What goes in dp[1][2]?",
+        "options": [
+          "3",
+          "1",
+          "4"
+        ],
+        "answer": "3",
+        "why": "Each path into (1, 2) comes from above or from the left, and the two groups never overlap: 1 + 2 = 3.",
+        "hint": "Paths arrive from exactly two places. Count both groups."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              2
+            ]
+          },
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 1,
+        "c": 2,
+        "up": 1,
+        "left": 2,
+        "ways": null
+      },
+      "say": "dp[1][2] = 1 + 2 = 3. Written once, never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 8,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "which-cells",
+        "kind": "cell",
+        "prompt": "Next is dp[1][3] (row 1, column 3). It adds two neighbours. Click the one directly above it.",
+        "answer": "0,3",
+        "why": "Paths can only move right or down, so a path into (1, 3) came from (0, 3) above or from (1, 2) on the left.",
+        "hint": "Moving down means the previous cell was one row up."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          },
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0,3",
+            "text": "up"
+          },
+          {
+            "target": "cell:1,2",
+            "text": "left"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 1,
+        "c": 3,
+        "up": 1,
+        "left": 3,
+        "ways": null
+      },
+      "say": "dp[1][3] reads the cell above (1) and the cell to its left (3).",
+      "at": "look",
+      "gauge": {
+        "value": 8,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "The cell above holds 1 and the cell to the left holds 3. What goes in dp[1][3]?",
+        "options": [
+          "1",
+          "5",
+          "4"
+        ],
+        "answer": "4",
+        "why": "Each path into (1, 3) comes from above or from the left, and the two groups never overlap: 1 + 3 = 4.",
+        "hint": "Paths arrive from exactly two places. Count both groups."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          },
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 1,
+        "c": 3,
+        "up": 1,
+        "left": 3,
+        "ways": null
+      },
+      "say": "dp[1][3] = 1 + 3 = 4. Written once, never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 9,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "which-cells",
+        "kind": "cell",
+        "prompt": "Next is dp[2][1] (row 2, column 1). It adds two neighbours. Click the one directly above it.",
+        "answer": "1,1",
+        "why": "Paths can only move right or down, so a path into (2, 1) came from (1, 1) above or from (2, 0) on the left.",
+        "hint": "Moving down means the previous cell was one row up."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              1
+            ]
+          },
+          {
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              2,
+              1
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1,1",
+            "text": "up"
+          },
+          {
+            "target": "cell:2,0",
+            "text": "left"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 2,
+        "c": 1,
+        "up": 2,
+        "left": 1,
+        "ways": null
+      },
+      "say": "dp[2][1] reads the cell above (2) and the cell to its left (1).",
+      "at": "look",
+      "gauge": {
+        "value": 9,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "The cell above holds 2 and the cell to the left holds 1. What goes in dp[2][1]?",
+        "options": [
+          "3",
+          "2",
+          "4"
+        ],
+        "answer": "3",
+        "why": "Each path into (2, 1) comes from above or from the left, and the two groups never overlap: 2 + 1 = 3.",
+        "hint": "Paths arrive from exactly two places. Count both groups."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              1
+            ]
+          },
+          {
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 2,
+        "c": 1,
+        "up": 2,
+        "left": 1,
+        "ways": null
+      },
+      "say": "dp[2][1] = 2 + 1 = 3. Written once, never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 10,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "which-cells",
+        "kind": "cell",
+        "prompt": "Next is dp[2][2] (row 2, column 2). It adds two neighbours. Click the one directly above it.",
+        "answer": "1,2",
+        "why": "Paths can only move right or down, so a path into (2, 2) came from (1, 2) above or from (2, 1) on the left.",
+        "hint": "Moving down means the previous cell was one row up."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              2
+            ]
+          },
+          {
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1,2",
+            "text": "up"
+          },
+          {
+            "target": "cell:2,1",
+            "text": "left"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 2,
+        "c": 2,
+        "up": 3,
+        "left": 3,
+        "ways": null
+      },
+      "say": "dp[2][2] reads the cell above (3) and the cell to its left (3).",
+      "at": "look",
+      "gauge": {
+        "value": 10,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "The cell above holds 3 and the cell to the left holds 3. What goes in dp[2][2]?",
+        "options": [
+          "3",
+          "7",
+          "6"
+        ],
+        "answer": "6",
+        "why": "Each path into (2, 2) comes from above or from the left, and the two groups never overlap: 3 + 3 = 6.",
+        "hint": "Paths arrive from exactly two places. Count both groups."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            6,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              2
+            ]
+          },
+          {
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 2,
+        "c": 2,
+        "up": 3,
+        "left": 3,
+        "ways": null
+      },
+      "say": "dp[2][2] = 3 + 3 = 6. Written once, never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 11,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "which-cells",
+        "kind": "cell",
+        "prompt": "Next is dp[2][3] (row 2, column 3). It adds two neighbours. Click the one directly above it.",
+        "answer": "1,3",
+        "why": "Paths can only move right or down, so a path into (2, 3) came from (1, 3) above or from (2, 2) on the left.",
+        "hint": "Moving down means the previous cell was one row up."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            6,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1,3",
+            "text": "up"
+          },
+          {
+            "target": "cell:2,2",
+            "text": "left"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 2,
+        "c": 3,
+        "up": 4,
+        "left": 6,
+        "ways": null
+      },
+      "say": "dp[2][3] reads the cell above (4) and the cell to its left (6).",
+      "at": "look",
+      "gauge": {
+        "value": 11,
+        "max": 12,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "next-value",
+        "kind": "choice",
+        "prompt": "The cell above holds 4 and the cell to the left holds 6. What goes in dp[2][3]?",
+        "options": [
+          "11",
+          "10",
+          "4"
+        ],
+        "answer": "10",
+        "why": "Each path into (2, 3) comes from above or from the left, and the two groups never overlap: 4 + 6 = 10.",
+        "hint": "Paths arrive from exactly two places. Count both groups."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            6,
+            10
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": 2,
+        "c": 3,
+        "up": 4,
+        "left": 6,
+        "ways": null
+      },
+      "say": "dp[2][3] = 4 + 6 = 10. Written once, never recomputed.",
+      "at": "fill",
+      "gauge": {
+        "value": 12,
+        "max": 12,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            6,
+            10
+          ]
+        ],
+        "rowLabels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 3,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "m": 3,
+        "n": 4,
+        "r": null,
+        "c": null,
+        "up": null,
+        "left": null,
+        "ways": 10
+      },
+      "say": "The bottom-right cell holds 10: there are 10 paths from the top-left to the bottom-right.",
+      "at": "done",
+      "gauge": {
+        "value": 12,
+        "max": 12,
+        "label": "Cells filled"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Make an m × n table: dp[r][c] = paths to cell (r, c)",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "base",
+      "rule": "First row and first column are 1: only one straight path",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "look",
+      "rule": "Read the cell above and the cell to the left",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "fill",
+      "rule": "dp[r][c] = up + left",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "look",
+      "rule": "Read the cell above and the cell to the left",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "fill",
+      "rule": "dp[r][c] = up + left",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "look",
+      "rule": "Read the cell above and the cell to the left",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "fill",
+      "rule": "dp[r][c] = up + left",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "look",
+      "rule": "Read the cell above and the cell to the left",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "fill",
+      "rule": "dp[r][c] = up + left",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "look",
+      "rule": "Read the cell above and the cell to the left",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "fill",
+      "rule": "dp[r][c] = up + left",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "look",
+      "rule": "Read the cell above and the cell to the left",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "fill",
+      "rule": "dp[r][c] = up + left",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "done",
+      "rule": "The bottom-right cell is the answer",
+      "from": 14,
+      "to": 14
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "which-cells",
+      "kind": "cell",
+      "prompt": "Next is dp[1][1] (row 1, column 1). It adds two neighbours. Click the one directly above it.",
+      "answer": "0,1",
+      "why": "Paths can only move right or down, so a path into (1, 1) came from (0, 1) above or from (1, 0) on the left.",
+      "hint": "Moving down means the previous cell was one row up."
+    },
+    {
+      "frame": 2,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "The cell above holds 1 and the cell to the left holds 1. What goes in dp[1][1]?",
+      "options": [
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": "2",
+      "why": "Each path into (1, 1) comes from above or from the left, and the two groups never overlap: 1 + 1 = 2.",
+      "hint": "Paths arrive from exactly two places. Count both groups."
+    },
+    {
+      "frame": 3,
+      "tag": "which-cells",
+      "kind": "cell",
+      "prompt": "Next is dp[1][2] (row 1, column 2). It adds two neighbours. Click the one directly above it.",
+      "answer": "0,2",
+      "why": "Paths can only move right or down, so a path into (1, 2) came from (0, 2) above or from (1, 1) on the left.",
+      "hint": "Moving down means the previous cell was one row up."
+    },
+    {
+      "frame": 4,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "The cell above holds 1 and the cell to the left holds 2. What goes in dp[1][2]?",
+      "options": [
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": "3",
+      "why": "Each path into (1, 2) comes from above or from the left, and the two groups never overlap: 1 + 2 = 3.",
+      "hint": "Paths arrive from exactly two places. Count both groups."
+    },
+    {
+      "frame": 5,
+      "tag": "which-cells",
+      "kind": "cell",
+      "prompt": "Next is dp[1][3] (row 1, column 3). It adds two neighbours. Click the one directly above it.",
+      "answer": "0,3",
+      "why": "Paths can only move right or down, so a path into (1, 3) came from (0, 3) above or from (1, 2) on the left.",
+      "hint": "Moving down means the previous cell was one row up."
+    },
+    {
+      "frame": 6,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "The cell above holds 1 and the cell to the left holds 3. What goes in dp[1][3]?",
+      "options": [
+        "1",
+        "5",
+        "4"
+      ],
+      "answer": "4",
+      "why": "Each path into (1, 3) comes from above or from the left, and the two groups never overlap: 1 + 3 = 4.",
+      "hint": "Paths arrive from exactly two places. Count both groups."
+    },
+    {
+      "frame": 7,
+      "tag": "which-cells",
+      "kind": "cell",
+      "prompt": "Next is dp[2][1] (row 2, column 1). It adds two neighbours. Click the one directly above it.",
+      "answer": "1,1",
+      "why": "Paths can only move right or down, so a path into (2, 1) came from (1, 1) above or from (2, 0) on the left.",
+      "hint": "Moving down means the previous cell was one row up."
+    },
+    {
+      "frame": 8,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "The cell above holds 2 and the cell to the left holds 1. What goes in dp[2][1]?",
+      "options": [
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": "3",
+      "why": "Each path into (2, 1) comes from above or from the left, and the two groups never overlap: 2 + 1 = 3.",
+      "hint": "Paths arrive from exactly two places. Count both groups."
+    },
+    {
+      "frame": 9,
+      "tag": "which-cells",
+      "kind": "cell",
+      "prompt": "Next is dp[2][2] (row 2, column 2). It adds two neighbours. Click the one directly above it.",
+      "answer": "1,2",
+      "why": "Paths can only move right or down, so a path into (2, 2) came from (1, 2) above or from (2, 1) on the left.",
+      "hint": "Moving down means the previous cell was one row up."
+    },
+    {
+      "frame": 10,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "The cell above holds 3 and the cell to the left holds 3. What goes in dp[2][2]?",
+      "options": [
+        "3",
+        "7",
+        "6"
+      ],
+      "answer": "6",
+      "why": "Each path into (2, 2) comes from above or from the left, and the two groups never overlap: 3 + 3 = 6.",
+      "hint": "Paths arrive from exactly two places. Count both groups."
+    },
+    {
+      "frame": 11,
+      "tag": "which-cells",
+      "kind": "cell",
+      "prompt": "Next is dp[2][3] (row 2, column 3). It adds two neighbours. Click the one directly above it.",
+      "answer": "1,3",
+      "why": "Paths can only move right or down, so a path into (2, 3) came from (1, 3) above or from (2, 2) on the left.",
+      "hint": "Moving down means the previous cell was one row up."
+    },
+    {
+      "frame": 12,
+      "tag": "next-value",
+      "kind": "choice",
+      "prompt": "The cell above holds 4 and the cell to the left holds 6. What goes in dp[2][3]?",
+      "options": [
+        "11",
+        "10",
+        "4"
+      ],
+      "answer": "10",
+      "why": "Each path into (2, 3) comes from above or from the left, and the two groups never overlap: 4 + 6 = 10.",
+      "hint": "Paths arrive from exactly two places. Count both groups."
+    }
+  ]
+}

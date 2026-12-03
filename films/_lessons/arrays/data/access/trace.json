@@ -1,0 +1,266 @@
+{
+  "tracer": "arrays/access",
+  "title": "Access by index",
+  "label": "Access",
+  "lesson": "arrays",
+  "anchors": {
+    "init": "Know where the array starts and how big each box is",
+    "check": "Is the index inside the array?",
+    "address": "Jump: address = base + i × size",
+    "read": "Read the box at that address"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "label": "index i",
+      "role": "focus"
+    },
+    {
+      "name": "address",
+      "role": "value"
+    },
+    {
+      "name": "value",
+      "label": "value read",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: read index 3",
+    "value": {
+      "nums": [
+        7,
+        3,
+        9,
+        4,
+        1
+      ],
+      "i": 3
+    }
+  },
+  "result": 4,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1
+        ],
+        "addresses": {
+          "base": 1000,
+          "size": 4
+        }
+      },
+      "vars": {
+        "i": 3,
+        "address": null,
+        "value": null
+      },
+      "say": "The array starts at address 1000 and each box takes 4 bytes. We want index 3.",
+      "at": "init",
+      "predict": {
+        "tag": "jump-or-count",
+        "kind": "choice",
+        "prompt": "To reach index 3, does the computer count boxes from the start, or jump straight there?",
+        "options": [
+          "Count from the start",
+          "Jump straight there"
+        ],
+        "answer": "Jump straight there",
+        "why": "Counting would take 3 steps. Instead it does one multiply and one add, so index 3 costs the same as index 0.",
+        "hint": "Think about what the computer knows: where the array starts and how big each box is."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1
+        ],
+        "addresses": {
+          "base": 1000,
+          "size": 4
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "address": null,
+        "value": null
+      },
+      "say": "Index 3 is between 0 and 4, so it is inside the array.",
+      "at": "check",
+      "predict": {
+        "tag": "which-address",
+        "kind": "choice",
+        "prompt": "The array starts at 1000 and each box takes 4 bytes. Where does index 3 live?",
+        "options": [
+          "1003",
+          "1012",
+          "1016"
+        ],
+        "answer": "1012",
+        "why": "Skip 3 boxes of 4 bytes: 1000 + 3 × 4 = 1012.",
+        "hint": "Each step along the row moves 4 bytes, not 1."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1
+        ],
+        "addresses": {
+          "base": 1000,
+          "size": 4
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "1000 + 3 × 4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "address": 1012,
+        "value": null
+      },
+      "say": "Address = 1000 + 3 × 4 = 1012. One multiply and one add, no counting.",
+      "at": "address"
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1
+        ],
+        "addresses": {
+          "base": 1000,
+          "size": 4
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "address": 1012,
+        "value": 4
+      },
+      "say": "The box at address 1012 holds 4. One jump, however long the array is.",
+      "at": "read"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Know where the array starts and how big each box is",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Is the index inside the array?",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "address",
+      "rule": "Jump: address = base + i × size",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "read",
+      "rule": "Read the box at that address",
+      "from": 3,
+      "to": 3
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "jump-or-count",
+      "kind": "choice",
+      "prompt": "To reach index 3, does the computer count boxes from the start, or jump straight there?",
+      "options": [
+        "Count from the start",
+        "Jump straight there"
+      ],
+      "answer": "Jump straight there",
+      "why": "Counting would take 3 steps. Instead it does one multiply and one add, so index 3 costs the same as index 0.",
+      "hint": "Think about what the computer knows: where the array starts and how big each box is."
+    },
+    {
+      "frame": 1,
+      "tag": "which-address",
+      "kind": "choice",
+      "prompt": "The array starts at 1000 and each box takes 4 bytes. Where does index 3 live?",
+      "options": [
+        "1003",
+        "1012",
+        "1016"
+      ],
+      "answer": "1012",
+      "why": "Skip 3 boxes of 4 bytes: 1000 + 3 × 4 = 1012.",
+      "hint": "Each step along the row moves 4 bytes, not 1."
+    }
+  ]
+}

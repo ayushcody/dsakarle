@@ -1,0 +1,167 @@
+{
+  "id": "stacks/next-greater",
+  "kind": "short",
+  "title": "Monotonic stack",
+  "lesson": "stacks",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are eight daily temperatures: 73, 74, 75, 71, 69, 72, 76, 73. For each day, how many days until a warmer one? Start with answer all 0 and an empty stack of days. Is today warmer than the day on top? Yes: record the wait and pop that day. Push today: it waits for a warmer day. Return answer, days left on the stack stay 0.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card fades to the stage: temps row, an answer row of zeros, an empty stack of days still waiting. THE RULES rail writes in rule by rule as named.",
+          "cues": {
+            "f0": "an empty stack of days",
+            "r_init": "Start with answer all 0 and an empty stack of days",
+            "r_compare": "Is today warmer than the day on top",
+            "r_pop": "Yes: record the wait and pop that day",
+            "r_push": "Push today: it waits for a warmer day",
+            "r_done": "Return answer, days left on the stack stay 0"
+          },
+          "numbers_ok": {
+            "73": {
+              "why": "temperature in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.temps"
+            },
+            "74": {
+              "why": "temperature in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.temps"
+            },
+            "75": {
+              "why": "temperature in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.temps"
+            },
+            "71": {
+              "why": "temperature in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.temps"
+            },
+            "69": {
+              "why": "temperature in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.temps"
+            },
+            "72": {
+              "why": "temperature in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.temps"
+            },
+            "76": {
+              "why": "temperature in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.temps"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Push and pop",
+      "chapter": "Push and pop",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Push day 0, 73. Day 1 is 74: is it warmer than the top, day 0? Yes. Day 0 waited 1 day, so answer of 0 is 1. Push day 1. Day 2 is 75, warmer than 74, so answer of 1 is 1, and push day 2. Day 3 is 71. Pause and guess: is it warmer than 75, so day 2 pops, or stays?",
+          "frames": [
+            1,
+            8
+          ],
+          "predict": {
+            "frame": 8,
+            "tag": "pop-or-stay"
+          },
+          "on_screen": "First pass at full pace, then quicker with a small fast-forward mark: i moves along temps; the answer row flashes 1 at day 0 then day 1; popped days go discarded; days push onto the stack. Film holds here; the site overlays the predict card.",
+          "cues": {
+            "f1": "Push day 0",
+            "f2": "is it warmer than the top",
+            "f3": "answer of 0 is 1",
+            "f4": "Push day 1",
+            "f5": "Day 2 is 75",
+            "f6": "answer of 1 is 1",
+            "f7": "push day 2",
+            "f8": "Day 3 is 71"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Days that stay",
+      "chapter": "Days that stay",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Stay. 71 is not warmer than 75, so day 2 keeps waiting. Push day 3. Day 4 is 69, colder, so push day 4. Day 5 is 72. It beats 69, so answer of 4 is 1. It beats 71 too, so answer of 3 is 2. But 72 is not warmer than 75, so day 5 waits on top of day 2.",
+          "frames": [
+            9,
+            17
+          ],
+          "on_screen": "Fast-forward with a a fast-forward step counter; the stack grows to 75, 71, 69; two pops in a row on day 5 write 1 then 2 into the answer row; day 2 stays at the bottom.",
+          "cues": {
+            "f9": "Push day 3",
+            "f10": "Day 4 is 69",
+            "f11": "push day 4",
+            "f12": "Day 5 is 72",
+            "f13": "answer of 4 is 1",
+            "f14": "It beats 71 too",
+            "f15": "answer of 3 is 2",
+            "f16": "72 is not warmer than 75",
+            "f17": "day 5 waits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The big warm-up",
+      "chapter": "The big warm-up",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Day 6 is 76. It beats 72, so answer of 5 is 1. It beats 75, so day 2 waited 4 days: answer of 2 is 4. Push day 6. Day 7 is 73, colder than 76, so day 6 stays.",
+          "frames": [
+            18,
+            23
+          ],
+          "on_screen": "Two pops clear the stack; answer row 1 1 4 . . . ; day 6 pushed; day 7 compared (dashed outline).",
+          "cues": {
+            "f18": "Day 6 is 76",
+            "f19": "answer of 5 is 1",
+            "f20": "It beats 75",
+            "f21": "answer of 2 is 4",
+            "f22": "Push day 6",
+            "f23": "Day 7 is 73"
+          }
+        },
+        {
+          "id": "s04b",
+          "speaker": "narrator",
+          "narration": "So push day 7 too. Done. Two days never see a warmer day, so they stay 0. The answer is 1, 1, 4, 2, 1, 1, 0, 0. Each day is pushed once and popped at most once, so the whole pass is big O of n. Your turn.",
+          "frames": [
+            24,
+            25
+          ],
+          "on_screen": "Answer row complete (1 1 4 2 1 1 0 0), two zeros left with days 6 and 7 on the stack. Complexity bar 'time O(n)'. End card 'Your turn.'",
+          "cues": {
+            "f24": "push day 7 too",
+            "f25": "Done"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5178 @@
+{
+  "tracer": "tries/insert",
+  "title": "Insert words",
+  "label": "Insert words",
+  "lesson": "tries",
+  "anchors": {
+    "start": "Start at the root for each word",
+    "check": "Is there an edge for this letter?",
+    "create": "No: create a new node for it",
+    "step": "Move down to that child",
+    "mark": "Mark the last node as the end of a word",
+    "done": "Return the finished trie"
+  },
+  "vars": [
+    {
+      "name": "word",
+      "label": "word",
+      "role": "focus"
+    },
+    {
+      "name": "typed",
+      "label": "prefix so far",
+      "role": "value"
+    },
+    {
+      "name": "nodes",
+      "label": "nodes (root included)",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Shared starts: cat, car, card, dog",
+    "value": {
+      "words": [
+        "cat",
+        "car",
+        "card",
+        "dog"
+      ]
+    }
+  },
+  "result": {
+    "nodes": 9,
+    "words": [
+      "car",
+      "card",
+      "cat",
+      "dog"
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": []
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "",
+        "nodes": 1
+      },
+      "say": "Insert \"cat\": start at the root, the empty prefix.",
+      "at": "start",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'c' from the root?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'c', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 'c' leaving the root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": [
+          {
+            "target": "node:t-",
+            "text": "no 'c' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "",
+        "nodes": 1
+      },
+      "say": "No edge 'c' leaves the root yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          },
+          {
+            "id": "t-c",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-c",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "",
+        "nodes": 2
+      },
+      "say": "Create a new node and label the edge 'c'. It stands for 'c'.",
+      "at": "create",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "c",
+        "nodes": 2
+      },
+      "say": "Move down the 'c' edge: we are now at 'c'.",
+      "at": "step",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'a' from 'c'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'ca', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 'a' leaving 'c'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-c",
+            "text": "no 'a' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "c",
+        "nodes": 2
+      },
+      "say": "No edge 'a' leaves 'c' yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          },
+          {
+            "id": "t-ca",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-ca",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "c",
+        "nodes": 3
+      },
+      "say": "Create a new node and label the edge 'a'. It stands for 'ca'.",
+      "at": "create",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "ca",
+        "nodes": 3
+      },
+      "say": "Move down the 'a' edge: we are now at 'ca'.",
+      "at": "step",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 't' from 'ca'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'cat', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 't' leaving 'ca'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-ca",
+            "text": "no 't' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "ca",
+        "nodes": 3
+      },
+      "say": "No edge 't' leaves 'ca' yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          },
+          {
+            "id": "t-cat",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-cat",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-cat",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "ca",
+        "nodes": 4
+      },
+      "say": "Create a new node and label the edge 't'. It stands for 'cat'.",
+      "at": "create",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-cat",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-cat",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-cat",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "cat",
+        "nodes": 4
+      },
+      "say": "Move down the 't' edge: we are now at 'cat'.",
+      "at": "step",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-cat",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-cat",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-cat",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-cat",
+            "text": "end of \"cat\""
+          }
+        ]
+      },
+      "vars": {
+        "word": "cat",
+        "typed": "cat",
+        "nodes": 4
+      },
+      "say": "Add the double ring: a word ends at 'cat'.",
+      "at": "mark",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": []
+      },
+      "vars": {
+        "word": "car",
+        "typed": "",
+        "nodes": 4
+      },
+      "say": "Insert \"car\": go back to the root and start again.",
+      "at": "start",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'c' from the root?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "Yes: reuse it",
+        "why": "The earlier word 'cat' already built the path to 'c', so 'car' shares it.",
+        "hint": "Look for a branch labelled 'c' leaving the root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-",
+            "text": "'c' edge exists"
+          }
+        ]
+      },
+      "vars": {
+        "word": "car",
+        "typed": "",
+        "nodes": 4
+      },
+      "say": "An edge 'c' already leaves the root, so we reuse it. No new node.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "car",
+        "typed": "c",
+        "nodes": 4
+      },
+      "say": "Move down the 'c' edge: we are now at 'c'.",
+      "at": "step",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'a' from 'c'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "Yes: reuse it",
+        "why": "The earlier word 'cat' already built the path to 'ca', so 'car' shares it.",
+        "hint": "Look for a branch labelled 'a' leaving 'c'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-c",
+            "text": "'a' edge exists"
+          }
+        ]
+      },
+      "vars": {
+        "word": "car",
+        "typed": "c",
+        "nodes": 4
+      },
+      "say": "An edge 'a' already leaves 'c', so we reuse it. No new node.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "car",
+        "typed": "ca",
+        "nodes": 4
+      },
+      "say": "Move down the 'a' edge: we are now at 'ca'.",
+      "at": "step",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'r' from 'ca'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'car', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 'r' leaving 'ca'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-ca",
+            "text": "no 'r' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "car",
+        "typed": "ca",
+        "nodes": 4
+      },
+      "say": "No edge 'r' leaves 'ca' yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          },
+          {
+            "id": "t-car",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-car",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "car",
+        "typed": "ca",
+        "nodes": 5
+      },
+      "say": "Create a new node and label the edge 'r'. It stands for 'car'.",
+      "at": "create",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "car",
+        "typed": "car",
+        "nodes": 5
+      },
+      "say": "Move down the 'r' edge: we are now at 'car'.",
+      "at": "step",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-car",
+            "text": "end of \"car\""
+          }
+        ]
+      },
+      "vars": {
+        "word": "car",
+        "typed": "car",
+        "nodes": 5
+      },
+      "say": "Add the double ring: a word ends at 'car'.",
+      "at": "mark",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": []
+      },
+      "vars": {
+        "word": "card",
+        "typed": "",
+        "nodes": 5
+      },
+      "say": "Insert \"card\": go back to the root and start again.",
+      "at": "start",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'c' from the root?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "Yes: reuse it",
+        "why": "The earlier word 'cat' already built the path to 'c', so 'card' shares it.",
+        "hint": "Look for a branch labelled 'c' leaving the root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-",
+            "text": "'c' edge exists"
+          }
+        ]
+      },
+      "vars": {
+        "word": "card",
+        "typed": "",
+        "nodes": 5
+      },
+      "say": "An edge 'c' already leaves the root, so we reuse it. No new node.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "card",
+        "typed": "c",
+        "nodes": 5
+      },
+      "say": "Move down the 'c' edge: we are now at 'c'.",
+      "at": "step",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'a' from 'c'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "Yes: reuse it",
+        "why": "The earlier word 'cat' already built the path to 'ca', so 'card' shares it.",
+        "hint": "Look for a branch labelled 'a' leaving 'c'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-c",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-c",
+            "text": "'a' edge exists"
+          }
+        ]
+      },
+      "vars": {
+        "word": "card",
+        "typed": "c",
+        "nodes": 5
+      },
+      "say": "An edge 'a' already leaves 'c', so we reuse it. No new node.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "card",
+        "typed": "ca",
+        "nodes": 5
+      },
+      "say": "Move down the 'a' edge: we are now at 'ca'.",
+      "at": "step",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'r' from 'ca'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "Yes: reuse it",
+        "why": "The earlier word 'car' already built the path to 'car', so 'card' shares it.",
+        "hint": "Look for a branch labelled 'r' leaving 'ca'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-ca",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-ca",
+            "text": "'r' edge exists"
+          }
+        ]
+      },
+      "vars": {
+        "word": "card",
+        "typed": "ca",
+        "nodes": 5
+      },
+      "say": "An edge 'r' already leaves 'ca', so we reuse it. No new node.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "card",
+        "typed": "car",
+        "nodes": 5
+      },
+      "say": "Move down the 'r' edge: we are now at 'car'.",
+      "at": "step",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'd' from 'car'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'card', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 'd' leaving 'car'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-car",
+            "text": "no 'd' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "card",
+        "typed": "car",
+        "nodes": 5
+      },
+      "say": "No edge 'd' leaves 'car' yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-car",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "focus"
+          },
+          {
+            "id": "t-card",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          },
+          {
+            "from": "t-car",
+            "to": "t-card",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-card",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "card",
+        "typed": "car",
+        "nodes": 6
+      },
+      "say": "Create a new node and label the edge 'd'. It stands for 'card'.",
+      "at": "create",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-card",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "visited"
+          },
+          {
+            "id": "t-card",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          },
+          {
+            "from": "t-car",
+            "to": "t-card",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "card",
+        "typed": "card",
+        "nodes": 6
+      },
+      "say": "Move down the 'd' edge: we are now at 'card'.",
+      "at": "step",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-card",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-c",
+            "role": "visited"
+          },
+          {
+            "id": "t-ca",
+            "role": "visited"
+          },
+          {
+            "id": "t-car",
+            "role": "visited"
+          },
+          {
+            "id": "t-card",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-c",
+            "role": "visited"
+          },
+          {
+            "from": "t-c",
+            "to": "t-ca",
+            "role": "visited"
+          },
+          {
+            "from": "t-ca",
+            "to": "t-car",
+            "role": "visited"
+          },
+          {
+            "from": "t-car",
+            "to": "t-card",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-card",
+            "text": "end of \"card\""
+          }
+        ]
+      },
+      "vars": {
+        "word": "card",
+        "typed": "card",
+        "nodes": 6
+      },
+      "say": "Add the double ring: a word ends at 'card'.",
+      "at": "mark",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": []
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "",
+        "nodes": 6
+      },
+      "say": "Insert \"dog\": go back to the root and start again.",
+      "at": "start",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'd' from the root?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'd', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 'd' leaving the root."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c"
+            ],
+            "edgeLabels": [
+              "c"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": [
+          {
+            "target": "node:t-",
+            "text": "no 'd' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "",
+        "nodes": 6
+      },
+      "say": "No edge 'd' leaves the root yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "focus"
+          },
+          {
+            "id": "t-d",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-d",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "",
+        "nodes": 7
+      },
+      "say": "Create a new node and label the edge 'd'. It stands for 'd'.",
+      "at": "create",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-d",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "d",
+        "nodes": 7
+      },
+      "say": "Move down the 'd' edge: we are now at 'd'.",
+      "at": "step",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'o' from 'd'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'do', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 'o' leaving 'd'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-d",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-d",
+            "text": "no 'o' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "d",
+        "nodes": 7
+      },
+      "say": "No edge 'o' leaves 'd' yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-d",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "focus"
+          },
+          {
+            "id": "t-do",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          },
+          {
+            "from": "t-d",
+            "to": "t-do",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-do",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "d",
+        "nodes": 8
+      },
+      "say": "Create a new node and label the edge 'o'. It stands for 'do'.",
+      "at": "create",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-do",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "visited"
+          },
+          {
+            "id": "t-do",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          },
+          {
+            "from": "t-d",
+            "to": "t-do",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "do",
+        "nodes": 8
+      },
+      "say": "Move down the 'o' edge: we are now at 'do'.",
+      "at": "step",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      },
+      "predict": {
+        "tag": "reuse-or-create",
+        "kind": "choice",
+        "prompt": "Is there already an edge for 'g' from 'do'?",
+        "options": [
+          "Yes: reuse it",
+          "No: create it"
+        ],
+        "answer": "No: create it",
+        "why": "No earlier word starts with 'dog', so there is no such edge yet and a node must be created.",
+        "hint": "Look for a branch labelled 'g' leaving 'do'."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-do",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "visited"
+          },
+          {
+            "id": "t-do",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          },
+          {
+            "from": "t-d",
+            "to": "t-do",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-do",
+            "text": "no 'g' edge yet"
+          }
+        ]
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "do",
+        "nodes": 8
+      },
+      "say": "No edge 'g' leaves 'do' yet, so we must create a node for it.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-do",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "visited"
+          },
+          {
+            "id": "t-do",
+            "role": "focus"
+          },
+          {
+            "id": "t-dog",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          },
+          {
+            "from": "t-d",
+            "to": "t-do",
+            "role": "visited"
+          },
+          {
+            "from": "t-do",
+            "to": "t-dog",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-dog",
+            "text": "new node"
+          }
+        ]
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "do",
+        "nodes": 9
+      },
+      "say": "Create a new node and label the edge 'g'. It stands for 'dog'.",
+      "at": "create",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": false
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-dog",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "visited"
+          },
+          {
+            "id": "t-do",
+            "role": "visited"
+          },
+          {
+            "id": "t-dog",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          },
+          {
+            "from": "t-d",
+            "to": "t-do",
+            "role": "visited"
+          },
+          {
+            "from": "t-do",
+            "to": "t-dog",
+            "role": "visited"
+          }
+        ],
+        "annotations": []
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "dog",
+        "nodes": 9
+      },
+      "say": "Move down the 'g' edge: we are now at 'dog'.",
+      "at": "step",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [
+          {
+            "name": "node",
+            "target": "t-dog",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "t-",
+            "role": "visited"
+          },
+          {
+            "id": "t-d",
+            "role": "visited"
+          },
+          {
+            "id": "t-do",
+            "role": "visited"
+          },
+          {
+            "id": "t-dog",
+            "role": "changed"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "t-",
+            "to": "t-d",
+            "role": "visited"
+          },
+          {
+            "from": "t-d",
+            "to": "t-do",
+            "role": "visited"
+          },
+          {
+            "from": "t-do",
+            "to": "t-dog",
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:t-dog",
+            "text": "end of \"dog\""
+          }
+        ]
+      },
+      "vars": {
+        "word": "dog",
+        "typed": "dog",
+        "nodes": 9
+      },
+      "say": "Add the double ring: a word ends at 'dog'.",
+      "at": "mark",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "t-",
+        "nodes": [
+          {
+            "id": "t-",
+            "value": "•",
+            "children": [
+              "t-c",
+              "t-d"
+            ],
+            "edgeLabels": [
+              "c",
+              "d"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-c",
+            "value": "",
+            "children": [
+              "t-ca"
+            ],
+            "edgeLabels": [
+              "a"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-ca",
+            "value": "",
+            "children": [
+              "t-car",
+              "t-cat"
+            ],
+            "edgeLabels": [
+              "r",
+              "t"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-car",
+            "value": "",
+            "children": [
+              "t-card"
+            ],
+            "edgeLabels": [
+              "d"
+            ],
+            "terminal": true
+          },
+          {
+            "id": "t-card",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-cat",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          },
+          {
+            "id": "t-d",
+            "value": "",
+            "children": [
+              "t-do"
+            ],
+            "edgeLabels": [
+              "o"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-do",
+            "value": "",
+            "children": [
+              "t-dog"
+            ],
+            "edgeLabels": [
+              "g"
+            ],
+            "terminal": false
+          },
+          {
+            "id": "t-dog",
+            "value": "",
+            "children": [],
+            "edgeLabels": [],
+            "terminal": true
+          }
+        ],
+        "pointers": [],
+        "marks": [
+          {
+            "id": "t-car",
+            "role": "found"
+          },
+          {
+            "id": "t-card",
+            "role": "found"
+          },
+          {
+            "id": "t-cat",
+            "role": "found"
+          },
+          {
+            "id": "t-dog",
+            "role": "found"
+          }
+        ],
+        "edgeMarks": [],
+        "annotations": []
+      },
+      "vars": {
+        "word": "",
+        "typed": "",
+        "nodes": 9
+      },
+      "say": "All 4 words stored: 13 letters typed, 8 nodes made, 5 letters rode on shared edges.",
+      "at": "done",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Words inserted"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "start",
+      "rule": "Start at the root for each word",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "mark",
+      "rule": "Mark the last node as the end of a word",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "start",
+      "rule": "Start at the root for each word",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "mark",
+      "rule": "Mark the last node as the end of a word",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "start",
+      "rule": "Start at the root for each word",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "mark",
+      "rule": "Mark the last node as the end of a word",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "start",
+      "rule": "Start at the root for each word",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 32,
+      "to": 32
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 33,
+      "to": 33
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 34,
+      "to": 34
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 35,
+      "to": 35
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 36,
+      "to": 36
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 37,
+      "to": 37
+    },
+    {
+      "at": "check",
+      "rule": "Is there an edge for this letter?",
+      "from": 38,
+      "to": 38
+    },
+    {
+      "at": "create",
+      "rule": "No: create a new node for it",
+      "from": 39,
+      "to": 39
+    },
+    {
+      "at": "step",
+      "rule": "Move down to that child",
+      "from": 40,
+      "to": 40
+    },
+    {
+      "at": "mark",
+      "rule": "Mark the last node as the end of a word",
+      "from": 41,
+      "to": 41
+    },
+    {
+      "at": "done",
+      "rule": "Return the finished trie",
+      "from": 42,
+      "to": 42
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'c' from the root?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'c', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 'c' leaving the root."
+    },
+    {
+      "frame": 3,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'a' from 'c'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'ca', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 'a' leaving 'c'."
+    },
+    {
+      "frame": 6,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 't' from 'ca'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'cat', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 't' leaving 'ca'."
+    },
+    {
+      "frame": 11,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'c' from the root?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "Yes: reuse it",
+      "why": "The earlier word 'cat' already built the path to 'c', so 'car' shares it.",
+      "hint": "Look for a branch labelled 'c' leaving the root."
+    },
+    {
+      "frame": 13,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'a' from 'c'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "Yes: reuse it",
+      "why": "The earlier word 'cat' already built the path to 'ca', so 'car' shares it.",
+      "hint": "Look for a branch labelled 'a' leaving 'c'."
+    },
+    {
+      "frame": 15,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'r' from 'ca'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'car', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 'r' leaving 'ca'."
+    },
+    {
+      "frame": 20,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'c' from the root?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "Yes: reuse it",
+      "why": "The earlier word 'cat' already built the path to 'c', so 'card' shares it.",
+      "hint": "Look for a branch labelled 'c' leaving the root."
+    },
+    {
+      "frame": 22,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'a' from 'c'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "Yes: reuse it",
+      "why": "The earlier word 'cat' already built the path to 'ca', so 'card' shares it.",
+      "hint": "Look for a branch labelled 'a' leaving 'c'."
+    },
+    {
+      "frame": 24,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'r' from 'ca'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "Yes: reuse it",
+      "why": "The earlier word 'car' already built the path to 'car', so 'card' shares it.",
+      "hint": "Look for a branch labelled 'r' leaving 'ca'."
+    },
+    {
+      "frame": 26,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'd' from 'car'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'card', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 'd' leaving 'car'."
+    },
+    {
+      "frame": 31,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'd' from the root?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'd', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 'd' leaving the root."
+    },
+    {
+      "frame": 34,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'o' from 'd'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'do', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 'o' leaving 'd'."
+    },
+    {
+      "frame": 37,
+      "tag": "reuse-or-create",
+      "kind": "choice",
+      "prompt": "Is there already an edge for 'g' from 'do'?",
+      "options": [
+        "Yes: reuse it",
+        "No: create it"
+      ],
+      "answer": "No: create it",
+      "why": "No earlier word starts with 'dog', so there is no such edge yet and a node must be created.",
+      "hint": "Look for a branch labelled 'g' leaving 'do'."
+    }
+  ]
+}

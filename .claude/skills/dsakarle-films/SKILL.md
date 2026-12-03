@@ -11,8 +11,10 @@ colour roles, so when the learner presses *Step through from here*, the film han
 picture.
 
 `K = .claude/skills/dsakarle-films` (this folder). `LV = ~/.claude/skills/learn-video` (voice, QA and lock scripts).
-Films are built **outside the repo** in `../dsakarle-films/` because they are heavy. The repo gets only metadata
-(`content/films/*.json`), components and posters.
+Films are built in `films/` at the repo root (`films/<topic>/<algo>/`, `films/_lessons/<slug>/`, `films/_kit/`).
+Only code, traces, research and storyboards are committed there; `films/.gitignore` keeps audio, builds, keyframes and
+every video file out of git, and `films/` is excluded from the Next build, tsconfig, ESLint and Vercel. The site itself gets only
+metadata (`content/films/*.json`) and components.
 
 ## Non-negotiables
 1. **The tracer is the truth.** Every value, pointer, window and step in a film comes from `trace.json`
@@ -50,7 +52,7 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 
 **1. Export.**
 - From the repo root: `npx tsx K/scripts/export-frames.ts <topic/algo>`, or `--lesson <slug>` for a lesson.
-- This writes `../dsakarle-films/<id>/data/trace.json` (frames, rule runs, predict points, preset) and `lesson.json`.
+- This writes `films/<id>/data/trace.json` (lessons: `films/_lessons/<slug>/data/lesson.json` + `data/<track>/trace.json`) (frames, rule runs, predict points, preset) and `lesson.json`.
 
 **2. Research and storyboard** (`references/film-formats.md`, `references/storyboard.md`).
 - Read the lesson JSON and the trace.
@@ -58,9 +60,9 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 - Write `storyboard.json`. Each beat lists the tracer frames it shows (`frames: [from, to]`), so the sync is exact.
 - **Gate 1:** show a compact table per batch (film, idea, chapters, length, predict pauses).
 
-**3. Film kit (build once, reuse for every film)** at `../dsakarle-films/_kit/`. See `references/stage-renderer.md`.
-- `node K/scripts/bundle-stage.mjs _kit/stage-geom.js` bundles the site's layout, sketch and semantics code.
-- `node K/scripts/film-theme.mjs _kit/` copies the tokens and fonts.
+**3. Film kit (build once, reuse for every film)** at `films/_kit/`. See `references/stage-renderer.md`.
+- `node K/scripts/bundle-stage.mjs films/_kit/stage-geom.js` bundles the site's layout, sketch and semantics code.
+- `node K/scripts/film-theme.mjs films/_kit` copies the tokens and fonts.
 - `film-stage.js` draws every scene kind from a frame and tweens between frames by element identity.
 - `chrome.js` draws the title card, rule rail, "what it remembers" panel, margin notes, predict card, complexity bar and end card.
 - Every film imports the kit. A film's own code is its storyboard plus small per-beat directions.
@@ -72,7 +74,7 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 
 **5. Build.**
 - Each film is a HyperFrames project in `<film_dir>/video`.
-- `node ../dsakarle-films/_kit/build-film.mjs <film_dir>` (written once, in the pilot) assembles the beats from the storyboard, the trace, the word timings and the kit.
+- `node films/_kit/build-film.mjs <film_dir>` (written once, in the pilot) assembles the beats from the storyboard, the trace, the word timings and the kit.
 - Cues land on spoken words. `npx hyperframes lint` must report 0 errors.
 
 **6. Keyframes → Gate 2.**
@@ -82,8 +84,8 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 
 **7. Render, encode, QA.**
 - Render light and dark with the same audio:
-  `python3 LV/scripts/with_lock.py film-<id> -- npx hyperframes render --fps 30 --quality delivery -o ../out/<theme>.mp4`
-  with `data-theme` set per render.
+  `python3 LV/scripts/with_lock.py film-<id> -- npx hyperframes render --fps 30 --quality delivery -o ../out/<theme>.mp4` (from `<film_dir>/video`, so it lands in the gitignored `<film_dir>/out/`),
+  with `--variables '{"theme":"dark"}'` for the dark render (one project, same audio).
 - `python3 LV/scripts/qa_video.py <film_dir> <mp4>` must print `RESULT PASS`.
 - Encode the delivery ladder, posters, loops and captions (`references/production.md`).
 - Write `content/films/<id>.json` with chapter, sync and predict times computed from the cue times.
@@ -93,10 +95,10 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 - Run `npm run validate` (the films schema is part of it once the pilot adds it), then hand the changes to the user to commit.
 
 ## Parallel work
-- One agent per film, at most 5 at once, each in its own `../dsakarle-films/<id>/`.
+- One agent per lesson group (its lesson film plus its shorts), as many in parallel as the session allows, each in its own `films/<id>/` (agents never commit; the lead does).
 - Agents never edit `_kit/`. A kit change is made once, by the lead, and every film is rebuilt after it.
 - Renders are serialised through `with_lock.py`.
-- Track batch status in `../dsakarle-films/STATUS.md`, with one row per film: exported, storyboard ✔, voice ✔, keyframes ✔, rendered, published.
+- Track batch status in `films/STATUS.md`, with one row per film: exported, storyboard ✔, voice ✔, keyframes ✔, rendered, published.
 
 ## References (read when the step comes up)
 - `references/design-language.md`: the film bible (canvas, type, colour roles, motion grammar, frame layout, light/dark)

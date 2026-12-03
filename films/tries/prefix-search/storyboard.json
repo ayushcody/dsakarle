@@ -1,0 +1,106 @@
+{
+  "id": "tries/prefix-search",
+  "kind": "short",
+  "title": "Prefix search",
+  "lesson": "tries",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "You type car, and your keyboard suggests card. How does it find every word that starts with car? Here is a trie holding cat, car, card and dog. Start at the root, and follow the letters of the prefix, letter by letter.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card fades to the stage; the trie of cat, car, card, dog rises; margin note: prefix 'car'; the pointer sits on the root.",
+          "cues": {
+            "f0": "Start at the root",
+            "r_start": "Start at the root"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Follow the prefix",
+      "chapter": "Follow the prefix",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "An edge c leaves the root, so some word starts with c. Step to c. An edge a leaves c. Step to a. An edge r leaves a. Step to r. We matched all three letters, and we stand on car. Is car a stored word, or only a prefix? Pause and guess.",
+          "frames": [
+            1,
+            6
+          ],
+          "predict": {
+            "frame": 6,
+            "tag": "is-word"
+          },
+          "on_screen": "The path c, a, r hatches as visited; the pointer steps down; letters matched 1, 2, 3 in the gauge; film holds on car and the site overlays the predict card.",
+          "cues": {
+            "f1": "An edge c leaves the root",
+            "f2": "Step to c",
+            "f3": "An edge a leaves c",
+            "f4": "Step to a",
+            "f5": "An edge r leaves a",
+            "f6": "we stand on car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Collect the words",
+      "chapter": "Collect the words",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "A stored word. Car has a ring, so it is a word and a valid prefix. Now collect every word below it, depth first. Visit car, and add it. Visit card, and add it. Cat and dog are never touched.",
+          "frames": [
+            7,
+            9
+          ],
+          "on_screen": "Car goes found with a check; words found grows car, then car and card, in the margin note; cat and dog stay plain.",
+          "cues": {
+            "f7": "Car has a ring",
+            "f8": "Visit car",
+            "f9": "Visit card"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The result",
+      "chapter": "The result",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. Autocomplete for car gives car and card. Reaching car took three steps, then we visited two nodes. The work follows the prefix length plus the matches, not the size of the dictionary. Your turn: try a prefix of your own.",
+          "frames": [
+            10,
+            10
+          ],
+          "on_screen": "Both ring nodes found; complexity bar: steps = prefix length, then nodes visited; end card 'Your turn'.",
+          "cues": {
+            "f10": "Autocomplete for car gives car and card"
+          }
+        }
+      ]
+    }
+  ]
+}

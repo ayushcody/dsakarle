@@ -1,0 +1,541 @@
+{
+  "id": "trees",
+  "kind": "lesson",
+  "title": "Binary Trees",
+  "lesson": "trees",
+  "voice": "Charon",
+  "trace": {
+    "dfs": "data/dfs/trace.json",
+    "level": "data/level/trace.json",
+    "depth": "data/depth/trace.json"
+  },
+  "main_track": "dfs",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A company's org chart has the CEO on top, managers under her, and teams under them. How do you print everyone level by level? Nobody holds the whole chart. Each person knows only who reports to them, at most two people in this chart. You can start at the CEO and ask.",
+          "on_screen": "Hero line (Fraunces): 'Print everyone, level by level.' A simple org chart drifts in on graph paper (slow push): CEO, managers, teams; each box shows only its own lines down.",
+          "cues": {
+            "hook": "print everyone level by level",
+            "nobody": "Nobody holds the whole chart",
+            "two": "at most two people",
+            "ask": "start at the CEO"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "hook paragraph 1, 'at most two people'",
+              "from": "lesson:hook.paragraphs.0"
+            }
+          },
+          "page": {
+            "title": "Print everyone, level by level.",
+            "hero": true,
+            "lines": [
+              {
+                "text": "Nobody holds the whole chart",
+                "cue": "nobody"
+              },
+              {
+                "text": "Each knows at most two reports",
+                "cue": "two"
+              },
+              {
+                "text": "Start at the CEO, and ask",
+                "cue": "ask",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "You could follow one manager down to the newest hire, then come back for the next branch. That visits everyone, but not level by level. So keep a waiting line. Take the person at the front, print them, and add their reports at the back. First in, first out, so a whole level is served before the next.",
+          "on_screen": "A bracket path runs down one branch (marked 'not this'); then a queue strip appears: the front person leaves, their reports join the back.",
+          "cues": {
+            "deep": "follow one manager down",
+            "line": "keep a waiting line",
+            "fifo": "First in, first out",
+            "front": "Take the person at the front"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "hook paragraph 2, 'one manager'",
+              "from": "lesson:hook.paragraphs.1"
+            }
+          },
+          "page": {
+            "title": "Keep a waiting line",
+            "lines": [
+              {
+                "text": "Not this: one branch to the bottom",
+                "cue": "deep"
+              },
+              {
+                "text": "Front out, their reports to the back",
+                "cue": "front"
+              },
+              {
+                "text": "First in, first out",
+                "cue": "fifo",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Trees are everywhere. The folders on your computer form a tree, a root folder with folders inside it, though not binary. A web page is a tree too: the browser keeps its HTML as a tree of nodes, called the DOM. Walking a binary tree is practice for walking those.",
+          "on_screen": "Line drawings side by side: a folder tree (root folder, subfolders) and an HTML tree (html, head, body). No logos.",
+          "cues": {
+            "folders": "The folders on your computer",
+            "dom": "A web page is a tree too",
+            "practice": "practice for walking those"
+          },
+          "page": {
+            "title": "Trees are everywhere",
+            "lines": [
+              {
+                "text": "Folders on your computer",
+                "cue": "folders"
+              },
+              {
+                "text": "A web page: the DOM",
+                "cue": "dom"
+              },
+              {
+                "text": "Practice for walking those",
+                "cue": "practice",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a family tree drawn upside down, or a tournament bracket. One winner sits at the top, and every match below it has exactly two feeder matches. That is a binary tree: a root, and each node with a left and a right child. Every node is the root of its own smaller tree.",
+          "on_screen": "Line-art bracket drawn upside down as a tree; the winner is labelled root; the bottom nodes are labelled leaves; a small box circles one sub-bracket: 'a smaller tree'.",
+          "cues": {
+            "bracket": "a tournament bracket",
+            "click": "the root of its own smaller tree",
+            "winner": "One winner sits at the top",
+            "child": "each node with a left and a right child"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "the metaphor",
+              "from": "lesson:mentalModel.metaphor.0"
+            },
+            "2": {
+              "why": "the metaphor",
+              "from": "lesson:mentalModel.metaphor.0"
+            }
+          },
+          "page": {
+            "title": "A bracket, upside down",
+            "lines": [
+              {
+                "text": "One winner on top: the root",
+                "cue": "winner"
+              },
+              {
+                "text": "Each node: a left and a right child",
+                "cue": "child"
+              },
+              {
+                "text": "Every node is a smaller tree",
+                "cue": "click",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Here is a small tree. The root is 3, with 9 on its left and 20 on its right. 20 is the parent of 15 and 7. A node with no children, like 9, is a leaf. Only the root has no parent.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: node 3 with the root pointer, then 9 and 20, then 15 and 7. Callouts write on as named: 'root: no parent', 'parent of 15 and 7', 'leaf: no children'.",
+          "cues": {
+            "n0": "The root is 3",
+            "n2": "20 is the parent of 15 and 7",
+            "n3": "like 9, is a leaf"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "the shape scene's node values",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "9": {
+              "why": "the shape scene's node values",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "20": {
+              "why": "the shape scene's node values",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "15": {
+              "why": "the shape scene's node values",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "7": {
+              "why": "the shape scene's node values",
+              "from": "lesson:shape.scene.nodes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run depth-first on a tree with root 7. Call dfs on the root. The call stack is 1 deep. Pre-order writes a node as its call starts, so 7 goes out. Go left to 2, 2 deep, and 2 goes out. The output is 7, 2. Which node is written next? Pause and guess.",
+          "track": "dfs",
+          "frames": [
+            0,
+            3
+          ],
+          "predict": {
+            "frame": 3,
+            "tag": "next-visit"
+          },
+          "on_screen": "The Stage at 2x: tree of six nodes; rule rail lights 'Call dfs on the root', then 'Visit'; stack 7, then 7 > 2; output 7, then 7 2. The film holds on the last frame; the site overlays the predict card.",
+          "cues": {
+            "r_init": "Call dfs on the root",
+            "f0": "The call stack is 1 deep",
+            "f1": "so 7 goes out",
+            "f2": "Go left to 2",
+            "f3": "and 2 goes out"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "The answer is 5. Go left from 2 to 5, 3 deep, and write 5. Node 5 has no children, so both its calls return at once. We climb back up to 2. The output is 7, 2, 5. Writing first, then going down, is pre-order.",
+          "track": "dfs",
+          "frames": [
+            4,
+            8
+          ],
+          "on_screen": "Focus steps to 5; 5 drops into the output; both null sides flash; the stack shrinks to 7 > 2.",
+          "cues": {
+            "f4": "Go left from 2 to 5",
+            "f5": "and write 5",
+            "f6": "has no children",
+            "f7": "both its calls",
+            "f8": "We climb back up to 2"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Go right from 2 to 1, and write 1. Its left side is null, and so is its right. Then we climb to 2, and then to 7. The whole left half is done, and the output is 7, 2, 5, 1.",
+          "track": "dfs",
+          "frames": [
+            9,
+            14
+          ],
+          "on_screen": "Fast pace with a small fast-forward mark: focus to 1; 1 drops into the output; the stack unwinds to 7; the left half fades as done.",
+          "cues": {
+            "f9": "Go right from 2 to 1",
+            "f10": "and write 1",
+            "f11": "Its left side is null",
+            "f12": "and so is its right",
+            "f13": "we climb to 2",
+            "f14": "and then to 7"
+          }
+        },
+        {
+          "id": "s03d",
+          "speaker": "narrator",
+          "narration": "The right side goes the same way, so we fast-forward: 9, then 4. At the end the root finishes, and the stack is empty. Pre-order has written 7, 2, 5, 1, 9, 4, and each node was written exactly once, no more.",
+          "track": "dfs",
+          "frames": [
+            24,
+            25
+          ],
+          "on_screen": "A fast-forward mark with a step counter; then the stack reads 'empty'; all six output cells are found; 'Return the output' lights.",
+          "cues": {
+            "f24": "the root finishes",
+            "f25": "Pre-order has written 7, 2, 5, 1, 9, 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Other walks",
+      "chapter": "Other walks",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Move the write line, and the order changes. In-order writes between the left and right child. Post-order writes after both. The same tree can also be walked level by level, with a queue. That is in its own short. And maximum depth, 1 plus the deeper side, is in another.",
+          "on_screen": "Small tree sketches with the write moved: before (pre), between (in), after (post). Then cards: 'Level by level: a queue' and 'Maximum depth: 1 + the deeper side'.",
+          "cues": {
+            "move": "Move the write line",
+            "level": "level by level",
+            "depth": "maximum depth",
+            "inorder": "In-order writes between",
+            "post": "Post-order writes after both"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'1 + max(left, right)'",
+              "from": "lesson:examples.0.approach.2"
+            }
+          },
+          "page": {
+            "title": "Move the write line",
+            "lines": [
+              {
+                "text": "Pre-order: before both children",
+                "cue": "move"
+              },
+              {
+                "text": "In-order: between them",
+                "cue": "inorder"
+              },
+              {
+                "text": "Post-order: after both",
+                "cue": "post"
+              },
+              {
+                "text": "Level by level: a queue",
+                "cue": "level"
+              },
+              {
+                "text": "Maximum depth: 1 + the deeper side",
+                "cue": "depth",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Reach for a tree when you are handed the root of a binary tree, or the data is a hierarchy, or a node's answer comes from its left and right child. Not this: values kept sorted for lookup are a binary search tree. The smallest item next is a heap. And things that can loop back are a graph, which needs a visited set.",
+          "on_screen": "Problem cards sort into piles: 'Reach for it' (root of a binary tree, hierarchy, answer from left and right child) and 'Not this' (sorted lookup: BST; smallest next: heap; can loop back: graph).",
+          "cues": {
+            "use": "handed the root of a binary tree",
+            "not": "binary search tree",
+            "graph": "needs a visited set",
+            "hier": "the data is a hierarchy",
+            "kids": "a node's answer comes from",
+            "sorted": "kept sorted for lookup",
+            "heap": "The smallest item next",
+            "loop": "things that can loop back"
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Handed the root of a binary tree",
+                "cue": "use"
+              },
+              {
+                "text": "The data is a hierarchy",
+                "cue": "hier"
+              },
+              {
+                "text": "Answer from left and right child",
+                "cue": "kids"
+              },
+              {
+                "text": "Not this",
+                "heading": true,
+                "cue": "not",
+                "hand": true
+              },
+              {
+                "text": "Sorted lookup: a BST",
+                "cue": "sorted"
+              },
+              {
+                "text": "Smallest next: a heap",
+                "cue": "heap"
+              },
+              {
+                "text": "Can loop back: a graph",
+                "cue": "loop"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "Two traps. First, start every tree function with the null check, because every branch ends in null. Second, depth. If the left side is 4 deep and the right is 2 deep, the answer is 5, not 6. Take the deeper side, 4, and add 1. Adding both sides would measure a path that goes down both branches.",
+          "on_screen": "Trap 1: a call on null crashes (error role), then the null check stops it (found role). Trap 2: 4 + 2 = 6 struck out (error role); 1 + max(4, 2) = 5 found.",
+          "cues": {
+            "null": "the null check",
+            "sum": "not 6",
+            "deeper": "Take the deeper side"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "quiz: right side depth 2",
+              "from": "lesson:conceptQuiz.4.question"
+            },
+            "4": {
+              "why": "quiz: left side depth 4",
+              "from": "lesson:conceptQuiz.4.question"
+            },
+            "5": {
+              "why": "quiz answer 5",
+              "from": "lesson:conceptQuiz.4.explanation"
+            },
+            "6": {
+              "why": "quiz wrong answer 6",
+              "from": "lesson:conceptQuiz.4.explanation"
+            },
+            "1": {
+              "why": "'add 1 for the node itself'",
+              "from": "lesson:conceptQuiz.4.explanation"
+            }
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "Start with the null check",
+                "cue": "null"
+              },
+              {
+                "text": "4 deep and 2 deep gives 5, not 6",
+                "cue": "sum"
+              },
+              {
+                "text": "Deeper side, plus one",
+                "cue": "deeper",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Every walk enters each node once, so time is big O of n. The recursion's call stack is as deep as the tree is tall, big O of h: about log n if balanced, and n for a chain. Level by level holds up to a whole level in its queue, big O of the width.",
+          "on_screen": "Bars: time O(n), n doubles, work about doubles. Space: a tall chain with a tall stack (O(h)) beside a wide level in a queue (O(width)).",
+          "cues": {
+            "time": "time is big O of n",
+            "stack": "big O of h",
+            "queue": "Level by level holds",
+            "cost": "Every walk enters each node once"
+          },
+          "page": {
+            "title": "Cost",
+            "lines": [
+              {
+                "text": "Stack: as deep as the tree is tall",
+                "cue": "stack"
+              },
+              {
+                "text": "Queue: up to one whole level",
+                "cue": "queue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s08a",
+          "speaker": "narrator",
+          "narration": "Here is the recap. A tree question is the same question asked of the left and right child. Depth-first is recursion, and where you write decides the order. Level by level is a queue. Self-test: a tree is one long chain of n nodes. How deep does the call stack get? Your turn.",
+          "on_screen": "Recap lines write on one by one; then the self-test question; then the end card: 'Your turn: step through it.'",
+          "cues": {
+            "one": "A tree question is the same question",
+            "two": "Depth-first is recursion",
+            "three": "Level by level is a queue",
+            "test": "one long chain of n nodes"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one long chain'",
+              "from": "lesson:conceptQuiz.2.question"
+            }
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Same question, left and right child",
+                "cue": "one"
+              },
+              {
+                "text": "Depth-first is recursion",
+                "cue": "two"
+              },
+              {
+                "text": "Level by level is a queue",
+                "cue": "three"
+              },
+              {
+                "text": "A chain of n nodes: how deep is the stack?",
+                "cue": "test",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

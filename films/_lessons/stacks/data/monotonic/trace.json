@@ -1,0 +1,3087 @@
+{
+  "tracer": "stacks/next-greater",
+  "title": "Monotonic stack",
+  "label": "Next greater (monotonic stack)",
+  "lesson": "stacks",
+  "anchors": {
+    "init": "Start with answer all 0 and an empty stack of days",
+    "compare": "Is today warmer than the day on top?",
+    "pop": "Yes: record the wait and pop that day",
+    "push": "Push today: it waits for a warmer day",
+    "done": "Return answer (days left on the stack stay 0)"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "label": "today (i)",
+      "role": "ptrB"
+    },
+    {
+      "name": "top",
+      "label": "day on top",
+      "role": "ptrA"
+    },
+    {
+      "name": "answer",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Daily temperatures",
+    "value": {
+      "temps": [
+        73,
+        74,
+        75,
+        71,
+        69,
+        72,
+        76,
+        73
+      ]
+    }
+  },
+  "result": [
+    1,
+    1,
+    4,
+    2,
+    1,
+    1,
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "top": null,
+        "answer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "answer starts as all zeros. The stack will hold the days still waiting for a warmer day.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 0 · 73"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "top": 0,
+        "answer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Nothing is waiting yet, so push day 0 (73): it waits for a warmer day.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 0 · 73"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "top": 0,
+        "answer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 1 is 74. Is it warmer than day 0, the top of the stack (73)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 1 is 74. The top of the stack, day 0, is 73. Does day 0 pop, or stay?",
+        "options": [
+          "Pop",
+          "Stay"
+        ],
+        "answer": "Pop",
+        "why": "74 is warmer than 73, so day 0 has found its warmer day. Its wait is known and it leaves the stack.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [],
+              "incoming": {
+                "value": "day 0 · 73",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "top": null,
+        "answer": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "74 beats 73: day 0 waited 1 day, so answer[0] = 1. It leaves the stack.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 1 · 74"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "top": 1,
+        "answer": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Nothing is waiting any more, so push day 1 (74): it waits for a warmer day.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 1 · 74"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "top": 1,
+        "answer": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 2 is 75. Is it warmer than day 1, the top of the stack (74)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 2 is 75. The top of the stack, day 1, is 74. Does day 1 pop, or stay?",
+        "options": [
+          "Stay",
+          "Pop"
+        ],
+        "answer": "Pop",
+        "why": "75 is warmer than 74, so day 1 has found its warmer day. Its wait is known and it leaves the stack.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [],
+              "incoming": {
+                "value": "day 1 · 74",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "top": null,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "75 beats 74: day 1 waited 1 day, so answer[1] = 1. It leaves the stack.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "top": 2,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Nothing is waiting any more, so push day 2 (75): it waits for a warmer day.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "top": 2,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 3 is 71. Is it warmer than day 2, the top of the stack (75)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 3 is 71. The top of the stack, day 2, is 75. Does day 2 pop, or stay?",
+        "options": [
+          "Pop",
+          "Stay"
+        ],
+        "answer": "Stay",
+        "why": "71 is not warmer than 75, so day 2 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 3 · 71"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "top": 3,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "71 is not warmer than 75, so day 2 keeps waiting. Push day 3: it waits too.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 3 · 71"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 3,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 4 is 69. Is it warmer than day 3, the top of the stack (71)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 4 is 69. The top of the stack, day 3, is 71. Does day 3 pop, or stay?",
+        "options": [
+          "Pop",
+          "Stay"
+        ],
+        "answer": "Stay",
+        "why": "69 is not warmer than 71, so day 3 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 3 · 71",
+                "day 4 · 69"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 4,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "69 is not warmer than 71, so day 3 keeps waiting. Push day 4: it waits too.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 3 · 71",
+                "day 4 · 69"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 4,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 5 is 72. Is it warmer than day 4, the top of the stack (69)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 5 is 72. The top of the stack, day 4, is 69. Does day 4 pop, or stay?",
+        "options": [
+          "Pop",
+          "Stay"
+        ],
+        "answer": "Pop",
+        "why": "72 is warmer than 69, so day 4 has found its warmer day. Its wait is known and it leaves the stack.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 3 · 71"
+              ],
+              "incoming": {
+                "value": "day 4 · 69",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 3,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "72 beats 69: day 4 waited 1 day, so answer[4] = 1. It leaves the stack.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 3 · 71"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 3,
+        "answer": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 5 is 72. Is it warmer than day 3, the top of the stack (71)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 5 is 72. The top of the stack, day 3, is 71. Does day 3 pop, or stay?",
+        "options": [
+          "Stay",
+          "Pop"
+        ],
+        "answer": "Pop",
+        "why": "72 is warmer than 71, so day 3 has found its warmer day. Its wait is known and it leaves the stack.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75"
+              ],
+              "incoming": {
+                "value": "day 3 · 71",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 2,
+        "answer": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "72 beats 71: day 3 waited 2 days, so answer[3] = 2. It leaves the stack.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 2,
+        "answer": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 5 is 72. Is it warmer than day 2, the top of the stack (75)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 5 is 72. The top of the stack, day 2, is 75. Does day 2 pop, or stay?",
+        "options": [
+          "Pop",
+          "Stay"
+        ],
+        "answer": "Stay",
+        "why": "72 is not warmer than 75, so day 2 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 5 · 72"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 5,
+        "answer": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "72 is not warmer than 75, so day 2 keeps waiting. Push day 5: it waits too.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75",
+                "day 5 · 72"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 5,
+        "answer": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "say": "Day 6 is 76. Is it warmer than day 5, the top of the stack (72)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 6 is 76. The top of the stack, day 5, is 72. Does day 5 pop, or stay?",
+        "options": [
+          "Pop",
+          "Stay"
+        ],
+        "answer": "Pop",
+        "why": "76 is warmer than 72, so day 5 has found its warmer day. Its wait is known and it leaves the stack.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                2,
+                1,
+                1,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75"
+              ],
+              "incoming": {
+                "value": "day 5 · 72",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 2,
+        "answer": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "say": "76 beats 72: day 5 waited 1 day, so answer[5] = 1. It leaves the stack.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                0,
+                2,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 2 · 75"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 2,
+        "answer": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "say": "Day 6 is 76. Is it warmer than day 2, the top of the stack (75)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 6 is 76. The top of the stack, day 2, is 75. Does day 2 pop, or stay?",
+        "options": [
+          "Stay",
+          "Pop"
+        ],
+        "answer": "Pop",
+        "why": "76 is warmer than 75, so day 2 has found its warmer day. Its wait is known and it leaves the stack.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                4,
+                2,
+                1,
+                1,
+                0,
+                0
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [],
+              "incoming": {
+                "value": "day 2 · 75",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": null,
+        "answer": [
+          1,
+          1,
+          4,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "say": "76 beats 75: day 2 waited 4 days, so answer[2] = 4. It leaves the stack.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                4,
+                2,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 6 · 76"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 6,
+        "answer": [
+          1,
+          1,
+          4,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "say": "Nothing is waiting any more, so push day 6 (76): it waits for a warmer day.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                4,
+                2,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 6 · 76"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "top": 6,
+        "answer": [
+          1,
+          1,
+          4,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "say": "Day 7 is 73. Is it warmer than day 6, the top of the stack (76)?",
+      "at": "compare",
+      "predict": {
+        "tag": "pop-or-stay",
+        "kind": "choice",
+        "prompt": "Day 7 is 73. The top of the stack, day 6, is 76. Does day 6 pop, or stay?",
+        "options": [
+          "Pop",
+          "Stay"
+        ],
+        "answer": "Stay",
+        "why": "73 is not warmer than 76, so day 6 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+        "hint": "Pop only when today is strictly warmer than the day on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                4,
+                2,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 6 · 76",
+                "day 7 · 73"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "top": 7,
+        "answer": [
+          1,
+          1,
+          4,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "say": "73 is not warmer than 76, so day 6 keeps waiting. Push day 7: it waits too.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "temps",
+            "scene": {
+              "kind": "array",
+              "label": "temps",
+              "cells": [
+                73,
+                74,
+                75,
+                71,
+                69,
+                72,
+                76,
+                73
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                }
+              ]
+            }
+          },
+          {
+            "title": "answer: days to wait",
+            "scene": {
+              "kind": "array",
+              "label": "answer",
+              "cells": [
+                1,
+                1,
+                4,
+                2,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "title": "stack of days still waiting",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "day 6 · 76",
+                "day 7 · 73"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "top": null,
+        "answer": [
+          1,
+          1,
+          4,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "say": "Done. 2 days never see a warmer day, so they stay 0. Answer: [1, 1, 4, 2, 1, 1, 0, 0].",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with answer all 0 and an empty stack of days",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: record the wait and pop that day",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: record the wait and pop that day",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: record the wait and pop that day",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: record the wait and pop that day",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: record the wait and pop that day",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: record the wait and pop that day",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "compare",
+      "rule": "Is today warmer than the day on top?",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "push",
+      "rule": "Push today: it waits for a warmer day",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "done",
+      "rule": "Return answer (days left on the stack stay 0)",
+      "from": 25,
+      "to": 25
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 1 is 74. The top of the stack, day 0, is 73. Does day 0 pop, or stay?",
+      "options": [
+        "Pop",
+        "Stay"
+      ],
+      "answer": "Pop",
+      "why": "74 is warmer than 73, so day 0 has found its warmer day. Its wait is known and it leaves the stack.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 5,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 2 is 75. The top of the stack, day 1, is 74. Does day 1 pop, or stay?",
+      "options": [
+        "Stay",
+        "Pop"
+      ],
+      "answer": "Pop",
+      "why": "75 is warmer than 74, so day 1 has found its warmer day. Its wait is known and it leaves the stack.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 8,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 3 is 71. The top of the stack, day 2, is 75. Does day 2 pop, or stay?",
+      "options": [
+        "Pop",
+        "Stay"
+      ],
+      "answer": "Stay",
+      "why": "71 is not warmer than 75, so day 2 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 10,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 4 is 69. The top of the stack, day 3, is 71. Does day 3 pop, or stay?",
+      "options": [
+        "Pop",
+        "Stay"
+      ],
+      "answer": "Stay",
+      "why": "69 is not warmer than 71, so day 3 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 12,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 5 is 72. The top of the stack, day 4, is 69. Does day 4 pop, or stay?",
+      "options": [
+        "Pop",
+        "Stay"
+      ],
+      "answer": "Pop",
+      "why": "72 is warmer than 69, so day 4 has found its warmer day. Its wait is known and it leaves the stack.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 14,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 5 is 72. The top of the stack, day 3, is 71. Does day 3 pop, or stay?",
+      "options": [
+        "Stay",
+        "Pop"
+      ],
+      "answer": "Pop",
+      "why": "72 is warmer than 71, so day 3 has found its warmer day. Its wait is known and it leaves the stack.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 16,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 5 is 72. The top of the stack, day 2, is 75. Does day 2 pop, or stay?",
+      "options": [
+        "Pop",
+        "Stay"
+      ],
+      "answer": "Stay",
+      "why": "72 is not warmer than 75, so day 2 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 18,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 6 is 76. The top of the stack, day 5, is 72. Does day 5 pop, or stay?",
+      "options": [
+        "Pop",
+        "Stay"
+      ],
+      "answer": "Pop",
+      "why": "76 is warmer than 72, so day 5 has found its warmer day. Its wait is known and it leaves the stack.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 20,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 6 is 76. The top of the stack, day 2, is 75. Does day 2 pop, or stay?",
+      "options": [
+        "Stay",
+        "Pop"
+      ],
+      "answer": "Pop",
+      "why": "76 is warmer than 75, so day 2 has found its warmer day. Its wait is known and it leaves the stack.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    },
+    {
+      "frame": 23,
+      "tag": "pop-or-stay",
+      "kind": "choice",
+      "prompt": "Day 7 is 73. The top of the stack, day 6, is 76. Does day 6 pop, or stay?",
+      "options": [
+        "Pop",
+        "Stay"
+      ],
+      "answer": "Stay",
+      "why": "73 is not warmer than 76, so day 6 keeps waiting. Everything under it is at least as warm, so none of those can pop either.",
+      "hint": "Pop only when today is strictly warmer than the day on top."
+    }
+  ]
+}

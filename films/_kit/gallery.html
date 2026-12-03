@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film kit gallery</title>
+<link rel="stylesheet" href="film-theme.css">
+<style>
+  body { padding: 24px; font-family: var(--font-sans); color: var(--ink-2); background: var(--paper); }
+  body.solo { padding: 0; background: var(--paper); }
+  body.both { padding: 0; }
+  .both-wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }
+  .both-wrap iframe { width: 100%; height: 100%; border: 0; border-right: 1px solid var(--rule); }
+  h1 { font: 600 28px/1.2 var(--font-sans); color: var(--ink); letter-spacing: -0.015em; margin: 0 0 4px; }
+  h2 { font: 600 18px/1.3 var(--font-sans); color: var(--ink); margin: 0; }
+  .eyebrow { font: 600 12px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+  .lead { margin: 0 0 24px; font-size: 14px; }
+  section { margin: 0 0 40px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--paper-raised); }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 12px; }
+  figure { margin: 0; }
+  figcaption { font: 500 13px/18px var(--font-sans); color: var(--ink-3); margin-bottom: 6px; max-width: 700px; }
+  figcaption b { color: var(--ink); font-weight: 600; }
+  a { color: var(--coral-ink); }
+  code { font-family: var(--font-mono); font-size: 12px; }
+</style>
+</head>
+<body>
+<script type="module">
+import { createStage, SCENE_KINDS } from './film-stage.js'
+import { GALLERY, TWEENS } from './gallery-data.js'
+
+const q = new URLSearchParams(location.search)
+const theme = q.get('theme')
+const num = (k, d) => (q.has(k) ? Number(q.get(k)) : d)
+if (theme) document.documentElement.dataset.theme = theme
+
+const traces = new Map()
+async function trace(id) {
+  if (!traces.has(id)) traces.set(id, fetch(`gallery-traces/${id.replace('/', '__')}/trace.json`).then((r) => r.json()))
+  return traces.get(id)
+}
+const NS = 'http://www.w3.org/2000/svg'
+const svg = () => document.createElementNS(NS, 'svg')
+const el = (tag, html, cls) => { const e = document.createElement(tag); if (html) e.innerHTML = html; if (cls) e.className = cls; return e }
+const opts = () => ({
+  scale: num('scale', q.has('solo') ? 2 : 1),
+  density: q.get('density') ?? 'comfortable',
+  ...(q.has('width') ? { width: num('width') } : {}),
+  ...(q.has('minNoteRows') ? { minNoteRows: num('minNoteRows') } : {}),
+  ...(q.get('paper') === '0' ? { paper: false } : {}),
+})
+
+async function solo() {
+  // gallery.html?tracer=sliding-window/max-sum-k&frame=5&theme=dark&solo=1[&from=4&p=.5][&scale=2][&width=640]
+  document.body.className = 'solo'
+  const t = await trace(q.get('tracer'))
+  const n = t.frames.length
+  const i = Math.max(0, Math.min(n - 1, num('frame', 0)))
+  const a = q.has('from') ? Math.max(0, Math.min(n - 1, num('from'))) : i
+  const s = svg()
+  s.id = 'scene'
+  s.style.display = 'block'
+  document.body.append(s)
+  const stage = createStage(s, opts())
+  stage.draw(t.frames[a].scene, t.frames[i].scene, num('p', 1))
+  window.__stage = stage
+  window.__frame = t.frames[i]
+}
+
+async function grid() {
+  document.body.innerHTML = ''
+  const head = el('div')
+  head.append(el('div', 'DSA Karle · film kit', 'eyebrow'))
+  head.append(el('h1', 'Scene gallery'))
+  head.append(
+    el(
+      'p',
+      `Every scene kind (${SCENE_KINDS.join(', ')}) drawn by <code>film-stage.js</code> from real tracer frames (the lesson's preset). ` +
+        `Theme: <b>${document.documentElement.dataset.theme}</b>. Solo view: <code>?tracer=&lt;id&gt;&amp;frame=N&amp;theme=dark&amp;solo=1</code>.`,
+      'lead',
+    ),
+  )
+  document.body.append(head)
+  for (const g of GALLERY) {
+    const t = await trace(g.id)
+    const sec = el('section')
+    sec.append(el('div', `${g.kinds.join(' · ')}`, 'eyebrow'))
+    sec.append(el('h2', `${g.id} <span style="font-weight:400;color:var(--ink-3)">· ${g.title} · ${g.preset}</span>`))
+    const row = el('div', '', 'row')
+    for (const i of g.picks) {
+      const fr = t.frames[i]
+      const host = el('figure')
+      host.append(el('figcaption', `<b>frame ${i}</b> / ${g.frames - 1} · <a href="?tracer=${g.id}&frame=${i}&theme=${document.documentElement.dataset.theme}&solo=1">solo</a><br>${fr.say}`))
+      const s = svg()
+      s.style.display = 'block'
+      host.append(s)
+      createStage(s, opts()).draw(fr.scene)
+      row.append(host)
+    }
+    sec.append(row)
+    document.body.append(sec)
+  }
+  const tw = el('section')
+  tw.append(el('div', 'identity tweening', 'eyebrow'))
+  tw.append(el('h2', 'Tween strips: p = 0, 0.5, 1'))
+  for (const [id, a, b] of TWEENS) {
+    const t = await trace(id)
+    const row = el('div', '', 'row')
+    for (const p of [0, 0.25, 0.5, 1]) {
+      const host = el('figure')
+      host.append(el('figcaption', `<b>${id}</b> frame ${a} → ${b}, p = ${p}`))
+      const s = svg()
+      s.style.display = 'block'
+      host.append(s)
+      createStage(s, opts()).draw(t.frames[a].scene, t.frames[b].scene, p)
+      row.append(host)
+    }
+    tw.append(row)
+  }
+  document.body.append(tw)
+}
+
+function both() {
+  document.body.className = 'both'
+  const rest = new URLSearchParams(q)
+  const wrap = el('div', '', 'both-wrap')
+  for (const th of ['light', 'dark']) {
+    rest.set('theme', th)
+    const f = document.createElement('iframe')
+    f.src = `?${rest}`
+    f.title = `${th} theme`
+    wrap.append(f)
+  }
+  document.body.append(wrap)
+}
+
+async function main() {
+  if (q.has('solo') && q.has('tracer')) await solo()
+  else if (!theme) both()
+  else await grid()
+  await document.fonts.ready
+  window.__ready = true
+}
+main().catch((e) => {
+  document.body.append(el('pre', String(e && e.stack || e)))
+  window.__error = String(e)
+})
+</script>
+</body>
+</html>

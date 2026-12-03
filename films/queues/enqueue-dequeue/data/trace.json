@@ -1,0 +1,849 @@
+{
+  "tracer": "queues/enqueue-dequeue",
+  "title": "Circular queue",
+  "label": "Circular queue",
+  "lesson": "queues",
+  "anchors": {
+    "init": "Start with 6 empty slots, front = 0, back = 5, size = 0",
+    "full": "Full? Refuse the newcomer",
+    "enqueue": "Enqueue: back = (back + 1) % 6, then write there",
+    "empty": "Empty? Refuse, there is nobody to serve",
+    "dequeue": "Dequeue: read the front, then front = (front + 1) % 6"
+  },
+  "vars": [
+    {
+      "name": "front",
+      "role": "ptrA"
+    },
+    {
+      "name": "back",
+      "role": "ptrB"
+    },
+    {
+      "name": "size",
+      "label": "size",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Empty, wrap-around, full",
+    "value": {
+      "ops": [
+        {
+          "op": "enqueue",
+          "value": 4
+        },
+        {
+          "op": "dequeue"
+        },
+        {
+          "op": "dequeue"
+        },
+        {
+          "op": "enqueue",
+          "value": 7
+        },
+        {
+          "op": "enqueue",
+          "value": 2
+        },
+        {
+          "op": "enqueue",
+          "value": 9
+        },
+        {
+          "op": "enqueue",
+          "value": 5
+        },
+        {
+          "op": "enqueue",
+          "value": 8
+        },
+        {
+          "op": "enqueue",
+          "value": 3
+        },
+        {
+          "op": "enqueue",
+          "value": 6
+        }
+      ]
+    }
+  },
+  "result": {
+    "served": [
+      4,
+      null
+    ],
+    "refused": 2,
+    "queue": [
+      7,
+      2,
+      9,
+      5,
+      8,
+      3
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "front": 0,
+        "back": 5,
+        "size": 0
+      },
+      "say": "A line with 6 empty slots. front = 0 and back = 5, so the first enqueue lands in (5 + 1) % 6 = 0.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "where-back-goes",
+        "kind": "cell",
+        "prompt": "Next is enqueue 4, and back is at slot 5. Which slot gets 4?",
+        "answer": 0,
+        "why": "back becomes (5 + 1) % 6 = 0, and 4 is written there.",
+        "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          4,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "4 in"
+          }
+        ]
+      },
+      "vars": {
+        "front": 0,
+        "back": 0,
+        "size": 1
+      },
+      "say": "Enqueue 4: back = (5 + 1) % 6 = 0, so 4 goes in slot 0.",
+      "at": "enqueue",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "who-leaves",
+        "kind": "cell",
+        "prompt": "Next is dequeue. Which slot holds the person who is served?",
+        "answer": 0,
+        "why": "The oldest arrival sits at front: slot 0 holds 4, so 4 is served, not the newest.",
+        "hint": "First in, first out. Look for the pointer marked front."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "4 leaves"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 0,
+        "size": 0
+      },
+      "say": "Dequeue: slot 0 holds 4, so 4 is served. front = (0 + 1) % 6 = 1. Slot 0 is free again. The line is empty.",
+      "at": "dequeue",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "refused-or-ok",
+        "kind": "choice",
+        "prompt": "The line is empty (size 0). What happens to dequeue?",
+        "options": [
+          "Someone is served",
+          "Refused: the line is empty"
+        ],
+        "answer": "Refused: the line is empty",
+        "why": "There is nobody to serve, so dequeue has to refuse and change nothing.",
+        "hint": "Is anyone waiting?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "ptr:front",
+            "text": "nobody here"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 0,
+        "size": 0
+      },
+      "say": "Dequeue on an empty line: size is 0, so there is nobody to serve. It reports empty and changes nothing.",
+      "at": "empty",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "where-back-goes",
+        "kind": "cell",
+        "prompt": "Next is enqueue 7, and back is at slot 0. Which slot gets 7?",
+        "answer": 1,
+        "why": "back becomes (0 + 1) % 6 = 1, and 7 is written there.",
+        "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          7,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "7 in"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 1,
+        "size": 1
+      },
+      "say": "Enqueue 7: back = (0 + 1) % 6 = 1, so 7 goes in slot 1.",
+      "at": "enqueue",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "where-back-goes",
+        "kind": "cell",
+        "prompt": "Next is enqueue 2, and back is at slot 1. Which slot gets 2?",
+        "answer": 2,
+        "why": "back becomes (1 + 1) % 6 = 2, and 2 is written there.",
+        "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          7,
+          2,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "2 in"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 2,
+        "size": 2
+      },
+      "say": "Enqueue 2: back = (1 + 1) % 6 = 2, so 2 goes in slot 2.",
+      "at": "enqueue",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "where-back-goes",
+        "kind": "cell",
+        "prompt": "Next is enqueue 9, and back is at slot 2. Which slot gets 9?",
+        "answer": 3,
+        "why": "back becomes (2 + 1) % 6 = 3, and 9 is written there.",
+        "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          7,
+          2,
+          9,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "9 in"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 3,
+        "size": 3
+      },
+      "say": "Enqueue 9: back = (2 + 1) % 6 = 3, so 9 goes in slot 3.",
+      "at": "enqueue",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "where-back-goes",
+        "kind": "cell",
+        "prompt": "Next is enqueue 5, and back is at slot 3. Which slot gets 5?",
+        "answer": 4,
+        "why": "back becomes (3 + 1) % 6 = 4, and 5 is written there.",
+        "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          7,
+          2,
+          9,
+          5,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "5 in"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 4,
+        "size": 4
+      },
+      "say": "Enqueue 5: back = (3 + 1) % 6 = 4, so 5 goes in slot 4.",
+      "at": "enqueue",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "where-back-goes",
+        "kind": "cell",
+        "prompt": "Next is enqueue 8, and back is at slot 4. Which slot gets 8?",
+        "answer": 5,
+        "why": "back becomes (4 + 1) % 6 = 5, and 8 is written there.",
+        "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          null,
+          7,
+          2,
+          9,
+          5,
+          8
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:5",
+            "text": "8 in"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 5,
+        "size": 5
+      },
+      "say": "Enqueue 8: back = (4 + 1) % 6 = 5, so 8 goes in slot 5.",
+      "at": "enqueue",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "where-back-goes",
+        "kind": "cell",
+        "prompt": "Next is enqueue 3, and back is at slot 5. Which slot gets 3?",
+        "answer": 0,
+        "why": "back becomes (5 + 1) % 6 = 0, wrapping from the last slot to the first, and 3 is written there.",
+        "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          3,
+          7,
+          2,
+          9,
+          5,
+          8
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "3 in"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 0,
+        "size": 6
+      },
+      "say": "Enqueue 3: back = (5 + 1) % 6 = 0, so 3 goes in slot 0. back wrapped round to the start.",
+      "at": "enqueue",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "refused-or-ok",
+        "kind": "choice",
+        "prompt": "The line holds 6 of 6 slots. What happens to enqueue 6?",
+        "options": [
+          "It goes in",
+          "Refused: the line is full"
+        ],
+        "answer": "Refused: the line is full",
+        "why": "Every slot is taken. The next slot, 1, is the front's own, and writing there would erase someone who is still waiting.",
+        "hint": "Count the slots in use. Is there a free one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "line",
+        "cells": [
+          3,
+          7,
+          2,
+          9,
+          5,
+          8
+        ],
+        "pointers": [
+          {
+            "name": "front",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "back",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "error"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "still in use"
+          }
+        ]
+      },
+      "vars": {
+        "front": 1,
+        "back": 0,
+        "size": 6
+      },
+      "say": "Enqueue 6: (0 + 1) % 6 = 1 is the front's slot and size is 6, so the line is full. Refused.",
+      "at": "full",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Slots in use"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with 6 empty slots, front = 0, back = 5, size = 0",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "enqueue",
+      "rule": "Enqueue: back = (back + 1) % 6, then write there",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "dequeue",
+      "rule": "Dequeue: read the front, then front = (front + 1) % 6",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "empty",
+      "rule": "Empty? Refuse, there is nobody to serve",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "enqueue",
+      "rule": "Enqueue: back = (back + 1) % 6, then write there",
+      "from": 4,
+      "to": 9
+    },
+    {
+      "at": "full",
+      "rule": "Full? Refuse the newcomer",
+      "from": 10,
+      "to": 10
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "where-back-goes",
+      "kind": "cell",
+      "prompt": "Next is enqueue 4, and back is at slot 5. Which slot gets 4?",
+      "answer": 0,
+      "why": "back becomes (5 + 1) % 6 = 0, and 4 is written there.",
+      "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+    },
+    {
+      "frame": 1,
+      "tag": "who-leaves",
+      "kind": "cell",
+      "prompt": "Next is dequeue. Which slot holds the person who is served?",
+      "answer": 0,
+      "why": "The oldest arrival sits at front: slot 0 holds 4, so 4 is served, not the newest.",
+      "hint": "First in, first out. Look for the pointer marked front."
+    },
+    {
+      "frame": 2,
+      "tag": "refused-or-ok",
+      "kind": "choice",
+      "prompt": "The line is empty (size 0). What happens to dequeue?",
+      "options": [
+        "Someone is served",
+        "Refused: the line is empty"
+      ],
+      "answer": "Refused: the line is empty",
+      "why": "There is nobody to serve, so dequeue has to refuse and change nothing.",
+      "hint": "Is anyone waiting?"
+    },
+    {
+      "frame": 3,
+      "tag": "where-back-goes",
+      "kind": "cell",
+      "prompt": "Next is enqueue 7, and back is at slot 0. Which slot gets 7?",
+      "answer": 1,
+      "why": "back becomes (0 + 1) % 6 = 1, and 7 is written there.",
+      "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+    },
+    {
+      "frame": 4,
+      "tag": "where-back-goes",
+      "kind": "cell",
+      "prompt": "Next is enqueue 2, and back is at slot 1. Which slot gets 2?",
+      "answer": 2,
+      "why": "back becomes (1 + 1) % 6 = 2, and 2 is written there.",
+      "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+    },
+    {
+      "frame": 5,
+      "tag": "where-back-goes",
+      "kind": "cell",
+      "prompt": "Next is enqueue 9, and back is at slot 2. Which slot gets 9?",
+      "answer": 3,
+      "why": "back becomes (2 + 1) % 6 = 3, and 9 is written there.",
+      "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+    },
+    {
+      "frame": 6,
+      "tag": "where-back-goes",
+      "kind": "cell",
+      "prompt": "Next is enqueue 5, and back is at slot 3. Which slot gets 5?",
+      "answer": 4,
+      "why": "back becomes (3 + 1) % 6 = 4, and 5 is written there.",
+      "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+    },
+    {
+      "frame": 7,
+      "tag": "where-back-goes",
+      "kind": "cell",
+      "prompt": "Next is enqueue 8, and back is at slot 4. Which slot gets 8?",
+      "answer": 5,
+      "why": "back becomes (4 + 1) % 6 = 5, and 8 is written there.",
+      "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+    },
+    {
+      "frame": 8,
+      "tag": "where-back-goes",
+      "kind": "cell",
+      "prompt": "Next is enqueue 3, and back is at slot 5. Which slot gets 3?",
+      "answer": 0,
+      "why": "back becomes (5 + 1) % 6 = 0, wrapping from the last slot to the first, and 3 is written there.",
+      "hint": "Move back one slot to the right. After slot 5 comes slot 0."
+    },
+    {
+      "frame": 9,
+      "tag": "refused-or-ok",
+      "kind": "choice",
+      "prompt": "The line holds 6 of 6 slots. What happens to enqueue 6?",
+      "options": [
+        "It goes in",
+        "Refused: the line is full"
+      ],
+      "answer": "Refused: the line is full",
+      "why": "Every slot is taken. The next slot, 1, is the front's own, and writing there would erase someone who is still waiting.",
+      "hint": "Count the slots in use. Is there a free one?"
+    }
+  ]
+}

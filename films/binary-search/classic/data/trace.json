@@ -1,0 +1,883 @@
+{
+  "tracer": "binary-search/classic",
+  "title": "Find a value",
+  "label": "Find a value",
+  "lesson": "binary-search",
+  "anchors": {
+    "init": "Start with the whole array: lo = 0, hi = n − 1",
+    "mid": "Look at the middle: mid = lo + (hi − lo) / 2",
+    "check": "Compare nums[mid] with the target",
+    "go-right": "Too small: drop the left half (lo = mid + 1)",
+    "go-left": "Too big: drop the right half (hi = mid − 1)",
+    "done": "Return mid when found, or −1 once lo passes hi"
+  },
+  "vars": [
+    {
+      "name": "lo",
+      "role": "ptrA"
+    },
+    {
+      "name": "hi",
+      "role": "ptrB"
+    },
+    {
+      "name": "mid",
+      "role": "focus"
+    },
+    {
+      "name": "target",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Found: look for 23",
+    "value": {
+      "nums": [
+        2,
+        5,
+        8,
+        12,
+        16,
+        23,
+        38,
+        56,
+        72
+      ],
+      "target": 23
+    }
+  },
+  "result": 5,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 8,
+        "mid": null,
+        "target": 23
+      },
+      "say": "Look for 23 in a sorted list of 9. Nothing is ruled out yet: lo = 0, hi = 8.",
+      "at": "init",
+      "gauge": {
+        "value": 9,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 8,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 8,
+        "mid": 4,
+        "target": 23
+      },
+      "say": "Middle of 0..8: mid = lo + (hi − lo) / 2 = 4. That form can't overflow, unlike (lo + hi) / 2.",
+      "at": "mid",
+      "gauge": {
+        "value": 9,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 8,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "16 < 23"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 8,
+        "mid": 4,
+        "target": 23
+      },
+      "say": "nums[4] = 16 is smaller than 23, so 23 can't be at 4 or anywhere to its left.",
+      "at": "check",
+      "gauge": {
+        "value": 9,
+        "max": 9,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "which-half",
+        "kind": "choice",
+        "prompt": "nums[mid] = 16 is smaller than 23. Where can 23 still be?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Right half",
+        "why": "The list is sorted, so everything left of index 4 is at most 16. Too small. Only the right half is left.",
+        "hint": "The list is sorted: which side holds the bigger numbers?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 5,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 8,
+        "mid": 4,
+        "target": 23
+      },
+      "say": "Drop the left half: lo = mid + 1 = 5. Indexes 0 to 4 are out of play.",
+      "at": "go-right",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 5,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 8,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 6,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 8,
+        "mid": 6,
+        "target": 23
+      },
+      "say": "Middle of indexes 5 to 8: mid = 6, which holds 38.",
+      "at": "mid",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 5,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 8,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 6,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:6",
+            "text": "38 > 23"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 8,
+        "mid": 6,
+        "target": 23
+      },
+      "say": "nums[6] = 38 is bigger than 23, so 23 can't be at 6 or anywhere to its right.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Candidates left"
+      },
+      "predict": {
+        "tag": "which-half",
+        "kind": "choice",
+        "prompt": "nums[mid] = 38 is bigger than 23. Where can 23 still be?",
+        "options": [
+          "Left half",
+          "Right half"
+        ],
+        "answer": "Left half",
+        "why": "The list is sorted, so everything right of index 6 is at least 38. Too big. Only the left half is left.",
+        "hint": "The list is sorted: which side holds the bigger numbers?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 5,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 5,
+        "mid": 6,
+        "target": 23
+      },
+      "say": "Drop the right half: hi = mid − 1 = 5. Indexes 6 to 8 are out of play.",
+      "at": "go-left",
+      "gauge": {
+        "value": 1,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 5,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 5,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 5,
+        "mid": 5,
+        "target": 23
+      },
+      "say": "Only index 5 is left: mid = 5, which holds 23.",
+      "at": "mid",
+      "gauge": {
+        "value": 1,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 5,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "lo",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "hi",
+            "index": 5,
+            "role": "ptrB"
+          },
+          {
+            "name": "mid",
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:5",
+            "text": "23 = 23"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 5,
+        "mid": 5,
+        "target": 23
+      },
+      "say": "nums[5] = 23 is exactly 23 — found it!",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          56,
+          72
+        ],
+        "window": {
+          "start": 5,
+          "end": 5
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "found"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 5,
+        "mid": 5,
+        "target": 23
+      },
+      "say": "Found 23 at index 5 after 3 looks. Return 5.",
+      "at": "done",
+      "gauge": {
+        "value": 1,
+        "max": 9,
+        "label": "Candidates left"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with the whole array: lo = 0, hi = n − 1",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Compare nums[mid] with the target",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "go-right",
+      "rule": "Too small: drop the left half (lo = mid + 1)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Compare nums[mid] with the target",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "go-left",
+      "rule": "Too big: drop the right half (hi = mid − 1)",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "mid",
+      "rule": "Look at the middle: mid = lo + (hi − lo) / 2",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Compare nums[mid] with the target",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "done",
+      "rule": "Return mid when found, or −1 once lo passes hi",
+      "from": 9,
+      "to": 9
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "which-half",
+      "kind": "choice",
+      "prompt": "nums[mid] = 16 is smaller than 23. Where can 23 still be?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Right half",
+      "why": "The list is sorted, so everything left of index 4 is at most 16. Too small. Only the right half is left.",
+      "hint": "The list is sorted: which side holds the bigger numbers?"
+    },
+    {
+      "frame": 5,
+      "tag": "which-half",
+      "kind": "choice",
+      "prompt": "nums[mid] = 38 is bigger than 23. Where can 23 still be?",
+      "options": [
+        "Left half",
+        "Right half"
+      ],
+      "answer": "Left half",
+      "why": "The list is sorted, so everything right of index 6 is at least 38. Too big. Only the left half is left.",
+      "hint": "The list is sorted: which side holds the bigger numbers?"
+    }
+  ]
+}

@@ -1,0 +1,1660 @@
+{
+  "tracer": "vectors/pop-back",
+  "title": "Pop back (and shrink)",
+  "label": "Pop back",
+  "lesson": "vectors",
+  "anchors": {
+    "init": "Start with a vector holding some numbers",
+    "pop": "Lower the size by one: the last value no longer counts",
+    "check": "Is size ≤ capacity ÷ 4, with capacity at least 4?",
+    "shrink": "Mostly empty: allocate an array half as big",
+    "copy": "Copy each number still in use into the new array",
+    "swap": "Switch to the new array, free the old one",
+    "done": "Return how many copies the pops cost"
+  },
+  "vars": [
+    {
+      "name": "size",
+      "role": "ptrA"
+    },
+    {
+      "name": "capacity",
+      "role": "value"
+    },
+    {
+      "name": "copies",
+      "label": "copies so far",
+      "role": "best"
+    },
+    {
+      "name": "i",
+      "label": "copy index i",
+      "role": "ptrB"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Pop 6 of 9: one shrink",
+    "value": {
+      "nums": [
+        7,
+        3,
+        9,
+        4,
+        1,
+        8,
+        2,
+        6,
+        5
+      ],
+      "pops": 6
+    }
+  },
+  "result": {
+    "items": [
+      7,
+      3,
+      9
+    ],
+    "capacity": 8,
+    "copies": 4,
+    "popped": [
+      5,
+      6,
+      2,
+      8,
+      1,
+      4
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 9,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 9,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "A vector holds 9 numbers in 16 slots. We will pop 6 times from the back.",
+      "at": "init",
+      "gauge": {
+        "value": 9,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 8,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 8,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Pop 5: size drops to 8. The 5 stays in its slot but is past the end, so it no longer counts.",
+      "at": "pop",
+      "gauge": {
+        "value": 8,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 8,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 8,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Size 8 is more than 16 ÷ 4 = 4, so keep the array as it is.",
+      "at": "check",
+      "gauge": {
+        "value": 8,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 7,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 7,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Pop 6: size drops to 7. Nothing is erased or copied.",
+      "at": "pop",
+      "gauge": {
+        "value": 7,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 7,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 7,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Size 7 is more than 16 ÷ 4 = 4, so keep the array as it is.",
+      "at": "check",
+      "gauge": {
+        "value": 7,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 6,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 6,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Pop 2: size drops to 6. Nothing is erased or copied.",
+      "at": "pop",
+      "gauge": {
+        "value": 6,
+        "max": 16,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "shrink-or-keep",
+        "kind": "choice",
+        "prompt": "After this pop: size 6, capacity 16. Does the vector shrink?",
+        "options": [
+          "Keep the same array",
+          "Shrink to capacity 8"
+        ],
+        "answer": "Keep the same array",
+        "why": "Size 6 is more than 16 ÷ 4 = 4, so the array is not empty enough to be worth moving.",
+        "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 6,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 6,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Size 6 is more than 16 ÷ 4 = 4, so keep the array as it is.",
+      "at": "check",
+      "gauge": {
+        "value": 6,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 5,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Pop 8: size drops to 5. Nothing is erased or copied.",
+      "at": "pop",
+      "gauge": {
+        "value": 5,
+        "max": 16,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "shrink-or-keep",
+        "kind": "choice",
+        "prompt": "After this pop: size 5, capacity 16. Does the vector shrink?",
+        "options": [
+          "Keep the same array",
+          "Shrink to capacity 8"
+        ],
+        "answer": "Keep the same array",
+        "why": "Size 5 is more than 16 ÷ 4 = 4, so the array is not empty enough to be worth moving.",
+        "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 5,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Size 5 is more than 16 ÷ 4 = 4, so keep the array as it is.",
+      "at": "check",
+      "gauge": {
+        "value": 5,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 4,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Pop 1: size drops to 4. Nothing is erased or copied.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 16,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "shrink-or-keep",
+        "kind": "choice",
+        "prompt": "After this pop: size 4, capacity 16. Does the vector shrink?",
+        "options": [
+          "Keep the same array",
+          "Shrink to capacity 8"
+        ],
+        "answer": "Shrink to capacity 8",
+        "why": "Size 4 is at most 16 ÷ 4 = 4, so the array is mostly empty and it moves to a half-size one.",
+        "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          8,
+          2,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 4,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Size 4 is at most 16 ÷ 4 = 4: the array is mostly empty, so shrink it.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 16",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                9,
+                4,
+                1,
+                8,
+                2,
+                6,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "discarded"
+                },
+                {
+                  "index": 8,
+                  "role": "discarded"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (half)",
+            "scene": {
+              "kind": "array",
+              "label": "smaller",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 16,
+        "copies": 0,
+        "i": null
+      },
+      "say": "Allocate a new array with capacity 8, half the old one. Then the 4 numbers still in use move over.",
+      "at": "shrink",
+      "gauge": {
+        "value": 4,
+        "max": 16,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "copies",
+        "kind": "choice",
+        "prompt": "How many numbers get copied?",
+        "options": [
+          "4",
+          "8",
+          "16"
+        ],
+        "answer": "4",
+        "why": "Only the 4 numbers still in use move over, once each. The popped values stay behind in the old array.",
+        "hint": "Count the numbers the vector still holds, not the slots."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 16",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                9,
+                4,
+                1,
+                8,
+                2,
+                6,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "discarded"
+                },
+                {
+                  "index": 8,
+                  "role": "discarded"
+                },
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (half)",
+            "scene": {
+              "kind": "array",
+              "label": "smaller",
+              "cells": [
+                7,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "copy 1 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 16,
+        "copies": 1,
+        "i": 0
+      },
+      "say": "Copy 7 from old index 0 to new index 0. 1 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 16",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                9,
+                4,
+                1,
+                8,
+                2,
+                6,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "discarded"
+                },
+                {
+                  "index": 8,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (half)",
+            "scene": {
+              "kind": "array",
+              "label": "smaller",
+              "cells": [
+                7,
+                3,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1",
+                  "text": "copy 2 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 16,
+        "copies": 2,
+        "i": 1
+      },
+      "say": "Copy 3 from old index 1 to new index 1. 2 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 16",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                9,
+                4,
+                1,
+                8,
+                2,
+                6,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "discarded"
+                },
+                {
+                  "index": 8,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (half)",
+            "scene": {
+              "kind": "array",
+              "label": "smaller",
+              "cells": [
+                7,
+                3,
+                9,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "copy 3 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 16,
+        "copies": 3,
+        "i": 2
+      },
+      "say": "Copy 9 from old index 2 to new index 2. 3 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 16",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                9,
+                4,
+                1,
+                8,
+                2,
+                6,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "discarded"
+                },
+                {
+                  "index": 8,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (half)",
+            "scene": {
+              "kind": "array",
+              "label": "smaller",
+              "cells": [
+                7,
+                3,
+                9,
+                4,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:3",
+                  "text": "copy 4 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 16,
+        "copies": 4,
+        "i": 3
+      },
+      "say": "Copy 4 from old index 3 to new index 3. 4 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 16,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 4,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 8,
+        "copies": 4,
+        "i": null
+      },
+      "say": "Switch to the new array and free the old one. Capacity is 8 now, and 4 of its slots are in use.",
+      "at": "swap",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 3,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 3,
+        "capacity": 8,
+        "copies": 4,
+        "i": null
+      },
+      "say": "Pop 4: size drops to 3. Nothing is erased or copied.",
+      "at": "pop",
+      "gauge": {
+        "value": 3,
+        "max": 8,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "shrink-or-keep",
+        "kind": "choice",
+        "prompt": "After this pop: size 3, capacity 8. Does the vector shrink?",
+        "options": [
+          "Keep the same array",
+          "Shrink to capacity 4"
+        ],
+        "answer": "Keep the same array",
+        "why": "Size 3 is more than 8 ÷ 4 = 2, so the array is not empty enough to be worth moving.",
+        "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 3,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 3,
+        "capacity": 8,
+        "copies": 4,
+        "i": null
+      },
+      "say": "Size 3 is more than 8 ÷ 4 = 2, so keep the array as it is.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 3,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 3,
+        "capacity": 8,
+        "copies": 4,
+        "i": null
+      },
+      "say": "Done. 6 pops left 3 numbers in capacity 8. Pops are O(1); only the shrink copied 4 numbers.",
+      "at": "done",
+      "gauge": {
+        "value": 3,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with a vector holding some numbers",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "pop",
+      "rule": "Lower the size by one: the last value no longer counts",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Is size ≤ capacity ÷ 4, with capacity at least 4?",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "pop",
+      "rule": "Lower the size by one: the last value no longer counts",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "check",
+      "rule": "Is size ≤ capacity ÷ 4, with capacity at least 4?",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "pop",
+      "rule": "Lower the size by one: the last value no longer counts",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "check",
+      "rule": "Is size ≤ capacity ÷ 4, with capacity at least 4?",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "pop",
+      "rule": "Lower the size by one: the last value no longer counts",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Is size ≤ capacity ÷ 4, with capacity at least 4?",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "pop",
+      "rule": "Lower the size by one: the last value no longer counts",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "check",
+      "rule": "Is size ≤ capacity ÷ 4, with capacity at least 4?",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "shrink",
+      "rule": "Mostly empty: allocate an array half as big",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "copy",
+      "rule": "Copy each number still in use into the new array",
+      "from": 12,
+      "to": 15
+    },
+    {
+      "at": "swap",
+      "rule": "Switch to the new array, free the old one",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "pop",
+      "rule": "Lower the size by one: the last value no longer counts",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "check",
+      "rule": "Is size ≤ capacity ÷ 4, with capacity at least 4?",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "done",
+      "rule": "Return how many copies the pops cost",
+      "from": 19,
+      "to": 19
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 5,
+      "tag": "shrink-or-keep",
+      "kind": "choice",
+      "prompt": "After this pop: size 6, capacity 16. Does the vector shrink?",
+      "options": [
+        "Keep the same array",
+        "Shrink to capacity 8"
+      ],
+      "answer": "Keep the same array",
+      "why": "Size 6 is more than 16 ÷ 4 = 4, so the array is not empty enough to be worth moving.",
+      "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+    },
+    {
+      "frame": 7,
+      "tag": "shrink-or-keep",
+      "kind": "choice",
+      "prompt": "After this pop: size 5, capacity 16. Does the vector shrink?",
+      "options": [
+        "Keep the same array",
+        "Shrink to capacity 8"
+      ],
+      "answer": "Keep the same array",
+      "why": "Size 5 is more than 16 ÷ 4 = 4, so the array is not empty enough to be worth moving.",
+      "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+    },
+    {
+      "frame": 9,
+      "tag": "shrink-or-keep",
+      "kind": "choice",
+      "prompt": "After this pop: size 4, capacity 16. Does the vector shrink?",
+      "options": [
+        "Keep the same array",
+        "Shrink to capacity 8"
+      ],
+      "answer": "Shrink to capacity 8",
+      "why": "Size 4 is at most 16 ÷ 4 = 4, so the array is mostly empty and it moves to a half-size one.",
+      "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+    },
+    {
+      "frame": 11,
+      "tag": "copies",
+      "kind": "choice",
+      "prompt": "How many numbers get copied?",
+      "options": [
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "4",
+      "why": "Only the 4 numbers still in use move over, once each. The popped values stay behind in the old array.",
+      "hint": "Count the numbers the vector still holds, not the slots."
+    },
+    {
+      "frame": 17,
+      "tag": "shrink-or-keep",
+      "kind": "choice",
+      "prompt": "After this pop: size 3, capacity 8. Does the vector shrink?",
+      "options": [
+        "Keep the same array",
+        "Shrink to capacity 4"
+      ],
+      "answer": "Keep the same array",
+      "why": "Size 3 is more than 8 ÷ 4 = 2, so the array is not empty enough to be worth moving.",
+      "hint": "The rule is size ≤ capacity ÷ 4. Work out capacity ÷ 4 first."
+    }
+  ]
+}

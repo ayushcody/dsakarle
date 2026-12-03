@@ -19,7 +19,7 @@ pages. The film is the Stage narrated: same tracer frames, same layout code, sam
 "Step through from here" handoff to the live Stage.
 
 Pilot scope:
-1. The film kit in ../dsakarle-films/_kit (stage-geom.js, film-theme.css, film-stage.js for every scene kind,
+1. The film kit in films/_kit (stage-geom.js, film-theme.css, film-stage.js for every scene kind,
    chrome.js, build-film.mjs, a gallery.html that renders every scene kind in both themes). Screenshot the
    gallery beside the live Stage at the same frames, and show me they match.
 2. Two films: the algorithm short for sliding-window/max-sum-k and the lesson film for sliding-window.
@@ -49,7 +49,7 @@ Use up to 5 parallel agents where the work is independent.
 /dsakarle-films
 
 Film the next batch: <PATH NAME, e.g. "Foundations"> — every lesson film and algorithm short in that path that
-is not yet published (check ../dsakarle-films/STATUS.md and `npx tsx .claude/skills/dsakarle-films/scripts/export-frames.ts --list`).
+is not yet published (check films/STATUS.md and `npx tsx .claude/skills/dsakarle-films/scripts/export-frames.ts --list`).
 
 Use the approved kit and narrator unchanged. One agent per film, at most 5 at once.
 1. Export, research, storyboard every film. STOP at Gate 1 with one table for the whole batch.

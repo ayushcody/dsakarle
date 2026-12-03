@@ -1,0 +1,120 @@
+{
+  "id": "greedy/jump-game",
+  "kind": "short",
+  "title": "Jump game: how far can you reach?",
+  "lesson": "greedy",
+  "cost": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Each number says how far you can jump from that index. Here they are: 3, 2, 1, 0, 4. Can you get from index 0 to the last index? Keep one number, reach: the farthest index any jump so far can land on. Is index i inside the reach so far? No: nothing lands on i, so we are stuck. Reach covers the last index? Then true. Start at index 0, with reach at 0, and the goal is index 4.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card fades to the stage; five cells 3 2 1 0 4 rise in; a 'goal: last index' flag over cell 4 (Caveat); a reach marker sits at 0. THE RULES rail writes in rule by rule as each is named.",
+          "cues": {
+            "f0": "Start at index 0",
+            "r_check": "Is index i inside the reach so far?",
+            "r_stuck": "No: nothing lands on i, so we are stuck",
+            "r_done": "Reach covers the last index? Then true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Stretch the reach",
+      "chapter": "Stretch the reach",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Index 0 is inside the reach of 0, so we can stand on it. It lets us jump 3. Jump 3 from 0 lands as far as 3. That beats 0, so reach becomes 3. Reach only ever grows. It never shrinks, and we never go back to reconsider an earlier index.",
+          "frames": [
+            1,
+            2
+          ],
+          "on_screen": "Compare mark on cell 0 ('0 <= 0'); then cell 0 turns visited, cell 3 flashes (changed), a reach bracket stretches from 0 to 3 with '0 + 3 = 3'.",
+          "cues": {
+            "f1": "Index 0 is inside the reach of 0",
+            "f2": "Jump 3 from 0 lands as far as 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "No gain",
+      "chapter": "No gain",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Index 1 is inside the reach of 3, so jump 2 from 1 lands as far as 3. No gain. At index 2, a jump of 1 lands on 3. Still no gain. At index 3, the jump is 0, so it lands on 3 again. Reach stays 3. Index 4 is next, and reach is 3. Can we stand there? Pause and guess.",
+          "frames": [
+            3,
+            8
+          ],
+          "on_screen": "Fast-forward mark in the corner; the compare mark steps 1, 2, 3 with '1 <= 3', '2 <= 3', '3 <= 3'; each cell turns visited; the reach bracket stays at 3 with 1 + 2 = 3, 2 + 1 = 3, 3 + 0 = 3. Film holds on the last frame; the site overlays the predict card.",
+          "cues": {
+            "f3": "Index 1 is inside the reach of 3",
+            "f4": "jump 2 from 1 lands as far as 3",
+            "f5": "At index 2",
+            "f6": "a jump of 1 lands on 3",
+            "f7": "At index 3",
+            "f8": "the jump is 0"
+          },
+          "predict": {
+            "frame": 8,
+            "tag": "stuck-or-not"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Stuck",
+      "chapter": "Stuck",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "No. Index 4 is past reach 3, and no jump lands there. We're stuck, so we stop looking. Reach stopped at 3, short of the last index 4. Return false. The zero at index 3 is the wall. It's one pass, big O of n time and big O of 1 space, because you keep only reach. Your turn: step through it, then try your own jumps.",
+          "frames": [
+            9,
+            10
+          ],
+          "on_screen": "Cell 4 turns error with '4 > 3'; the reach bracket shows 'reach = 3 < 4'; 'Return false' lit. Complexity bar: 'time O(n) · space O(1)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f9": "Index 4 is past reach 3",
+            "f10": "Return false",
+            "cost": "big O of n time",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1) from the lesson example",
+              "from": "lesson:examples.0.space"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "tracer": "greedy/jump-game",
+  "title": "Jump game: how far can we reach?",
+  "label": "Jump game: how far can you reach?",
+  "lesson": "greedy",
+  "anchors": {
+    "init": "Start at index 0 with reach = 0",
+    "check": "Is index i inside the reach so far?",
+    "stuck": "No: nothing lands on i, so we are stuck",
+    "extend": "Yes: reach = max(reach, i + nums[i])",
+    "done": "Reach covers the last index? Then true"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "focus"
+    },
+    {
+      "name": "reach",
+      "role": "best"
+    },
+    {
+      "name": "last",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Stuck behind the zero",
+    "value": {
+      "nums": [
+        3,
+        2,
+        1,
+        0,
+        4
+      ]
+    }
+  },
+  "result": false,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 0"
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "reach": 0,
+        "last": 4
+      },
+      "say": "Start on index 0 with reach = 0: for now index 0 is the only place we can stand. The goal is index 4.",
+      "at": "init",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Cells within reach"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 0"
+          },
+          {
+            "target": "cell:0",
+            "text": "0 ≤ 0"
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "reach": 0,
+        "last": 4
+      },
+      "say": "Index 0 is inside the reach of 0, so we can stand on it. It lets us jump 3.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "reach",
+        "kind": "choice",
+        "prompt": "From index 0 you can jump 3, landing as far as 3. Reach is 0 now. Farthest reach becomes?",
+        "options": [
+          "0",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "why": "0 + 3 = 3 is farther than 0, so reach stretches to 3.",
+        "hint": "Keep the bigger of the old reach and where this jump lands."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:0",
+            "text": "0 + 3 = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Jump 3 from 0 lands as far as 3. That beats 0, so reach = 3.",
+      "at": "extend",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "stuck-or-not",
+        "kind": "choice",
+        "prompt": "Reach is 3. We step to index 1 next. Can we stand there?",
+        "options": [
+          "Yes, we can stand there",
+          "No, we are stuck"
+        ],
+        "answer": "Yes, we can stand there",
+        "why": "Index 1 is inside the reach of 3, so some earlier jump lands on it or flies past it.",
+        "hint": "Is the next index within reach?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:1",
+            "text": "1 ≤ 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Index 1 is inside the reach of 3, so we can stand on it. It lets us jump 2.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "reach",
+        "kind": "choice",
+        "prompt": "From index 1 you can jump 2, landing as far as 3. Reach is 3 now. Farthest reach becomes?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "why": "1 + 2 = 3 is no farther than 3. Reach never shrinks, so it stays 3.",
+        "hint": "Keep the bigger of the old reach and where this jump lands."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:1",
+            "text": "1 + 2 = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Jump 2 from 1 lands as far as 3, no better than 3. Reach stays 3.",
+      "at": "extend",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "stuck-or-not",
+        "kind": "choice",
+        "prompt": "Reach is 3. We step to index 2 next. Can we stand there?",
+        "options": [
+          "Yes, we can stand there",
+          "No, we are stuck"
+        ],
+        "answer": "Yes, we can stand there",
+        "why": "Index 2 is inside the reach of 3, so some earlier jump lands on it or flies past it.",
+        "hint": "Is the next index within reach?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:2",
+            "text": "2 ≤ 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Index 2 is inside the reach of 3, so we can stand on it. It lets us jump 1.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "reach",
+        "kind": "choice",
+        "prompt": "From index 2 you can jump 1, landing as far as 3. Reach is 3 now. Farthest reach becomes?",
+        "options": [
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "why": "2 + 1 = 3 is no farther than 3. Reach never shrinks, so it stays 3.",
+        "hint": "Keep the bigger of the old reach and where this jump lands."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:2",
+            "text": "2 + 1 = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Jump 1 from 2 lands as far as 3, no better than 3. Reach stays 3.",
+      "at": "extend",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "stuck-or-not",
+        "kind": "choice",
+        "prompt": "Reach is 3. We step to index 3 next. Can we stand there?",
+        "options": [
+          "Yes, we can stand there",
+          "No, we are stuck"
+        ],
+        "answer": "Yes, we can stand there",
+        "why": "Index 3 is inside the reach of 3, so some earlier jump lands on it or flies past it.",
+        "hint": "Is the next index within reach?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:3",
+            "text": "3 ≤ 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Index 3 is inside the reach of 3, so we can stand on it. It lets us jump 0.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "reach",
+        "kind": "choice",
+        "prompt": "From index 3 you can jump 0, landing as far as 3. Reach is 3 now. Farthest reach becomes?",
+        "options": [
+          "0",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "why": "3 + 0 = 3 is no farther than 3. Reach never shrinks, so it stays 3.",
+        "hint": "Keep the bigger of the old reach and where this jump lands."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "visited"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:3",
+            "text": "3 + 0 = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Jump 0 from 3 lands as far as 3, no better than 3. Reach stays 3.",
+      "at": "extend",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      },
+      "predict": {
+        "tag": "stuck-or-not",
+        "kind": "choice",
+        "prompt": "Reach is 3. We step to index 4 next. Can we stand there?",
+        "options": [
+          "Yes, we can stand there",
+          "No, we are stuck"
+        ],
+        "answer": "No, we are stuck",
+        "why": "Index 4 is past the reach of 3. No earlier jump gets that far, so we can't stand there.",
+        "hint": "Is the next index within reach?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "visited"
+          },
+          {
+            "index": 4,
+            "role": "error"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3"
+          },
+          {
+            "target": "cell:4",
+            "text": "4 > 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Index 4 is past reach 3: no jump lands there. We're stuck, so we stop looking.",
+      "at": "stuck",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "visited"
+          },
+          {
+            "index": 4,
+            "role": "error"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "reach = 3 < 4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "reach": 3,
+        "last": 4
+      },
+      "say": "Reach stopped at 3, short of the last index 4. The end can't be reached. Return false.",
+      "at": "done",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Cells within reach"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start at index 0 with reach = 0",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Is index i inside the reach so far?",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "extend",
+      "rule": "Yes: reach = max(reach, i + nums[i])",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "check",
+      "rule": "Is index i inside the reach so far?",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "extend",
+      "rule": "Yes: reach = max(reach, i + nums[i])",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Is index i inside the reach so far?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "extend",
+      "rule": "Yes: reach = max(reach, i + nums[i])",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Is index i inside the reach so far?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "extend",
+      "rule": "Yes: reach = max(reach, i + nums[i])",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "stuck",
+      "rule": "No: nothing lands on i, so we are stuck",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "done",
+      "rule": "Reach covers the last index? Then true",
+      "from": 10,
+      "to": 10
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "reach",
+      "kind": "choice",
+      "prompt": "From index 0 you can jump 3, landing as far as 3. Reach is 0 now. Farthest reach becomes?",
+      "options": [
+        "0",
+        "3",
+        "4"
+      ],
+      "answer": "3",
+      "why": "0 + 3 = 3 is farther than 0, so reach stretches to 3.",
+      "hint": "Keep the bigger of the old reach and where this jump lands."
+    },
+    {
+      "frame": 2,
+      "tag": "stuck-or-not",
+      "kind": "choice",
+      "prompt": "Reach is 3. We step to index 1 next. Can we stand there?",
+      "options": [
+        "Yes, we can stand there",
+        "No, we are stuck"
+      ],
+      "answer": "Yes, we can stand there",
+      "why": "Index 1 is inside the reach of 3, so some earlier jump lands on it or flies past it.",
+      "hint": "Is the next index within reach?"
+    },
+    {
+      "frame": 3,
+      "tag": "reach",
+      "kind": "choice",
+      "prompt": "From index 1 you can jump 2, landing as far as 3. Reach is 3 now. Farthest reach becomes?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "3",
+      "why": "1 + 2 = 3 is no farther than 3. Reach never shrinks, so it stays 3.",
+      "hint": "Keep the bigger of the old reach and where this jump lands."
+    },
+    {
+      "frame": 4,
+      "tag": "stuck-or-not",
+      "kind": "choice",
+      "prompt": "Reach is 3. We step to index 2 next. Can we stand there?",
+      "options": [
+        "Yes, we can stand there",
+        "No, we are stuck"
+      ],
+      "answer": "Yes, we can stand there",
+      "why": "Index 2 is inside the reach of 3, so some earlier jump lands on it or flies past it.",
+      "hint": "Is the next index within reach?"
+    },
+    {
+      "frame": 5,
+      "tag": "reach",
+      "kind": "choice",
+      "prompt": "From index 2 you can jump 1, landing as far as 3. Reach is 3 now. Farthest reach becomes?",
+      "options": [
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "3",
+      "why": "2 + 1 = 3 is no farther than 3. Reach never shrinks, so it stays 3.",
+      "hint": "Keep the bigger of the old reach and where this jump lands."
+    },
+    {
+      "frame": 6,
+      "tag": "stuck-or-not",
+      "kind": "choice",
+      "prompt": "Reach is 3. We step to index 3 next. Can we stand there?",
+      "options": [
+        "Yes, we can stand there",
+        "No, we are stuck"
+      ],
+      "answer": "Yes, we can stand there",
+      "why": "Index 3 is inside the reach of 3, so some earlier jump lands on it or flies past it.",
+      "hint": "Is the next index within reach?"
+    },
+    {
+      "frame": 7,
+      "tag": "reach",
+      "kind": "choice",
+      "prompt": "From index 3 you can jump 0, landing as far as 3. Reach is 3 now. Farthest reach becomes?",
+      "options": [
+        "0",
+        "3",
+        "4"
+      ],
+      "answer": "3",
+      "why": "3 + 0 = 3 is no farther than 3. Reach never shrinks, so it stays 3.",
+      "hint": "Keep the bigger of the old reach and where this jump lands."
+    },
+    {
+      "frame": 8,
+      "tag": "stuck-or-not",
+      "kind": "choice",
+      "prompt": "Reach is 3. We step to index 4 next. Can we stand there?",
+      "options": [
+        "Yes, we can stand there",
+        "No, we are stuck"
+      ],
+      "answer": "No, we are stuck",
+      "why": "Index 4 is past the reach of 3. No earlier jump gets that far, so we can't stand there.",
+      "hint": "Is the next index within reach?"
+    }
+  ]
+}

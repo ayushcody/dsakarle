@@ -1,0 +1,125 @@
+{
+  "id": "recursion/factorial",
+  "kind": "short",
+  "title": "Factorial: the call stack",
+  "lesson": "recursion",
+  "cost": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "What is fact of 4? Multiply 4 by everything below it. The function will ask a smaller copy of itself. Here are the rules. Base case: return 1. Otherwise, ask for the smaller answer, then combine it. So we start: fact of 4 is called, and its frame goes on the call stack.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Factorial: the call stack' fades to the stage; one box fact(4) appears in the call tree and on the stack; n shows 4; THE RULES rail writes in rule by rule; stack depth gauge reads 1.",
+          "cues": {
+            "f0": "its frame goes on the call stack",
+            "r_base": "Base case: return 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Calls go down",
+      "chapter": "Calls go down",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "It checks: 4 is not 1 or less, so it is not the base case. It asks for fact of 3. Now fact of 3 is on top of the stack, 2 deep. Same check, so it asks fact of 2, and the stack is 3 deep. Not the base case again, so fact of 1 is called. The stack is 4 deep. Does fact of 1 call again, or answer? Pause and guess.",
+          "frames": [
+            1,
+            6
+          ],
+          "predict": {
+            "frame": 6,
+            "tag": "base-case-yet"
+          },
+          "on_screen": "Each call box appears under the last and a new frame stacks on top: depths 2, 3, 4. n steps 4, 3, 2, 1. On the last frame the film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "it is not the base case",
+            "f2": "fact of 3 is on top",
+            "f3": "Same check",
+            "f4": "fact of 2, and the stack is 3 deep",
+            "f5": "Not the base case again",
+            "f6": "fact of 1 is called"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Answers come back",
+      "chapter": "Answers come back",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "It answers. Here n is 1, so the base case holds, and fact of 1 returns 1 without calling anyone. It leaves the stack, and the stack is 3 deep again. Until now every call was waiting. From here, every call can finish.",
+          "frames": [
+            7,
+            8
+          ],
+          "on_screen": "The base-case rule lights; fact(1) box turns found-green with '= 1' and pops off the stack; result shows 1; depth gauge 3.",
+          "cues": {
+            "f7": "Here n is 1",
+            "f8": "returns 1 without calling anyone"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Fact of 2 gets 1 back, so it returns 2 times 1, which is 2. The stack shrinks to 2. Then fact of 3 gets 2 back and returns 3 times 2, which is 6, and the stack shrinks to 1. Each call did a small multiplication and trusted the answer from below.",
+          "frames": [
+            9,
+            10
+          ],
+          "on_screen": "smaller and result variables update: 1 -> 2, then 2 -> 6; boxes fact(2) and fact(3) show '= 2' and '= 6'; depth 2 then 1.",
+          "cues": {
+            "f9": "it returns 2 times 1",
+            "f10": "returns 3 times 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Last, fact of 4 gets 6 back and returns 4 times 6, which is 24. The stack is empty. Fact of n makes n calls, and the stack is at most n deep, so it takes big O of n time and big O of n space. Your turn: step through it, then try a different n.",
+          "frames": [
+            11,
+            11
+          ],
+          "on_screen": "Root fact(4) marked found with '= 24'; stack empty; complexity bar 'time O(n) · space O(n)'; end card 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f11": "returns 4 times 6",
+            "cost": "big O of n time",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

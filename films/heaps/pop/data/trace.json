@@ -1,0 +1,2791 @@
+{
+  "tracer": "heaps/pop",
+  "title": "Pop (sift down)",
+  "label": "Pop (sift down)",
+  "lesson": "heaps",
+  "anchors": {
+    "init": "Start with a valid min-heap",
+    "take": "Take the root: it is the smallest",
+    "move": "Move the last element to the root and shrink the heap",
+    "children": "Find the smaller child of i",
+    "compare": "Is that child smaller than the moving value?",
+    "swap": "Yes: swap with it and keep sinking",
+    "settle": "No children, or none smaller: it stays here",
+    "done": "Return the popped values, smallest first"
+  },
+  "vars": [
+    {
+      "name": "smallest",
+      "label": "popped value",
+      "role": "best"
+    },
+    {
+      "name": "last",
+      "label": "last element",
+      "role": "value"
+    },
+    {
+      "name": "i",
+      "label": "i (moving value’s index)",
+      "role": "focus"
+    },
+    {
+      "name": "child",
+      "label": "smaller child",
+      "role": "ptrB"
+    },
+    {
+      "name": "popped",
+      "label": "popped so far",
+      "role": "value"
+    },
+    {
+      "name": "size",
+      "label": "heap size",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Pop twice from seven",
+    "value": {
+      "values": [
+        6,
+        2,
+        3,
+        4,
+        5,
+        9,
+        7
+      ],
+      "pops": 2
+    }
+  },
+  "result": [
+    2,
+    3
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    "h5",
+                    "h6"
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h6",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                4,
+                3,
+                6,
+                5,
+                9,
+                7
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": null,
+        "last": null,
+        "i": null,
+        "child": null,
+        "popped": [],
+        "size": 7
+      },
+      "say": "A min-heap built from 6, 2, 3, 4, 5, 9, 7. Pop 2 times: each pop hands back the smallest number left.",
+      "at": "init",
+      "gauge": {
+        "value": 7,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    "h5",
+                    "h6"
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h6",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                4,
+                3,
+                6,
+                5,
+                9,
+                7
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": null,
+        "i": null,
+        "child": null,
+        "popped": [],
+        "size": 7
+      },
+      "say": "Take the root, 2: in a min-heap the smallest of all 7 numbers is always at the top.",
+      "at": "take",
+      "gauge": {
+        "value": 7,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 7,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                7,
+                4,
+                3,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": 7,
+        "i": 0,
+        "child": null,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "Move the last number, 7, to the root and shrink the heap. It was a leaf, so it is probably too big up here.",
+      "at": "move",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 7,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                },
+                {
+                  "id": "h2",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "focus"
+                },
+                {
+                  "from": "h0",
+                  "to": "h2",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                7,
+                4,
+                3,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": 7,
+        "i": 0,
+        "child": 2,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "7 at index 0 has two children: 4 and 3. Only the smaller one matters.",
+      "at": "children",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      },
+      "predict": {
+        "tag": "which-child",
+        "kind": "cell",
+        "prompt": "7 has two children, 4 and 3. Click the child it should be compared with.",
+        "answer": "h2",
+        "why": "The smaller child, 3, is the one to compare with. If 7 must go down, it swaps with that child, because the other child is bigger and could not sit above it.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 7,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h2",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h2",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:h2",
+                  "text": "3 vs 7"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                7,
+                4,
+                3,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": 7,
+        "i": 0,
+        "child": 2,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "The smaller child is 3, at index 2. Compare 3 with 7.",
+      "at": "compare",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "7 is above its smaller child 3. What happens next?",
+        "options": [
+          "Swap and sink further",
+          "Stop: it stays here"
+        ],
+        "answer": "Swap and sink further",
+        "why": "3 is smaller than 7, and a min-heap wants the smaller number higher up, so they swap.",
+        "hint": "A parent must be no bigger than either child."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h2",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h2",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                7,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": 7,
+        "i": 2,
+        "child": 2,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "3 < 7, so swap: 3 rises to index 0 and 7 sinks to index 2.",
+      "at": "swap",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h2",
+                  "role": "focus"
+                },
+                {
+                  "id": "h5",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h2",
+                  "to": "h5",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                7,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": 7,
+        "i": 2,
+        "child": 5,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "7 at index 2 has just one child: 9.",
+      "at": "children",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h2",
+                  "role": "focus"
+                },
+                {
+                  "id": "h5",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h2",
+                  "to": "h5",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h2",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:h5",
+                  "text": "9 vs 7"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                7,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": 7,
+        "i": 2,
+        "child": 5,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "Compare 9 with 7.",
+      "at": "compare",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "7 is above its smaller child 9. What happens next?",
+        "options": [
+          "Swap and sink further",
+          "Stop: it stays here"
+        ],
+        "answer": "Stop: it stays here",
+        "why": "Even the smaller child, 9, is bigger than 7, so both children are bigger and 7 may stay.",
+        "hint": "A parent must be no bigger than either child."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h2",
+                  "role": "found"
+                },
+                {
+                  "id": "h5",
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                7,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 2,
+        "last": 7,
+        "i": 2,
+        "child": null,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "7 is no bigger than its smaller child 9, so it stays at index 2. The heap property holds again.",
+      "at": "settle",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    "h5",
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h5",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                7,
+                6,
+                5,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": null,
+        "i": null,
+        "child": null,
+        "popped": [
+          2
+        ],
+        "size": 6
+      },
+      "say": "Take the root, 3: in a min-heap the smallest of all 6 numbers is always at the top.",
+      "at": "take",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 9,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                9,
+                4,
+                7,
+                6,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 0,
+        "child": null,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "Move the last number, 9, to the root and shrink the heap. It was a leaf, so it is probably too big up here.",
+      "at": "move",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 9,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                },
+                {
+                  "id": "h2",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "focus"
+                },
+                {
+                  "from": "h0",
+                  "to": "h2",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                9,
+                4,
+                7,
+                6,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 0,
+        "child": 1,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "9 at index 0 has two children: 4 and 7. Only the smaller one matters.",
+      "at": "children",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      },
+      "predict": {
+        "tag": "which-child",
+        "kind": "cell",
+        "prompt": "9 has two children, 4 and 7. Click the child it should be compared with.",
+        "answer": "h1",
+        "why": "The smaller child, 4, is the one to compare with. If 9 must go down, it swaps with that child, because the other child is bigger and could not sit above it.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 9,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                },
+                {
+                  "id": "h1",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h0",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:h1",
+                  "text": "4 vs 9"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                9,
+                4,
+                7,
+                6,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 0,
+        "child": 1,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "The smaller child is 4, at index 1. Compare 4 with 9.",
+      "at": "compare",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "9 is above its smaller child 4. What happens next?",
+        "options": [
+          "Swap and sink further",
+          "Stop: it stays here"
+        ],
+        "answer": "Swap and sink further",
+        "why": "4 is smaller than 9, and a min-heap wants the smaller number higher up, so they swap.",
+        "hint": "A parent must be no bigger than either child."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 9,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "changed"
+                },
+                {
+                  "id": "h1",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h0",
+                  "to": "h1",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                9,
+                7,
+                6,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 1,
+        "child": 1,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "4 < 9, so swap: 4 rises to index 0 and 9 sinks to index 1.",
+      "at": "swap",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 9,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "focus"
+                },
+                {
+                  "id": "h3",
+                  "role": "compare"
+                },
+                {
+                  "id": "h4",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h3",
+                  "role": "focus"
+                },
+                {
+                  "from": "h1",
+                  "to": "h4",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                9,
+                7,
+                6,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 1,
+        "child": 4,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "9 at index 1 has two children: 6 and 5. Only the smaller one matters.",
+      "at": "children",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      },
+      "predict": {
+        "tag": "which-child",
+        "kind": "cell",
+        "prompt": "9 has two children, 6 and 5. Click the child it should be compared with.",
+        "answer": "h4",
+        "why": "The smaller child, 5, is the one to compare with. If 9 must go down, it swaps with that child, because the other child is bigger and could not sit above it.",
+        "hint": "Which child could safely become the parent of the other one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 9,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "focus"
+                },
+                {
+                  "id": "h4",
+                  "role": "compare"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h4",
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h1",
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "node:h4",
+                  "text": "5 vs 9"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                9,
+                7,
+                6,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 1,
+        "child": 4,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "The smaller child is 5, at index 4. Compare 5 with 9.",
+      "at": "compare",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      },
+      "predict": {
+        "tag": "swap-or-stop",
+        "kind": "choice",
+        "prompt": "9 is above its smaller child 5. What happens next?",
+        "options": [
+          "Swap and sink further",
+          "Stop: it stays here"
+        ],
+        "answer": "Swap and sink further",
+        "why": "5 is smaller than 9, and a min-heap wants the smaller number higher up, so they swap.",
+        "hint": "A parent must be no bigger than either child."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h1",
+                  "role": "changed"
+                },
+                {
+                  "id": "h4",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "h1",
+                  "to": "h4",
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                5,
+                7,
+                6,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 4,
+        "child": 4,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "5 < 9, so swap: 5 rises to index 1 and 9 sinks to index 4.",
+      "at": "swap",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h4",
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "target": "h4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                5,
+                7,
+                6,
+                9
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": 3,
+        "last": 9,
+        "i": 4,
+        "child": null,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "9 at index 4 has no children, so it stays. The heap property holds again.",
+      "at": "settle",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                5,
+                7,
+                6,
+                9
+              ],
+              "capacity": 7
+            }
+          }
+        ]
+      },
+      "vars": {
+        "smallest": null,
+        "last": null,
+        "i": null,
+        "child": null,
+        "popped": [
+          2,
+          3
+        ],
+        "size": 5
+      },
+      "say": "Popped 2, 3, smallest first. The heap now holds [4, 5, 7, 6, 9].",
+      "at": "done",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Heap size"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with a valid min-heap",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "take",
+      "rule": "Take the root: it is the smallest",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "move",
+      "rule": "Move the last element to the root and shrink the heap",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "children",
+      "rule": "Find the smaller child of i",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "compare",
+      "rule": "Is that child smaller than the moving value?",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap with it and keep sinking",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "children",
+      "rule": "Find the smaller child of i",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "compare",
+      "rule": "Is that child smaller than the moving value?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "settle",
+      "rule": "No children, or none smaller: it stays here",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "take",
+      "rule": "Take the root: it is the smallest",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "move",
+      "rule": "Move the last element to the root and shrink the heap",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "children",
+      "rule": "Find the smaller child of i",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "compare",
+      "rule": "Is that child smaller than the moving value?",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap with it and keep sinking",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "children",
+      "rule": "Find the smaller child of i",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "compare",
+      "rule": "Is that child smaller than the moving value?",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap with it and keep sinking",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "settle",
+      "rule": "No children, or none smaller: it stays here",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "done",
+      "rule": "Return the popped values, smallest first",
+      "from": 18,
+      "to": 18
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 3,
+      "tag": "which-child",
+      "kind": "cell",
+      "prompt": "7 has two children, 4 and 3. Click the child it should be compared with.",
+      "answer": "h2",
+      "why": "The smaller child, 3, is the one to compare with. If 7 must go down, it swaps with that child, because the other child is bigger and could not sit above it.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 4,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "7 is above its smaller child 3. What happens next?",
+      "options": [
+        "Swap and sink further",
+        "Stop: it stays here"
+      ],
+      "answer": "Swap and sink further",
+      "why": "3 is smaller than 7, and a min-heap wants the smaller number higher up, so they swap.",
+      "hint": "A parent must be no bigger than either child."
+    },
+    {
+      "frame": 7,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "7 is above its smaller child 9. What happens next?",
+      "options": [
+        "Swap and sink further",
+        "Stop: it stays here"
+      ],
+      "answer": "Stop: it stays here",
+      "why": "Even the smaller child, 9, is bigger than 7, so both children are bigger and 7 may stay.",
+      "hint": "A parent must be no bigger than either child."
+    },
+    {
+      "frame": 11,
+      "tag": "which-child",
+      "kind": "cell",
+      "prompt": "9 has two children, 4 and 7. Click the child it should be compared with.",
+      "answer": "h1",
+      "why": "The smaller child, 4, is the one to compare with. If 9 must go down, it swaps with that child, because the other child is bigger and could not sit above it.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 12,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "9 is above its smaller child 4. What happens next?",
+      "options": [
+        "Swap and sink further",
+        "Stop: it stays here"
+      ],
+      "answer": "Swap and sink further",
+      "why": "4 is smaller than 9, and a min-heap wants the smaller number higher up, so they swap.",
+      "hint": "A parent must be no bigger than either child."
+    },
+    {
+      "frame": 14,
+      "tag": "which-child",
+      "kind": "cell",
+      "prompt": "9 has two children, 6 and 5. Click the child it should be compared with.",
+      "answer": "h4",
+      "why": "The smaller child, 5, is the one to compare with. If 9 must go down, it swaps with that child, because the other child is bigger and could not sit above it.",
+      "hint": "Which child could safely become the parent of the other one?"
+    },
+    {
+      "frame": 15,
+      "tag": "swap-or-stop",
+      "kind": "choice",
+      "prompt": "9 is above its smaller child 5. What happens next?",
+      "options": [
+        "Swap and sink further",
+        "Stop: it stays here"
+      ],
+      "answer": "Swap and sink further",
+      "why": "5 is smaller than 9, and a min-heap wants the smaller number higher up, so they swap.",
+      "hint": "A parent must be no bigger than either child."
+    }
+  ]
+}

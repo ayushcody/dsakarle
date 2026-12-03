@@ -1,0 +1,161 @@
+{
+  "id": "fast-and-slow-pointers/cycle-start",
+  "kind": "short",
+  "title": "Find the cycle start",
+  "lesson": "fast-and-slow-pointers",
+  "cost": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are six nodes: 4, 8, 15, 16, 23, 42. The tail links back to 15. Where does the loop begin? Phase 1 is the race you know. Start slow and fast on the head. Phase 1, keep going while fast and fast next exist. slow takes 1 step, fast takes 2. If slow and fast are the same node, they met.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Find the cycle start' fades to the stage; six nodes rise in a row, the tail arrow bends back to the third; slow and fast sit on the head. Rules rail writes in the phase 1 rules as named.",
+          "cues": {
+            "f0": "Start slow and fast on the head",
+            "r_init": "Start slow and fast on the head",
+            "r_check": "Phase 1, keep going while fast and fast next exist",
+            "r_move": "slow takes 1 step, fast takes 2",
+            "r_meet": "If slow and fast are the same node, they met"
+          },
+          "numbers_ok": {
+            "6": {
+              "why": "list length",
+              "from": "trace:preset.value.values"
+            },
+            "16": {
+              "why": "node values of the preset list",
+              "from": "trace:preset.value.values"
+            },
+            "42": {
+              "why": "node values of the preset list",
+              "from": "trace:preset.value.values"
+            },
+            "8": {
+              "why": "node values of the preset list",
+              "from": "trace:preset.value.values"
+            },
+            "15": {
+              "why": "node values of the preset list",
+              "from": "trace:preset.value.values"
+            },
+            "23": {
+              "why": "node values of the preset list",
+              "from": "trace:preset.value.values"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Phase 1: the race",
+      "chapter": "Phase 1: the race",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Same race as before. First lap: fast has a node after it, so a lap starts. slow goes to 8, and fast goes to 15. Not the same node. Next lap starts. slow goes to 15, and fast goes to 23. Still different nodes, so keep racing.",
+          "frames": [
+            1,
+            6
+          ],
+          "on_screen": "Fast-forward mark; two laps, a step counter ticks up; pointers move 8 / 15 then 15 / 23.",
+          "cues": {
+            "f1": "fast has a node after it",
+            "f2": "slow goes to 8, and fast goes to 15",
+            "f3": "Not the same node",
+            "f4": "Next lap starts",
+            "f5": "slow goes to 15, and fast goes to 23",
+            "f6": "Still different nodes"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Next lap. slow goes to 16, and fast comes round to 15. Not the same node. One more lap. slow goes to 23, and fast goes to 23. They meet, inside the loop, on 23. That is not the start of the loop. So how do we find the start?",
+          "frames": [
+            7,
+            12
+          ],
+          "on_screen": "Fast-forward mark; two more laps; on the meeting node 23 turns found.",
+          "cues": {
+            "f7": "Next lap",
+            "f8": "slow goes to 16, and fast comes round to 15",
+            "f9": "Not the same node",
+            "f10": "One more lap",
+            "f11": "slow goes to 23, and fast goes to 23",
+            "f12": "They meet, inside the loop, on 23"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Phase 2: reset",
+      "chapter": "Phase 2: reset",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Phase 2, put slow back on the head, 4, and leave fast on 23. Why it works: head to entry equals meeting point to entry, give or take whole laps. Now both pointers will walk the same way. From here, how many steps does fast take each lap? Pause and guess.",
+          "frames": [
+            13,
+            13
+          ],
+          "predict": {
+            "frame": 13,
+            "tag": "speed-after-reset"
+          },
+          "on_screen": "slow jumps back to the head; 'first meeting' label stays on 23. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f13": "Phase 2, put slow back on the head",
+            "r_reset": "Phase 2, put slow back on the head"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The cycle start",
+      "chapter": "The cycle start",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "The answer is 1 step. Both walk at the same speed. slow goes to 8, fast goes to 42. Still different nodes. Both step again onto 15, the same node. Move both 1 step until they are the same node. Return that node, the cycle start, or null. Big O of n time, big O of 1 space. Your turn.",
+          "frames": [
+            14,
+            16
+          ],
+          "on_screen": "Both pointers step; labels 'one step' on each; node 15 turns found; 'Return that node' lit. Complexity bar and end card 'Your turn.'",
+          "cues": {
+            "f14": "slow goes to 8, fast goes to 42",
+            "f15": "Both step again onto 15",
+            "r_walk": "Move both 1 step until they are the same node",
+            "f16": "Return that node, the cycle start, or null",
+            "cost": "Big O of n time",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

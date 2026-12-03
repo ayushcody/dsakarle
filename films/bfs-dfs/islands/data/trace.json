@@ -1,0 +1,3701 @@
+{
+  "tracer": "bfs-dfs/islands",
+  "title": "Number of islands: flood fill",
+  "label": "Number of islands: flood fill",
+  "lesson": "bfs-dfs",
+  "anchors": {
+    "init": "Start with no labels and a count of 0",
+    "scan": "Scan the grid row by row; stop on land",
+    "counted": "Land that already has a label belongs to a counted island: skip",
+    "island": "Unlabelled land is a new island: count it, label it, push it",
+    "visit": "Pop a cell off the stack",
+    "push": "Label and push every unlabelled land neighbour",
+    "done": "Return the island count"
+  },
+  "vars": [
+    {
+      "name": "scan",
+      "label": "scan (row,col)",
+      "role": "ptrA"
+    },
+    {
+      "name": "cur",
+      "label": "popped cell",
+      "role": "focus"
+    },
+    {
+      "name": "count",
+      "label": "islands",
+      "role": "best"
+    },
+    {
+      "name": "stack",
+      "label": "cells on stack",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Four islands",
+    "value": {
+      "rows": [
+        "11000",
+        "11001",
+        "00100",
+        "00011"
+      ]
+    }
+  },
+  "result": 4,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [],
+              "pointers": []
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": null,
+        "cur": null,
+        "count": 0,
+        "stack": 0
+      },
+      "say": "A 4 by 5 grid. No cell has a label yet and the island count is 0.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": null,
+        "count": 0,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (0,0). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (0,0). New island, or already counted?",
+        "options": [
+          "New island",
+          "Already counted"
+        ],
+        "answer": "New island",
+        "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(0,0)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": null,
+        "count": 1,
+        "stack": 1
+      },
+      "say": "New island! Count is 1. Label (0,0) with A and push it on the stack.",
+      "at": "island"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": "(0,0)",
+        "count": 1,
+        "stack": 0
+      },
+      "say": "Pop (0,0) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "1",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "changed"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(0,1)",
+                "(1,0)"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": "(0,0)",
+        "count": 1,
+        "stack": 2
+      },
+      "say": "Label (0,1) and (1,0) with A and push them on the stack.",
+      "at": "push",
+      "predict": {
+        "tag": "next-fill",
+        "kind": "choice",
+        "prompt": "The stack holds 2 cells. Which one does the fill pop next?",
+        "options": [
+          "(0,1)",
+          "(1,0)"
+        ],
+        "answer": "(1,0)",
+        "why": "A stack gives back the last cell pushed first, so (1,0) comes off next.",
+        "hint": "Last in, first out: the newest cell on the stack leaves first."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "1",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(0,1)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": "(1,0)",
+        "count": 1,
+        "stack": 1
+      },
+      "say": "Pop (1,0) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(0,1)",
+                "(1,1)"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": "(1,0)",
+        "count": 1,
+        "stack": 2
+      },
+      "say": "Label (1,1) with A and push it on the stack.",
+      "at": "push",
+      "predict": {
+        "tag": "next-fill",
+        "kind": "choice",
+        "prompt": "The stack holds 2 cells. Which one does the fill pop next?",
+        "options": [
+          "(1,1)",
+          "(0,1)"
+        ],
+        "answer": "(1,1)",
+        "why": "A stack gives back the last cell pushed first, so (1,1) comes off next.",
+        "hint": "Last in, first out: the newest cell on the stack leaves first."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(0,1)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": "(1,1)",
+        "count": 1,
+        "stack": 1
+      },
+      "say": "Pop (1,1) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,0)",
+        "cur": "(0,1)",
+        "count": 1,
+        "stack": 0
+      },
+      "say": "Pop (0,1) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 1,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,1)",
+        "cur": null,
+        "count": 1,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (0,1). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (0,1). New island, or already counted?",
+        "options": [
+          "Already counted",
+          "New island"
+        ],
+        "answer": "Already counted",
+        "why": "An earlier fill already labelled it A, so it is part of an island counted before.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 0,
+                  "c": 1,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(0,1)",
+        "cur": null,
+        "count": 1,
+        "stack": 0
+      },
+      "say": "(0,1) already carries label A. Skip it; that island is counted.",
+      "at": "counted"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 1,
+                  "c": 0,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(1,0)",
+        "cur": null,
+        "count": 1,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (1,0). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (1,0). New island, or already counted?",
+        "options": [
+          "Already counted",
+          "New island"
+        ],
+        "answer": "Already counted",
+        "why": "An earlier fill already labelled it A, so it is part of an island counted before.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 1,
+                  "c": 0,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(1,0)",
+        "cur": null,
+        "count": 1,
+        "stack": 0
+      },
+      "say": "(1,0) already carries label A. Skip it; that island is counted.",
+      "at": "counted"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 1,
+                  "c": 1,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(1,1)",
+        "cur": null,
+        "count": 1,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (1,1). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (1,1). New island, or already counted?",
+        "options": [
+          "New island",
+          "Already counted"
+        ],
+        "answer": "Already counted",
+        "why": "An earlier fill already labelled it A, so it is part of an island counted before.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 1,
+                  "c": 1,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(1,1)",
+        "cur": null,
+        "count": 1,
+        "stack": 0
+      },
+      "say": "(1,1) already carries label A. Skip it; that island is counted.",
+      "at": "counted"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 1,
+                  "c": 4,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(1,4)",
+        "cur": null,
+        "count": 1,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (1,4). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (1,4). New island, or already counted?",
+        "options": [
+          "Already counted",
+          "New island"
+        ],
+        "answer": "New island",
+        "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 1,
+                  "c": 4,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(1,4)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(1,4)",
+        "cur": null,
+        "count": 2,
+        "stack": 1
+      },
+      "say": "New island! Count is 2. Label (1,4) with B and push it on the stack.",
+      "at": "island"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 1,
+                  "c": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(1,4)",
+        "cur": "(1,4)",
+        "count": 2,
+        "stack": 0
+      },
+      "say": "Pop (1,4) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 2,
+                  "c": 2,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(2,2)",
+        "cur": null,
+        "count": 2,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (2,2). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (2,2). New island, or already counted?",
+        "options": [
+          "New island",
+          "Already counted"
+        ],
+        "answer": "New island",
+        "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 2,
+                  "c": 2,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(2,2)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(2,2)",
+        "cur": null,
+        "count": 3,
+        "stack": 1
+      },
+      "say": "New island! Count is 3. Label (2,2) with C and push it on the stack.",
+      "at": "island"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 2,
+                  "c": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(2,2)",
+        "cur": "(2,2)",
+        "count": 3,
+        "stack": 0
+      },
+      "say": "Pop (2,2) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 3,
+                  "c": 3,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(3,3)",
+        "cur": null,
+        "count": 3,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (3,3). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (3,3). New island, or already counted?",
+        "options": [
+          "New island",
+          "Already counted"
+        ],
+        "answer": "New island",
+        "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "D",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 3,
+                  "c": 3,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(3,3)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(3,3)",
+        "cur": null,
+        "count": 4,
+        "stack": 1
+      },
+      "say": "New island! Count is 4. Label (3,3) with D and push it on the stack.",
+      "at": "island"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "D",
+                  "1"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 3,
+                  "c": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 3,
+                  "c": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(3,3)",
+        "cur": "(3,3)",
+        "count": 4,
+        "stack": 0
+      },
+      "say": "Pop (3,3) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "D",
+                  "D"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "r": 3,
+                  "c": 4,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 3,
+                  "c": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 3,
+                  "c": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "(3,4)"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(3,3)",
+        "cur": "(3,3)",
+        "count": 4,
+        "stack": 1
+      },
+      "say": "Label (3,4) with D and push it on the stack.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "D",
+                  "D"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 3,
+                  "c": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "cur",
+                  "r": 3,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(3,3)",
+        "cur": "(3,4)",
+        "count": 4,
+        "stack": 0
+      },
+      "say": "Pop (3,4) off the stack and check its four neighbours.",
+      "at": "visit"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "D",
+                  "D"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 3,
+                  "c": 4,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(3,4)",
+        "cur": null,
+        "count": 4,
+        "stack": 0
+      },
+      "say": "The scan reaches land at (3,4). Does it have a label yet?",
+      "at": "scan",
+      "predict": {
+        "tag": "new-island",
+        "kind": "choice",
+        "prompt": "The scan reaches land at (3,4). New island, or already counted?",
+        "options": [
+          "Already counted",
+          "New island"
+        ],
+        "answer": "Already counted",
+        "why": "An earlier fill already labelled it D, so it is part of an island counted before.",
+        "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "D",
+                  "D"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "visited"
+                },
+                {
+                  "r": 3,
+                  "c": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "scan",
+                  "r": 3,
+                  "c": 4,
+                  "role": "ptrA"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": "(3,4)",
+        "cur": null,
+        "count": 4,
+        "stack": 0
+      },
+      "say": "(3,4) already carries label D. Skip it; that island is counted.",
+      "at": "counted"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: 1 land, 0 water, letters are island labels",
+            "scene": {
+              "kind": "grid",
+              "label": "grid",
+              "rows": [
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "A",
+                  "A",
+                  "0",
+                  "0",
+                  "B"
+                ],
+                [
+                  "0",
+                  "0",
+                  "C",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "D",
+                  "D"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "found"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "found"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "found"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "found"
+                },
+                {
+                  "r": 1,
+                  "c": 4,
+                  "role": "found"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "found"
+                },
+                {
+                  "r": 3,
+                  "c": 3,
+                  "role": "found"
+                },
+                {
+                  "r": 3,
+                  "c": 4,
+                  "role": "found"
+                }
+              ],
+              "pointers": []
+            }
+          },
+          {
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "scan": null,
+        "cur": null,
+        "count": 4,
+        "stack": 0
+      },
+      "say": "The scan is finished. 4 islands.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with no labels and a count of 0",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "island",
+      "rule": "Unlabelled land is a new island: count it, label it, push it",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "visit",
+      "rule": "Pop a cell off the stack",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "push",
+      "rule": "Label and push every unlabelled land neighbour",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "visit",
+      "rule": "Pop a cell off the stack",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "push",
+      "rule": "Label and push every unlabelled land neighbour",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "visit",
+      "rule": "Pop a cell off the stack",
+      "from": 7,
+      "to": 8
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "counted",
+      "rule": "Land that already has a label belongs to a counted island: skip",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "counted",
+      "rule": "Land that already has a label belongs to a counted island: skip",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "counted",
+      "rule": "Land that already has a label belongs to a counted island: skip",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "island",
+      "rule": "Unlabelled land is a new island: count it, label it, push it",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "visit",
+      "rule": "Pop a cell off the stack",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "island",
+      "rule": "Unlabelled land is a new island: count it, label it, push it",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "visit",
+      "rule": "Pop a cell off the stack",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "island",
+      "rule": "Unlabelled land is a new island: count it, label it, push it",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "visit",
+      "rule": "Pop a cell off the stack",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "push",
+      "rule": "Label and push every unlabelled land neighbour",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "visit",
+      "rule": "Pop a cell off the stack",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "scan",
+      "rule": "Scan the grid row by row; stop on land",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "counted",
+      "rule": "Land that already has a label belongs to a counted island: skip",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "done",
+      "rule": "Return the island count",
+      "from": 28,
+      "to": 28
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (0,0). New island, or already counted?",
+      "options": [
+        "New island",
+        "Already counted"
+      ],
+      "answer": "New island",
+      "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    },
+    {
+      "frame": 4,
+      "tag": "next-fill",
+      "kind": "choice",
+      "prompt": "The stack holds 2 cells. Which one does the fill pop next?",
+      "options": [
+        "(0,1)",
+        "(1,0)"
+      ],
+      "answer": "(1,0)",
+      "why": "A stack gives back the last cell pushed first, so (1,0) comes off next.",
+      "hint": "Last in, first out: the newest cell on the stack leaves first."
+    },
+    {
+      "frame": 6,
+      "tag": "next-fill",
+      "kind": "choice",
+      "prompt": "The stack holds 2 cells. Which one does the fill pop next?",
+      "options": [
+        "(1,1)",
+        "(0,1)"
+      ],
+      "answer": "(1,1)",
+      "why": "A stack gives back the last cell pushed first, so (1,1) comes off next.",
+      "hint": "Last in, first out: the newest cell on the stack leaves first."
+    },
+    {
+      "frame": 9,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (0,1). New island, or already counted?",
+      "options": [
+        "Already counted",
+        "New island"
+      ],
+      "answer": "Already counted",
+      "why": "An earlier fill already labelled it A, so it is part of an island counted before.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    },
+    {
+      "frame": 11,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (1,0). New island, or already counted?",
+      "options": [
+        "Already counted",
+        "New island"
+      ],
+      "answer": "Already counted",
+      "why": "An earlier fill already labelled it A, so it is part of an island counted before.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    },
+    {
+      "frame": 13,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (1,1). New island, or already counted?",
+      "options": [
+        "New island",
+        "Already counted"
+      ],
+      "answer": "Already counted",
+      "why": "An earlier fill already labelled it A, so it is part of an island counted before.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    },
+    {
+      "frame": 15,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (1,4). New island, or already counted?",
+      "options": [
+        "Already counted",
+        "New island"
+      ],
+      "answer": "New island",
+      "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    },
+    {
+      "frame": 18,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (2,2). New island, or already counted?",
+      "options": [
+        "New island",
+        "Already counted"
+      ],
+      "answer": "New island",
+      "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    },
+    {
+      "frame": 21,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (3,3). New island, or already counted?",
+      "options": [
+        "New island",
+        "Already counted"
+      ],
+      "answer": "New island",
+      "why": "No earlier fill reached this cell, so it belongs to an island nobody has counted yet.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    },
+    {
+      "frame": 26,
+      "tag": "new-island",
+      "kind": "choice",
+      "prompt": "The scan reaches land at (3,4). New island, or already counted?",
+      "options": [
+        "Already counted",
+        "New island"
+      ],
+      "answer": "Already counted",
+      "why": "An earlier fill already labelled it D, so it is part of an island counted before.",
+      "hint": "Look for a letter in the cell: a label means an earlier fill reached it."
+    }
+  ]
+}

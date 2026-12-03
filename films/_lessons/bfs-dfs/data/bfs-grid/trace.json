@@ -1,0 +1,5485 @@
+{
+  "tracer": "bfs-dfs/bfs-grid",
+  "title": "BFS on a grid",
+  "label": "BFS on a grid",
+  "lesson": "bfs-dfs",
+  "anchors": {
+    "init": "Stamp S with distance 0 and queue it",
+    "pop": "Pop the cell at the front of the queue",
+    "skip": "Skip walls and cells that already have a distance",
+    "discover": "Stamp a new neighbour with distance + 1 and queue it",
+    "done": "Return the distance when E is popped, or -1"
+  },
+  "vars": [
+    {
+      "name": "cell",
+      "label": "cell (row,col)",
+      "role": "focus"
+    },
+    {
+      "name": "dist",
+      "label": "its distance",
+      "role": "value"
+    },
+    {
+      "name": "queued",
+      "label": "cells in queue",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Detour round a wall",
+    "value": {
+      "rows": [
+        "S..#",
+        ".#..",
+        "...E"
+      ]
+    }
+  },
+  "result": 5,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  null,
+                  null,
+                  "#"
+                ],
+                [
+                  null,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": []
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "0,0"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": null,
+        "dist": null,
+        "queued": 1
+      },
+      "say": "Cells are (row, col). Stamp S at (0,0) with distance 0 and put it in the queue.",
+      "at": "init",
+      "gauge": {
+        "value": 1,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  null,
+                  null,
+                  "#"
+                ],
+                [
+                  null,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,0",
+        "dist": 0,
+        "queued": 0
+      },
+      "say": "Pop (0,0) from the front. Its distance is 0. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 1,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(0,0) has distance 0. Its right neighbour (0,1) is open and new. What distance does it get?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": "1",
+        "why": "One step further than (0,0): 0 + 1 = 1. BFS finishes every distance-0 cell before any distance-1.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  null,
+                  "#"
+                ],
+                [
+                  null,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "0,1"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,0",
+        "dist": 0,
+        "queued": 1
+      },
+      "say": "Look right: (0,1) is open and new. Stamp it 1 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(0,0) has distance 0. Its down neighbour (1,0) is open and new. What distance does it get?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": "1",
+        "why": "One step further than (0,0): 0 + 1 = 1. BFS finishes every distance-0 cell before any distance-1.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  null,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "0,1",
+                "1,0"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,0",
+        "dist": 0,
+        "queued": 2
+      },
+      "say": "Look down: (1,0) is open and new. Stamp it 1 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 3,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+        "answer": "0,1",
+        "why": "A queue is first in, first out. (0,1) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  null,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,0"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,1",
+        "dist": 1,
+        "queued": 1
+      },
+      "say": "Pop (0,1) from the front. Its distance is 1. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 3,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(0,1) has distance 1. Its right neighbour (0,2) is open and new. What distance does it get?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": "2",
+        "why": "One step further than (0,1): 1 + 1 = 2. BFS finishes every distance-1 cell before any distance-2.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "changed"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,0",
+                "0,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,1",
+        "dist": 1,
+        "queued": 2
+      },
+      "say": "Look right: (0,2) is open and new. Stamp it 2 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "discarded"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1,1",
+                  "text": "wall"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,0",
+                "0,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,1",
+        "dist": 1,
+        "queued": 2
+      },
+      "say": "Look down: (1,1) is a wall. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "discarded"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0,0",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,0",
+                "0,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,1",
+        "dist": 1,
+        "queued": 2
+      },
+      "say": "Look left: (0,0) already has distance 0, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+        "answer": "1,0",
+        "why": "A queue is first in, first out. (1,0) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "0,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,0",
+        "dist": 1,
+        "queued": 1
+      },
+      "say": "Pop (1,0) from the front. Its distance is 1. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "discarded"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0,0",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "0,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,0",
+        "dist": 1,
+        "queued": 1
+      },
+      "say": "Look up: (0,0) already has distance 0, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "discarded"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1,1",
+                  "text": "wall"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "0,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,0",
+        "dist": 1,
+        "queued": 1
+      },
+      "say": "Look right: (1,1) is a wall. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(1,0) has distance 1. Its down neighbour (2,0) is open and new. What distance does it get?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "2",
+        "why": "One step further than (1,0): 1 + 1 = 2. BFS finishes every distance-1 cell before any distance-2.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "0,2",
+                "2,0"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,0",
+        "dist": 1,
+        "queued": 2
+      },
+      "say": "Look down: (2,0) is open and new. Stamp it 2 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 5,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+        "answer": "0,2",
+        "why": "A queue is first in, first out. (0,2) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,0"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,2",
+        "dist": 2,
+        "queued": 1
+      },
+      "say": "Pop (0,2) from the front. Its distance is 2. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 5,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  null,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 0,
+                  "c": 3,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0,3",
+                  "text": "wall"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,0"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,2",
+        "dist": 2,
+        "queued": 1
+      },
+      "say": "Look right: (0,3) is a wall. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 5,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(0,2) has distance 2. Its down neighbour (1,2) is open and new. What distance does it get?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "why": "One step further than (0,2): 2 + 1 = 3. BFS finishes every distance-2 cell before any distance-3.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "changed"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,0",
+                "1,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,2",
+        "dist": 2,
+        "queued": 2
+      },
+      "say": "Look down: (1,2) is open and new. Stamp it 3 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 6,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "discarded"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 0,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0,1",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,0",
+                "1,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "0,2",
+        "dist": 2,
+        "queued": 2
+      },
+      "say": "Look left: (0,1) already has distance 1, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 6,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+        "answer": "2,0",
+        "why": "A queue is first in, first out. (2,0) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,0",
+        "dist": 2,
+        "queued": 1
+      },
+      "say": "Pop (2,0) from the front. Its distance is 2. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 6,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1,0",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,0",
+        "dist": 2,
+        "queued": 1
+      },
+      "say": "Look up: (1,0) already has distance 1, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 6,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(2,0) has distance 2. Its right neighbour (2,1) is open and new. What distance does it get?",
+        "options": [
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "3",
+        "why": "One step further than (2,0): 2 + 1 = 3. BFS finishes every distance-2 cell before any distance-3.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  null
+                ],
+                [
+                  2,
+                  3,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,2",
+                "2,1"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,0",
+        "dist": 2,
+        "queued": 2
+      },
+      "say": "Look right: (2,1) is open and new. Stamp it 3 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 7,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+        "answer": "1,2",
+        "why": "A queue is first in, first out. (1,2) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  null
+                ],
+                [
+                  2,
+                  3,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,1"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,2",
+        "dist": 3,
+        "queued": 1
+      },
+      "say": "Pop (1,2) from the front. Its distance is 3. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 7,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  null
+                ],
+                [
+                  2,
+                  3,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0,2",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,1"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,2",
+        "dist": 3,
+        "queued": 1
+      },
+      "say": "Look up: (0,2) already has distance 2, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 7,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(1,2) has distance 3. Its right neighbour (1,3) is open and new. What distance does it get?",
+        "options": [
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "4",
+        "why": "One step further than (1,2): 3 + 1 = 4. BFS finishes every distance-3 cell before any distance-4.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  null,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "changed"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,1",
+                "1,3"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,2",
+        "dist": 3,
+        "queued": 2
+      },
+      "say": "Look right: (1,3) is open and new. Stamp it 4 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 8,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(1,2) has distance 3. Its down neighbour (2,2) is open and new. What distance does it get?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "4",
+        "why": "One step further than (1,2): 3 + 1 = 4. BFS finishes every distance-3 cell before any distance-4.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,1",
+                "1,3",
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,2",
+        "dist": 3,
+        "queued": 3
+      },
+      "say": "Look down: (2,2) is open and new. Stamp it 4 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1,1",
+                  "text": "wall"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,1",
+                "1,3",
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,2",
+        "dist": 3,
+        "queued": 3
+      },
+      "say": "Look left: (1,1) is a wall. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 3 cells. Click the cell that comes out of the queue next.",
+        "answer": "2,1",
+        "why": "A queue is first in, first out. (2,1) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,3",
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,1",
+        "dist": 3,
+        "queued": 2
+      },
+      "say": "Pop (2,1) from the front. Its distance is 3. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 1,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1,1",
+                  "text": "wall"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,3",
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,1",
+        "dist": 3,
+        "queued": 2
+      },
+      "say": "Look up: (1,1) is a wall. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "discarded"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2,2",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,3",
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,1",
+        "dist": 3,
+        "queued": 2
+      },
+      "say": "Look right: (2,2) already has distance 4, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "discarded"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 1,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2,0",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "1,3",
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,1",
+        "dist": 3,
+        "queued": 2
+      },
+      "say": "Look left: (2,0) already has distance 2, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+        "answer": "1,3",
+        "why": "A queue is first in, first out. (1,3) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,3",
+        "dist": 4,
+        "queued": 1
+      },
+      "say": "Pop (1,3) from the front. Its distance is 4. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  "E"
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 3,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 0,
+                  "c": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0,3",
+                  "text": "wall"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,2"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,3",
+        "dist": 4,
+        "queued": 1
+      },
+      "say": "Look up: (0,3) is a wall. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 9,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "distance-here",
+        "kind": "choice",
+        "prompt": "(1,3) has distance 4. Its down neighbour (2,3) is open and new. What distance does it get?",
+        "options": [
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": "5",
+        "why": "One step further than (1,3): 4 + 1 = 5. BFS finishes every distance-4 cell before any distance-5.",
+        "hint": "A neighbour is exactly one step away from the cell you popped."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "changed"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,2",
+                "2,3"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,3",
+        "dist": 4,
+        "queued": 2
+      },
+      "say": "Look down: (2,3) is open and new. Stamp it 5 and queue it at the back.",
+      "at": "discover",
+      "gauge": {
+        "value": 10,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "compare"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 1,
+                  "c": 3,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1,2",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,2",
+                "2,3"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "1,3",
+        "dist": 4,
+        "queued": 2
+      },
+      "say": "Look left: (1,2) already has distance 3, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 10,
+        "max": 10,
+        "label": "Cells reached"
+      },
+      "predict": {
+        "tag": "next-from-queue",
+        "kind": "cell",
+        "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+        "answer": "2,2",
+        "why": "A queue is first in, first out. (2,2) has waited longest, so it is the front and leaves first.",
+        "hint": "Look at the front end of the queue: the oldest cell."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,3"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,2",
+        "dist": 4,
+        "queued": 1
+      },
+      "say": "Pop (2,2) from the front. Its distance is 4. Check up, right, down, left.",
+      "at": "pop",
+      "gauge": {
+        "value": 10,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "discarded"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 1,
+                  "c": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1,2",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,3"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,2",
+        "dist": 4,
+        "queued": 1
+      },
+      "say": "Look up: (1,2) already has distance 3, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 10,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "discarded"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2,3",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,3"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,2",
+        "dist": 4,
+        "queued": 1
+      },
+      "say": "Look right: (2,3) already has distance 5, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 10,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "discarded"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "compare"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "next",
+                  "r": 2,
+                  "c": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2,1",
+                  "text": "already seen"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                "2,3"
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,2",
+        "dist": 4,
+        "queued": 1
+      },
+      "say": "Look left: (2,1) already has distance 3, so it was seen. Skip it.",
+      "at": "skip",
+      "gauge": {
+        "value": 10,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Grid: distance from S, written in each cell",
+            "scene": {
+              "kind": "grid",
+              "rows": [
+                [
+                  "S",
+                  1,
+                  2,
+                  "#"
+                ],
+                [
+                  1,
+                  "#",
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "rowLabels": [
+                "0",
+                "1",
+                "2"
+              ],
+              "colLabels": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "marks": [
+                {
+                  "r": 0,
+                  "c": 0,
+                  "role": "found"
+                },
+                {
+                  "r": 0,
+                  "c": 1,
+                  "role": "found"
+                },
+                {
+                  "r": 0,
+                  "c": 2,
+                  "role": "found"
+                },
+                {
+                  "r": 1,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 1,
+                  "c": 2,
+                  "role": "found"
+                },
+                {
+                  "r": 1,
+                  "c": 3,
+                  "role": "found"
+                },
+                {
+                  "r": 2,
+                  "c": 0,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 1,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 2,
+                  "role": "visited"
+                },
+                {
+                  "r": 2,
+                  "c": 3,
+                  "role": "found"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "cur",
+                  "r": 2,
+                  "c": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue (front is next out)",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "cell": "2,3",
+        "dist": 5,
+        "queued": 0
+      },
+      "say": "Pop E at (2,3). Its distance, 5, is the length of the shortest path.",
+      "at": "done",
+      "gauge": {
+        "value": 10,
+        "max": 10,
+        "label": "Cells reached"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Stamp S with distance 0 and queue it",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "discover",
+      "rule": "Stamp a new neighbour with distance + 1 and queue it",
+      "from": 2,
+      "to": 3
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "discover",
+      "rule": "Stamp a new neighbour with distance + 1 and queue it",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 6,
+      "to": 7
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 9,
+      "to": 10
+    },
+    {
+      "at": "discover",
+      "rule": "Stamp a new neighbour with distance + 1 and queue it",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "discover",
+      "rule": "Stamp a new neighbour with distance + 1 and queue it",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "discover",
+      "rule": "Stamp a new neighbour with distance + 1 and queue it",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "discover",
+      "rule": "Stamp a new neighbour with distance + 1 and queue it",
+      "from": 21,
+      "to": 22
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 25,
+      "to": 27
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "discover",
+      "rule": "Stamp a new neighbour with distance + 1 and queue it",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "pop",
+      "rule": "Pop the cell at the front of the queue",
+      "from": 32,
+      "to": 32
+    },
+    {
+      "at": "skip",
+      "rule": "Skip walls and cells that already have a distance",
+      "from": 33,
+      "to": 35
+    },
+    {
+      "at": "done",
+      "rule": "Return the distance when E is popped, or -1",
+      "from": 36,
+      "to": 36
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(0,0) has distance 0. Its right neighbour (0,1) is open and new. What distance does it get?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": "1",
+      "why": "One step further than (0,0): 0 + 1 = 1. BFS finishes every distance-0 cell before any distance-1.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 2,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(0,0) has distance 0. Its down neighbour (1,0) is open and new. What distance does it get?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": "1",
+      "why": "One step further than (0,0): 0 + 1 = 1. BFS finishes every distance-0 cell before any distance-1.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 3,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+      "answer": "0,1",
+      "why": "A queue is first in, first out. (0,1) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    },
+    {
+      "frame": 4,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(0,1) has distance 1. Its right neighbour (0,2) is open and new. What distance does it get?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": "2",
+      "why": "One step further than (0,1): 1 + 1 = 2. BFS finishes every distance-1 cell before any distance-2.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 7,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+      "answer": "1,0",
+      "why": "A queue is first in, first out. (1,0) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    },
+    {
+      "frame": 10,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(1,0) has distance 1. Its down neighbour (2,0) is open and new. What distance does it get?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "2",
+      "why": "One step further than (1,0): 1 + 1 = 2. BFS finishes every distance-1 cell before any distance-2.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 11,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+      "answer": "0,2",
+      "why": "A queue is first in, first out. (0,2) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    },
+    {
+      "frame": 13,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(0,2) has distance 2. Its down neighbour (1,2) is open and new. What distance does it get?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "3",
+      "why": "One step further than (0,2): 2 + 1 = 3. BFS finishes every distance-2 cell before any distance-3.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 15,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+      "answer": "2,0",
+      "why": "A queue is first in, first out. (2,0) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    },
+    {
+      "frame": 17,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(2,0) has distance 2. Its right neighbour (2,1) is open and new. What distance does it get?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "3",
+      "why": "One step further than (2,0): 2 + 1 = 3. BFS finishes every distance-2 cell before any distance-3.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 18,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+      "answer": "1,2",
+      "why": "A queue is first in, first out. (1,2) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    },
+    {
+      "frame": 20,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(1,2) has distance 3. Its right neighbour (1,3) is open and new. What distance does it get?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "4",
+      "why": "One step further than (1,2): 3 + 1 = 4. BFS finishes every distance-3 cell before any distance-4.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 21,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(1,2) has distance 3. Its down neighbour (2,2) is open and new. What distance does it get?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "4",
+      "why": "One step further than (1,2): 3 + 1 = 4. BFS finishes every distance-3 cell before any distance-4.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 23,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 3 cells. Click the cell that comes out of the queue next.",
+      "answer": "2,1",
+      "why": "A queue is first in, first out. (2,1) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    },
+    {
+      "frame": 27,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+      "answer": "1,3",
+      "why": "A queue is first in, first out. (1,3) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    },
+    {
+      "frame": 29,
+      "tag": "distance-here",
+      "kind": "choice",
+      "prompt": "(1,3) has distance 4. Its down neighbour (2,3) is open and new. What distance does it get?",
+      "options": [
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": "5",
+      "why": "One step further than (1,3): 4 + 1 = 5. BFS finishes every distance-4 cell before any distance-5.",
+      "hint": "A neighbour is exactly one step away from the cell you popped."
+    },
+    {
+      "frame": 31,
+      "tag": "next-from-queue",
+      "kind": "cell",
+      "prompt": "The queue holds 2 cells. Click the cell that comes out of the queue next.",
+      "answer": "2,2",
+      "why": "A queue is first in, first out. (2,2) has waited longest, so it is the front and leaves first.",
+      "hint": "Look at the front end of the queue: the oldest cell."
+    }
+  ]
+}

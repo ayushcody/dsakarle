@@ -1,0 +1,3137 @@
+{
+  "tracer": "dynamic-programming/knapsack",
+  "title": "0/1 knapsack (take or skip)",
+  "label": "0/1 knapsack: take it or leave it",
+  "lesson": "dynamic-programming",
+  "anchors": {
+    "init": "Make a table: dp[i][w] = best value, first i items, capacity w",
+    "base": "Row 0 and column 0 are 0: no items or no room",
+    "skip": "Item is too heavy: copy dp[i − 1][w]",
+    "look": "Compare skipping it with taking it",
+    "pick": "dp[i][w] = the larger of skip and take",
+    "done": "The bottom-right cell is the answer"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrA"
+    },
+    {
+      "name": "w",
+      "role": "ptrB"
+    },
+    {
+      "name": "wt",
+      "role": "value"
+    },
+    {
+      "name": "val",
+      "role": "value"
+    },
+    {
+      "name": "skip",
+      "role": "value"
+    },
+    {
+      "name": "take",
+      "role": "value"
+    },
+    {
+      "name": "best",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "3 items, capacity 5",
+    "value": {
+      "weights": [
+        2,
+        3,
+        4
+      ],
+      "values": [
+        3,
+        4,
+        5
+      ],
+      "capacity": 5
+    }
+  },
+  "result": 7,
+  "frames": [
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "vars": {
+        "i": null,
+        "w": null,
+        "wt": null,
+        "val": null,
+        "skip": null,
+        "take": null,
+        "best": null
+      },
+      "say": "3 items, capacity 5. dp[i][w] = best value from the first i items in a bag that holds w.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 4,
+            "role": "changed"
+          },
+          {
+            "r": 0,
+            "c": 5,
+            "role": "changed"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "changed"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "w": null,
+        "wt": null,
+        "val": null,
+        "skip": null,
+        "take": null,
+        "best": null
+      },
+      "say": "Row 0 (no items) and column 0 (no room) are 0: nothing fits, so nothing is worth anything.",
+      "at": "base",
+      "gauge": {
+        "value": 9,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 1,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": null,
+        "best": 0
+      },
+      "say": "Item 1 weighs 2, more than 1. It can't fit, so dp[1][1] = dp[0][1] = 0.",
+      "at": "skip",
+      "gauge": {
+        "value": 10,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              2
+            ]
+          },
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0,2",
+            "text": "skip"
+          },
+          {
+            "target": "cell:0,0",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 2,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": null
+      },
+      "say": "Item 1 fits. Skip it: 0. Take it: dp[0][0] + 3 = 3.",
+      "at": "look",
+      "gauge": {
+        "value": 10,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 1 (weight 2, value 3) fits in capacity 2. Skipping keeps 0; taking gives 3. Which does dp[1][2] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[0][0] + 3 = 3, which beats 0 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 2,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": 3
+      },
+      "say": "Taking wins: dp[1][2] = max(0, 3) = 3.",
+      "at": "pick",
+      "gauge": {
+        "value": 11,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          },
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0,3",
+            "text": "skip"
+          },
+          {
+            "target": "cell:0,1",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 3,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": null
+      },
+      "say": "Item 1 fits. Skip it: 0. Take it: dp[0][1] + 3 = 3.",
+      "at": "look",
+      "gauge": {
+        "value": 11,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 1 (weight 2, value 3) fits in capacity 3. Skipping keeps 0; taking gives 3. Which does dp[1][3] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[0][1] + 3 = 3, which beats 0 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 3,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": 3
+      },
+      "say": "Taking wins: dp[1][3] = max(0, 3) = 3.",
+      "at": "pick",
+      "gauge": {
+        "value": 12,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 4,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              4
+            ],
+            "to": [
+              1,
+              4
+            ]
+          },
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              4
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0,4",
+            "text": "skip"
+          },
+          {
+            "target": "cell:0,2",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 4,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": null
+      },
+      "say": "Item 1 fits. Skip it: 0. Take it: dp[0][2] + 3 = 3.",
+      "at": "look",
+      "gauge": {
+        "value": 12,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 1 (weight 2, value 3) fits in capacity 4. Skipping keeps 0; taking gives 3. Which does dp[1][4] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[0][2] + 3 = 3, which beats 0 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 4,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 4,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": 3
+      },
+      "say": "Taking wins: dp[1][4] = max(0, 3) = 3.",
+      "at": "pick",
+      "gauge": {
+        "value": 13,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 0,
+            "c": 5,
+            "role": "compare"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 5,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              5
+            ],
+            "to": [
+              1,
+              5
+            ]
+          },
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              5
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0,5",
+            "text": "skip"
+          },
+          {
+            "target": "cell:0,3",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 5,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": null
+      },
+      "say": "Item 1 fits. Skip it: 0. Take it: dp[0][3] + 3 = 3.",
+      "at": "look",
+      "gauge": {
+        "value": 13,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 1 (weight 2, value 3) fits in capacity 5. Skipping keeps 0; taking gives 3. Which does dp[1][5] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[0][3] + 3 = 3, which beats 0 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 5,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              5
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "w": 5,
+        "wt": 2,
+        "val": 3,
+        "skip": 0,
+        "take": 3,
+        "best": 3
+      },
+      "say": "Taking wins: dp[1][5] = max(0, 3) = 3.",
+      "at": "pick",
+      "gauge": {
+        "value": 14,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 1,
+        "wt": 3,
+        "val": 4,
+        "skip": 0,
+        "take": null,
+        "best": 0
+      },
+      "say": "Item 2 weighs 3, more than 1. It can't fit, so dp[2][1] = dp[1][1] = 0.",
+      "at": "skip",
+      "gauge": {
+        "value": 15,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 2,
+        "wt": 3,
+        "val": 4,
+        "skip": 3,
+        "take": null,
+        "best": 3
+      },
+      "say": "Item 2 weighs 3, more than 2. It can't fit, so dp[2][2] = dp[1][2] = 3.",
+      "at": "skip",
+      "gauge": {
+        "value": 16,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1,3",
+            "text": "skip"
+          },
+          {
+            "target": "cell:1,0",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 3,
+        "wt": 3,
+        "val": 4,
+        "skip": 3,
+        "take": 4,
+        "best": null
+      },
+      "say": "Item 2 fits. Skip it: 3. Take it: dp[1][0] + 4 = 4.",
+      "at": "look",
+      "gauge": {
+        "value": 16,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 2 (weight 3, value 4) fits in capacity 3. Skipping keeps 3; taking gives 4. Which does dp[2][3] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[1][0] + 4 = 4, which beats 3 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 3,
+        "wt": 3,
+        "val": 4,
+        "skip": 3,
+        "take": 4,
+        "best": 4
+      },
+      "say": "Taking wins: dp[2][3] = max(3, 4) = 4.",
+      "at": "pick",
+      "gauge": {
+        "value": 17,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 4,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              4
+            ],
+            "to": [
+              2,
+              4
+            ]
+          },
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              4
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1,4",
+            "text": "skip"
+          },
+          {
+            "target": "cell:1,1",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 4,
+        "wt": 3,
+        "val": 4,
+        "skip": 3,
+        "take": 4,
+        "best": null
+      },
+      "say": "Item 2 fits. Skip it: 3. Take it: dp[1][1] + 4 = 4.",
+      "at": "look",
+      "gauge": {
+        "value": 17,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 2 (weight 3, value 4) fits in capacity 4. Skipping keeps 3; taking gives 4. Which does dp[2][4] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[1][1] + 4 = 4, which beats 3 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 4,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              4
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 4,
+        "wt": 3,
+        "val": 4,
+        "skip": 3,
+        "take": 4,
+        "best": 4
+      },
+      "say": "Taking wins: dp[2][4] = max(3, 4) = 4.",
+      "at": "pick",
+      "gauge": {
+        "value": 18,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            null
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 1,
+            "c": 5,
+            "role": "compare"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 5,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              5
+            ],
+            "to": [
+              2,
+              5
+            ]
+          },
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              5
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1,5",
+            "text": "skip"
+          },
+          {
+            "target": "cell:1,2",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 5,
+        "wt": 3,
+        "val": 4,
+        "skip": 3,
+        "take": 7,
+        "best": null
+      },
+      "say": "Item 2 fits. Skip it: 3. Take it: dp[1][2] + 4 = 7.",
+      "at": "look",
+      "gauge": {
+        "value": 18,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 2 (weight 3, value 4) fits in capacity 5. Skipping keeps 3; taking gives 7. Which does dp[2][5] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[1][2] + 4 = 7, which beats 3 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 5,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "w": 5,
+        "wt": 3,
+        "val": 4,
+        "skip": 3,
+        "take": 7,
+        "best": 7
+      },
+      "say": "Taking wins: dp[2][5] = max(3, 7) = 7.",
+      "at": "pick",
+      "gauge": {
+        "value": 19,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "w": 1,
+        "wt": 4,
+        "val": 5,
+        "skip": 0,
+        "take": null,
+        "best": 0
+      },
+      "say": "Item 3 weighs 4, more than 1. It can't fit, so dp[3][1] = dp[2][1] = 0.",
+      "at": "skip",
+      "gauge": {
+        "value": 20,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            null,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 2,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "w": 2,
+        "wt": 4,
+        "val": 5,
+        "skip": 3,
+        "take": null,
+        "best": 3
+      },
+      "say": "Item 3 weighs 4, more than 2. It can't fit, so dp[3][2] = dp[2][2] = 3.",
+      "at": "skip",
+      "gauge": {
+        "value": 21,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 3,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "w": 3,
+        "wt": 4,
+        "val": 5,
+        "skip": 4,
+        "take": null,
+        "best": 4
+      },
+      "say": "Item 3 weighs 4, more than 3. It can't fit, so dp[3][3] = dp[2][3] = 4.",
+      "at": "skip",
+      "gauge": {
+        "value": 22,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            null,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 4,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 4,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              4
+            ],
+            "to": [
+              3,
+              4
+            ]
+          },
+          {
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              3,
+              4
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2,4",
+            "text": "skip"
+          },
+          {
+            "target": "cell:2,0",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "w": 4,
+        "wt": 4,
+        "val": 5,
+        "skip": 4,
+        "take": 5,
+        "best": null
+      },
+      "say": "Item 3 fits. Skip it: 4. Take it: dp[2][0] + 5 = 5.",
+      "at": "look",
+      "gauge": {
+        "value": 22,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 3 (weight 4, value 5) fits in capacity 4. Skipping keeps 4; taking gives 5. Which does dp[3][4] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Take it",
+        "why": "Taking gives dp[2][0] + 5 = 5, which beats 4 from skipping.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            5,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 4,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "w": 4,
+        "wt": 4,
+        "val": 5,
+        "skip": 4,
+        "take": 5,
+        "best": 5
+      },
+      "say": "Taking wins: dp[3][4] = max(4, 5) = 5.",
+      "at": "pick",
+      "gauge": {
+        "value": 23,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            5,
+            null
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 2,
+            "c": 5,
+            "role": "compare"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "role": "compare"
+          },
+          {
+            "r": 3,
+            "c": 5,
+            "role": "focus"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              5
+            ],
+            "to": [
+              3,
+              5
+            ]
+          },
+          {
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              3,
+              5
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2,5",
+            "text": "skip"
+          },
+          {
+            "target": "cell:2,1",
+            "text": "take"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "w": 5,
+        "wt": 4,
+        "val": 5,
+        "skip": 7,
+        "take": 5,
+        "best": null
+      },
+      "say": "Item 3 fits. Skip it: 7. Take it: dp[2][1] + 5 = 5.",
+      "at": "look",
+      "gauge": {
+        "value": 23,
+        "max": 24,
+        "label": "Cells filled"
+      },
+      "predict": {
+        "tag": "take-or-skip",
+        "kind": "choice",
+        "prompt": "Item 3 (weight 4, value 5) fits in capacity 5. Skipping keeps 7; taking gives 5. Which does dp[3][5] use?",
+        "options": [
+          "Take it",
+          "Skip it"
+        ],
+        "answer": "Skip it",
+        "why": "Skipping keeps 7, which is better than the 5 you would get by taking item 3.",
+        "hint": "Compare the two numbers. The bigger one wins."
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            5,
+            7
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 5,
+            "role": "changed"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              2,
+              5
+            ],
+            "to": [
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "w": 5,
+        "wt": 4,
+        "val": 5,
+        "skip": 7,
+        "take": 5,
+        "best": 7
+      },
+      "say": "Skipping wins: dp[3][5] = max(7, 5) = 7.",
+      "at": "pick",
+      "gauge": {
+        "value": 24,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "grid",
+        "label": "dp",
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            5,
+            7
+          ]
+        ],
+        "rowLabels": [
+          "—",
+          "w2 v3",
+          "w3 v4",
+          "w4 v5"
+        ],
+        "colLabels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "marks": [
+          {
+            "r": 3,
+            "c": 5,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "w": null,
+        "wt": null,
+        "val": null,
+        "skip": null,
+        "take": null,
+        "best": 7
+      },
+      "say": "The bottom-right cell holds 7: the most value that fits in capacity 5.",
+      "at": "done",
+      "gauge": {
+        "value": 24,
+        "max": 24,
+        "label": "Cells filled"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Make a table: dp[i][w] = best value, first i items, capacity w",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "base",
+      "rule": "Row 0 and column 0 are 0: no items or no room",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "skip",
+      "rule": "Item is too heavy: copy dp[i − 1][w]",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "skip",
+      "rule": "Item is too heavy: copy dp[i − 1][w]",
+      "from": 11,
+      "to": 12
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "skip",
+      "rule": "Item is too heavy: copy dp[i − 1][w]",
+      "from": 19,
+      "to": 21
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "look",
+      "rule": "Compare skipping it with taking it",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "pick",
+      "rule": "dp[i][w] = the larger of skip and take",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "done",
+      "rule": "The bottom-right cell is the answer",
+      "from": 26,
+      "to": 26
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 3,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 1 (weight 2, value 3) fits in capacity 2. Skipping keeps 0; taking gives 3. Which does dp[1][2] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[0][0] + 3 = 3, which beats 0 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 5,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 1 (weight 2, value 3) fits in capacity 3. Skipping keeps 0; taking gives 3. Which does dp[1][3] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[0][1] + 3 = 3, which beats 0 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 7,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 1 (weight 2, value 3) fits in capacity 4. Skipping keeps 0; taking gives 3. Which does dp[1][4] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[0][2] + 3 = 3, which beats 0 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 9,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 1 (weight 2, value 3) fits in capacity 5. Skipping keeps 0; taking gives 3. Which does dp[1][5] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[0][3] + 3 = 3, which beats 0 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 13,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 2 (weight 3, value 4) fits in capacity 3. Skipping keeps 3; taking gives 4. Which does dp[2][3] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[1][0] + 4 = 4, which beats 3 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 15,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 2 (weight 3, value 4) fits in capacity 4. Skipping keeps 3; taking gives 4. Which does dp[2][4] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[1][1] + 4 = 4, which beats 3 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 17,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 2 (weight 3, value 4) fits in capacity 5. Skipping keeps 3; taking gives 7. Which does dp[2][5] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[1][2] + 4 = 7, which beats 3 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 22,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 3 (weight 4, value 5) fits in capacity 4. Skipping keeps 4; taking gives 5. Which does dp[3][4] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Take it",
+      "why": "Taking gives dp[2][0] + 5 = 5, which beats 4 from skipping.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    },
+    {
+      "frame": 24,
+      "tag": "take-or-skip",
+      "kind": "choice",
+      "prompt": "Item 3 (weight 4, value 5) fits in capacity 5. Skipping keeps 7; taking gives 5. Which does dp[3][5] use?",
+      "options": [
+        "Take it",
+        "Skip it"
+      ],
+      "answer": "Skip it",
+      "why": "Skipping keeps 7, which is better than the 5 you would get by taking item 3.",
+      "hint": "Compare the two numbers. The bigger one wins."
+    }
+  ]
+}

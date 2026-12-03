@@ -1,0 +1,3645 @@
+{
+  "tracer": "linked-lists/merge-sorted",
+  "title": "Merge two sorted lists",
+  "label": "Merge two sorted lists",
+  "lesson": "linked-lists",
+  "anchors": {
+    "init": "Start with a dummy node and tail = dummy",
+    "compare": "Compare the fronts: a.val <= b.val?",
+    "attach": "Attach the smaller node: tail.next = it",
+    "advance": "Slide forward: tail = tail.next",
+    "stop": "Stop when either list is null",
+    "leftover": "Attach the leftover list in one move",
+    "done": "Return dummy.next"
+  },
+  "vars": [
+    {
+      "name": "a",
+      "label": "a value",
+      "role": "ptrA"
+    },
+    {
+      "name": "b",
+      "label": "b value",
+      "role": "ptrB"
+    },
+    {
+      "name": "tail",
+      "label": "tail value",
+      "role": "focus"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Interleaved: 1, 3, 5 and 2, 4, 6",
+    "value": {
+      "a": [
+        1,
+        3,
+        5
+      ],
+      "b": [
+        2,
+        4,
+        6
+      ]
+    }
+  },
+  "result": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a0",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": []
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b0",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": []
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "d",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 1,
+        "b": 2,
+        "tail": "dummy"
+      },
+      "say": "Make a dummy node and put tail on it. a starts at 1, b at 2. The merged list will grow after tail.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a0",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b0",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "d",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 1,
+        "b": 2,
+        "tail": "dummy"
+      },
+      "say": "Compare a = 1 with b = 2. 1 is smaller, so the node from A goes next.",
+      "at": "compare",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Nodes merged"
+      },
+      "predict": {
+        "tag": "which-next",
+        "kind": "choice",
+        "prompt": "a is on 1 and b is on 2. Which node goes next: from A or from B?",
+        "options": [
+          "From list A",
+          "From list B"
+        ],
+        "answer": "From list A",
+        "why": "1 is smaller than 2, and both lists are sorted, so 1 is the smallest node left.",
+        "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a1",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a0",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b0",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": []
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0",
+                  "role": "changed"
+                },
+                {
+                  "from": "m0",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "d",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m0",
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 2,
+        "tail": "dummy"
+      },
+      "say": "tail.next = a: 1 joins the merged list. a moves on to 3.",
+      "at": "attach",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a1",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b0",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": []
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m0",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 2,
+        "tail": 1
+      },
+      "say": "tail = tail.next: tail slides onto 1, the newest node. Merged so far: 1.",
+      "at": "advance",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a1",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b0",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m0",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 2,
+        "tail": 1
+      },
+      "say": "Compare a = 3 with b = 2. 2 is smaller, so the node from B goes next.",
+      "at": "compare",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes merged"
+      },
+      "predict": {
+        "tag": "which-next",
+        "kind": "choice",
+        "prompt": "a is on 3 and b is on 2. Which node goes next: from A or from B?",
+        "options": [
+          "From list A",
+          "From list B"
+        ],
+        "answer": "From list B",
+        "why": "2 is smaller than 3, and both lists are sorted, so 2 is the smallest node left.",
+        "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a1",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b1",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b0",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1",
+                  "role": "changed"
+                },
+                {
+                  "from": "m1",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m1",
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 4,
+        "tail": 1
+      },
+      "say": "tail.next = b: 2 joins the merged list. b moves on to 4.",
+      "at": "attach",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a1",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b1",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m1",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m1",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 4,
+        "tail": 2
+      },
+      "say": "tail = tail.next: tail slides onto 2, the newest node. Merged so far: 1 → 2.",
+      "at": "advance",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a1",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b1",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m1",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 3,
+        "b": 4,
+        "tail": 2
+      },
+      "say": "Compare a = 3 with b = 4. 3 is smaller, so the node from A goes next.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes merged"
+      },
+      "predict": {
+        "tag": "which-next",
+        "kind": "choice",
+        "prompt": "a is on 3 and b is on 4. Which node goes next: from A or from B?",
+        "options": [
+          "From list A",
+          "From list B"
+        ],
+        "answer": "From list A",
+        "why": "3 is smaller than 4, and both lists are sorted, so 3 is the smallest node left.",
+        "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a2",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b1",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2",
+                  "role": "changed"
+                },
+                {
+                  "from": "m2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m1",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m2",
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 4,
+        "tail": 2
+      },
+      "say": "tail.next = a: 3 joins the merged list. a moves on to 5.",
+      "at": "attach",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a2",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b1",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m2",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 4,
+        "tail": 3
+      },
+      "say": "tail = tail.next: tail slides onto 3, the newest node. Merged so far: 1 → 2 → 3.",
+      "at": "advance",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a2",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b1",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m2",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 4,
+        "tail": 3
+      },
+      "say": "Compare a = 5 with b = 4. 4 is smaller, so the node from B goes next.",
+      "at": "compare",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes merged"
+      },
+      "predict": {
+        "tag": "which-next",
+        "kind": "choice",
+        "prompt": "a is on 5 and b is on 4. Which node goes next: from A or from B?",
+        "options": [
+          "From list A",
+          "From list B"
+        ],
+        "answer": "From list B",
+        "why": "4 is smaller than 5, and both lists are sorted, so 4 is the smallest node left.",
+        "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a2",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b2",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3",
+                  "role": "changed"
+                },
+                {
+                  "from": "m3",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m3",
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 6,
+        "tail": 3
+      },
+      "say": "tail.next = b: 4 joins the merged list. b moves on to 6.",
+      "at": "attach",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a2",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b2",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3"
+                },
+                {
+                  "from": "m3",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m3",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 6,
+        "tail": 4
+      },
+      "say": "tail = tail.next: tail slides onto 4, the newest node. Merged so far: 1 → 2 → 3 → 4.",
+      "at": "advance",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": "a2",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b2",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                },
+                {
+                  "id": "b2",
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3"
+                },
+                {
+                  "from": "m3",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m3",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": 5,
+        "b": 6,
+        "tail": 4
+      },
+      "say": "Compare a = 5 with b = 6. 5 is smaller, so the node from A goes next.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes merged"
+      },
+      "predict": {
+        "tag": "which-next",
+        "kind": "choice",
+        "prompt": "a is on 5 and b is on 6. Which node goes next: from A or from B?",
+        "options": [
+          "From list A",
+          "From list B"
+        ],
+        "answer": "From list A",
+        "why": "5 is smaller than 6, and both lists are sorted, so 5 is the smallest node left.",
+        "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": null,
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b2",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                },
+                {
+                  "id": "m4",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3"
+                },
+                {
+                  "from": "m3",
+                  "to": "m4",
+                  "role": "changed"
+                },
+                {
+                  "from": "m4",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m4",
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": null,
+        "b": 6,
+        "tail": 4
+      },
+      "say": "tail.next = a: 5 joins the merged list. a moves on to null.",
+      "at": "attach",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": null,
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b2",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                },
+                {
+                  "id": "m4",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3"
+                },
+                {
+                  "from": "m3",
+                  "to": "m4"
+                },
+                {
+                  "from": "m4",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m4",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": null,
+        "b": 6,
+        "tail": 5
+      },
+      "say": "tail = tail.next: tail slides onto 5, the newest node. Merged so far: 1 → 2 → 3 → 4 → 5.",
+      "at": "advance",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": null,
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b2",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                },
+                {
+                  "id": "m4",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3"
+                },
+                {
+                  "from": "m3",
+                  "to": "m4"
+                },
+                {
+                  "from": "m4",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m4",
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": null,
+        "b": 6,
+        "tail": 5
+      },
+      "say": "a is null: list A is used up, so the loop stops.",
+      "at": "stop",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes merged"
+      },
+      "predict": {
+        "tag": "leftover-list",
+        "kind": "choice",
+        "prompt": "The loop has stopped. Which list still has nodes, and gets attached to tail?",
+        "options": [
+          "From list A",
+          "From list B"
+        ],
+        "answer": "From list B",
+        "why": "List A is used up, so B's last 1 node are already in order and hang on tail as they are.",
+        "hint": "The loop stops as soon as either list is null. The other one is not."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": null,
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": "b2",
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                },
+                {
+                  "id": "b2",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "d",
+                  "value": "dummy"
+                },
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                },
+                {
+                  "id": "m4",
+                  "value": 5
+                },
+                {
+                  "id": "m5",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "d",
+                  "to": "m0"
+                },
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3"
+                },
+                {
+                  "from": "m3",
+                  "to": "m4"
+                },
+                {
+                  "from": "m4",
+                  "to": "m5",
+                  "role": "changed"
+                },
+                {
+                  "from": "m5",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "tail",
+                  "target": "m4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m5",
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": null,
+        "b": 6,
+        "tail": 5
+      },
+      "say": "tail.next = the rest of B: 6 is already sorted, so it hangs on in one move.",
+      "at": "leftover",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "List A",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "a0",
+                  "value": 1
+                },
+                {
+                  "id": "a1",
+                  "value": 3
+                },
+                {
+                  "id": "a2",
+                  "value": 5
+                }
+              ],
+              "links": [
+                {
+                  "from": "a0",
+                  "to": "a1"
+                },
+                {
+                  "from": "a1",
+                  "to": "a2"
+                },
+                {
+                  "from": "a2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "a",
+                  "target": null,
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "a0",
+                  "role": "visited"
+                },
+                {
+                  "id": "a1",
+                  "role": "visited"
+                },
+                {
+                  "id": "a2",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "List B",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "b0",
+                  "value": 2
+                },
+                {
+                  "id": "b1",
+                  "value": 4
+                },
+                {
+                  "id": "b2",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "b0",
+                  "to": "b1"
+                },
+                {
+                  "from": "b1",
+                  "to": "b2"
+                },
+                {
+                  "from": "b2",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "b",
+                  "target": null,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "b0",
+                  "role": "visited"
+                },
+                {
+                  "id": "b1",
+                  "role": "visited"
+                },
+                {
+                  "id": "b2",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged",
+            "scene": {
+              "kind": "linked-list",
+              "nodes": [
+                {
+                  "id": "m0",
+                  "value": 1
+                },
+                {
+                  "id": "m1",
+                  "value": 2
+                },
+                {
+                  "id": "m2",
+                  "value": 3
+                },
+                {
+                  "id": "m3",
+                  "value": 4
+                },
+                {
+                  "id": "m4",
+                  "value": 5
+                },
+                {
+                  "id": "m5",
+                  "value": 6
+                }
+              ],
+              "links": [
+                {
+                  "from": "m0",
+                  "to": "m1"
+                },
+                {
+                  "from": "m1",
+                  "to": "m2"
+                },
+                {
+                  "from": "m2",
+                  "to": "m3"
+                },
+                {
+                  "from": "m3",
+                  "to": "m4"
+                },
+                {
+                  "from": "m4",
+                  "to": "m5"
+                },
+                {
+                  "from": "m5",
+                  "to": null
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "head",
+                  "target": "m0",
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "m0",
+                  "role": "found"
+                },
+                {
+                  "id": "m1",
+                  "role": "found"
+                },
+                {
+                  "id": "m2",
+                  "role": "found"
+                },
+                {
+                  "id": "m3",
+                  "role": "found"
+                },
+                {
+                  "id": "m4",
+                  "role": "found"
+                },
+                {
+                  "id": "m5",
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "a": null,
+        "b": null,
+        "tail": 5
+      },
+      "say": "Return dummy.next: the merged list reads 1 → 2 → 3 → 4 → 5 → 6.",
+      "at": "done",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes merged"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with a dummy node and tail = dummy",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the fronts: a.val <= b.val?",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "attach",
+      "rule": "Attach the smaller node: tail.next = it",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: tail = tail.next",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the fronts: a.val <= b.val?",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "attach",
+      "rule": "Attach the smaller node: tail.next = it",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: tail = tail.next",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the fronts: a.val <= b.val?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "attach",
+      "rule": "Attach the smaller node: tail.next = it",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: tail = tail.next",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the fronts: a.val <= b.val?",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "attach",
+      "rule": "Attach the smaller node: tail.next = it",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: tail = tail.next",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the fronts: a.val <= b.val?",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "attach",
+      "rule": "Attach the smaller node: tail.next = it",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: tail = tail.next",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "stop",
+      "rule": "Stop when either list is null",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "leftover",
+      "rule": "Attach the leftover list in one move",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "done",
+      "rule": "Return dummy.next",
+      "from": 18,
+      "to": 18
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "which-next",
+      "kind": "choice",
+      "prompt": "a is on 1 and b is on 2. Which node goes next: from A or from B?",
+      "options": [
+        "From list A",
+        "From list B"
+      ],
+      "answer": "From list A",
+      "why": "1 is smaller than 2, and both lists are sorted, so 1 is the smallest node left.",
+      "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+    },
+    {
+      "frame": 4,
+      "tag": "which-next",
+      "kind": "choice",
+      "prompt": "a is on 3 and b is on 2. Which node goes next: from A or from B?",
+      "options": [
+        "From list A",
+        "From list B"
+      ],
+      "answer": "From list B",
+      "why": "2 is smaller than 3, and both lists are sorted, so 2 is the smallest node left.",
+      "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+    },
+    {
+      "frame": 7,
+      "tag": "which-next",
+      "kind": "choice",
+      "prompt": "a is on 3 and b is on 4. Which node goes next: from A or from B?",
+      "options": [
+        "From list A",
+        "From list B"
+      ],
+      "answer": "From list A",
+      "why": "3 is smaller than 4, and both lists are sorted, so 3 is the smallest node left.",
+      "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+    },
+    {
+      "frame": 10,
+      "tag": "which-next",
+      "kind": "choice",
+      "prompt": "a is on 5 and b is on 4. Which node goes next: from A or from B?",
+      "options": [
+        "From list A",
+        "From list B"
+      ],
+      "answer": "From list B",
+      "why": "4 is smaller than 5, and both lists are sorted, so 4 is the smallest node left.",
+      "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+    },
+    {
+      "frame": 13,
+      "tag": "which-next",
+      "kind": "choice",
+      "prompt": "a is on 5 and b is on 6. Which node goes next: from A or from B?",
+      "options": [
+        "From list A",
+        "From list B"
+      ],
+      "answer": "From list A",
+      "why": "5 is smaller than 6, and both lists are sorted, so 5 is the smallest node left.",
+      "hint": "Both lists are sorted, so the smallest node left is at the front of one of them."
+    },
+    {
+      "frame": 16,
+      "tag": "leftover-list",
+      "kind": "choice",
+      "prompt": "The loop has stopped. Which list still has nodes, and gets attached to tail?",
+      "options": [
+        "From list A",
+        "From list B"
+      ],
+      "answer": "From list B",
+      "why": "List A is used up, so B's last 1 node are already in order and hang on tail as they are.",
+      "hint": "The loop stops as soon as either list is null. The other one is not."
+    }
+  ]
+}

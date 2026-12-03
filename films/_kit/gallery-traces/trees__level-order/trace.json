@@ -1,0 +1,3189 @@
+{
+  "tracer": "trees/level-order",
+  "title": "Level order (BFS)",
+  "label": "Level by level",
+  "lesson": "trees",
+  "anchors": {
+    "init": "Start the queue with the root",
+    "check": "Stop when the queue is empty",
+    "level": "Freeze this level: size = len(queue)",
+    "pop": "Take the front node off the queue",
+    "visit": "Write the node's value into this level",
+    "push": "Add its children to the back of the queue",
+    "group": "Add the finished level to the result",
+    "done": "Return the grouped result"
+  },
+  "vars": [
+    {
+      "name": "curr",
+      "label": "node",
+      "role": "focus"
+    },
+    {
+      "name": "size",
+      "label": "level size",
+      "role": "value"
+    },
+    {
+      "name": "queue",
+      "label": "queue",
+      "role": "value"
+    },
+    {
+      "name": "level",
+      "label": "this level",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: 3, 9, 20, null, null, 15, 7",
+    "value": {
+      "values": [
+        3,
+        9,
+        20,
+        null,
+        null,
+        15,
+        7
+      ]
+    }
+  },
+  "result": [
+    [
+      3
+    ],
+    [
+      9,
+      20
+    ],
+    [
+      15,
+      7
+    ]
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                3
+              ],
+              "capacity": 4,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": null,
+        "queue": [
+          3
+        ],
+        "level": []
+      },
+      "say": "Put the root, 3, in the queue. The queue holds the nodes waiting for their turn.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                3
+              ],
+              "capacity": 4,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": 1,
+        "queue": [
+          3
+        ],
+        "level": []
+      },
+      "say": "Level 1 starts. The queue holds 1, so size = 1: we take exactly 1 off before the next level.",
+      "at": "level",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 3,
+        "size": 1,
+        "queue": [],
+        "level": []
+      },
+      "say": "Take 3 off the front of the queue. It is the last node of level 1.",
+      "at": "pop",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                null,
+                null,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 3,
+        "size": 1,
+        "queue": [],
+        "level": [
+          3
+        ]
+      },
+      "say": "Write 3 into level 1: [3].",
+      "at": "visit",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n0",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n1",
+                  "role": "changed"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                9,
+                20
+              ],
+              "capacity": 3,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                null,
+                null,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 3,
+        "size": 1,
+        "queue": [
+          9,
+          20
+        ],
+        "level": [
+          3
+        ]
+      },
+      "say": "Add 3's children, 9 and 20, to the back of the queue.",
+      "at": "push",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                9,
+                20
+              ],
+              "capacity": 3,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                null,
+                null,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": 1,
+        "queue": [
+          9,
+          20
+        ],
+        "level": [
+          3
+        ]
+      },
+      "say": "Level 1 is complete: [3]. Add it to the result.",
+      "at": "group",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                9,
+                20
+              ],
+              "capacity": 3,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                null,
+                null,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": 2,
+        "queue": [
+          9,
+          20
+        ],
+        "level": []
+      },
+      "say": "Level 2 starts. The queue holds 2, so size = 2: we take exactly 2 off before the next level.",
+      "at": "level",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Nodes visited"
+      },
+      "predict": {
+        "tag": "next-in-queue",
+        "kind": "cell",
+        "prompt": "The queue is [9, 20], front first. Click the node that comes off next.",
+        "answer": "n1",
+        "why": "A queue is first in, first out: 9 has waited longest, so it leaves first.",
+        "hint": "The front of the queue is the oldest arrival."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n1",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                20
+              ],
+              "capacity": 4,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                null,
+                null,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 9,
+        "size": 2,
+        "queue": [
+          20
+        ],
+        "level": []
+      },
+      "say": "Take 9 off the front of the queue. 1 more in level 2.",
+      "at": "pop",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n1",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                20
+              ],
+              "capacity": 4,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                null,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                }
+              ],
+              "window": {
+                "start": 1,
+                "end": 1
+              },
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 9,
+        "size": 2,
+        "queue": [
+          20
+        ],
+        "level": [
+          9
+        ]
+      },
+      "say": "Write 9 into level 2: [9]. It is a leaf, so nothing joins the queue.",
+      "at": "visit",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                null,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                }
+              ],
+              "window": {
+                "start": 1,
+                "end": 1
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "size": 2,
+        "queue": [],
+        "level": [
+          9
+        ]
+      },
+      "say": "Take 20 off the front of the queue. It is the last node of level 2.",
+      "at": "pop",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                }
+              ],
+              "window": {
+                "start": 1,
+                "end": 2
+              },
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "size": 2,
+        "queue": [],
+        "level": [
+          9,
+          20
+        ]
+      },
+      "say": "Write 20 into level 2: [9, 20].",
+      "at": "visit",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n2",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "changed"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ],
+              "edgeMarks": [
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                15,
+                7
+              ],
+              "capacity": 3,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                }
+              ],
+              "window": {
+                "start": 1,
+                "end": 2
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "size": 2,
+        "queue": [
+          15,
+          7
+        ],
+        "level": [
+          9,
+          20
+        ]
+      },
+      "say": "Add 20's children, 15 and 7, to the back of the queue.",
+      "at": "push",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "found"
+                },
+                {
+                  "id": "n2",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                15,
+                7
+              ],
+              "capacity": 3,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": 2,
+        "queue": [
+          15,
+          7
+        ],
+        "level": [
+          9,
+          20
+        ]
+      },
+      "say": "Level 2 is complete: [9, 20]. Add it to the result.",
+      "at": "group",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                15,
+                7
+              ],
+              "capacity": 3,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": 2,
+        "queue": [
+          15,
+          7
+        ],
+        "level": []
+      },
+      "say": "Level 3 starts. The queue holds 2, so size = 2: we take exactly 2 off before the next level.",
+      "at": "level",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Nodes visited"
+      },
+      "predict": {
+        "tag": "next-in-queue",
+        "kind": "cell",
+        "prompt": "The queue is [15, 7], front first. Click the node that comes off next.",
+        "answer": "n3",
+        "why": "A queue is first in, first out: 15 has waited longest, so it leaves first.",
+        "hint": "The front of the queue is the oldest arrival."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                7
+              ],
+              "capacity": 4,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                null,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 15,
+        "size": 2,
+        "queue": [
+          7
+        ],
+        "level": []
+      },
+      "say": "Take 15 off the front of the queue. 1 more in level 3.",
+      "at": "pop",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n3",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                7
+              ],
+              "capacity": 4,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                15,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                },
+                {
+                  "target": "cell:3",
+                  "text": "level 3"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 3
+              },
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 15,
+        "size": 2,
+        "queue": [
+          7
+        ],
+        "level": [
+          15
+        ]
+      },
+      "say": "Write 15 into level 3: [15]. It is a leaf, so nothing joins the queue.",
+      "at": "visit",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                15,
+                null
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                },
+                {
+                  "target": "cell:3",
+                  "text": "level 3"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 7,
+        "size": 2,
+        "queue": [],
+        "level": [
+          15
+        ]
+      },
+      "say": "Take 7 off the front of the queue. It is the last node of level 3.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                15,
+                7
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                },
+                {
+                  "target": "cell:3",
+                  "text": "level 3"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 4
+              },
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": 7,
+        "size": 2,
+        "queue": [],
+        "level": [
+          15,
+          7
+        ]
+      },
+      "say": "Write 7 into level 3: [15, 7]. It is a leaf, so nothing joins the queue.",
+      "at": "visit",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "found"
+                },
+                {
+                  "id": "n4",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                15,
+                7
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                },
+                {
+                  "target": "cell:3",
+                  "text": "level 3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": 2,
+        "queue": [],
+        "level": [
+          15,
+          7
+        ]
+      },
+      "say": "Level 3 is complete: [15, 7]. Add it to the result.",
+      "at": "group",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                15,
+                7
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                },
+                {
+                  "target": "cell:3",
+                  "text": "level 3"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": null,
+        "queue": [],
+        "level": [
+          15,
+          7
+        ]
+      },
+      "say": "The queue is empty, so the loop stops: every level is done.",
+      "at": "check",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Tree",
+            "scene": {
+              "kind": "tree",
+              "root": "n0",
+              "nodes": [
+                {
+                  "id": "n0",
+                  "value": 3,
+                  "children": [
+                    "n1",
+                    "n2"
+                  ]
+                },
+                {
+                  "id": "n1",
+                  "value": 9,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "value": 20,
+                  "children": [
+                    "n3",
+                    "n4"
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "value": 15,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "value": 7,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "curr",
+                  "target": null,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Queue",
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 5
+            }
+          },
+          {
+            "title": "Output by level",
+            "scene": {
+              "kind": "array",
+              "label": "output",
+              "cells": [
+                3,
+                9,
+                20,
+                15,
+                7
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "level 1"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "level 2"
+                },
+                {
+                  "target": "cell:3",
+                  "text": "level 3"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 4
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "curr": null,
+        "size": null,
+        "queue": [],
+        "level": [
+          15,
+          7
+        ]
+      },
+      "say": "Done: [[3], [9, 20], [15, 7]].",
+      "at": "done",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Nodes visited"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start the queue with the root",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "level",
+      "rule": "Freeze this level: size = len(queue)",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "pop",
+      "rule": "Take the front node off the queue",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "visit",
+      "rule": "Write the node's value into this level",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "push",
+      "rule": "Add its children to the back of the queue",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "group",
+      "rule": "Add the finished level to the result",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "level",
+      "rule": "Freeze this level: size = len(queue)",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "pop",
+      "rule": "Take the front node off the queue",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "visit",
+      "rule": "Write the node's value into this level",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "pop",
+      "rule": "Take the front node off the queue",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "visit",
+      "rule": "Write the node's value into this level",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "push",
+      "rule": "Add its children to the back of the queue",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "group",
+      "rule": "Add the finished level to the result",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "level",
+      "rule": "Freeze this level: size = len(queue)",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "pop",
+      "rule": "Take the front node off the queue",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "visit",
+      "rule": "Write the node's value into this level",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "pop",
+      "rule": "Take the front node off the queue",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "visit",
+      "rule": "Write the node's value into this level",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "group",
+      "rule": "Add the finished level to the result",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "check",
+      "rule": "Stop when the queue is empty",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "done",
+      "rule": "Return the grouped result",
+      "from": 20,
+      "to": 20
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 6,
+      "tag": "next-in-queue",
+      "kind": "cell",
+      "prompt": "The queue is [9, 20], front first. Click the node that comes off next.",
+      "answer": "n1",
+      "why": "A queue is first in, first out: 9 has waited longest, so it leaves first.",
+      "hint": "The front of the queue is the oldest arrival."
+    },
+    {
+      "frame": 13,
+      "tag": "next-in-queue",
+      "kind": "cell",
+      "prompt": "The queue is [15, 7], front first. Click the node that comes off next.",
+      "answer": "n3",
+      "why": "A queue is first in, first out: 15 has waited longest, so it leaves first.",
+      "hint": "The front of the queue is the oldest arrival."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "dynamic-programming/knapsack",
+  "kind": "short",
+  "title": "0/1 knapsack",
+  "lesson": "dynamic-programming",
+  "cost": {
+    "time": "O(n · W)",
+    "space": "O(n · W)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Three items, a bag that holds 5. Take an item or leave it, and carry the most value. Build a table: dp of i, w is the best value from the first i items in a bag of size w. Row 0 and column 0 are 0: no items or no room.",
+          "frames": [
+            0,
+            1
+          ],
+          "on_screen": "Title card fades to the stage; the item list with weights and values; an empty grid with row and column labels; row 0 and column 0 fill with 0.",
+          "cues": {
+            "f0": "Three items, a bag that holds 5",
+            "f1": "Row 0 and column 0 are 0: no items or no room",
+            "r_base": "Row 0 and column 0 are 0: no items or no room"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Take or skip",
+      "chapter": "Take or skip",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Row 1 is item 1, which weighs 2. With room for only 1, it can't fit, so copy the cell above. With room for 2, it fits. Compare skipping it with taking it. Skip keeps 0, take gives 3. Taking wins, so dp of 1, 2 is 3.",
+          "frames": [
+            2,
+            4
+          ],
+          "on_screen": "Cell (1,1) copies from above (arrow, 0); cell (1,2) shows two small notes, skip 0 and take 3; the 3 is written and flashes (changed).",
+          "cues": {
+            "f2": "it can't fit, so copy the cell above",
+            "f3": "Compare skipping it with taking it",
+            "r_look": "Compare skipping it with taking it",
+            "f4": "Taking wins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Reuse the table",
+      "chapter": "Reuse the table",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Fast-forward to row 2, item 2, which weighs 3. At capacity 5, skip keeps 3. Take gives dp of 1, 2, plus 4. That's 7. The table already knew the best value for the leftover room, so nothing is recomputed. Taking wins: 7.",
+          "frames": [
+            17,
+            18
+          ],
+          "on_screen": "A fast-forward mark; row 1 and row 2 shown mostly filled; cell (2,5) with notes skip 3 and take 7, an arrow back to cell (1,2); 7 written in.",
+          "cues": {
+            "f17": "At capacity 5, skip keeps 3",
+            "f18": "Taking wins: 7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The last choice",
+      "chapter": "The last choice",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Row 3, item 3, which weighs 4. At capacity 4, skip keeps 4 and take gives 5, so taking wins: 5. Now the last cell, capacity 5. Skip keeps 7. Take gives dp of 2, 1, plus 5, which is 5. Which one does dp of 3, 5 use? Pause and guess.",
+          "frames": [
+            22,
+            24
+          ],
+          "on_screen": "Cell (3,4): notes skip 4, take 5, then 5 written. Cell (3,5): notes skip 7 and take 5 shown; film holds; the site overlays the predict card.",
+          "cues": {
+            "f22": "skip keeps 4 and take gives 5",
+            "f23": "so taking wins: 5",
+            "f24": "Skip keeps 7"
+          },
+          "predict": {
+            "frame": 24,
+            "tag": "take-or-skip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Skipping wins. 7 beats 5, so the last item stays out. The bottom-right cell is the answer: 7, the most value that fits in capacity 5. The cost is the number of cells times the work per cell, and each cell is a single comparison. Your turn: step through it, then change the weights.",
+          "frames": [
+            25,
+            26
+          ],
+          "on_screen": "Cell (3,5) shows 7 with a check; the bottom-right cell is lit; best value 7. Complexity bar: 'cells times work per cell'. End card: 'Your turn.'",
+          "cues": {
+            "f25": "Skipping wins",
+            "f26": "The bottom-right cell is the answer: 7",
+            "r_done": "The bottom-right cell is the answer",
+            "cost": "The cost is the number of cells",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

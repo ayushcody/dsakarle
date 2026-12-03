@@ -1,8 +1,8 @@
 # Production: voice, render, encode, host, QA
 
-## Folders (outside the repo)
+## Folders (`films/` at the repo root; heavy outputs gitignored by `films/.gitignore`)
 ```
-../dsakarle-films/
+films/
   STATUS.md                         one row per film: exported · storyboard ✔ · voice ✔ · keyframes ✔ · rendered · published
   _kit/                             shared renderer (stage-renderer.md)
   _lessons/<slug>/                  lesson films
@@ -28,7 +28,9 @@
 cd <film_dir>/video
 python3 ~/.claude/skills/learn-video/scripts/with_lock.py film-<slug> -- npx hyperframes render --fps 30 --quality delivery -o ../out/light.mp4
 ```
-- Set `data-theme="dark"` (through a composition variable, or a second index file) and render `../out/dark.mp4`.
+- Dark uses the same project and audio: `npx hyperframes render --fps 30 --quality delivery --variables '{"theme":"dark"}' -o ../out/dark.mp4`
+  (light is the default variable value). Set `HYPERFRAMES_BROWSER_PATH` to a local chrome-headless-shell to skip the browser download;
+  `--start/--end` render a slice for checks.
 - `python3 ~/.claude/skills/learn-video/scripts/qa_video.py <film_dir> out/light.mp4` must print `RESULT PASS`. Do the same for dark.
 - Pull frames at every chapter start in both themes and **look at them**.
 
@@ -64,3 +66,17 @@ Complete `out/manifest.partial.json` with the CDN URLs and write `content/films/
 - [ ] Frames at chapter starts have nothing clipped, text ≥ 32 px, and correct role colours in light **and** dark
 - [ ] `sync` → the "Step through from here" handoff lands on the frame the film shows (check 2 points in the browser)
 - [ ] Loops are seamless (the first and last frames match)
+
+## Finishing a film on the Mac (after Gate 1)
+The cloud pilot stops before voice. From the repo root on the Mac, for each approved film dir `F` (e.g. `films/sliding-window/max-sum-k`):
+1. **Pick the narrator (once):** voice the first beat of the pilot short with Charon and two other Gemini voices
+   (see `make_audio.py --help` for how it selects a voice and a single beat; the storyboard's `"voice"` field is what it reads), listen, choose. Set `"voice"` in every storyboard if it isn't Charon.
+2. **Voice:** `python3 ~/.claude/skills/learn-video/scripts/make_audio.py F` → `F/audio/*.wav`; then `words.py F` → `F/build/words/`.
+   Read every transcript diff; reword and `--force <beat>` on misreads. Keep 150–165 wpm.
+3. **Build with real timings:** `node films/_kit/build-film.mjs F` (now `estimated: false`), `cd F/video && npx hyperframes lint && npx hyperframes check`.
+4. **Keyframes → Gate 2:** `node films/_kit/scripts/build-stills.mjs F/video F/keyframes --chapters` (light + dark); review board; wait for a yes.
+5. **Render:** in `F/video`: `npx hyperframes render --fps 30 --quality delivery -o ../out/light.mp4` and
+   `... --variables '{"theme":"dark"}' -o ../out/dark.mp4` (through `with_lock.py`); `qa_video.py F out/<theme>.mp4` → `RESULT PASS`.
+6. **Encode + publish:** the ladder, loops, posters and VTT above; upload to the chosen host; write `content/films/<id>.json` from
+   `F/out/manifest.partial.json`; `npm run validate`; `node films/_kit/scripts/status.mjs`.
+`node films/_kit/scripts/check-all.mjs` and `build-all.mjs` re-check every film after any kit or storyboard change.

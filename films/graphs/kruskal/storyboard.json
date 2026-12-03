@@ -1,0 +1,150 @@
+{
+  "id": "graphs/kruskal",
+  "kind": "short",
+  "title": "Kruskal: cheapest edges, no cycles",
+  "lesson": "graphs",
+  "cost": {
+    "time": "O(E log E)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Six towns, 8 possible roads, each with a cost. Link every town while spending as little as you can. Sort the edges by weight; every node is its own set. Take the next cheapest edge. find the set, root, of both ends. Same set: the edge would make a cycle, skip it. Different sets: take the edge and merge them. Stop at n - 1 edges and return the total weight.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Kruskal: cheapest edges, no cycles' fades to the stage; six nodes and eight weighted edges; the edge list sorted cheapest first; taken 0, total 0. THE RULES rail writes in rule by rule as each is named; the first rule stays lit.",
+          "cues": {
+            "f0": "Six towns, 8 possible roads",
+            "r_init": "Sort the edges by weight; every node is its own set",
+            "r_consider": "Take the next cheapest edge",
+            "r_find": "find the set, root, of both ends",
+            "r_skip": "Same set: the edge would make a cycle, skip it",
+            "r_take": "Different sets: take the edge and merge them",
+            "r_done": "Stop at n - 1 edges and return the total weight"
+          },
+          "numbers_ok": {
+            "6": {
+              "why": "six towns",
+              "from": "trace:preset.value.n"
+            },
+            "1": {
+              "why": "the 1 in n - 1, the rule's own text",
+              "from": "trace:anchors.done"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Cheapest first",
+      "chapter": "Cheapest first",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Cheapest first: edge 1 to 2, weight 1.  Their roots, 1 and 2, differ, so they sit in different sets. Take it, total 1. Next, edge 1 to 3, weight 2. The roots, 1 and 3, differ again, so take it too, total 3.",
+          "frames": [
+            1,
+            6
+          ],
+          "on_screen": "Edge 1 to 2 highlighted; the two finds shown as different roots; the edge turns found and joins the tree; total 1. Same for edge 1 to 3; total 3.",
+          "cues": {
+            "f1": "edge 1 to 2, weight 1",
+            "f2": "Their roots, 1 and 2, differ",
+            "f3": "Take it, total 1",
+            "f4": "edge 1 to 3, weight 2",
+            "f5": "The roots, 1 and 3, differ again",
+            "f6": "take it too, total 3"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Then edge 3 to 4, weight 2. Its roots are 1 and 4, so take it, total 5. Next, edge 0 to 2, weight 3. Roots 0 and 1, different, so take it, total 8. Four edges are in now. Next up is edge 0 to 1, weight 4. Take it, or would it make a cycle? Pause and guess.",
+          "frames": [
+            7,
+            13
+          ],
+          "on_screen": "Edge 3 to 4 considered, roots 1 and 4, taken; total 5. Edge 0 to 2, roots 0 and 1, taken; taken edges 4, total 8. Edge 0 to 1 is highlighted as the next candidate. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f7": "edge 3 to 4, weight 2",
+            "f8": "roots are 1 and 4",
+            "f9": "take it, total 5",
+            "f10": "edge 0 to 2, weight 3",
+            "f11": "Roots 0 and 1",
+            "f12": "take it, total 8",
+            "f13": "Next up is edge 0 to 1, weight 4"
+          },
+          "predict": {
+            "frame": 13,
+            "tag": "take-or-skip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Skip the cycles",
+      "chapter": "Skip the cycles",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Skip it. The find of 0 is 0, and the find of 1 is 0 too. Same root, so they're already linked, and the edge would close a cycle. Next, edge 2 to 3, weight 4. Roots 0 and 0 again, so skip that one too. Then edge 4 to 5, weight 5. Roots 0 and 5 differ, so take it. Total 13.",
+          "frames": [
+            14,
+            21
+          ],
+          "on_screen": "Edge 0 to 1 flagged error, 'cycle', struck from the list; edge 2 to 3 the same; edge 4 to 5 considered, roots 0 and 5, turns found; taken 5, total 13.",
+          "cues": {
+            "f14": "The find of 0 is 0",
+            "f15": "the edge would close a cycle",
+            "f16": "edge 2 to 3, weight 4",
+            "f17": "Roots 0 and 0 again",
+            "f18": "skip that one too",
+            "f19": "edge 4 to 5, weight 5",
+            "f20": "Roots 0 and 5 differ",
+            "f21": "Total 13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The cheapest network",
+      "chapter": "The cheapest network",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. 5 edges connect all 6 towns, so the 1 edge left unchecked isn't needed. The cheapest network costs 13. Sorting the edges is the big cost, about big O of E log E. The set checks are almost constant each. Your turn: step through it, then try your own roads.",
+          "frames": [
+            22,
+            22
+          ],
+          "on_screen": "Taken edges drawn as the tree in found; one unchecked edge left faded; 'minimum weight 13'. Complexity bar: 'about O(E log E), sorting dominates'. End card: 'Your turn.' / 'Step through it, then try your own roads.'",
+          "cues": {
+            "f22": "Done. 5 edges connect all 6 towns",
+            "cost": "big O of E log E",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

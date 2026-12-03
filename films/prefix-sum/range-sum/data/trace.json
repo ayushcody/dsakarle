@@ -1,0 +1,1315 @@
+{
+  "tracer": "prefix-sum/range-sum",
+  "title": "Range sum queries",
+  "label": "Range sum queries",
+  "lesson": "prefix-sum",
+  "anchors": {
+    "init": "Start prefix with a 0 in front",
+    "build": "prefix[i + 1] = prefix[i] + nums[i]",
+    "query": "sum(l..r) = prefix[r + 1] − prefix[l]"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "l",
+      "role": "ptrA"
+    },
+    {
+      "name": "r",
+      "role": "ptrB"
+    },
+    {
+      "name": "answer",
+      "label": "sum(l..r)",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Three queries, one from index 0",
+    "value": {
+      "nums": [
+        3,
+        -1,
+        4,
+        1,
+        5,
+        9
+      ],
+      "queries": [
+        {
+          "l": 2,
+          "r": 4
+        },
+        {
+          "l": 0,
+          "r": 1
+        },
+        {
+          "l": 3,
+          "r": 5
+        }
+      ]
+    }
+  },
+  "result": {
+    "prefix": [
+      0,
+      3,
+      2,
+      6,
+      7,
+      12,
+      21
+    ],
+    "answers": [
+      10,
+      2,
+      15
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "window": null
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "l": null,
+        "r": null,
+        "answer": null
+      },
+      "say": "Start prefix with 0: before any number is added, the total is 0. That extra cell is why l = 0 needs no special case.",
+      "at": "init",
+      "predict": {
+        "tag": "next-prefix",
+        "kind": "choice",
+        "prompt": "prefix[0] is 0 and nums[0] is 3. What goes into prefix[1]?",
+        "options": [
+          "3",
+          "0",
+          "-3"
+        ],
+        "answer": "3",
+        "why": "Each prefix cell is the total so far: the old total 0 plus the new number 3 makes 3.",
+        "hint": "A prefix cell keeps everything added so far, not just the latest number."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "window": null,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "l": null,
+        "r": null,
+        "answer": null
+      },
+      "say": "prefix[1] = prefix[0] + nums[0] = 0 + 3 = 3.",
+      "at": "build",
+      "predict": {
+        "tag": "next-prefix",
+        "kind": "choice",
+        "prompt": "prefix[1] is 3 and nums[1] is -1. What goes into prefix[2]?",
+        "options": [
+          "-1",
+          "3",
+          "2"
+        ],
+        "answer": "2",
+        "why": "Each prefix cell is the total so far: the old total 3 plus the new number (-1) makes 2.",
+        "hint": "A prefix cell keeps everything added so far, not just the latest number."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": null,
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                null,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "l": null,
+        "r": null,
+        "answer": null
+      },
+      "say": "prefix[2] = prefix[1] + nums[1] = 3 + (-1) = 2.",
+      "at": "build",
+      "predict": {
+        "tag": "next-prefix",
+        "kind": "choice",
+        "prompt": "prefix[2] is 2 and nums[2] is 4. What goes into prefix[3]?",
+        "options": [
+          "2",
+          "6",
+          "4"
+        ],
+        "answer": "6",
+        "why": "Each prefix cell is the total so far: the old total 2 plus the new number 4 makes 6.",
+        "hint": "A prefix cell keeps everything added so far, not just the latest number."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "window": null,
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                null,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "l": null,
+        "r": null,
+        "answer": null
+      },
+      "say": "prefix[3] = prefix[2] + nums[2] = 2 + 4 = 6.",
+      "at": "build",
+      "predict": {
+        "tag": "next-prefix",
+        "kind": "choice",
+        "prompt": "prefix[3] is 6 and nums[3] is 1. What goes into prefix[4]?",
+        "options": [
+          "7",
+          "1",
+          "6"
+        ],
+        "answer": "7",
+        "why": "Each prefix cell is the total so far: the old total 6 plus the new number 1 makes 7.",
+        "hint": "A prefix cell keeps everything added so far, not just the latest number."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "window": null,
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                null,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "l": null,
+        "r": null,
+        "answer": null
+      },
+      "say": "prefix[4] = prefix[3] + nums[3] = 6 + 1 = 7.",
+      "at": "build",
+      "predict": {
+        "tag": "next-prefix",
+        "kind": "choice",
+        "prompt": "prefix[4] is 7 and nums[4] is 5. What goes into prefix[5]?",
+        "options": [
+          "5",
+          "7",
+          "12"
+        ],
+        "answer": "12",
+        "why": "Each prefix cell is the total so far: the old total 7 plus the new number 5 makes 12.",
+        "hint": "A prefix cell keeps everything added so far, not just the latest number."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "window": null,
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                null
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "l": null,
+        "r": null,
+        "answer": null
+      },
+      "say": "prefix[5] = prefix[4] + nums[4] = 7 + 5 = 12.",
+      "at": "build",
+      "predict": {
+        "tag": "next-prefix",
+        "kind": "choice",
+        "prompt": "prefix[5] is 12 and nums[5] is 9. What goes into prefix[6]?",
+        "options": [
+          "12",
+          "21",
+          "9"
+        ],
+        "answer": "21",
+        "why": "Each prefix cell is the total so far: the old total 12 plus the new number 9 makes 21.",
+        "hint": "A prefix cell keeps everything added so far, not just the latest number."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "window": null,
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                21
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "compare"
+                },
+                {
+                  "index": 6,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "l": null,
+        "r": null,
+        "answer": null
+      },
+      "say": "prefix[6] = prefix[5] + nums[5] = 12 + 9 = 21.",
+      "at": "build",
+      "predict": {
+        "tag": "which-cells",
+        "kind": "choice",
+        "prompt": "To get sum(2..4), which two prefix cells do we subtract?",
+        "options": [
+          "prefix[5] − prefix[2]",
+          "prefix[4] − prefix[2]",
+          "prefix[5] − prefix[3]"
+        ],
+        "answer": "prefix[5] − prefix[2]",
+        "why": "prefix[5] holds everything up to index 4. prefix[2] holds everything before index 2, so the difference is exactly 2..4.",
+        "hint": "prefix[i] is the sum of the first i numbers. Which cell includes index 4 but nothing after it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "l",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "r",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              }
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                21
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "l": 2,
+        "r": 4,
+        "answer": null
+      },
+      "say": "sum(2..4): take prefix[5] = 12 and prefix[2] = 2.",
+      "at": "query"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "l",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "r",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "window",
+                  "text": "sum 10"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                21
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "l": 2,
+        "r": 4,
+        "answer": 10
+      },
+      "say": "12 − 2 = 10. Subtracting prefix[2] cancels everything before index 2.",
+      "at": "query",
+      "predict": {
+        "tag": "which-cells",
+        "kind": "choice",
+        "prompt": "To get sum(0..1), which two prefix cells do we subtract?",
+        "options": [
+          "prefix[1] − prefix[0]",
+          "prefix[2] − prefix[1]",
+          "prefix[2] − prefix[0]"
+        ],
+        "answer": "prefix[2] − prefix[0]",
+        "why": "prefix[2] holds everything up to index 1. prefix[0] holds everything before index 0, so the difference is exactly 0..1.",
+        "hint": "prefix[i] is the sum of the first i numbers. Which cell includes index 1 but nothing after it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "l",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "r",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                21
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "l": 0,
+        "r": 1,
+        "answer": null
+      },
+      "say": "sum(0..1): take prefix[2] = 2 and prefix[0] = 0.",
+      "at": "query"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "l",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "r",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "window",
+                  "text": "sum 2"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                21
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "l": 0,
+        "r": 1,
+        "answer": 2
+      },
+      "say": "2 − 0 = 2. prefix[0] is 0, so a query from index 0 needs no special case.",
+      "at": "query",
+      "predict": {
+        "tag": "which-cells",
+        "kind": "choice",
+        "prompt": "To get sum(3..5), which two prefix cells do we subtract?",
+        "options": [
+          "prefix[6] − prefix[4]",
+          "prefix[6] − prefix[3]",
+          "prefix[5] − prefix[3]"
+        ],
+        "answer": "prefix[6] − prefix[3]",
+        "why": "prefix[6] holds everything up to index 5. prefix[3] holds everything before index 3, so the difference is exactly 3..5.",
+        "hint": "prefix[i] is the sum of the first i numbers. Which cell includes index 5 but nothing after it?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "l",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "r",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              }
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                21
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "l": 3,
+        "r": 5,
+        "answer": null
+      },
+      "say": "sum(3..5): take prefix[6] = 21 and prefix[3] = 6.",
+      "at": "query"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                -1,
+                4,
+                1,
+                5,
+                9
+              ],
+              "pointers": [
+                {
+                  "name": "l",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "r",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              },
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "window",
+                  "text": "sum 15"
+                }
+              ]
+            }
+          },
+          {
+            "title": "prefix",
+            "scene": {
+              "kind": "array",
+              "label": "prefix",
+              "cells": [
+                0,
+                3,
+                2,
+                6,
+                7,
+                12,
+                21
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "l": 3,
+        "r": 5,
+        "answer": 15
+      },
+      "say": "21 − 6 = 15. Subtracting prefix[3] cancels everything before index 3.",
+      "at": "query"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start prefix with a 0 in front",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "build",
+      "rule": "prefix[i + 1] = prefix[i] + nums[i]",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "at": "query",
+      "rule": "sum(l..r) = prefix[r + 1] − prefix[l]",
+      "from": 7,
+      "to": 12
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "next-prefix",
+      "kind": "choice",
+      "prompt": "prefix[0] is 0 and nums[0] is 3. What goes into prefix[1]?",
+      "options": [
+        "3",
+        "0",
+        "-3"
+      ],
+      "answer": "3",
+      "why": "Each prefix cell is the total so far: the old total 0 plus the new number 3 makes 3.",
+      "hint": "A prefix cell keeps everything added so far, not just the latest number."
+    },
+    {
+      "frame": 1,
+      "tag": "next-prefix",
+      "kind": "choice",
+      "prompt": "prefix[1] is 3 and nums[1] is -1. What goes into prefix[2]?",
+      "options": [
+        "-1",
+        "3",
+        "2"
+      ],
+      "answer": "2",
+      "why": "Each prefix cell is the total so far: the old total 3 plus the new number (-1) makes 2.",
+      "hint": "A prefix cell keeps everything added so far, not just the latest number."
+    },
+    {
+      "frame": 2,
+      "tag": "next-prefix",
+      "kind": "choice",
+      "prompt": "prefix[2] is 2 and nums[2] is 4. What goes into prefix[3]?",
+      "options": [
+        "2",
+        "6",
+        "4"
+      ],
+      "answer": "6",
+      "why": "Each prefix cell is the total so far: the old total 2 plus the new number 4 makes 6.",
+      "hint": "A prefix cell keeps everything added so far, not just the latest number."
+    },
+    {
+      "frame": 3,
+      "tag": "next-prefix",
+      "kind": "choice",
+      "prompt": "prefix[3] is 6 and nums[3] is 1. What goes into prefix[4]?",
+      "options": [
+        "7",
+        "1",
+        "6"
+      ],
+      "answer": "7",
+      "why": "Each prefix cell is the total so far: the old total 6 plus the new number 1 makes 7.",
+      "hint": "A prefix cell keeps everything added so far, not just the latest number."
+    },
+    {
+      "frame": 4,
+      "tag": "next-prefix",
+      "kind": "choice",
+      "prompt": "prefix[4] is 7 and nums[4] is 5. What goes into prefix[5]?",
+      "options": [
+        "5",
+        "7",
+        "12"
+      ],
+      "answer": "12",
+      "why": "Each prefix cell is the total so far: the old total 7 plus the new number 5 makes 12.",
+      "hint": "A prefix cell keeps everything added so far, not just the latest number."
+    },
+    {
+      "frame": 5,
+      "tag": "next-prefix",
+      "kind": "choice",
+      "prompt": "prefix[5] is 12 and nums[5] is 9. What goes into prefix[6]?",
+      "options": [
+        "12",
+        "21",
+        "9"
+      ],
+      "answer": "21",
+      "why": "Each prefix cell is the total so far: the old total 12 plus the new number 9 makes 21.",
+      "hint": "A prefix cell keeps everything added so far, not just the latest number."
+    },
+    {
+      "frame": 6,
+      "tag": "which-cells",
+      "kind": "choice",
+      "prompt": "To get sum(2..4), which two prefix cells do we subtract?",
+      "options": [
+        "prefix[5] − prefix[2]",
+        "prefix[4] − prefix[2]",
+        "prefix[5] − prefix[3]"
+      ],
+      "answer": "prefix[5] − prefix[2]",
+      "why": "prefix[5] holds everything up to index 4. prefix[2] holds everything before index 2, so the difference is exactly 2..4.",
+      "hint": "prefix[i] is the sum of the first i numbers. Which cell includes index 4 but nothing after it?"
+    },
+    {
+      "frame": 8,
+      "tag": "which-cells",
+      "kind": "choice",
+      "prompt": "To get sum(0..1), which two prefix cells do we subtract?",
+      "options": [
+        "prefix[1] − prefix[0]",
+        "prefix[2] − prefix[1]",
+        "prefix[2] − prefix[0]"
+      ],
+      "answer": "prefix[2] − prefix[0]",
+      "why": "prefix[2] holds everything up to index 1. prefix[0] holds everything before index 0, so the difference is exactly 0..1.",
+      "hint": "prefix[i] is the sum of the first i numbers. Which cell includes index 1 but nothing after it?"
+    },
+    {
+      "frame": 10,
+      "tag": "which-cells",
+      "kind": "choice",
+      "prompt": "To get sum(3..5), which two prefix cells do we subtract?",
+      "options": [
+        "prefix[6] − prefix[4]",
+        "prefix[6] − prefix[3]",
+        "prefix[5] − prefix[3]"
+      ],
+      "answer": "prefix[6] − prefix[3]",
+      "why": "prefix[6] holds everything up to index 5. prefix[3] holds everything before index 3, so the difference is exactly 3..5.",
+      "hint": "prefix[i] is the sum of the first i numbers. Which cell includes index 5 but nothing after it?"
+    }
+  ]
+}
