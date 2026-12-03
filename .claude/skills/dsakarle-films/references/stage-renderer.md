@@ -50,6 +50,19 @@ export function createStage(svg, { scale = 2, density = 'comfortable', width?, p
 - **Test page:** `_kit/gallery.html` renders every scene kind from real traces (the first and last frames of 10 tracers) in both themes.
   Screenshot it beside the live site at the same frame. They must match, apart from scale. This is the "same pixels" check.
 
+## Text floor and layouts (as built)
+- **32 px floor.** Every stage text renders at ≥ 32 px on the 1920×1080 canvas (no exemptions; eyebrows ≥ 24 px). `lib/fit.js`
+  solves scale and floored label size together, cropped to what the scene draws; labels that hang off shapes slide outward,
+  shapes that hold text grow around it, keeping the site's centres. `build-film` fails on anything smaller.
+- **Panel or wide stage.** Each track picks its layout automatically: the 62% panel with the side rail, or — when the floored
+  scene can't fit, or would draw below 0.4× while the wide stage draws it ≥ 1.5× larger — the **wide stage**: the scene uses the
+  full safe width, and the rules (a stepper with the active rule in full) and "what it remembers" sit in a strip beneath.
+- **Cards lift the scene.** While a predict or cost card is up, the camera pans the scene up so the card hides nothing.
+- **Pictures.** `beat.still: "lesson:shape.scene"` draws the lesson's picture with `shape.callouts` placed by the site's own
+  `planNotes` / `assignNotesToParts`, writing on at cues named after their targets.
+- **Cost card.** On stage and page beats, at a `cost` cue. A lesson film uses the lesson `template`; a short uses it only if it
+  is the template's tracer, otherwise its own top-level `cost: {time, space}` (or no card).
+
 ## chrome.js: the pieces around the scene
 | Piece | Spec |
 |---|---|

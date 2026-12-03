@@ -50,6 +50,11 @@ One file per film: `films/<id>/storyboard.json` (lesson films: `films/_lessons/<
 | `beats[].track` | lesson films: which `trace` key this beat's `frames` refer to (default: `main_track`) |
 | `beats[].still` | a picture that is not a tracer frame, e.g. `"lesson:shape.scene"` for the lesson's Picture beat |
 | `beats[].numbers_ok` | numbers spoken or shown that are not in the beat's frames, each mapped to a checkable source path (`"9": "lesson:template.time"`, `"7": "variable:preset.value.target"`). Keep it small. |
+| `cost` (top level) | `{ "time": "O(n)", "space": "O(1)" }` for a short whose algorithm isn't the lesson template's; drawn at a `cost` cue |
+| `long_reason` (top level) | a short may run 120–150 s only with a stated reason |
+| `rule_spoken` (top level) | `{ "<anchor>": "how the narration says it" }` when the anchor's text has code in it |
+| `scenes[].page` / `beats[].page` | page-layout content: `{ eyebrow?, title?, hero?, lines: [ "text" \| { text, cue?, hand?, heading?, divider? } ] }`. Lines write on at their cue; `hand` = Caveat, `heading` = small-caps group label with a rule above (e.g. "Not this"), `divider` = rule above a normal line |
+| `beats[].notes` | `[{ target, text, cue?, side? }]` margin notes on a stage beat |
 | `cues.r_<anchor>` | the phrase where the narration names a rule; the checker compares it with `anchors` |
 | `beats[].speaker` | `narrator`, or `character` (lesson films only, ≤ 2 beats) |
 
