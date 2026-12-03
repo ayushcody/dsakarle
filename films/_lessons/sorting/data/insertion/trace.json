@@ -1,0 +1,2077 @@
+{
+  "tracer": "sorting/insertion-sort",
+  "title": "Insertion sort",
+  "label": "Insertion sort",
+  "lesson": "sorting",
+  "anchors": {
+    "init": "The first card is a sorted hand of one",
+    "pick": "Pick up the next card as the key",
+    "compare": "Compare the key with the card on its left",
+    "shift": "A bigger card slides one slot right",
+    "place": "Drop the key into the gap",
+    "done": "Every card is placed: sorted"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "role": "ptrB"
+    },
+    {
+      "name": "key",
+      "role": "focus"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "A hand of six cards",
+    "value": {
+      "nums": [
+        5,
+        2,
+        4,
+        6,
+        1,
+        3
+      ]
+    }
+  },
+  "result": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          5,
+          2,
+          4,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "key": null
+      },
+      "say": "The first card, 5, is a sorted hand of one. Every other card still has to be placed.",
+      "at": "init",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          5,
+          null,
+          4,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "marks": [
+          {
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "key = 2"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 0,
+        "key": 2
+      },
+      "say": "Pick up 2 as the key. The sorted hand to its left is [5].",
+      "at": "pick",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          5,
+          null,
+          4,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "key = 2"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 0,
+        "key": 2
+      },
+      "say": "Compare the key 2 with the card at index 0, which is 5.",
+      "at": "compare",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 2 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "5 is bigger than 2, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          null,
+          5,
+          4,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 0,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "key = 2"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 0,
+        "key": 2
+      },
+      "say": "5 is bigger than 2, so it slides one slot right to index 1. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          4,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": null,
+        "key": 2
+      },
+      "say": "There is nothing left of it, so 2 is the smallest so far and goes to index 0.",
+      "at": "place",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          null,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "key = 4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "key": 4
+      },
+      "say": "Pick up 4 as the key. The sorted hand to its left is [2, 5].",
+      "at": "pick",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          5,
+          null,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "key = 4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "key": 4
+      },
+      "say": "Compare the key 4 with the card at index 1, which is 5.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 4 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "5 is bigger than 4, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          null,
+          5,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          },
+          {
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "key = 4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "key": 4
+      },
+      "say": "5 is bigger than 4, so it slides one slot right to index 2. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          null,
+          5,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "key = 4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 0,
+        "key": 4
+      },
+      "say": "Compare the key 4 with the card at index 0, which is 2.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 4 and the card on its left is 2. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Place the key here",
+        "why": "2 is not bigger than 4, so the hand is already in order up to here. The key goes in the gap.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "marks": [
+          {
+            "index": 1,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 0,
+        "key": 4
+      },
+      "say": "2 is not bigger, so 4 goes into the gap at index 1.",
+      "at": "place",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          null,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "key = 6"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "key": 6
+      },
+      "say": "Pick up 6 as the key. The sorted hand to its left is [2, 4, 5].",
+      "at": "pick",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          null,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "key = 6"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "key": 6
+      },
+      "say": "Compare the key 6 with the card at index 2, which is 5.",
+      "at": "compare",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 6 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Place the key here",
+        "why": "5 is not bigger than 6, so the hand is already in order up to here. The key goes in the gap.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          6,
+          1,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "key": 6
+      },
+      "say": "5 is not bigger, so 6 stays at index 3. No move needed.",
+      "at": "place",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          6,
+          null,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "key": 1
+      },
+      "say": "Pick up 1 as the key. The sorted hand to its left is [2, 4, 5, 6].",
+      "at": "pick",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          6,
+          null,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "key": 1
+      },
+      "say": "Compare the key 1 with the card at index 3, which is 6.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 1 and the card on its left is 6. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "6 is bigger than 1, so 6 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          null,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "changed"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "key": 1
+      },
+      "say": "6 is bigger than 1, so it slides one slot right to index 4. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          5,
+          null,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "key": 1
+      },
+      "say": "Compare the key 1 with the card at index 2, which is 5.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 1 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "5 is bigger than 1, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          null,
+          5,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "changed"
+          },
+          {
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "key": 1
+      },
+      "say": "5 is bigger than 1, so it slides one slot right to index 3. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          4,
+          null,
+          5,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "key": 1
+      },
+      "say": "Compare the key 1 with the card at index 1, which is 4.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 1 and the card on its left is 4. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "4 is bigger than 1, so 4 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          null,
+          4,
+          5,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          },
+          {
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "key": 1
+      },
+      "say": "4 is bigger than 1, so it slides one slot right to index 2. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          null,
+          4,
+          5,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 0,
+        "key": 1
+      },
+      "say": "Compare the key 1 with the card at index 0, which is 2.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 1 and the card on its left is 2. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "2 is bigger than 1, so 2 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          null,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 0,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "key = 1"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 0,
+        "key": 1
+      },
+      "say": "2 is bigger than 1, so it slides one slot right to index 1. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": null,
+        "key": 1
+      },
+      "say": "There is nothing left of it, so 1 is the smallest so far and goes to index 0.",
+      "at": "place",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          null
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:5",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 4,
+        "key": 3
+      },
+      "say": "Pick up 3 as the key. The sorted hand to its left is [1, 2, 4, 5, 6].",
+      "at": "pick",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          null
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:5",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 4,
+        "key": 3
+      },
+      "say": "Compare the key 3 with the card at index 4, which is 6.",
+      "at": "compare",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 3 and the card on its left is 6. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "6 is bigger than 3, so 6 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          null,
+          6
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "marks": [
+          {
+            "index": 5,
+            "role": "changed"
+          },
+          {
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 4,
+        "key": 3
+      },
+      "say": "6 is bigger than 3, so it slides one slot right to index 5. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          5,
+          null,
+          6
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 3,
+        "key": 3
+      },
+      "say": "Compare the key 3 with the card at index 3, which is 5.",
+      "at": "compare",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 3 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "5 is bigger than 3, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          null,
+          5,
+          6
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "changed"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 3,
+        "key": 3
+      },
+      "say": "5 is bigger than 3, so it slides one slot right to index 4. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          null,
+          5,
+          6
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 2,
+        "key": 3
+      },
+      "say": "Compare the key 3 with the card at index 2, which is 4.",
+      "at": "compare",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 3 and the card on its left is 4. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Shift it right",
+        "why": "4 is bigger than 3, so 4 belongs to the right of the key. It slides over and the gap moves left.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          null,
+          4,
+          5,
+          6
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "marks": [
+          {
+            "index": 3,
+            "role": "changed"
+          },
+          {
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 2,
+        "key": 3
+      },
+      "say": "4 is bigger than 3, so it slides one slot right to index 3. The gap moves left.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          null,
+          4,
+          5,
+          6
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "key = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 1,
+        "key": 3
+      },
+      "say": "Compare the key 3 with the card at index 1, which is 2.",
+      "at": "compare",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      },
+      "predict": {
+        "tag": "shift-or-place",
+        "kind": "choice",
+        "prompt": "The key is 3 and the card on its left is 2. Does that card shift right, or does the key go in the gap?",
+        "options": [
+          "Shift it right",
+          "Place the key here"
+        ],
+        "answer": "Place the key here",
+        "why": "2 is not bigger than 3, so the hand is already in order up to here. The key goes in the gap.",
+        "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "window": {
+          "start": 0,
+          "end": 5
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 1,
+        "key": 3
+      },
+      "say": "2 is not bigger, so 3 goes into the gap at index 2.",
+      "at": "place",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "window": null,
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "key": null
+      },
+      "say": "All 6 cards are placed: [1, 2, 3, 4, 5, 6]. The whole row is the sorted hand.",
+      "at": "done",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Cards in the sorted hand"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "The first card is a sorted hand of one",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "pick",
+      "rule": "Pick up the next card as the key",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "place",
+      "rule": "Drop the key into the gap",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "pick",
+      "rule": "Pick up the next card as the key",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "place",
+      "rule": "Drop the key into the gap",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "pick",
+      "rule": "Pick up the next card as the key",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "place",
+      "rule": "Drop the key into the gap",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "pick",
+      "rule": "Pick up the next card as the key",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "place",
+      "rule": "Drop the key into the gap",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "pick",
+      "rule": "Pick up the next card as the key",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "shift",
+      "rule": "A bigger card slides one slot right",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the key with the card on its left",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "place",
+      "rule": "Drop the key into the gap",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "done",
+      "rule": "Every card is placed: sorted",
+      "from": 32,
+      "to": 32
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 2 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "5 is bigger than 2, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 6,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 4 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "5 is bigger than 4, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 8,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 4 and the card on its left is 2. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Place the key here",
+      "why": "2 is not bigger than 4, so the hand is already in order up to here. The key goes in the gap.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 11,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 6 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Place the key here",
+      "why": "5 is not bigger than 6, so the hand is already in order up to here. The key goes in the gap.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 14,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 1 and the card on its left is 6. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "6 is bigger than 1, so 6 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 16,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 1 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "5 is bigger than 1, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 18,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 1 and the card on its left is 4. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "4 is bigger than 1, so 4 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 20,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 1 and the card on its left is 2. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "2 is bigger than 1, so 2 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 24,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 3 and the card on its left is 6. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "6 is bigger than 3, so 6 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 26,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 3 and the card on its left is 5. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "5 is bigger than 3, so 5 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 28,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 3 and the card on its left is 4. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Shift it right",
+      "why": "4 is bigger than 3, so 4 belongs to the right of the key. It slides over and the gap moves left.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    },
+    {
+      "frame": 30,
+      "tag": "shift-or-place",
+      "kind": "choice",
+      "prompt": "The key is 3 and the card on its left is 2. Does that card shift right, or does the key go in the gap?",
+      "options": [
+        "Shift it right",
+        "Place the key here"
+      ],
+      "answer": "Place the key here",
+      "why": "2 is not bigger than 3, so the hand is already in order up to here. The key goes in the gap.",
+      "hint": "The hand is sorted. Is the card on the left bigger than the key?"
+    }
+  ]
+}
