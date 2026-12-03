@@ -1,0 +1,327 @@
+{
+  "id": "bst",
+  "kind": "lesson",
+  "title": "Binary Search Trees",
+  "lesson": "bst",
+  "voice": "Charon",
+  "trace": {
+    "search": "data/search/trace.json",
+    "insert": "data/insert/trace.json",
+    "delete": "data/delete/trace.json"
+  },
+  "main_track": "search",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A phone book has to stay sorted while new names are added and old ones are crossed out all day. How do you keep it quick to search without re-sorting everything each time? In a sorted list, finding a name is quick: open in the middle, drop half, repeat. But adding a name means sliding every name after it down a slot.",
+          "on_screen": "Hero line (Fraunces): 'Sorted, and always changing.' A short column of names on graph paper; a new name wedges in and every name below it shifts down (slow push).",
+          "cues": {
+            "hook": "keep it quick to search",
+            "slide": "sliding every name after it"
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "A chain of cards flips the problem. Adding or removing is a link or two, but finding a name means flipping from the first card. Is there a layout that is quick at both jobs? Give every name a card with two arrows: one to the names that come before, one to the names that come after. Finding becomes a game of before or after, and each answer drops everything on the other side. That is a binary search tree.",
+          "on_screen": "A chain of cards, then each card grows two arrows, left and right; the cards re-form into a small tree; title 'binary search tree' written in Caveat.",
+          "cues": {
+            "chain": "A chain of cards",
+            "aha": "two arrows"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'a link or two' and 'two arrows': hook paragraph 1 and the aha",
+              "from": "lesson:hook.aha"
+            },
+            "1": {
+              "why": "'one to the names that come before it', the aha",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Where do you meet this? Ordered maps and sets in several languages are built on self-balancing search trees, often red-black trees. Java's TreeMap, for example, is documented as red-black tree based. So when a library keeps keys sorted while you insert and remove, a tree like this is often underneath.",
+          "on_screen": "Simple line drawing: a key-value list with a small tree behind it, labelled 'ordered map'. No logos.",
+          "cues": {
+            "map": "Ordered maps and sets",
+            "java": "Java's TreeMap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Think of a game of higher or lower. At every node you hold a single guess: if your number is lower, you go through the left door, and if it is higher, the right door. Each answer closes off a whole side of the tree, so you never look at most of it. Every node asks smaller or bigger, and the answer rules out a whole subtree.",
+          "on_screen": "Line-art tree of doors; a marble goes through left or right doors; the closed side greys out. The click sentence lands on screen: 'Smaller or bigger? Rule out a whole subtree.'",
+          "cues": {
+            "game": "game of higher or lower",
+            "click": "rules out a whole subtree"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now the picture. The root is 8. On its left sit 3, 1 and 6, all below 8. On its right sit 10 and 14, all above 8. The rule covers whole subtrees, not just the nearest children. Read it in order, left, node, right, and you get 1, 3, 6, 8, 10, 14: sorted.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: root 8, then the left subtree, then the right subtree. Callouts write on as named: 'the root splits the tree', 'left subtree: all below 8', 'right subtree: all above 8'. The in-order reading writes along the bottom.",
+          "cues": {
+            "root": "The root is 8",
+            "left": "On its left",
+            "right": "On its right",
+            "order": "Read it in order"
+          },
+          "numbers_ok": {
+            "8": {
+              "why": "node value in the lesson's shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "3": {
+              "why": "node value in the lesson's shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "1": {
+              "why": "node value in the lesson's shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "6": {
+              "why": "node value in the lesson's shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "10": {
+              "why": "node value in the lesson's shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "14": {
+              "why": "node value in the lesson's shape scene",
+              "from": "lesson:shape.scene.nodes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's search for 6. curr starts at the root, 8, and all 9 nodes are still possible. Smaller goes left, bigger goes right, and each answer can rule out a whole side. Compare the key, 6, with 8. Do we go left or right? Pause and guess.",
+          "track": "search",
+          "frames": [
+            0,
+            1
+          ],
+          "predict": {
+            "frame": 1,
+            "tag": "left-or-right"
+          },
+          "on_screen": "The Stage at 2×: rule rail lights the first rule; the nine-node tree; gauge 'Nodes still possible' 9 of 9; the root gets the compare mark. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "all 9 nodes are still possible",
+            "f1": "Compare the key, 6, with 8"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Left. 6 is less than 8, so the right subtree is ruled out, and only 5 nodes are still possible. curr moves to 3. Compare 6 with 3. It's bigger, so go right, and the left subtree is ruled out. Only 3 nodes remain, curr moves to 6, and we compare 6 with 6.",
+          "track": "search",
+          "frames": [
+            2,
+            5
+          ],
+          "on_screen": "Edges light as curr steps; discarded sides fade with notes '6 < 8: left' and '6 > 3: right'; gauge 9, 5, 3; curr on 6.",
+          "cues": {
+            "f2": "only 5 nodes are still possible",
+            "f3": "Compare 6 with 3",
+            "f4": "so go right",
+            "f5": "we compare 6 with 6"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Equal, so we found it after 3 compares, and nine nodes shrank to one. Insert and delete get their own shorts. Insert walks the same path and hangs the new value as a leaf. Delete has three cases, and a node with two children borrows its in-order successor.",
+          "track": "search",
+          "frames": [
+            6,
+            6
+          ],
+          "on_screen": "Node 6 turns found, gauge 1 of 9. Two small track chips slide in under the stage: 'Insert' and 'Delete'.",
+          "cues": {
+            "f6": "we found it after 3 compares",
+            "insert": "Insert walks the same path",
+            "delete": "Delete has three cases"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "'three cases' of delete",
+              "from": "lesson:template.notes.3"
+            },
+            "2": {
+              "why": "'two children' in the delete case",
+              "from": "lesson:template.notes.3"
+            },
+            "9": {
+              "why": "nine nodes in the preset tree",
+              "from": "search:preset.value.values.length"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a BST? When you keep numbers sorted while adding and removing, and you also look things up. Or when you need answers in order: the next bigger value, the k-th smallest, a range. Not this: data that never changes, where a sorted array does fine. Only asking is it in there? A hash map. Only the smallest or largest? A heap.",
+          "on_screen": "Problem cards sort into 'reach for it' and 'not this': 'next bigger value in a changing set' -> BST; 'k-th smallest in a BST' -> BST; 'fixed sorted ids, is it there?' -> binary search; 'always take the smallest deadline' -> heap.",
+          "cues": {
+            "use": "When do you reach for a BST",
+            "not": "Not this"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "The big trap is sorted input. Insert 1, 2, 3, 4, 5 in order and every value goes to the right of the last, so the tree is a chain, and its height is n. Searching walks all of it. A plain BST doesn't rebalance itself. Self-balancing trees, like AVL and red-black, do.",
+          "on_screen": "Five nodes insert one after another, each hanging right of the last; the tree lengthens into a diagonal chain (error role); a margin note: 'height n'.",
+          "cues": {
+            "chain": "the tree is a chain",
+            "fix": "Self-balancing trees"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "insert 1, 2, 3, 4, 5 in order",
+              "from": "lesson:template.notes.1"
+            },
+            "2": {
+              "why": "insert 1, 2, 3, 4, 5 in order",
+              "from": "lesson:template.notes.1"
+            },
+            "3": {
+              "why": "insert 1, 2, 3, 4, 5 in order",
+              "from": "lesson:template.notes.1"
+            },
+            "4": {
+              "why": "insert 1, 2, 3, 4, 5 in order",
+              "from": "lesson:template.notes.1"
+            },
+            "5": {
+              "why": "insert 1, 2, 3, 4, 5 in order",
+              "from": "lesson:template.notes.1"
+            }
+          }
+        },
+        {
+          "id": "s05b",
+          "speaker": "narrator",
+          "narration": "And to check that a tree is a BST, comparing a node with its parent is not enough. Take 5, with 4 and 6 below it, and 3 under 6. Every parent and child look right, yet 3 sits in the right subtree of 5. Carry a range down instead.",
+          "on_screen": "Small tree 5, 4, 6, 3, 7: every parent-child pair ticks green, then 3 is circled in the error role with its allowed range '(5, 6)'; the check fails.",
+          "cues": {
+            "parent": "comparing a node with its parent",
+            "range": "Carry a range down"
+          },
+          "numbers_ok": {
+            "5": {
+              "why": "[5,4,6,null,null,3,7] example",
+              "from": "lesson:examples.2.approach.0"
+            },
+            "4": {
+              "why": "[5,4,6,null,null,3,7] example",
+              "from": "lesson:examples.2.approach.0"
+            },
+            "6": {
+              "why": "[5,4,6,null,null,3,7] example",
+              "from": "lesson:examples.2.approach.0"
+            },
+            "3": {
+              "why": "[5,4,6,null,null,3,7] example",
+              "from": "lesson:examples.2.approach.0"
+            },
+            "7": {
+              "why": "[5,4,6,null,null,3,7] example",
+              "from": "lesson:examples.2.approach.0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Search, insert and delete each walk a single path from the root, so they take big O of h, where h is the height. Balanced, that is about big O of log n. A chain is big O of n. Space is big O of 1.",
+          "on_screen": "Complexity bar: 'time O(h)' with strips beneath: 'balanced: about log n' short, 'chain: n' long; 'space O(1)'.",
+          "cues": {
+            "time": "big O of h",
+            "space": "big O of 1"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1)",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. Every node asks smaller or bigger, and the answer rules out a whole subtree. Search, insert and delete follow a single path, so they cost big O of h. Self-test: why does inserting values that are already sorted make a BST slow? Your turn: step through it, then try your own input.",
+          "on_screen": "Recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

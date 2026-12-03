@@ -1,0 +1,1161 @@
+{
+  "tracer": "bst/delete",
+  "title": "Delete",
+  "label": "Delete",
+  "lesson": "bst",
+  "anchors": {
+    "init": "Start at the root: parent = null, curr = root",
+    "search": "Stop when curr holds the key (or is null)",
+    "walk": "Step toward the key: parent = curr, curr goes left or right",
+    "case": "Count curr’s children: leaf, one child, or two",
+    "successor": "Two children: find the successor, the leftmost node on the right",
+    "copy": "Copy the successor’s value into curr; the successor is the node to remove",
+    "relink": "Point parent’s link at curr’s only child (or null)",
+    "done": "Return the root"
+  },
+  "vars": [
+    {
+      "name": "key",
+      "label": "key",
+      "role": "value"
+    },
+    {
+      "name": "parent",
+      "label": "parent value",
+      "role": "ptrA"
+    },
+    {
+      "name": "curr",
+      "label": "curr value",
+      "role": "ptrB"
+    },
+    {
+      "name": "succ",
+      "label": "successor value",
+      "role": "focus"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Two children: delete 3",
+    "value": {
+      "values": [
+        8,
+        3,
+        10,
+        1,
+        6,
+        4,
+        7,
+        14,
+        13
+      ],
+      "key": 3
+    }
+  },
+  "result": [
+    8,
+    4,
+    1,
+    6,
+    7,
+    10,
+    14,
+    13
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 3,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 8,
+        "parent": null
+      },
+      "say": "Find 3 the way a search does, with parent trailing one step behind curr. Then remove it. curr starts at the root.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 3,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 8,
+        "parent": null
+      },
+      "say": "curr is 8, not 3. 3 is smaller, so it can only be in the left subtree.",
+      "at": "search"
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 3,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          },
+          {
+            "name": "parent",
+            "target": "n0",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "discarded"
+          },
+          {
+            "id": "n7",
+            "role": "discarded"
+          },
+          {
+            "id": "n8",
+            "role": "discarded"
+          },
+          {
+            "id": "n1",
+            "role": "focus"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 3,
+        "parent": 8
+      },
+      "say": "parent steps onto 8, and curr moves left to 3.",
+      "at": "walk"
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 3,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          },
+          {
+            "name": "parent",
+            "target": "n0",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "discarded"
+          },
+          {
+            "id": "n7",
+            "role": "discarded"
+          },
+          {
+            "id": "n8",
+            "role": "discarded"
+          },
+          {
+            "id": "n1",
+            "role": "found"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 3,
+        "parent": 8
+      },
+      "say": "curr is 3: that's the node to delete.",
+      "at": "search",
+      "predict": {
+        "tag": "which-case",
+        "kind": "choice",
+        "prompt": "Found 3. Which case is it: how many children does 3 have?",
+        "options": [
+          "Leaf: no children",
+          "One child",
+          "Two children"
+        ],
+        "answer": "Two children",
+        "why": "3 has two children, and one parent link can't hold both, so a replacement value is needed.",
+        "hint": "Count the arrows that leave the node."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 3,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          },
+          {
+            "name": "parent",
+            "target": "n0",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n1",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 3,
+        "parent": 8
+      },
+      "say": "Case 3, two children (1 and 6): cutting 3 out would orphan one side, so borrow its in-order successor.",
+      "at": "case",
+      "predict": {
+        "tag": "successor",
+        "kind": "cell",
+        "prompt": "3 has two children. Which node holds its in-order successor, the next bigger value? Click it.",
+        "answer": "n5",
+        "why": "The next bigger value is the smallest one in the right subtree: go right from 3, then left as far as you can. That is 4.",
+        "hint": "Go right once, then keep going left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 3,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          },
+          {
+            "name": "succ",
+            "target": "n5",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n1",
+            "role": "found"
+          },
+          {
+            "id": "n5",
+            "role": "compare"
+          }
+        ],
+        "edgeMarks": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "role": "focus"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:n5",
+            "text": "smallest on the right"
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 3,
+        "parent": 6,
+        "succ": 4
+      },
+      "say": "Go right, then left as far as possible: 6 → 4. 4 has no left child, so it is the in-order successor.",
+      "at": "successor"
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 4,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              "n5",
+              "n6"
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n5",
+            "role": "ptrB"
+          },
+          {
+            "name": "parent",
+            "target": "n4",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n1",
+            "role": "changed"
+          },
+          {
+            "id": "n5",
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 4,
+        "parent": 6,
+        "succ": 4
+      },
+      "say": "Copy 4 up into the node that held 3. The 4 below is now a duplicate, and it is the node to remove.",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 4,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              null,
+              "n6"
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n5",
+            "value": 4,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ],
+        "pointers": [
+          {
+            "name": "curr",
+            "target": "n5",
+            "role": "ptrB"
+          },
+          {
+            "name": "parent",
+            "target": "n4",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n5",
+            "role": "discarded"
+          },
+          {
+            "id": "n4",
+            "role": "changed"
+          }
+        ],
+        "floating": [
+          "n5"
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": 4,
+        "parent": 6,
+        "succ": 4
+      },
+      "say": "6's left link now points at null, skipping the node that held 4. That node is out.",
+      "at": "relink"
+    },
+    {
+      "scene": {
+        "kind": "tree",
+        "root": "n0",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 8,
+            "children": [
+              "n1",
+              "n2"
+            ]
+          },
+          {
+            "id": "n1",
+            "value": 4,
+            "children": [
+              "n3",
+              "n4"
+            ]
+          },
+          {
+            "id": "n3",
+            "value": 1,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n4",
+            "value": 6,
+            "children": [
+              null,
+              "n6"
+            ]
+          },
+          {
+            "id": "n6",
+            "value": 7,
+            "children": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "n2",
+            "value": 10,
+            "children": [
+              null,
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "value": 14,
+            "children": [
+              "n8",
+              null
+            ]
+          },
+          {
+            "id": "n8",
+            "value": 13,
+            "children": [
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      "vars": {
+        "key": 3,
+        "curr": null,
+        "parent": null
+      },
+      "say": "Done: 3 is gone. Read left to right, the tree is 1, 4, 6, 7, 8, 10, 13, 14: still sorted.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start at the root: parent = null, curr = root",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "search",
+      "rule": "Stop when curr holds the key (or is null)",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "walk",
+      "rule": "Step toward the key: parent = curr, curr goes left or right",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "search",
+      "rule": "Stop when curr holds the key (or is null)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "case",
+      "rule": "Count curr’s children: leaf, one child, or two",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "successor",
+      "rule": "Two children: find the successor, the leftmost node on the right",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the successor’s value into curr; the successor is the node to remove",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "relink",
+      "rule": "Point parent’s link at curr’s only child (or null)",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "done",
+      "rule": "Return the root",
+      "from": 8,
+      "to": 8
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 3,
+      "tag": "which-case",
+      "kind": "choice",
+      "prompt": "Found 3. Which case is it: how many children does 3 have?",
+      "options": [
+        "Leaf: no children",
+        "One child",
+        "Two children"
+      ],
+      "answer": "Two children",
+      "why": "3 has two children, and one parent link can't hold both, so a replacement value is needed.",
+      "hint": "Count the arrows that leave the node."
+    },
+    {
+      "frame": 4,
+      "tag": "successor",
+      "kind": "cell",
+      "prompt": "3 has two children. Which node holds its in-order successor, the next bigger value? Click it.",
+      "answer": "n5",
+      "why": "The next bigger value is the smallest one in the right subtree: go right from 3, then left as far as you can. That is 4.",
+      "hint": "Go right once, then keep going left."
+    }
+  ]
+}
