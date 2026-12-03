@@ -28,7 +28,9 @@ films/
 cd <film_dir>/video
 python3 ~/.claude/skills/learn-video/scripts/with_lock.py film-<slug> -- npx hyperframes render --fps 30 --quality delivery -o ../out/light.mp4
 ```
-- Set `data-theme="dark"` (through a composition variable, or a second index file) and render `../out/dark.mp4`.
+- Dark uses the same project and audio: `npx hyperframes render --fps 30 --quality delivery --variables '{"theme":"dark"}' -o ../out/dark.mp4`
+  (light is the default variable value). Set `HYPERFRAMES_BROWSER_PATH` to a local chrome-headless-shell to skip the browser download;
+  `--start/--end` render a slice for checks.
 - `python3 ~/.claude/skills/learn-video/scripts/qa_video.py <film_dir> out/light.mp4` must print `RESULT PASS`. Do the same for dark.
 - Pull frames at every chapter start in both themes and **look at them**.
 

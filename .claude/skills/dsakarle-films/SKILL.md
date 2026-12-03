@@ -85,7 +85,7 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 **7. Render, encode, QA.**
 - Render light and dark with the same audio:
   `python3 LV/scripts/with_lock.py film-<id> -- npx hyperframes render --fps 30 --quality delivery -o ../out/<theme>.mp4` (from `<film_dir>/video`, so it lands in the gitignored `<film_dir>/out/`),
-  with `data-theme` set per render.
+  with `--variables '{"theme":"dark"}'` for the dark render (one project, same audio).
 - `python3 LV/scripts/qa_video.py <film_dir> <mp4>` must print `RESULT PASS`.
 - Encode the delivery ladder, posters, loops and captions (`references/production.md`).
 - Write `content/films/<id>.json` with chapter, sync and predict times computed from the cue times.
@@ -95,7 +95,7 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 - Run `npm run validate` (the films schema is part of it once the pilot adds it), then hand the changes to the user to commit.
 
 ## Parallel work
-- One agent per film, at most 5 at once, each in its own `films/<id>/` (agents never commit; the lead does).
+- One agent per lesson group (its lesson film plus its shorts), as many in parallel as the session allows, each in its own `films/<id>/` (agents never commit; the lead does).
 - Agents never edit `_kit/`. A kit change is made once, by the lead, and every film is rebuilt after it.
 - Renders are serialised through `with_lock.py`.
 - Track batch status in `films/STATUS.md`, with one row per film: exported, storyboard ✔, voice ✔, keyframes ✔, rendered, published.
