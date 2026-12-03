@@ -18,6 +18,8 @@ interface StageProviderProps {
   predictAt?: Iterable<number>
   /** Start playing on load. Ignored when the OS asks for reduced motion. */
   autoPlay?: boolean
+  /** Open on this frame instead of the first (the film's "Step through from here"). Read once, on mount. */
+  initialIndex?: number
   children: ReactNode
 }
 
@@ -26,10 +28,16 @@ function prefersReducedMotion(): boolean {
 }
 
 /** One store per provider: every stage on a page is independent. */
-export function StageProvider({ frames, mode, predictAt, autoPlay = false, children }: StageProviderProps) {
+export function StageProvider({ frames, mode, predictAt, autoPlay = false, initialIndex, children }: StageProviderProps) {
   const storeRef = useRef<StageStoreApi | null>(null)
   if (!storeRef.current) {
     storeRef.current = createStageStore({ frames, mode, predictAt })
+    if (initialIndex && initialIndex > 0 && frames.length > 0) {
+      // Land directly on the frame: questions before it stay unasked rather than skipped.
+      const last = frames.length - 1
+      const i = Math.min(Math.trunc(initialIndex), last)
+      storeRef.current.setState(i >= last ? { index: last, finished: true } : { index: i })
+    }
   }
   const store = storeRef.current
 

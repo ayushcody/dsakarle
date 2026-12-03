@@ -11,6 +11,10 @@ export type DisclosureProps = {
   title: ReactNode;
   children: ReactNode;
   defaultOpen?: boolean;
+  /** Controlled open state (pair with onOpenChange). Omit for an uncontrolled disclosure. */
+  open?: boolean;
+  /** Id for the panel, so another control can point at it with aria-controls. */
+  panelId?: string;
   /** Fires after the user toggles. */
   onOpenChange?: (open: boolean) => void;
   className?: string;
@@ -20,12 +24,13 @@ export type DisclosureProps = {
  * Expand/collapse section. A button with aria-expanded controls a labelled
  * region whose height animates (instantly under reduced motion).
  */
-export function Disclosure({ title, children, defaultOpen = false, onOpenChange, className }: DisclosureProps) {
-  const [open, setOpen] = useState(defaultOpen);
+export function Disclosure({ title, children, defaultOpen = false, open: controlled, panelId: panelIdProp, onOpenChange, className }: DisclosureProps) {
+  const [own, setOpen] = useState(defaultOpen);
+  const open = controlled ?? own;
   const reduce = useReducedMotion();
   const uid = useId();
   const buttonId = `${uid}-btn`;
-  const panelId = `${uid}-panel`;
+  const panelId = panelIdProp ?? `${uid}-panel`;
 
   const toggle = () => {
     const next = !open;

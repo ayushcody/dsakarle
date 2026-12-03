@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { FilmJsonLd } from '@/components/film/FilmJsonLd'
 import { GlyphTile } from '@/components/glyph'
 import { Stage } from '@/components/stage/Stage'
 import type { RenderedCodeProp } from '@/components/stage/contracts'
 import { cn, focusRing } from '@/components/ui'
 import { renderCode } from '@/lib/code/render'
+import { getFilms } from '@/lib/films'
 import { getVisual, visualEntries, visualNeighbours } from '@/lib/visualize'
 
 interface PageProps {
@@ -43,11 +45,13 @@ export default async function VisualPage({ params }: PageProps) {
     console.error(`[visualize/${entry.tracer}] could not render code:`, error)
   }
 
+  const films = getFilms([entry.tracer])
   const siblings = visualEntries().filter((e) => e.lessonSlug === entry.lessonSlug && e.tracer !== entry.tracer)
   const { prev, next } = visualNeighbours(entry.tracer)
 
   return (
     <div className="mx-auto w-full max-w-[1040px] px-4 pb-24 pt-8 sm:px-6 md:pt-10">
+      <FilmJsonLd films={Object.values(films)} />
       <nav aria-label="Breadcrumb" className="text-[14px] text-ink-3">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -83,7 +87,9 @@ export default async function VisualPage({ params }: PageProps) {
         Step with → or Next. When a question pops up, make your guess. Switch to “Try your own” to run it on your input.
       </p>
       <div className="mt-4">
-        <Stage tracks={[entry.track]} playground code={code} />
+        {/* The Stage's own headings ("The rules") are h3s: give them a section heading. */}
+        <h2 className="sr-only">Walkthrough</h2>
+        <Stage tracks={[entry.track]} playground code={code} films={films} />
       </div>
 
       {siblings.length > 0 ? (

@@ -102,6 +102,8 @@ export interface StageViewProps {
   header?: ReactNode
   /** The "Your input" card, shown above the scene. */
   playgroundSlot?: ReactNode
+  /** A quiet row under the controls (e.g. "Watch this part in the film"). */
+  footer?: ReactNode
   /** Rendered code for the active tracer: enables the "Show the code" drawer. */
   code?: RenderedCodeProp
   canTryOwn?: boolean
@@ -120,6 +122,7 @@ export function StageView({
   variant = 'lesson',
   header,
   playgroundSlot,
+  footer,
   code,
   canTryOwn = false,
   onTryOwn,
@@ -212,6 +215,8 @@ export function StageView({
 
         <Controls compact={hero} className={styles.controls} />
       </div>
+
+      {footer}
 
       {!hero && code ? (
         <Disclosure title="Show the code">
