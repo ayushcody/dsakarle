@@ -1,0 +1,183 @@
+/* Film player and Film view. Site tokens only: no gradients, no glow. */
+
+.player {
+  container: film / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  outline: none;
+}
+
+/* The video box and, on wide players, the predict card laid over its lower third. */
+.stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* A fixed 16:9 box: the page never shifts when the video loads. */
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  border: 1px solid var(--rule);
+  background: var(--paper-sunken);
+}
+
+.video,
+.swapPoster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--paper-sunken);
+}
+
+.video {
+  cursor: pointer;
+}
+
+/* WebVTT captions: Inter, ink on a 70% paper plate. */
+.video::cue {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+/* Poster laid over the video while a theme swap loads, then faded out (160 ms). */
+.swapPoster {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.swapPoster[data-on='true'] {
+  opacity: 1;
+  transition: none;
+}
+
+.bigPlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--coral-ink);
+  box-shadow: var(--shadow-1);
+  transition: background-color 150ms ease;
+}
+.bigPlay:hover {
+  background: var(--paper-sunken);
+}
+
+.overlay {
+  position: static;
+}
+
+@container film (min-width: 600px) {
+  .overlay {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
+    z-index: 3;
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+/* Scrubber with chapter ticks. */
+.scrub {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.ticks {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 12px;
+  margin-top: -6px;
+  pointer-events: none;
+}
+.tick {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink-3);
+  opacity: 0.55;
+}
+
+/* Fullscreen: the box grows to fill, controls stay under it. */
+.player:fullscreen {
+  background: var(--paper);
+  padding: 16px;
+  justify-content: center;
+}
+.player:fullscreen .frame {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+}
+
+/* The Film view inside the Stage card: player left, Rule Rail right. */
+.view {
+  container: filmview / inline-size;
+}
+.viewBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@container filmview (min-width: 760px) {
+  .viewBody {
+    grid-template-columns: minmax(0, 68fr) minmax(0, 32fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swapPoster {
+    transition: none;
+  }
+}
+
+/* Theme-matched stills without a hydration flash: both are in the page, CSS shows one. */
+.posterDark {
+  display: none;
+}
+:global(html[data-theme='dark']) .posterLight {
+  display: none;
+}
+:global(html[data-theme='dark']) .posterDark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme='light'])) .posterLight {
+    display: none;
+  }
+  :global(html:not([data-theme='light'])) .posterDark {
+    display: block;
+  }
+}

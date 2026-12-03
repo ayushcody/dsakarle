@@ -2,16 +2,21 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { Glyph } from '@/components/glyph'
 import { Button, Chip, cn, focusRing } from '@/components/ui'
+import { useMediaQuery, useResolvedTheme } from '@/hooks/useResolvedTheme'
+import type { FilmLoop } from '@/lib/content-schema'
+import { formatClock } from '@/lib/film-sync'
 import type { GlyphId } from '@/types/learning'
 
 export interface GalleryEntry {
   href: string
   label: string
   lessonTitle: string
+  /** Present only when the algorithm has a film. */
+  film?: { duration: number; loop?: FilmLoop }
 }
 
 export interface GalleryLesson {
@@ -36,6 +41,91 @@ function Arrow() {
     <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-coral-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 8h10M9 4l4 4-4 4" />
     </svg>
+  )
+}
+
+function saveDataOn(): boolean {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  return Boolean(conn?.saveData)
+}
+
+/**
+ * A 3-5 s silent loop that fades in at the card's right edge on hover or keyboard focus.
+ * Desktop only ((hover: hover)), never with reduced motion or Save-Data, never on touch.
+ * The video element is created only once the card is near the viewport and first hovered.
+ */
+function HoverLoop({ loop, active }: { loop: FilmLoop; active: boolean }) {
+  const hover = useMediaQuery('(hover: hover)')
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const theme = useResolvedTheme()
+  const ref = useRef<HTMLSpanElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [near, setNear] = useState(false)
+  const [armed, setArmed] = useState(false)
+  const allowed = hover && !reduce && typeof navigator !== 'undefined' && !saveDataOn()
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !allowed || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver((entries) => setNear(entries.some((e) => e.isIntersecting)), { rootMargin: '200px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [allowed])
+
+  useEffect(() => {
+    if (active && near && allowed) setArmed(true)
+  }, [active, near, allowed])
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (active && allowed) void v.play().catch(() => undefined)
+    else v.pause()
+  }, [active, allowed, armed, theme])
+
+  if (!allowed) return null
+  return (
+    <span
+      ref={ref}
+      aria-hidden="true"
+      className={cn(
+        'pointer-events-none absolute bottom-1.5 right-1.5 top-1.5 aspect-video overflow-hidden rounded-cell border border-rule bg-paper-sunken transition-opacity duration-150',
+        active && armed ? 'opacity-100' : 'opacity-0',
+      )}
+      data-gallery-loop=""
+    >
+      {armed ? (
+        <video ref={videoRef} key={theme} src={loop[theme]} muted loop playsInline preload="none" className="h-full w-full object-cover" />
+      ) : null}
+    </span>
+  )
+}
+
+function EntryCard({ entry }: { entry: GalleryEntry }) {
+  const [active, setActive] = useState(false)
+  const film = entry.film
+  return (
+    <Link
+      href={entry.href}
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
+      className={cn(
+        'group relative flex min-h-[56px] items-center gap-3 rounded-card border border-rule bg-paper-raised px-4 py-3 text-[15px] font-medium leading-6 text-ink hover:border-rule-strong hover:bg-paper-sunken',
+        focusRing,
+      )}
+    >
+      <span className="min-w-0 flex-1">{entry.label}</span>
+      {film ? (
+        <span className="t-caption shrink-0 tabular-nums text-ink-3" data-film-duration="">
+          <span className="sr-only">film </span>
+          {formatClock(film.duration)}
+        </span>
+      ) : null}
+      <Arrow />
+      {film?.loop ? <HoverLoop loop={film.loop} active={active} /> : null}
+    </Link>
   )
 }
 
@@ -152,16 +242,7 @@ export function VisualGallery({ groups }: { groups: GalleryGroup[] }) {
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {l.entries.map((e) => (
                       <li key={e.href}>
-                        <Link
-                          href={e.href}
-                          className={cn(
-                            'group flex min-h-[56px] items-center gap-3 rounded-card border border-rule bg-paper-raised px-4 py-3 text-[15px] font-medium leading-6 text-ink hover:border-rule-strong hover:bg-paper-sunken',
-                            focusRing,
-                          )}
-                        >
-                          <span className="min-w-0 flex-1">{e.label}</span>
-                          <Arrow />
-                        </Link>
+                        <EntryCard entry={e} />
                       </li>
                     ))}
                   </ul>
