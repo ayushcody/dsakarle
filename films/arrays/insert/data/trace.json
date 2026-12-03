@@ -1,0 +1,432 @@
+{
+  "tracer": "arrays/insert",
+  "title": "Insert at an index",
+  "label": "Insert",
+  "lesson": "arrays",
+  "anchors": {
+    "room": "Check there is a free slot (size < capacity)",
+    "shift": "Move nums[j - 1] one slot right, last number first",
+    "write": "Write the new value into the gap",
+    "done": "The size grows by one"
+  },
+  "vars": [
+    {
+      "name": "size",
+      "role": "value"
+    },
+    {
+      "name": "i",
+      "label": "insert at i",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "label": "slot j",
+      "role": "ptrB"
+    },
+    {
+      "name": "value",
+      "label": "new value",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: insert 8 at index 2",
+    "value": {
+      "nums": [
+        7,
+        3,
+        9,
+        4,
+        1
+      ],
+      "index": 2,
+      "value": 8
+    }
+  },
+  "result": [
+    7,
+    3,
+    8,
+    9,
+    4,
+    1
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1,
+          null
+        ],
+        "capacity": 1,
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 2,
+        "j": null,
+        "value": 8
+      },
+      "say": "The array has 7 slots and holds 5, so there is room. Goal: put 8 at index 2.",
+      "at": "room",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "how-many-shift",
+        "kind": "choice",
+        "prompt": "Putting a number at index 2 means making a gap. How many numbers must move?",
+        "options": [
+          "2",
+          "3",
+          "5"
+        ],
+        "answer": "3",
+        "why": "Every number from that index to the end moves one slot right: 3 numbers.",
+        "hint": "Count the numbers that sit at or after the insert position."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          null,
+          1
+        ],
+        "capacity": 1,
+        "window": {
+          "start": 2,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "3 numbers to move"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 2,
+        "j": 5,
+        "value": 8
+      },
+      "say": "Move 1 from index 4 into index 5. Slot 4 is free now.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "which-moves-next",
+        "kind": "cell",
+        "prompt": "Slot 4 is free. Which number moves into it next?",
+        "answer": 3,
+        "why": "The number just left of the gap moves in. Working from the end means nothing is overwritten.",
+        "hint": "Which neighbour of the empty slot has not moved yet?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          null,
+          4,
+          1
+        ],
+        "capacity": 1,
+        "window": {
+          "start": 2,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "2 of 3 moved"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 2,
+        "j": 4,
+        "value": 8
+      },
+      "say": "Move 4 from index 3 into index 4. Slot 3 is free now.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "which-moves-next",
+        "kind": "cell",
+        "prompt": "Slot 3 is free. Which number moves into it next?",
+        "answer": 2,
+        "why": "The number just left of the gap moves in. Working from the end means nothing is overwritten.",
+        "hint": "Which neighbour of the empty slot has not moved yet?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          null,
+          9,
+          4,
+          1
+        ],
+        "capacity": 1,
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "3 of 3 moved"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 2,
+        "j": 3,
+        "value": 8
+      },
+      "say": "Move 9 from index 2 into index 3. Slot 2 is free now.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          8,
+          9,
+          4,
+          1
+        ],
+        "capacity": 1,
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 6,
+        "i": 2,
+        "j": null,
+        "value": 8
+      },
+      "say": "The gap has reached index 2. Write 8 into it.",
+      "at": "write",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          8,
+          9,
+          4,
+          1
+        ],
+        "capacity": 1,
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "size": 6,
+        "i": 2,
+        "j": null,
+        "value": 8
+      },
+      "say": "Done. 8 is at index 2, the array holds 6 numbers, and 3 numbers moved.",
+      "at": "done",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Slots in use"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "room",
+      "rule": "Check there is a free slot (size < capacity)",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "shift",
+      "rule": "Move nums[j - 1] one slot right, last number first",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "at": "write",
+      "rule": "Write the new value into the gap",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "done",
+      "rule": "The size grows by one",
+      "from": 5,
+      "to": 5
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "how-many-shift",
+      "kind": "choice",
+      "prompt": "Putting a number at index 2 means making a gap. How many numbers must move?",
+      "options": [
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": "3",
+      "why": "Every number from that index to the end moves one slot right: 3 numbers.",
+      "hint": "Count the numbers that sit at or after the insert position."
+    },
+    {
+      "frame": 1,
+      "tag": "which-moves-next",
+      "kind": "cell",
+      "prompt": "Slot 4 is free. Which number moves into it next?",
+      "answer": 3,
+      "why": "The number just left of the gap moves in. Working from the end means nothing is overwritten.",
+      "hint": "Which neighbour of the empty slot has not moved yet?"
+    },
+    {
+      "frame": 2,
+      "tag": "which-moves-next",
+      "kind": "cell",
+      "prompt": "Slot 3 is free. Which number moves into it next?",
+      "answer": 2,
+      "why": "The number just left of the gap moves in. Working from the end means nothing is overwritten.",
+      "hint": "Which neighbour of the empty slot has not moved yet?"
+    }
+  ]
+}
