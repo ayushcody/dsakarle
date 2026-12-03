@@ -1,0 +1,818 @@
+{
+  "tracer": "recursion/factorial",
+  "title": "Factorial",
+  "label": "Factorial: the call stack",
+  "lesson": "recursion",
+  "anchors": {
+    "check": "Base case? Is n <= 1",
+    "base": "Base case: return 1",
+    "call": "Recursive call: ask fact(n - 1)",
+    "combine": "Combine: return n × smaller"
+  },
+  "vars": [
+    {
+      "name": "n",
+      "label": "n",
+      "role": "ptrB"
+    },
+    {
+      "name": "smaller",
+      "label": "smaller",
+      "role": "value"
+    },
+    {
+      "name": "result",
+      "label": "returns",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: fact(4)",
+    "value": {
+      "n": 4,
+      "stop": 1
+    }
+  },
+  "result": 24,
+  "frames": [
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0"
+        ]
+      },
+      "vars": {
+        "n": 4,
+        "smaller": null,
+        "result": null
+      },
+      "say": "fact(4) is called. Its frame goes on the call stack.",
+      "at": "call",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Stack depth"
+      },
+      "predict": {
+        "tag": "base-case-yet",
+        "kind": "choice",
+        "prompt": "fact(4) was just called. Is it the base case, or does it call itself again?",
+        "options": [
+          "Base case: return 1",
+          "Recurse: call fact(n - 1)"
+        ],
+        "answer": "Recurse: call fact(n - 1)",
+        "why": "n is 4, bigger than 1, so fact(4) needs fact(3) first.",
+        "hint": "The base case is the test n <= 1."
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0"
+        ]
+      },
+      "vars": {
+        "n": 4,
+        "smaller": null,
+        "result": null
+      },
+      "say": "n = 4, and 4 <= 1 is false. Not the base case, so ask fact(3) for help.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Stack depth"
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1"
+        ]
+      },
+      "vars": {
+        "n": 3,
+        "smaller": null,
+        "result": null
+      },
+      "say": "fact(3) is called and pushed on top. The stack is now 2 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Stack depth"
+      },
+      "predict": {
+        "tag": "base-case-yet",
+        "kind": "choice",
+        "prompt": "fact(3) was just called. Is it the base case, or does it call itself again?",
+        "options": [
+          "Recurse: call fact(n - 1)",
+          "Base case: return 1"
+        ],
+        "answer": "Recurse: call fact(n - 1)",
+        "why": "n is 3, bigger than 1, so fact(3) needs fact(2) first.",
+        "hint": "The base case is the test n <= 1."
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1"
+        ]
+      },
+      "vars": {
+        "n": 3,
+        "smaller": null,
+        "result": null
+      },
+      "say": "n = 3, and 3 <= 1 is false. Not the base case, so ask fact(2) for help.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Stack depth"
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "pending"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1",
+          "c2"
+        ]
+      },
+      "vars": {
+        "n": 2,
+        "smaller": null,
+        "result": null
+      },
+      "say": "fact(2) is called and pushed on top. The stack is now 3 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Stack depth"
+      },
+      "predict": {
+        "tag": "base-case-yet",
+        "kind": "choice",
+        "prompt": "fact(2) was just called. Is it the base case, or does it call itself again?",
+        "options": [
+          "Base case: return 1",
+          "Recurse: call fact(n - 1)"
+        ],
+        "answer": "Recurse: call fact(n - 1)",
+        "why": "n is 2, bigger than 1, so fact(2) needs fact(1) first.",
+        "hint": "The base case is the test n <= 1."
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "pending"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1",
+          "c2"
+        ]
+      },
+      "vars": {
+        "n": 2,
+        "smaller": null,
+        "result": null
+      },
+      "say": "n = 2, and 2 <= 1 is false. Not the base case, so ask fact(1) for help.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Stack depth"
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "pending"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "pending"
+          },
+          {
+            "id": "c3",
+            "label": "fact(1)",
+            "parent": "c2",
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1",
+          "c2",
+          "c3"
+        ]
+      },
+      "vars": {
+        "n": 1,
+        "smaller": null,
+        "result": null
+      },
+      "say": "fact(1) is called and pushed on top. The stack is now 4 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Stack depth"
+      },
+      "predict": {
+        "tag": "base-case-yet",
+        "kind": "choice",
+        "prompt": "fact(1) was just called. Is it the base case, or does it call itself again?",
+        "options": [
+          "Recurse: call fact(n - 1)",
+          "Base case: return 1"
+        ],
+        "answer": "Base case: return 1",
+        "why": "n is 1, which is 1 or less, so the base case answers right away.",
+        "hint": "The base case is the test n <= 1."
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "pending"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "pending"
+          },
+          {
+            "id": "c3",
+            "label": "fact(1)",
+            "parent": "c2",
+            "status": "active"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1",
+          "c2",
+          "c3"
+        ]
+      },
+      "vars": {
+        "n": 1,
+        "smaller": null,
+        "result": null
+      },
+      "say": "n = 1, and 1 <= 1 is true. This is the base case, so no more calls.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Stack depth"
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "pending"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "active"
+          },
+          {
+            "id": "c3",
+            "label": "fact(1)",
+            "parent": "c2",
+            "status": "returned",
+            "result": "= 1"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "marks": [
+          {
+            "id": "c3",
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "call:c3",
+            "text": "base case"
+          }
+        ]
+      },
+      "vars": {
+        "n": 1,
+        "smaller": null,
+        "result": 1
+      },
+      "say": "The base case returns 1 without calling anyone. fact(1) is done and leaves the stack.",
+      "at": "base",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Stack depth"
+      },
+      "predict": {
+        "tag": "returns",
+        "kind": "choice",
+        "prompt": "fact(1) just gave 1 back to fact(2). What does fact(2) return?",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": "2",
+        "why": "fact(2) returns n × smaller = 2 × 1 = 2.",
+        "hint": "The recursive step multiplies n by the answer that came back."
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "pending"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "active"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "returned",
+            "result": "= 2"
+          },
+          {
+            "id": "c3",
+            "label": "fact(1)",
+            "parent": "c2",
+            "status": "returned",
+            "result": "= 1"
+          }
+        ],
+        "stack": [
+          "c0",
+          "c1"
+        ],
+        "marks": [
+          {
+            "id": "c2",
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "n": 2,
+        "smaller": 1,
+        "result": 2
+      },
+      "say": "fact(2) gets 1 back, so it returns 2 × 1 = 2. The stack shrinks to 2.",
+      "at": "combine",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Stack depth"
+      },
+      "predict": {
+        "tag": "returns",
+        "kind": "choice",
+        "prompt": "fact(2) just gave 2 back to fact(3). What does fact(3) return?",
+        "options": [
+          "6",
+          "5",
+          "2"
+        ],
+        "answer": "6",
+        "why": "fact(3) returns n × smaller = 3 × 2 = 6.",
+        "hint": "The recursive step multiplies n by the answer that came back."
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "active"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "returned",
+            "result": "= 6"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "returned",
+            "result": "= 2"
+          },
+          {
+            "id": "c3",
+            "label": "fact(1)",
+            "parent": "c2",
+            "status": "returned",
+            "result": "= 1"
+          }
+        ],
+        "stack": [
+          "c0"
+        ],
+        "marks": [
+          {
+            "id": "c1",
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "n": 3,
+        "smaller": 2,
+        "result": 6
+      },
+      "say": "fact(3) gets 2 back, so it returns 3 × 2 = 6. The stack shrinks to 1.",
+      "at": "combine",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Stack depth"
+      },
+      "predict": {
+        "tag": "returns",
+        "kind": "choice",
+        "prompt": "fact(3) just gave 6 back to fact(4). What does fact(4) return?",
+        "options": [
+          "10",
+          "6",
+          "24"
+        ],
+        "answer": "24",
+        "why": "fact(4) returns n × smaller = 4 × 6 = 24.",
+        "hint": "The recursive step multiplies n by the answer that came back."
+      }
+    },
+    {
+      "scene": {
+        "kind": "call-tree",
+        "calls": [
+          {
+            "id": "c0",
+            "label": "fact(4)",
+            "parent": null,
+            "status": "returned",
+            "result": "= 24"
+          },
+          {
+            "id": "c1",
+            "label": "fact(3)",
+            "parent": "c0",
+            "status": "returned",
+            "result": "= 6"
+          },
+          {
+            "id": "c2",
+            "label": "fact(2)",
+            "parent": "c1",
+            "status": "returned",
+            "result": "= 2"
+          },
+          {
+            "id": "c3",
+            "label": "fact(1)",
+            "parent": "c2",
+            "status": "returned",
+            "result": "= 1"
+          }
+        ],
+        "stack": [],
+        "marks": [
+          {
+            "id": "c0",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "n": 4,
+        "smaller": 6,
+        "result": 24
+      },
+      "say": "fact(4) gets 6 back and returns 4 × 6 = 24. The stack is empty: that is the answer.",
+      "at": "combine",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Stack depth"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "call",
+      "rule": "Recursive call: ask fact(n - 1)",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Base case? Is n <= 1",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "call",
+      "rule": "Recursive call: ask fact(n - 1)",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "check",
+      "rule": "Base case? Is n <= 1",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "call",
+      "rule": "Recursive call: ask fact(n - 1)",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Base case? Is n <= 1",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "call",
+      "rule": "Recursive call: ask fact(n - 1)",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Base case? Is n <= 1",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "base",
+      "rule": "Base case: return 1",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "combine",
+      "rule": "Combine: return n × smaller",
+      "from": 9,
+      "to": 11
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "base-case-yet",
+      "kind": "choice",
+      "prompt": "fact(4) was just called. Is it the base case, or does it call itself again?",
+      "options": [
+        "Base case: return 1",
+        "Recurse: call fact(n - 1)"
+      ],
+      "answer": "Recurse: call fact(n - 1)",
+      "why": "n is 4, bigger than 1, so fact(4) needs fact(3) first.",
+      "hint": "The base case is the test n <= 1."
+    },
+    {
+      "frame": 2,
+      "tag": "base-case-yet",
+      "kind": "choice",
+      "prompt": "fact(3) was just called. Is it the base case, or does it call itself again?",
+      "options": [
+        "Recurse: call fact(n - 1)",
+        "Base case: return 1"
+      ],
+      "answer": "Recurse: call fact(n - 1)",
+      "why": "n is 3, bigger than 1, so fact(3) needs fact(2) first.",
+      "hint": "The base case is the test n <= 1."
+    },
+    {
+      "frame": 4,
+      "tag": "base-case-yet",
+      "kind": "choice",
+      "prompt": "fact(2) was just called. Is it the base case, or does it call itself again?",
+      "options": [
+        "Base case: return 1",
+        "Recurse: call fact(n - 1)"
+      ],
+      "answer": "Recurse: call fact(n - 1)",
+      "why": "n is 2, bigger than 1, so fact(2) needs fact(1) first.",
+      "hint": "The base case is the test n <= 1."
+    },
+    {
+      "frame": 6,
+      "tag": "base-case-yet",
+      "kind": "choice",
+      "prompt": "fact(1) was just called. Is it the base case, or does it call itself again?",
+      "options": [
+        "Recurse: call fact(n - 1)",
+        "Base case: return 1"
+      ],
+      "answer": "Base case: return 1",
+      "why": "n is 1, which is 1 or less, so the base case answers right away.",
+      "hint": "The base case is the test n <= 1."
+    },
+    {
+      "frame": 8,
+      "tag": "returns",
+      "kind": "choice",
+      "prompt": "fact(1) just gave 1 back to fact(2). What does fact(2) return?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "2",
+      "why": "fact(2) returns n × smaller = 2 × 1 = 2.",
+      "hint": "The recursive step multiplies n by the answer that came back."
+    },
+    {
+      "frame": 9,
+      "tag": "returns",
+      "kind": "choice",
+      "prompt": "fact(2) just gave 2 back to fact(3). What does fact(3) return?",
+      "options": [
+        "6",
+        "5",
+        "2"
+      ],
+      "answer": "6",
+      "why": "fact(3) returns n × smaller = 3 × 2 = 6.",
+      "hint": "The recursive step multiplies n by the answer that came back."
+    },
+    {
+      "frame": 10,
+      "tag": "returns",
+      "kind": "choice",
+      "prompt": "fact(3) just gave 6 back to fact(4). What does fact(4) return?",
+      "options": [
+        "10",
+        "6",
+        "24"
+      ],
+      "answer": "24",
+      "why": "fact(4) returns n × smaller = 4 × 6 = 24.",
+      "hint": "The recursive step multiplies n by the answer that came back."
+    }
+  ]
+}

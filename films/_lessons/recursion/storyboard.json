@@ -1,0 +1,294 @@
+{
+  "id": "recursion",
+  "kind": "lesson",
+  "title": "Recursion",
+  "lesson": "recursion",
+  "voice": "Charon",
+  "trace": {
+    "factorial": "data/factorial/trace.json",
+    "subsets": "data/subsets/trace.json",
+    "prune": "data/prune/trace.json",
+    "n-queens": "data/n-queens/trace.json",
+    "memoization": "data/memoization/trace.json"
+  },
+  "main_track": "factorial",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A set of Russian dolls is closed. You can only open a single doll at a time, and you can't peek inside. How do you count how many dolls are in the set? Open the big doll and you find a smaller doll, a copy of the same puzzle. So you ask again, on the smaller doll, until you hold the tiniest doll, the doll that doesn't open.",
+          "on_screen": "Hero line (Fraunces): 'How many dolls?' A closed set of nested dolls drawn in line art on graph paper; the big doll opens to show a smaller doll, again and again, down to the tiniest doll that has no seam.",
+          "cues": {
+            "hook": "Russian dolls",
+            "tiny": "the tiniest doll"
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "The tiniest doll says, just me, 1. Each doll above it says, 1 plus whatever the doll inside me said, and passes the number back up. Nobody had to see the whole set. Every doll solved a small step and trusted a smaller copy of itself for the rest. That is recursion.",
+          "on_screen": "A speech bubble on the tiniest doll: 'just me, 1'. Bubbles climb up the dolls, each adding 1 to the number below; the words 'That is recursion' write on in Caveat.",
+          "cues": {
+            "tiny": "just me, 1",
+            "up": "passes the number back up",
+            "rec": "That is recursion"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "the tiniest doll says just me, 1",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "You meet this whenever a thing contains a smaller copy of itself, like brackets inside brackets. Many parsers read nested expressions with functions that call each other, which is called recursive descent. And backtracking, recursion that undoes its choices, is how a puzzle solver steps back from a dead end.",
+          "on_screen": "Small line-art cards slide in: nested brackets; a function box calling itself; a maze path stepping back at a dead end.",
+          "cues": {
+            "nested": "brackets inside brackets",
+            "parser": "recursive descent",
+            "back": "steps back from a dead end"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "The picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a stack of sticky notes on your desk, a note for every task you have started but not finished. When a task needs a smaller task first, you stick a new note on top. When the top note is done, you tear it off, and the note under it carries on. Don't follow every call in your head. Solve a step, trust the smaller call, and make sure some call stops.",
+          "on_screen": "Line-art desk: sticky notes stack up with a Caveat label on each; the top note tears off; the click sentence lands on screen: 'Solve a step, trust the smaller call, make sure some call stops.'",
+          "cues": {
+            "notes": "a stack of sticky notes",
+            "tear": "you tear it off",
+            "click": "make sure some call stops"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Here is that picture for fact of 3. Fact of 3 waits for fact of 2, which waits for fact of 1. Fact of 1 is the base case: no more calls. On the side is the call stack, newest on top.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: the call tree with three boxes, the stack beside it; callouts write on: 'waits for fact(2)', 'base case: no more calls', 'call stack, newest on top'.",
+          "cues": {
+            "wait": "waits for fact of 2",
+            "base": "the base case",
+            "stack": "the call stack"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "fact(3), the first call",
+              "from": "lesson:shape.scene.calls.0.label"
+            },
+            "2": {
+              "why": "callout waits for fact(2)",
+              "from": "lesson:shape.callouts.0.text"
+            },
+            "1": {
+              "why": "fact(1), the last call",
+              "from": "lesson:shape.scene.calls.2.label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run fact of 4. It starts, and its frame goes on the call stack. Not the base case, so it asks for the smaller answer. Fact of 3 is pushed on top. Same check, and fact of 2 is pushed. Same again, and fact of 1 is called. The stack is 4 deep. Does fact of 1 call again, or answer? Pause and guess.",
+          "frames": [
+            0,
+            6
+          ],
+          "track": "factorial",
+          "predict": {
+            "frame": 6,
+            "tag": "base-case-yet"
+          },
+          "on_screen": "Title strip 'Factorial: the call stack'; call boxes fact(4) down to fact(1) appear one under the other, stack depth 1 to 4; n steps 4, 3, 2, 1. On the last frame the film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "its frame goes on the call stack",
+            "f1": "Not the base case",
+            "f2": "Fact of 3 is pushed on top",
+            "f3": "Same check",
+            "f4": "fact of 2 is pushed",
+            "f5": "Same again",
+            "f6": "fact of 1 is called"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "It answers. Here n is 1, so fact of 1 returns 1 with no more calls. Now the waiting calls finish. Fact of 2 returns 2 times 1, which is 2. Fact of 3 returns 3 times 2, which is 6. Fact of 4 returns 4 times 6, which is 24, and the stack is empty.",
+          "frames": [
+            7,
+            11
+          ],
+          "track": "factorial",
+          "on_screen": "fact(1) turns found and pops off; results climb: 1, 2, 6, 24; stack depth falls to empty; the root box fact(4) is marked found with '= 24'.",
+          "cues": {
+            "f7": "Here n is 1",
+            "f8": "returns 1 with no more calls",
+            "f9": "Fact of 2 returns 2 times 1",
+            "f10": "Fact of 3 returns 3 times 2",
+            "f11": "Fact of 4 returns 4 times 6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "More runs",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "The lesson has more runs, each in its own short. Subsets takes or skips every number and unchooses to back out. A size limit prunes branches that can't win. N-Queens places a queen, checks it, and backtracks. And memoization saves each answer, so no call is solved twice.",
+          "on_screen": "Small thumbnail cards for each run, drawn from that run's last frame: subsets tree, pruned tree, queens board, memo array.",
+          "cues": {
+            "subsets": "Subsets takes or skips",
+            "prune": "prunes branches",
+            "queens": "N-Queens places a queen",
+            "memo": "memoization saves each answer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Reach for recursion when the problem asks for all subsets, permutations or arrangements, or when each step has a few options you can undo. Expect tiny inputs, n of about 10 to 20. Not this: if you only need a count or a best value and the same sub-problems keep coming back, that's dynamic programming. And if the depth could reach 100,000 or more, loop instead.",
+          "on_screen": "Problem cards sort into piles: 'reach for it' (all permutations, parentheses) and 'not this' (count the ways to climb stairs, a huge depth).",
+          "cues": {
+            "use": "all subsets, permutations or arrangements",
+            "tiny": "n of about 10 to 20",
+            "not": "Not this",
+            "dp": "dynamic programming",
+            "deep": "100,000 or more"
+          },
+          "numbers_ok": {
+            "10": {
+              "why": "input size",
+              "from": "lesson:recognise.useWhen.3"
+            },
+            "20": {
+              "why": "input size",
+              "from": "lesson:recognise.useWhen.3"
+            },
+            "100000": {
+              "why": "depth limit",
+              "from": "lesson:recognise.notWhen.2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "Watch for traps. With no base case, every call makes another call, the stack keeps growing, and the program crashes with a stack overflow. Python stops at around a thousand calls by default. And when you backtrack, save a copy of the path, not the path itself. The path keeps changing, so every saved answer would be the same list, left empty.",
+          "on_screen": "The first trap in the error role: a call tree that never stops, stack growing off the panel, then fixed with a base case in the found role. The second trap: saved answers all pointing at a single list, then a copy.",
+          "cues": {
+            "overflow": "a stack overflow",
+            "py": "around a thousand calls",
+            "copy": "save a copy of the path"
+          },
+          "numbers_ok": {
+            "1000": {
+              "why": "Python default recursion depth",
+              "from": "lesson:mentalModel.glossary.3.definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Fact of n makes n calls. For subsets, every number is taken or skipped, so there are 2 to the n subsets, and copying each costs up to n: big O of n times 2 to the n time. Extra space is the stack and path, at most n deep. Plain fib of 5 takes 15 calls, but with a memo it takes 9.",
+          "on_screen": "A growth strip: each added number doubles the subset boxes; complexity bar 'time O(n · 2ⁿ) · space O(n) extra'; bars for fib(5): 15 calls plain, 9 with memo.",
+          "cues": {
+            "fact": "Fact of n makes n calls",
+            "time": "big O of n times 2 to the n time",
+            "space": "at most n deep",
+            "memo": "with a memo it takes 9"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "2 to the n",
+              "from": "lesson:template.time"
+            },
+            "5": {
+              "why": "fib(5)",
+              "from": "memoization:frames.21.say"
+            },
+            "15": {
+              "why": "plain recursion calls",
+              "from": "memoization:frames.21.say"
+            },
+            "9": {
+              "why": "calls with memo",
+              "from": "memoization:frames.21.say"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Your turn",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s08a",
+          "speaker": "narrator",
+          "narration": "Let's recap. Recursion solves a problem by calling itself on a smaller input until a base case answers directly. Backtracking is recursion over choices: choose, explore, unchoose, and prune what can't win. Self-test: why must unchoose exactly undo choose? Think about it, then step through the runs yourself. Your turn.",
+          "on_screen": "Recap lines write on; the self-test question appears in a card; end card 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}
