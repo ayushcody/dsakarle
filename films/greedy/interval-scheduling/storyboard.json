@@ -1,0 +1,113 @@
+{
+  "id": "greedy/interval-scheduling",
+  "kind": "short",
+  "title": "Meetings: earliest end first",
+  "lesson": "greedy",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The rule",
+      "chapter": "Sort by end",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "You have four meeting requests: 1 to 2, 2 to 3, 3 to 4, and 1 to 3. One room. Keep the most, drop the fewest. Sort the intervals by end time. Nothing kept yet: removed equals 0, last end equals minus infinity. Does it start at or after the last end? Yes: keep it and move last end to its end. No: it overlaps, so drop it, removed plus equals 1. Return how many were removed. Sorted by end, the order is 1 to 2, 2 to 3, 1 to 3, 3 to 4.",
+          "frames": [
+            0,
+            1
+          ],
+          "on_screen": "Title card 'Meetings: earliest end first' fades to the stage; four interval cells appear as given. THE RULES rail writes in rule by rule as each is named. On frame 1 the cells re-order by end and all four flash (changed).",
+          "cues": {
+            "f0": "Sort the intervals by end time",
+            "f1": "the order is 1 to 2, 2 to 3, 1 to 3, 3 to 4",
+            "r_sort": "Sort the intervals by end time",
+            "r_check": "Does it start at or after the last end?",
+            "r_keep": "Yes: keep it and move last end to its end",
+            "r_done": "Return how many were removed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Keep, keep",
+      "chapter": "Keep or drop",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Nothing is kept yet, so the first interval always fits. Look at 1 to 2. Keep it, and last end becomes 2. Next, look at 2 to 3. It starts at 2, exactly when the last kept one ends. Touching is fine, so keep it: last end is 3. Now look at 1 to 3. It starts at 1, and the last kept interval ends at 3. Keep it, or drop it? Pause and guess.",
+          "frames": [
+            2,
+            7
+          ],
+          "predict": {
+            "frame": 7,
+            "tag": "keep-or-drop"
+          },
+          "on_screen": "A note 'last end = minus infinity' on the first cell; the compare mark lands on the first cell, which turns found with 'last end = 2'; compare on the second cell, 'start 2 at least last end 2', it turns found with 'last end = 3'; compare on the third cell with 'start 1 < last end 3'. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f2": "the first interval always fits",
+            "f3": "Look at 1 to 2",
+            "f4": "last end becomes 2",
+            "f5": "Next, look at 2 to 3",
+            "f6": "Touching is fine",
+            "f7": "Now look at 1 to 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Drop, keep",
+      "chapter": "Drop the overlap",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Drop it. 1 to 3 starts at 1, before the last kept one ends at 3. That's an overlap, so removed is 1. Then look at 3 to 4. It starts at 3, and the last kept interval ends at 3. Touching again, so keep it. Last end is 4. The early end of each pick left room for the next one.",
+          "frames": [
+            8,
+            10
+          ],
+          "on_screen": "The third cell goes discarded (faded, struck) with 'overlaps: 1 < 3'; removed shows 1; compare on the last cell 'start 3 >= last end 3'; it turns found; last end 4.",
+          "cues": {
+            "f8": "Drop it",
+            "f9": "Then look at 3 to 4",
+            "f10": "Touching again, so keep it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. We kept 3 of 4 intervals, so the fewest to remove is 1. Why does earliest end first work? Swap the first meeting of any best plan for the earliest-ending one, and nothing later gets bumped. Time is big O of n log n, because sorting dominates. Your turn: step through it, then try your own meetings.",
+          "frames": [
+            11,
+            11
+          ],
+          "on_screen": "Three cells found, one discarded; 'Return how many were removed' lit; removed 1. Complexity bar: 'time O(n log n)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f11": "We kept 3 of 4 intervals",
+            "swap": "Swap the first meeting",
+            "cost": "big O of n log n",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

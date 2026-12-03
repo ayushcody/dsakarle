@@ -1,0 +1,1197 @@
+{
+  "tracer": "greedy/merge-intervals",
+  "title": "Merge intervals (sort by start)",
+  "label": "Merge intervals: sort, then sweep",
+  "lesson": "greedy",
+  "anchors": {
+    "sort": "Sort the intervals by start time",
+    "start": "Take the first interval as the first merged one",
+    "check": "Does it start at or before the last merged end?",
+    "extend": "Yes: overlap, so stretch the last end to the larger end",
+    "push": "No: a gap, so start a new merged interval",
+    "done": "Return the merged list"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "focus"
+    },
+    {
+      "name": "last_end",
+      "role": "best"
+    },
+    {
+      "name": "merged",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Overlaps and gaps",
+    "value": {
+      "intervals": [
+        [
+          8,
+          10
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          15,
+          18
+        ]
+      ]
+    }
+  },
+  "result": [
+    [
+      1,
+      6
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      15,
+      20
+    ]
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "8–10",
+                "1–3",
+                "2–6",
+                "17–20",
+                "15–18"
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "last_end": "—",
+        "merged": []
+      },
+      "say": "Rule one: sort the intervals by start time, so overlaps sit next to each other. Here they are as given.",
+      "at": "sort",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "last_end": "—",
+        "merged": []
+      },
+      "say": "Sorted by start: 1–3, 2–6, 8–10, 15–18, 17–20. Anything that overlaps is now a neighbour.",
+      "at": "sort",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–3"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "ends at 3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "last_end": 3,
+        "merged": [
+          "1–3"
+        ]
+      },
+      "say": "Take 1–3 as the first merged interval. Everything after it will join it or follow it.",
+      "at": "start",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1",
+                  "text": "start 2 ≤ last end 3"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–3"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "last end = 3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "last_end": 3,
+        "merged": [
+          "1–3"
+        ]
+      },
+      "say": "Look at 2–6. It starts at 2; the last merged interval ends at 3.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Intervals swept"
+      },
+      "predict": {
+        "tag": "merge-or-new",
+        "kind": "choice",
+        "prompt": "The last merged interval ends at 3. Next is 2–6, which starts at 2. Merge or start a new interval?",
+        "options": [
+          "Merge it",
+          "Start a new one"
+        ],
+        "answer": "Merge it",
+        "why": "2–6 starts at 2, before 3, so the two overlap. Merge them.",
+        "hint": "Compare its start with the last merged end."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "end = max(3, 6) = 6"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "last_end": 6,
+        "merged": [
+          "1–6"
+        ]
+      },
+      "say": "2–6 overlaps 1–3. Stretch the end from 3 to 6: merged is now 1–6.",
+      "at": "extend",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "start 8 > last end 6"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "last end = 6"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "last_end": 6,
+        "merged": [
+          "1–6"
+        ]
+      },
+      "say": "Look at 8–10. It starts at 8; the last merged interval ends at 6.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Intervals swept"
+      },
+      "predict": {
+        "tag": "merge-or-new",
+        "kind": "choice",
+        "prompt": "The last merged interval ends at 6. Next is 8–10, which starts at 8. Merge or start a new interval?",
+        "options": [
+          "Merge it",
+          "Start a new one"
+        ],
+        "answer": "Start a new one",
+        "why": "8–10 starts at 8, after 6, so there is a gap. It starts a new interval.",
+        "hint": "Compare its start with the last merged end."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6",
+                "8–10"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1",
+                  "text": "new: 8–10"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "last_end": 10,
+        "merged": [
+          "1–6",
+          "8–10"
+        ]
+      },
+      "say": "8–10 starts at 8, after 6. A gap, so start a new merged interval.",
+      "at": "push",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:3",
+                  "text": "start 15 > last end 10"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6",
+                "8–10"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1",
+                  "text": "last end = 10"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "last_end": 10,
+        "merged": [
+          "1–6",
+          "8–10"
+        ]
+      },
+      "say": "Look at 15–18. It starts at 15; the last merged interval ends at 10.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Intervals swept"
+      },
+      "predict": {
+        "tag": "merge-or-new",
+        "kind": "choice",
+        "prompt": "The last merged interval ends at 10. Next is 15–18, which starts at 15. Merge or start a new interval?",
+        "options": [
+          "Merge it",
+          "Start a new one"
+        ],
+        "answer": "Start a new one",
+        "why": "15–18 starts at 15, after 10, so there is a gap. It starts a new interval.",
+        "hint": "Compare its start with the last merged end."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6",
+                "8–10",
+                "15–18"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "new: 15–18"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "last_end": 18,
+        "merged": [
+          "1–6",
+          "8–10",
+          "15–18"
+        ]
+      },
+      "say": "15–18 starts at 15, after 10. A gap, so start a new merged interval.",
+      "at": "push",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:4",
+                  "text": "start 17 ≤ last end 18"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6",
+                "8–10",
+                "15–18"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "last end = 18"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "last_end": 18,
+        "merged": [
+          "1–6",
+          "8–10",
+          "15–18"
+        ]
+      },
+      "say": "Look at 17–20. It starts at 17; the last merged interval ends at 18.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Intervals swept"
+      },
+      "predict": {
+        "tag": "merge-or-new",
+        "kind": "choice",
+        "prompt": "The last merged interval ends at 18. Next is 17–20, which starts at 17. Merge or start a new interval?",
+        "options": [
+          "Merge it",
+          "Start a new one"
+        ],
+        "answer": "Merge it",
+        "why": "17–20 starts at 17, before 18, so the two overlap. Merge them.",
+        "hint": "Compare its start with the last merged end."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6",
+                "8–10",
+                "15–20"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "end = max(18, 20) = 20"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "last_end": 20,
+        "merged": [
+          "1–6",
+          "8–10",
+          "15–20"
+        ]
+      },
+      "say": "17–20 overlaps 15–18. Stretch the end from 18 to 20: merged is now 15–20.",
+      "at": "extend",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Sorted by start",
+            "scene": {
+              "kind": "array",
+              "label": "intervals",
+              "cells": [
+                "1–3",
+                "2–6",
+                "8–10",
+                "15–18",
+                "17–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Merged so far",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                "1–6",
+                "8–10",
+                "15–20"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "last_end": 20,
+        "merged": [
+          "1–6",
+          "8–10",
+          "15–20"
+        ]
+      },
+      "say": "Done. 5 intervals merged into 3: 1–6, 8–10, 15–20.",
+      "at": "done",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Intervals swept"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "sort",
+      "rule": "Sort the intervals by start time",
+      "from": 0,
+      "to": 1
+    },
+    {
+      "at": "start",
+      "rule": "Take the first interval as the first merged one",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or before the last merged end?",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "extend",
+      "rule": "Yes: overlap, so stretch the last end to the larger end",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or before the last merged end?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "push",
+      "rule": "No: a gap, so start a new merged interval",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or before the last merged end?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "push",
+      "rule": "No: a gap, so start a new merged interval",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or before the last merged end?",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "extend",
+      "rule": "Yes: overlap, so stretch the last end to the larger end",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "done",
+      "rule": "Return the merged list",
+      "from": 11,
+      "to": 11
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 3,
+      "tag": "merge-or-new",
+      "kind": "choice",
+      "prompt": "The last merged interval ends at 3. Next is 2–6, which starts at 2. Merge or start a new interval?",
+      "options": [
+        "Merge it",
+        "Start a new one"
+      ],
+      "answer": "Merge it",
+      "why": "2–6 starts at 2, before 3, so the two overlap. Merge them.",
+      "hint": "Compare its start with the last merged end."
+    },
+    {
+      "frame": 5,
+      "tag": "merge-or-new",
+      "kind": "choice",
+      "prompt": "The last merged interval ends at 6. Next is 8–10, which starts at 8. Merge or start a new interval?",
+      "options": [
+        "Merge it",
+        "Start a new one"
+      ],
+      "answer": "Start a new one",
+      "why": "8–10 starts at 8, after 6, so there is a gap. It starts a new interval.",
+      "hint": "Compare its start with the last merged end."
+    },
+    {
+      "frame": 7,
+      "tag": "merge-or-new",
+      "kind": "choice",
+      "prompt": "The last merged interval ends at 10. Next is 15–18, which starts at 15. Merge or start a new interval?",
+      "options": [
+        "Merge it",
+        "Start a new one"
+      ],
+      "answer": "Start a new one",
+      "why": "15–18 starts at 15, after 10, so there is a gap. It starts a new interval.",
+      "hint": "Compare its start with the last merged end."
+    },
+    {
+      "frame": 9,
+      "tag": "merge-or-new",
+      "kind": "choice",
+      "prompt": "The last merged interval ends at 18. Next is 17–20, which starts at 17. Merge or start a new interval?",
+      "options": [
+        "Merge it",
+        "Start a new one"
+      ],
+      "answer": "Merge it",
+      "why": "17–20 starts at 17, before 18, so the two overlap. Merge them.",
+      "hint": "Compare its start with the last merged end."
+    }
+  ]
+}

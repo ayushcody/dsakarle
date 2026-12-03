@@ -1,0 +1,730 @@
+{
+  "tracer": "greedy/interval-scheduling",
+  "title": "Non-overlapping intervals (earliest end)",
+  "label": "Meetings: earliest end first",
+  "lesson": "greedy",
+  "anchors": {
+    "sort": "Sort the intervals by end time",
+    "init": "Nothing kept yet: removed = 0, last end = −∞",
+    "check": "Does it start at or after the last end?",
+    "keep": "Yes: keep it and move last end to its end",
+    "drop": "No: it overlaps, so drop it (removed += 1)",
+    "done": "Return how many were removed"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "focus"
+    },
+    {
+      "name": "last_end",
+      "role": "best"
+    },
+    {
+      "name": "removed",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "LeetCode 435 example",
+    "value": {
+      "intervals": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "result": 1,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "3–4",
+          "1–3"
+        ]
+      },
+      "vars": {
+        "i": null,
+        "last_end": "−∞",
+        "removed": 0
+      },
+      "say": "Rule one: sort the intervals by end time, earliest end first. Here they are as given.",
+      "at": "sort",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          },
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 2,
+            "role": "changed"
+          },
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "last_end": "−∞",
+        "removed": 0
+      },
+      "say": "Sorted by end: 1–2, 2–3, 1–3, 3–4. The interval that frees you soonest goes first.",
+      "at": "sort",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "last end = −∞"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "last_end": "−∞",
+        "removed": 0
+      },
+      "say": "Nothing is kept yet: removed = 0 and last end = −∞, so the first interval always fits.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "last end = −∞"
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "last_end": "−∞",
+        "removed": 0
+      },
+      "say": "Look at 1–2. Nothing is kept yet, so there is nothing for it to overlap.",
+      "at": "check",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "last end = 2"
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "last_end": 2,
+        "removed": 0
+      },
+      "say": "Keep 1–2: nothing is in its way. last end = 2.",
+      "at": "keep",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "start 2 ≥ last end 2"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "last_end": 2,
+        "removed": 0
+      },
+      "say": "Look at 2–3. It starts at 2; the last kept interval ends at 2.",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Intervals decided"
+      },
+      "predict": {
+        "tag": "keep-or-drop",
+        "kind": "choice",
+        "prompt": "The last kept interval ends at 2. Next is 2–3, which starts at 2. Keep it or drop it?",
+        "options": [
+          "Keep it",
+          "Drop it"
+        ],
+        "answer": "Keep it",
+        "why": "2–3 starts at 2, not before 2, so it doesn't overlap anything we kept. Touching ends are fine.",
+        "hint": "Compare its start with the last end."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "last end = 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "last_end": 3,
+        "removed": 0
+      },
+      "say": "Keep 2–3: it starts at 2, exactly when the last kept one ends. Touching is fine. last end = 3.",
+      "at": "keep",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "start 1 < last end 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "last_end": 3,
+        "removed": 0
+      },
+      "say": "Look at 1–3. It starts at 1; the last kept interval ends at 3.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Intervals decided"
+      },
+      "predict": {
+        "tag": "keep-or-drop",
+        "kind": "choice",
+        "prompt": "The last kept interval ends at 3. Next is 1–3, which starts at 1. Keep it or drop it?",
+        "options": [
+          "Keep it",
+          "Drop it"
+        ],
+        "answer": "Drop it",
+        "why": "1–3 starts at 1, before 3, so it overlaps the interval we kept. Drop it.",
+        "hint": "Compare its start with the last end."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "overlaps: 1 < 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "last_end": 3,
+        "removed": 1
+      },
+      "say": "Drop 1–3: it starts at 1, before the last kept one ends at 3. Overlap, so removed = 1.",
+      "at": "drop",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "start 3 ≥ last end 3"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "last_end": 3,
+        "removed": 1
+      },
+      "say": "Look at 3–4. It starts at 3; the last kept interval ends at 3.",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Intervals decided"
+      },
+      "predict": {
+        "tag": "keep-or-drop",
+        "kind": "choice",
+        "prompt": "The last kept interval ends at 3. Next is 3–4, which starts at 3. Keep it or drop it?",
+        "options": [
+          "Keep it",
+          "Drop it"
+        ],
+        "answer": "Keep it",
+        "why": "3–4 starts at 3, not before 3, so it doesn't overlap anything we kept. Touching ends are fine.",
+        "hint": "Compare its start with the last end."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "last end = 4"
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "last_end": 4,
+        "removed": 1
+      },
+      "say": "Keep 3–4: it starts at 3, exactly when the last kept one ends. Touching is fine. last end = 4.",
+      "at": "keep",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "intervals",
+        "cells": [
+          "1–2",
+          "2–3",
+          "1–3",
+          "3–4"
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "last_end": 4,
+        "removed": 1
+      },
+      "say": "Kept 3 of 4 intervals. The fewest to remove is 1.",
+      "at": "done",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Intervals decided"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "sort",
+      "rule": "Sort the intervals by end time",
+      "from": 0,
+      "to": 1
+    },
+    {
+      "at": "init",
+      "rule": "Nothing kept yet: removed = 0, last end = −∞",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or after the last end?",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "keep",
+      "rule": "Yes: keep it and move last end to its end",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or after the last end?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "keep",
+      "rule": "Yes: keep it and move last end to its end",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or after the last end?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "drop",
+      "rule": "No: it overlaps, so drop it (removed += 1)",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "check",
+      "rule": "Does it start at or after the last end?",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "keep",
+      "rule": "Yes: keep it and move last end to its end",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "done",
+      "rule": "Return how many were removed",
+      "from": 11,
+      "to": 11
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 5,
+      "tag": "keep-or-drop",
+      "kind": "choice",
+      "prompt": "The last kept interval ends at 2. Next is 2–3, which starts at 2. Keep it or drop it?",
+      "options": [
+        "Keep it",
+        "Drop it"
+      ],
+      "answer": "Keep it",
+      "why": "2–3 starts at 2, not before 2, so it doesn't overlap anything we kept. Touching ends are fine.",
+      "hint": "Compare its start with the last end."
+    },
+    {
+      "frame": 7,
+      "tag": "keep-or-drop",
+      "kind": "choice",
+      "prompt": "The last kept interval ends at 3. Next is 1–3, which starts at 1. Keep it or drop it?",
+      "options": [
+        "Keep it",
+        "Drop it"
+      ],
+      "answer": "Drop it",
+      "why": "1–3 starts at 1, before 3, so it overlaps the interval we kept. Drop it.",
+      "hint": "Compare its start with the last end."
+    },
+    {
+      "frame": 9,
+      "tag": "keep-or-drop",
+      "kind": "choice",
+      "prompt": "The last kept interval ends at 3. Next is 3–4, which starts at 3. Keep it or drop it?",
+      "options": [
+        "Keep it",
+        "Drop it"
+      ],
+      "answer": "Keep it",
+      "why": "3–4 starts at 3, not before 3, so it doesn't overlap anything we kept. Touching ends are fine.",
+      "hint": "Compare its start with the last end."
+    }
+  ]
+}
