@@ -1,0 +1,178 @@
+{
+  "id": "bfs-dfs/bfs-grid",
+  "kind": "short",
+  "title": "BFS on a grid",
+  "lesson": "bfs-dfs",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Fewest steps from S to E, round a wall? Stamp S with distance 0 and queue it. Pop the cell at the front of the queue. Skip walls and cells that already have a distance. Stamp a new neighbour with distance + 1 and queue it. Return the distance when E is popped, or -1.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'BFS on a grid' fades to the stage: a small grid with S at top left, E at bottom right, walls; an empty queue strip beneath. THE RULES rail writes in rule by rule as each is named. Margin note (Caveat): 'cells are (row, col)'. S shows 0 and sits in the queue.",
+          "cues": {
+            "f0": "Stamp S with distance 0 and queue it",
+            "r_init": "Stamp S with distance 0 and queue it",
+            "r_pop": "Pop the cell at the front of the queue",
+            "r_skip": "Skip walls and cells that already have a distance",
+            "r_discover": "Stamp a new neighbour with distance + 1 and queue it",
+            "r_done": "Return the distance when E is popped, or -1"
+          },
+          "numbers_ok": {
+            "-1": {
+              "why": "the done rule text",
+              "from": "trace:anchors.done"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "First ring",
+      "chapter": "First ring",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Pop S. Its distance is 0. Right is open and new: stamp (0,1) with 1 and queue it. Down is open too, so (1,0) gets 1. The queue now holds 2 cells, oldest at the front. Which cell comes out next? Pause and guess.",
+          "frames": [
+            1,
+            3
+          ],
+          "predict": {
+            "frame": 3,
+            "tag": "next-from-queue"
+          },
+          "on_screen": "S pops (focus ring); right neighbour (0,1) flashes and takes 1; down neighbour (1,0) takes 1; queue strip shows 0,1 then 1,0 with front and back tags. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Pop S",
+            "f2": "stamp (0,1) with 1",
+            "f3": "(1,0) gets 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Rings grow",
+      "chapter": "Rings grow",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "First in, first out: (0,1) leaves first. Its right neighbour, (0,2), gets 2. Down is a wall, and left was seen, so skip both. Next out is (1,0). Above was seen and right is a wall, but down, (2,0), is new and gets 2.",
+          "frames": [
+            4,
+            11
+          ],
+          "on_screen": "(0,1) pops; (0,2) takes 2; wall and seen cells get a skip mark; (1,0) pops; up seen, right wall; (2,0) takes 2. Queue strip updates each step.",
+          "cues": {
+            "f4": "(0,1) leaves first",
+            "f5": "(0,2), gets 2",
+            "f6": "Down is a wall",
+            "f7": "left was seen",
+            "f8": "Next out is (1,0)",
+            "f9": "Above was seen",
+            "f10": "right is a wall",
+            "f11": "(2,0), is new and gets 2"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Now it speeds up. Pop (0,2): a wall on the right, (1,2) gets 3, and left is seen. Pop (2,0): up is seen, (2,1) gets 3. Pop (1,2): up was seen, (1,3) gets 4, (2,2) gets 4, and left is a wall. Pop (2,1): above is a wall, right is already seen, left is also seen.",
+          "frames": [
+            12,
+            27
+          ],
+          "on_screen": "Fast-forward mark in the corner: 'step 12 \u2192 27'. Four pops at quicker pace; new cells take 3, 3, 4, 4; skipped neighbours dim. Queue strip shifts left.",
+          "cues": {
+            "f12": "Pop (0,2)",
+            "f13": "a wall on the right",
+            "f14": "(1,2) gets 3",
+            "f15": "left is seen",
+            "f16": "Pop (2,0)",
+            "f17": "up is seen",
+            "f18": "(2,1) gets 3",
+            "f19": "Pop (1,2)",
+            "f20": "up was seen",
+            "f21": "(1,3) gets 4",
+            "f22": "(2,2) gets 4",
+            "f23": "left is a wall",
+            "f24": "Pop (2,1)",
+            "f25": "above is a wall",
+            "f26": "right is already seen",
+            "f27": "left is also seen"
+          },
+          "numbers_ok": {
+            "12": {
+              "why": "start of the fast-forward",
+              "from": "trace:ruleRuns.9.from"
+            },
+            "27": {
+              "why": "end of the fast-forward",
+              "from": "trace:ruleRuns.21.to"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Reaching E",
+      "chapter": "Reaching E",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Pop (1,3). Above is a wall, but down is E at (2,3), and it gets 5. Left was seen. Next pop (2,2): above is seen, right is E, already stamped 5, and left is seen. Only E is left in the queue.",
+          "frames": [
+            28,
+            35
+          ],
+          "on_screen": "(1,3) pops; E takes 5 and flashes; then (2,2) pops, every neighbour skipped. Queue strip holds only E.",
+          "cues": {
+            "f28": "Pop (1,3)",
+            "f29": "Above is a wall",
+            "f30": "it gets 5",
+            "f31": "Left was seen",
+            "f32": "Next pop (2,2)",
+            "f33": "above is seen",
+            "f34": "already stamped 5",
+            "f35": "and left is seen"
+          }
+        },
+        {
+          "id": "s04b",
+          "speaker": "narrator",
+          "narration": "Pop E at (2,3). Its distance, 5, is the length of the shortest path. Cells are only stamped once, so each is queued once, and time is big O of R times C. Your turn: step through it, then try your own grid.",
+          "frames": [
+            36,
+            36
+          ],
+          "on_screen": "E found with a check; 'Return the distance' lit; distance 5. Complexity bar: 'time O(R\u00b7C)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f36": "Pop E at (2,3)",
+            "cost": "big O of R times C",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}
