@@ -38,7 +38,28 @@
           "on_screen": "Hero line (Fraunces): 'Who hears the rumour first?' A dot (the starter) on graph paper; friends join in rings, labelled hour 1, hour 2, hour 3 (Caveat). The rings tint in turn.",
           "cues": {
             "hook": "A rumour starts",
-            "rings": "exactly how many friendship steps"
+            "rings": "exactly how many friendship steps",
+            "h1": "Hour 1 is the starter's friends",
+            "h2": "Hour 2 is their friends"
+          },
+          "page": {
+            "title": "Who hears the rumour first?",
+            "hero": true,
+            "lines": [
+              {
+                "text": "Hour 1: the starter's friends",
+                "cue": "h1"
+              },
+              {
+                "text": "Hour 2: friends who haven't heard",
+                "cue": "h2"
+              },
+              {
+                "text": "Hour = steps from the starter",
+                "cue": "rings",
+                "hand": true
+              }
+            ]
           }
         },
         {
@@ -57,6 +78,28 @@
             "loop": "Both are one loop",
             "bfs": "Take the oldest",
             "dfs": "Take the newest"
+          },
+          "page": {
+            "title": "One loop, two orders",
+            "lines": [
+              {
+                "text": "Cave: dive, dead end, back up",
+                "cue": "cave"
+              },
+              {
+                "text": "Pile, unseen neighbours, repeat",
+                "cue": "loop",
+                "hand": true
+              },
+              {
+                "text": "Take the oldest: queue, BFS",
+                "cue": "bfs"
+              },
+              {
+                "text": "Take the newest: stack, DFS",
+                "cue": "dfs"
+              }
+            ]
           }
         },
         {
@@ -68,6 +111,23 @@
             "bucket": "A paint bucket tool",
             "social": "degrees of separation",
             "gc": "garbage collectors"
+          },
+          "page": {
+            "title": "Where you meet it",
+            "lines": [
+              {
+                "text": "Paint bucket: flood fill",
+                "cue": "bucket"
+              },
+              {
+                "text": "Degrees of separation",
+                "cue": "social"
+              },
+              {
+                "text": "Garbage collectors mark reachable",
+                "cue": "gc"
+              }
+            ]
           }
         }
       ]
@@ -101,6 +161,24 @@
             "pond": "a ripple in a pond",
             "string": "a ball of string",
             "click": "never visit a cell twice"
+          },
+          "page": {
+            "title": "Two pictures",
+            "lines": [
+              {
+                "text": "BFS: a ripple in a pond",
+                "cue": "pond"
+              },
+              {
+                "text": "DFS: a ball of string",
+                "cue": "string"
+              },
+              {
+                "text": "Never visit a cell twice",
+                "cue": "click",
+                "hand": true
+              }
+            ]
           }
         },
         {
@@ -111,9 +189,9 @@
           "on_screen": "The lesson's shape scene builds part by part: grid cells, S and the numbered cells, the queue strip beneath. Callouts write on as named: 'popped: being expanded now', 'frontier: waiting in queue', 'walls are never entered'.",
           "cues": {
             "grid": "on a grid",
-            "popped": "just popped",
-            "frontier": "the frontier",
-            "walls": "Walls are never entered"
+            "1,0": "just popped",
+            "0,2": "the frontier",
+            "1,1": "Walls are never entered"
           }
         }
       ]
@@ -127,7 +205,7 @@
         {
           "id": "s03a",
           "speaker": "narrator",
-          "narration": "Let's run BFS on a small grid with a wall. Stamp S with distance 0 and queue it. Pop S, then stamp its right neighbour, (0,1) with 1, and its down neighbour, (1,0) with 1. The queue now holds 2 cells. Which one comes out next? Pause and guess.",
+          "narration": "Let's run BFS on a small grid with a wall. Stamp S with distance 0 and queue it. Pop S, then stamp its right neighbour, row 0, column 1 with 1, and its down neighbour, row 1, column 0 with 1. The queue now holds 2 cells. Which one comes out next? Pause and guess.",
           "track": "bfs-grid",
           "frames": [
             0,
@@ -142,14 +220,14 @@
             "f0": "Stamp S with distance 0 and queue it",
             "r_init": "Stamp S with distance 0 and queue it",
             "f1": "Pop S",
-            "f2": "(0,1) with 1",
-            "f3": "(1,0) with 1"
+            "f2": "row 0, column 1 with 1",
+            "f3": "row 1, column 0 with 1"
           }
         },
         {
           "id": "s03b",
           "speaker": "narrator",
-          "narration": "First in, first out, so (0,1) leaves first. Skip walls and cells that already have a distance. Its right neighbour (0,2) gets 2, down is a wall, and left was seen. Then (1,0): above was seen, right is a wall, and (2,0) gets 2. Every distance 1 cell finishes before any distance 2 cell.",
+          "narration": "First in, first out, so row 0, column 1 leaves first. Skip walls and cells that already have a distance. Its right neighbour row 0, column 2 gets 2, down is a wall, and left was seen. Then row 1, column 0: above was seen, right is a wall, and row 2, column 0 gets 2. Every distance 1 cell finishes before any distance 2 cell.",
           "track": "bfs-grid",
           "frames": [
             4,
@@ -158,20 +236,20 @@
           "on_screen": "(0,1) pops; (0,2) takes 2; wall and seen cells get skip marks; (1,0) pops; (2,0) takes 2. Queue strip shifts each step.",
           "cues": {
             "r_skip": "Skip walls and cells that already have a distance",
-            "f4": "(0,1) leaves first",
-            "f5": "(0,2) gets 2",
+            "f4": "row 0, column 1 leaves first",
+            "f5": "row 0, column 2 gets 2",
             "f6": "down is a wall",
             "f7": "left was seen",
-            "f8": "Then (1,0)",
+            "f8": "Then row 1, column 0",
             "f9": "above was seen",
             "f10": "right is a wall",
-            "f11": "(2,0) gets 2"
+            "f11": "row 2, column 0 gets 2"
           }
         },
         {
           "id": "s03c",
           "speaker": "narrator",
-          "narration": "Skip ahead to the end. By now the rings have reached distance 4. Pop (1,3). Up is a wall, but down is E at (2,3), and it gets 5. Left was seen. Pop (2,2): above is seen, right is E, already stamped, and left is seen. Pop E at (2,3). Its distance, 5, is the fewest steps, because BFS reaches every cell first by its shortest route.",
+          "narration": "Skip ahead to the end. Pop row 1, column 3. Up is a wall, but down is E at row 2, column 3, and it gets 5. Left was seen. Pop row 2, column 2: above is seen, right is E, already stamped, and left is seen. Pop E at row 2, column 3. Its distance, 5, is the fewest steps, because BFS reaches every cell first by its shortest route.",
           "track": "bfs-grid",
           "frames": [
             28,
@@ -187,17 +265,17 @@
               "from": "trace:ruleRuns.22.from"
             }
           },
-          "on_screen": "Fast-forward mark: 'step 11 \u2192 28'. (1,3) pops; E takes 5 and flashes; (2,2) pops, every neighbour skipped; E pops, found with a check, distance 5.",
+          "on_screen": "Fast-forward mark: 'step 11 → 28'. (1,3) pops; E takes 5 and flashes; (2,2) pops, every neighbour skipped; E pops, found with a check, distance 5.",
           "cues": {
-            "f28": "Pop (1,3)",
+            "f28": "Pop row 1, column 3",
             "f29": "Up is a wall",
             "f30": "it gets 5",
             "f31": "Left was seen",
-            "f32": "Pop (2,2)",
+            "f32": "Pop row 2, column 2",
             "f33": "above is seen",
             "f34": "right is E",
             "f35": "left is seen",
-            "f36": "Pop E at (2,3)"
+            "f36": "Pop E at row 2, column 3"
           }
         }
       ]
@@ -224,7 +302,38 @@
             "islands": "counting islands",
             "spread": "spreads outward",
             "hidden": "hides a graph",
-            "not": "Not this"
+            "not": "Not this",
+            "dij": "That's Dijkstra"
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Fewest steps, equal cost",
+                "cue": "steps"
+              },
+              {
+                "text": "Visit everything reachable",
+                "cue": "islands"
+              },
+              {
+                "text": "Spreads outward from a start",
+                "cue": "spread"
+              },
+              {
+                "text": "Hides a graph: words one letter apart",
+                "cue": "hidden"
+              },
+              {
+                "text": "Not this",
+                "cue": "not",
+                "hand": true
+              },
+              {
+                "text": "Roads with different lengths: Dijkstra",
+                "cue": "dij"
+              }
+            ]
           }
         }
       ]
@@ -242,8 +351,26 @@
           "on_screen": "A cell queued again and again by its neighbours is drawn failing (error role), then fixed with the stamp on queueing (found role). Then a pair of routes with road lengths: the fewer-roads route is longer (error), the Dijkstra route is shorter.",
           "cues": {
             "stamp": "Stamp a cell when you queue it",
-            "cost": "BFS counts steps",
-            "dfs": "DFS reaching E first"
+            "dfs": "DFS reaching E first",
+            "steps": "BFS counts steps"
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "Stamp when you queue, not pop",
+                "cue": "stamp"
+              },
+              {
+                "text": "BFS counts steps, not cost",
+                "cue": "steps"
+              },
+              {
+                "text": "DFS reaching E first isn't shortest",
+                "cue": "dfs",
+                "hand": true
+              }
+            ]
           }
         }
       ]
@@ -258,13 +385,32 @@
           "id": "s06a",
           "speaker": "narrator",
           "narration": "What does it cost? On a grid, each cell is stamped and queued once, so time is big O of R times C. In a general graph, it's big O of V plus E. The distance table doubles as the visited set, so space is also big O of R times C, or big O of V. Double the grid and the work about doubles. The DFS short dives with a call stack; the islands short flood-fills.",
-          "on_screen": "A bar for 'time O(R\u00b7C)' next to a doubling grid: the bar about doubles. Small labels: 'O(V + E) in a graph', 'space O(R\u00b7C)'. Thumbnails named 'DFS on a graph' and 'Number of islands'.",
+          "on_screen": "A bar for 'time O(R·C)' next to a doubling grid: the bar about doubles. Small labels: 'O(V + E) in a graph', 'space O(R·C)'. Thumbnails named 'DFS on a graph' and 'Number of islands'.",
           "cues": {
-            "time": "big O of R times C",
             "graph": "big O of V plus E",
             "space": "space is also",
             "double": "Double the grid",
-            "others": "The DFS short"
+            "others": "The DFS short",
+            "cost": "big O of R times C",
+            "once": "each cell is stamped and queued once"
+          },
+          "page": {
+            "title": "The cost",
+            "lines": [
+              {
+                "text": "Each cell queued once",
+                "cue": "once"
+              },
+              {
+                "text": "Time and space: O(R · C)",
+                "cue": "cost"
+              },
+              {
+                "text": "Double the grid, double the work",
+                "cue": "double",
+                "hand": true
+              }
+            ]
           }
         }
       ]
@@ -285,7 +431,30 @@
             "queue": "A queue gives rings",
             "stack": "A stack dives",
             "test": "why does BFS find the fewest steps",
-            "end": "Your turn"
+            "end": "Your turn",
+            "mark": "Mark cells so none is visited twice"
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Queue: rings, fewest steps",
+                "cue": "queue"
+              },
+              {
+                "text": "Stack: dive, then back up",
+                "cue": "stack"
+              },
+              {
+                "text": "Mark cells: never twice",
+                "cue": "mark"
+              },
+              {
+                "text": "Why does BFS find fewest steps?",
+                "cue": "test",
+                "hand": true
+              }
+            ]
           }
         }
       ]
