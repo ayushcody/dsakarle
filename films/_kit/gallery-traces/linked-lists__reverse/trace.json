@@ -1,0 +1,1508 @@
+{
+  "tracer": "linked-lists/reverse",
+  "title": "Reverse",
+  "label": "Reverse",
+  "lesson": "linked-lists",
+  "anchors": {
+    "init": "Start with prev = null and curr = head",
+    "check": "Stop when curr is null",
+    "save": "Save the way on: nxt = curr.next",
+    "flip": "Turn the arrow around: curr.next = prev",
+    "advance": "Slide forward: prev = curr, curr = nxt",
+    "done": "Return prev (the new head)"
+  },
+  "vars": [
+    {
+      "name": "prev",
+      "label": "prev value",
+      "role": "ptrA"
+    },
+    {
+      "name": "curr",
+      "label": "curr value",
+      "role": "ptrB"
+    },
+    {
+      "name": "nxt",
+      "label": "nxt value",
+      "role": "focus"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: reverse 1, 2, 3, 4",
+    "value": {
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "result": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": null,
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "prev": null,
+        "curr": 1,
+        "nxt": null
+      },
+      "say": "prev starts as null: nothing is behind us yet. curr starts at the head, 1. We'll turn every arrow around.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Links flipped"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": null,
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n1",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "prev": null,
+        "curr": 1,
+        "nxt": 2
+      },
+      "say": "nxt = curr.next: nxt marks 2, so flipping this link won't lose the rest of the list.",
+      "at": "save",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "where-does-curr-next-point",
+        "kind": "choice",
+        "prompt": "curr is 1, the first node, and prev is null. After curr.next = prev, where does 1 point?",
+        "options": [
+          "null",
+          "Still forward"
+        ],
+        "answer": "null",
+        "why": "prev is null, so 1 now points at null. It becomes the tail of the reversed list.",
+        "hint": "curr.next is set to whatever prev is."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null,
+            "role": "changed"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": null,
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n1",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:n0",
+            "text": "now ends the list"
+          }
+        ]
+      },
+      "vars": {
+        "prev": null,
+        "curr": 1,
+        "nxt": 2
+      },
+      "say": "curr.next = prev: 1 now points at null. It becomes the end of the reversed list.",
+      "at": "flip",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Links flipped"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n1",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 1,
+        "curr": 2,
+        "nxt": 2
+      },
+      "say": "prev = curr, curr = nxt: prev slides onto 1 and curr jumps to 2.",
+      "at": "advance",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "loop-again",
+        "kind": "choice",
+        "prompt": "curr is now on 2. Does the loop run again?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "curr is on a real node (2 of 4), so there is still a link to flip.",
+        "hint": "The loop runs while curr is not null."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n2",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 1,
+        "curr": 2,
+        "nxt": 3
+      },
+      "say": "nxt = curr.next: nxt marks 3, so flipping this link won't lose the rest of the list.",
+      "at": "save",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "where-does-curr-next-point",
+        "kind": "cell",
+        "prompt": "curr is 2. After curr.next = prev, click the node 2 points at.",
+        "answer": "n0",
+        "why": "curr.next = prev turns the arrow around: 2 now points back at 1, the node behind it.",
+        "hint": "The arrow no longer goes forward. It goes to prev."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0",
+            "role": "changed"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n2",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:n1",
+            "text": "now points back"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 1,
+        "curr": 2,
+        "nxt": 3
+      },
+      "say": "curr.next = prev: 2 now points back at 1, not forward at 3.",
+      "at": "flip",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Links flipped"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n2",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n2",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 2,
+        "curr": 3,
+        "nxt": 3
+      },
+      "say": "prev = curr, curr = nxt: prev slides onto 2 and curr jumps to 3.",
+      "at": "advance",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "loop-again",
+        "kind": "choice",
+        "prompt": "curr is now on 3. Does the loop run again?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "curr is on a real node (3 of 4), so there is still a link to flip.",
+        "hint": "The loop runs while curr is not null."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n2",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n3",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 2,
+        "curr": 3,
+        "nxt": 4
+      },
+      "say": "nxt = curr.next: nxt marks 4, so flipping this link won't lose the rest of the list.",
+      "at": "save",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "where-does-curr-next-point",
+        "kind": "cell",
+        "prompt": "curr is 3. After curr.next = prev, click the node 3 points at.",
+        "answer": "n1",
+        "why": "curr.next = prev turns the arrow around: 3 now points back at 2, the node behind it.",
+        "hint": "The arrow no longer goes forward. It goes to prev."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n1",
+            "role": "changed"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n2",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n3",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:n2",
+            "text": "now points back"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 2,
+        "curr": 3,
+        "nxt": 4
+      },
+      "say": "curr.next = prev: 3 now points back at 2, not forward at 4.",
+      "at": "flip",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Links flipped"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n1"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n3",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": "n3",
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 3,
+        "curr": 4,
+        "nxt": 4
+      },
+      "say": "prev = curr, curr = nxt: prev slides onto 3 and curr jumps to 4.",
+      "at": "advance",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "loop-again",
+        "kind": "choice",
+        "prompt": "curr is now on 4. Does the loop run again?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "curr is on a real node (4 of 4), so there is still a link to flip.",
+        "hint": "The loop runs while curr is not null."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n1"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n3",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": null,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "visited"
+          },
+          {
+            "id": "n3",
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 3,
+        "curr": 4,
+        "nxt": null
+      },
+      "say": "nxt = curr.next: it is null, because 4 is the last node. Nothing is left to lose.",
+      "at": "save",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "where-does-curr-next-point",
+        "kind": "cell",
+        "prompt": "curr is 4. After curr.next = prev, click the node 4 points at.",
+        "answer": "n2",
+        "why": "curr.next = prev turns the arrow around: 4 now points back at 3, the node behind it.",
+        "hint": "The arrow no longer goes forward. It goes to prev."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n1"
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "role": "changed"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n3",
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": null,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "visited"
+          },
+          {
+            "id": "n3",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:n3",
+            "text": "now points back"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 3,
+        "curr": 4,
+        "nxt": null
+      },
+      "say": "curr.next = prev: 4 now points back at 3. Its old arrow went to null.",
+      "at": "flip",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Links flipped"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n1"
+          },
+          {
+            "from": "n3",
+            "to": "n2"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n3",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": null,
+            "role": "ptrB"
+          },
+          {
+            "name": "nxt",
+            "target": null,
+            "role": "focus"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "visited"
+          },
+          {
+            "id": "n3",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 4,
+        "curr": null,
+        "nxt": null
+      },
+      "say": "prev = curr, curr = nxt: prev lands on 4 and curr becomes null, off the end.",
+      "at": "advance",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Links flipped"
+      },
+      "predict": {
+        "tag": "loop-again",
+        "kind": "choice",
+        "prompt": "curr is now null. Does the loop run again?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "curr is null, so we have walked off the end. Every link has been flipped.",
+        "hint": "The loop runs while curr is not null."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": null
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n2",
+            "to": "n1"
+          },
+          {
+            "from": "n3",
+            "to": "n2"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n3",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": null,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "visited"
+          },
+          {
+            "id": "n3",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 4,
+        "curr": null,
+        "nxt": null
+      },
+      "say": "curr is null, so the loop stops. Every arrow now points the other way.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Links flipped"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n0",
+            "value": 1
+          }
+        ],
+        "links": [
+          {
+            "from": "n3",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n3",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n3",
+            "role": "found"
+          },
+          {
+            "id": "n2",
+            "role": "found"
+          },
+          {
+            "id": "n1",
+            "role": "found"
+          },
+          {
+            "id": "n0",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 4,
+        "curr": null,
+        "nxt": null
+      },
+      "say": "Done: prev is the new head, 4. The list now reads 4 → 3 → 2 → 1.",
+      "at": "done",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Links flipped"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with prev = null and curr = head",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "save",
+      "rule": "Save the way on: nxt = curr.next",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "flip",
+      "rule": "Turn the arrow around: curr.next = prev",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: prev = curr, curr = nxt",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "save",
+      "rule": "Save the way on: nxt = curr.next",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "flip",
+      "rule": "Turn the arrow around: curr.next = prev",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: prev = curr, curr = nxt",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "save",
+      "rule": "Save the way on: nxt = curr.next",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "flip",
+      "rule": "Turn the arrow around: curr.next = prev",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: prev = curr, curr = nxt",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "save",
+      "rule": "Save the way on: nxt = curr.next",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "flip",
+      "rule": "Turn the arrow around: curr.next = prev",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "advance",
+      "rule": "Slide forward: prev = curr, curr = nxt",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "check",
+      "rule": "Stop when curr is null",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "done",
+      "rule": "Return prev (the new head)",
+      "from": 14,
+      "to": 14
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "where-does-curr-next-point",
+      "kind": "choice",
+      "prompt": "curr is 1, the first node, and prev is null. After curr.next = prev, where does 1 point?",
+      "options": [
+        "null",
+        "Still forward"
+      ],
+      "answer": "null",
+      "why": "prev is null, so 1 now points at null. It becomes the tail of the reversed list.",
+      "hint": "curr.next is set to whatever prev is."
+    },
+    {
+      "frame": 4,
+      "tag": "where-does-curr-next-point",
+      "kind": "cell",
+      "prompt": "curr is 2. After curr.next = prev, click the node 2 points at.",
+      "answer": "n0",
+      "why": "curr.next = prev turns the arrow around: 2 now points back at 1, the node behind it.",
+      "hint": "The arrow no longer goes forward. It goes to prev."
+    },
+    {
+      "frame": 7,
+      "tag": "where-does-curr-next-point",
+      "kind": "cell",
+      "prompt": "curr is 3. After curr.next = prev, click the node 3 points at.",
+      "answer": "n1",
+      "why": "curr.next = prev turns the arrow around: 3 now points back at 2, the node behind it.",
+      "hint": "The arrow no longer goes forward. It goes to prev."
+    },
+    {
+      "frame": 10,
+      "tag": "where-does-curr-next-point",
+      "kind": "cell",
+      "prompt": "curr is 4. After curr.next = prev, click the node 4 points at.",
+      "answer": "n2",
+      "why": "curr.next = prev turns the arrow around: 4 now points back at 3, the node behind it.",
+      "hint": "The arrow no longer goes forward. It goes to prev."
+    }
+  ]
+}
