@@ -15,16 +15,54 @@ export const TIMING = {
 
 export class FilmError extends Error {}
 
-const norm = (w) => String(w).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '')
-export const tokens = (text) => String(text || '').split(/\s+/).map(norm).filter(Boolean)
+// Speech transcribers spell numbers out ("nine", "twenty one") while storyboards write digits, so both
+// sides are normalised to digits before cues are matched.
+const UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 }
+const NUM = Object.fromEntries([...UNITS.map((w, i) => [w, i]), ...Object.entries(TENS), ['hundred', 100]])
+const norm = (w) => {
+  const s = String(w).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '')
+  return s in NUM ? String(NUM[s]) : s
+}
+/** Merge "20" "1" (from "twenty one") into "21". Keeps a parallel index map so timings stay aligned. */
+function mergeTens(toks) {
+  const out = [], from = []
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i], n = toks[i + 1]
+    if (/^[2-9]0$/.test(t) && n && /^[1-9]$/.test(n)) { out.push(String(Number(t) + Number(n))); from.push(i); i++; continue }
+    out.push(t); from.push(i)
+  }
+  return { out, from }
+}
+export const tokens = (text) => mergeTens(String(text || '').split(/\s+/).map(norm).filter(Boolean)).out
 
-/** Index of the first occurrence of `phrase`'s tokens inside `hay` (array of normalised tokens), or -1. */
-export function findPhrase(hay, phrase, from = 0) {
+/**
+ * Index of the first occurrence of `phrase`'s tokens inside `hay` (array of normalised tokens), or -1.
+ * Tries, in order: an exact token match; the same characters split differently ("513" vs "5 1 3",
+ * "youre" vs "you re"); and, only when `fuzzy` (matching transcribed audio, never the script), one
+ * misheard token in a phrase of 4+ tokens ("of" heard as "off", "big" as "bag").
+ */
+export function findPhrase(hay, phrase, from = 0, fuzzy = false) {
   const ph = tokens(phrase)
   if (ph.length === 0) return -1
-  outer: for (let i = Math.max(0, from); i + ph.length <= hay.length; i++) {
+  const start = Math.max(0, from)
+  outer: for (let i = start; i + ph.length <= hay.length; i++) {
     for (let j = 0; j < ph.length; j++) if (hay[i + j] !== ph[j]) continue outer
     return i
+  }
+  const joined = ph.join('')
+  for (let i = start; i < hay.length; i++) {
+    let acc = ''
+    for (let k = i; k < hay.length && acc.length < joined.length; k++) acc += hay[k]
+    if (acc === joined) return i
+  }
+  if (fuzzy && ph.length >= 4) {
+    for (let i = start; i + ph.length <= hay.length; i++) {
+      let miss = 0
+      for (let j = 0; j < ph.length && miss <= 1; j++) if (hay[i + j] !== ph[j]) miss++
+      if (miss <= 1) return i
+    }
   }
   return -1
 }
@@ -34,9 +72,14 @@ export function normaliseWords(raw) {
   if (!raw) return null
   const arr = Array.isArray(raw) ? raw : Array.isArray(raw.words) ? raw.words : null
   if (!arr) throw new FilmError('word timings: expected an array of {word, start, end} or {words: [...]}')
-  return arr
+  const ws = arr
     .map((w) => ({ w: norm(w.word ?? w.text ?? ''), start: Number(w.start), end: Number(w.end ?? w.start) }))
     .filter((w) => w.w && Number.isFinite(w.start))
+  const { out, from } = mergeTens(ws.map((w) => w.w))
+  return out.map((t, i) => {
+    const a = ws[from[i]], b = ws[(from[i + 1] ?? ws.length) - 1]
+    return { w: t, start: a.start, end: b.end }
+  })
 }
 
 /** Resolve "lesson:shape.scene", "trace:frames.3.scene" or "<track>:frames.3.scene" against the loaded data. */
@@ -156,8 +199,8 @@ export function buildPlan(sb, traces, opts = {}) {
         let i
         if (words && words.length) {
           const hay = words.map((w) => w.w)
-          i = findPhrase(hay, phrase, from)
-          if (i < 0 && from > 0 && findPhrase(hay, phrase) >= 0) { fail(`beat ${id}: cue ${name} is spoken before the cue of frame ${prevFrame} ("${phrase}")`); return null }
+          i = findPhrase(hay, phrase, from, true)
+          if (i < 0 && from > 0 && findPhrase(hay, phrase, 0, true) >= 0) { fail(`beat ${id}: cue ${name} is spoken before the cue of frame ${prevFrame} ("${phrase}")`); return null }
           if (i < 0) { fail(`beat ${id}: cue ${name} "${phrase}" is not in build/words/${id}.json`); return null }
         } else {
           i = findPhrase(toks, phrase, from)

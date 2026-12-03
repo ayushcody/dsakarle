@@ -82,7 +82,7 @@ export function LessonFilmCard({ film, title }: LessonFilmCardProps) {
             focusRing,
           )}
         >
-          <span className="relative aspect-video w-[132px] shrink-0 overflow-hidden rounded-cell border border-rule bg-paper-sunken sm:w-[168px]">
+          <span className="relative aspect-video w-[132px] shrink-0 overflow-hidden rounded-cell border border-rule bg-paper sm:w-[168px]">
             <ThemedPoster poster={film.poster} className="absolute inset-0 h-full w-full object-cover" />
             <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-pill border border-rule-strong bg-paper-raised text-coral-ink shadow-1">

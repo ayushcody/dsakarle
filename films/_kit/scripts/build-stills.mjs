@@ -38,7 +38,7 @@ export async function stills(videoDir, outDir, { at = [], themes = ['light', 'da
   videoDir = path.resolve(videoDir)
   mkdirSync(outDir, { recursive: true })
   const { server, port } = await serve(videoDir)
-  const b = await chromium.launch({ executablePath: browser || process.env.FILM_BROWSER || '/opt/pw-browsers/chromium' })
+  const b = await chromium.launch({ executablePath: browser || process.env.FILM_BROWSER || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) })
   const files = []
   const errors = []
   try {

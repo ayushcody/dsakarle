@@ -142,6 +142,17 @@ console.log('build (word timings)')
   ok('cue lands on the word start from build/words; estimated: false')
 }
 
+{
+  // transcribers spell numbers out and split or join tokens differently from the script
+  assert.equal(findPhrase(tokens('and the sum becomes nine'), 'the sum becomes 9'), 1)
+  assert.equal(findPhrase(tokens('add two to make twenty one'), 'add 2 to make 21'), 0)
+  assert.equal(findPhrase(tokens('the best window holds 513'), 'holds 5, 1, 3'), 3)
+  assert.equal(findPhrase(tokens('this takes bag o of n time'), 'big O of n time'), -1)
+  assert.equal(findPhrase(tokens('this takes bag o of n time'), 'big O of n time', 0, true), 2)
+  assert.equal(findPhrase(tokens('the total is three'), 'the sum is three'), -1)
+  ok('cue matching: number words, re-split tokens, one misheard word only in transcribed audio')
+}
+
 // ---------------------------------------------------------------- 3. failure modes
 console.log('failure modes')
 async function expectFail(name, sb, re) {

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 // "Same pixels" check: screenshot the live Stage scene and the film-stage render of the same tracer,
 // preset and frame, in both themes, and put them side by side.
 //
@@ -42,7 +43,7 @@ export const CASES = [
 ].filter((c) => !ONLY || ONLY.split(',').includes(c.kind))
 
 mkdirSync(OUT, { recursive: true })
-const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM ?? '/opt/pw-browsers/chromium' })
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM ?? (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) })
 const report = []
 
 for (const c of CASES) {

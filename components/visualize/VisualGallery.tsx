@@ -89,7 +89,7 @@ function HoverLoop({ loop, active }: { loop: FilmLoop; active: boolean }) {
       ref={ref}
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute bottom-1.5 right-1.5 top-1.5 aspect-video overflow-hidden rounded-cell border border-rule bg-paper-sunken transition-opacity duration-150',
+        'pointer-events-none absolute bottom-1.5 right-1.5 top-1.5 aspect-video overflow-hidden rounded-cell border border-rule bg-paper transition-opacity duration-150',
         active && armed ? 'opacity-100' : 'opacity-0',
       )}
       data-gallery-loop=""
