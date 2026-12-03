@@ -191,3 +191,26 @@ describe('lib/films gating', () => {
     expect(films.getFilms(['arrays/access', 'sliding-window/max-sum-k'])).toHaveProperty(['sliding-window/max-sum-k']);
   });
 });
+
+describe('film SEO', () => {
+  it('builds a VideoObject with a Clip per chapter and absolute URLs', async () => {
+    const { videoObject } = await import('@/lib/film-seo');
+    const data = videoObject(short) as { duration: string; contentUrl: string; hasPart: Array<{ startOffset: number; endOffset: number; url: string }> };
+    expect(data.duration).toBe('PT36S');
+    expect(data.contentUrl).toMatch(/^https:\/\//);
+    expect(data.hasPart).toHaveLength(short.chapters.length);
+    expect(data.hasPart[1]).toMatchObject({ startOffset: 11, endOffset: 23 });
+    expect(data.hasPart[1].url).toMatch(/\/visualize\/sliding-window\/max-sum-k#t=11$/);
+  });
+
+  it('has no video sitemap when no film exists', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.resetModules();
+    const real = path.join(ROOT, 'content/films');
+    const published = fs.existsSync(real) ? fs.readdirSync(real).filter((n) => n.endsWith('.json')) : [];
+    const { videoSitemapXml } = await import('@/lib/film-seo');
+    if (published.length === 0) expect(videoSitemapXml()).toBeNull();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+});

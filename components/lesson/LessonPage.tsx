@@ -4,6 +4,8 @@ import type { RenderedCodeProp } from '@/components/stage/contracts'
 import type { TracerId } from '@/lib/engine/types'
 import type { CurriculumLesson, LessonV2 } from '@/types/learning'
 
+import { FilmJsonLd } from '@/components/film/FilmJsonLd'
+
 import { AssignmentSection } from './AssignmentSection'
 import { CheckSection } from './CheckSection'
 import { CodeSection } from './CodeSection'
@@ -67,6 +69,7 @@ export async function LessonPage({ lesson, meta, code }: LessonPageProps) {
 
   return (
     <LessonShell slug={meta.slug} outline={outline}>
+      <FilmJsonLd films={[lessonFilm, ...Object.values(films)]} />
       <LessonHeader meta={meta} />
       <ResumeBar />
 

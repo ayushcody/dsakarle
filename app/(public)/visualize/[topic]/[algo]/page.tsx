@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { FilmJsonLd } from '@/components/film/FilmJsonLd'
 import { GlyphTile } from '@/components/glyph'
 import { Stage } from '@/components/stage/Stage'
 import type { RenderedCodeProp } from '@/components/stage/contracts'
@@ -50,6 +51,7 @@ export default async function VisualPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto w-full max-w-[1040px] px-4 pb-24 pt-8 sm:px-6 md:pt-10">
+      <FilmJsonLd films={Object.values(films)} />
       <nav aria-label="Breadcrumb" className="text-[14px] text-ink-3">
         <ol className="flex flex-wrap items-center gap-2">
           <li>

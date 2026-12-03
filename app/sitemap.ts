@@ -4,6 +4,7 @@ import { LESSONS, PATHS } from '@/lib/curriculum'
 import { SITE_URL } from '@/lib/site'
 import { visualEntries } from '@/lib/visualize'
 
+/** Pages. Films are listed with their pages in /sitemap-video.xml (app/sitemap-video.xml/route.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = ['/', '/paths', '/visualize', '/dashboard', '/gym', '/map', '/practice', '/about']
   return [
