@@ -1,0 +1,141 @@
+{
+  "id": "hash-maps/put-get",
+  "kind": "short",
+  "title": "Put & get",
+  "lesson": "hash-maps",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A hash map finds things without searching. Start with 5 empty buckets, numbered 0 to 4. Our recipe is key mod 5: the remainder names the bucket. Now put 12. Twelve divided by 5 leaves 2, so go to bucket 2. It is empty, so the entry 12, value a, goes straight in.",
+          "frames": [
+            0,
+            2
+          ],
+          "on_screen": "Title card fades to the Stage: five empty buckets numbered 0 to 4 on graph paper; 'key % 5' in the margin. Key 12 drops to bucket 2 and the entry (12, a) lands; size gauge 0 to 1.",
+          "cues": {
+            "f0": "numbered 0 to 4",
+            "r_init": "Start with 5 empty buckets",
+            "f1": "go to bucket 2",
+            "f2": "goes straight in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Two keys, one bucket",
+      "chapter": "Collisions",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Next, put 8. Eight mod 5 is 3, bucket 3 is empty, so 8 goes in with value b. Now put 17. Seventeen mod 5 is 2, the same bucket as 12, and it holds 1 entry. Pause and guess. Does 17 overwrite 12, or chain after it?",
+          "frames": [
+            3,
+            5
+          ],
+          "predict": {
+            "frame": 5,
+            "tag": "collision"
+          },
+          "on_screen": "Key 8 drops to bucket 3 (entry 8, b). Key 17 hashes to bucket 2; bucket 2 highlights with its single entry 12. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f3": "put 8",
+            "f4": "8 goes in with value b",
+            "f5": "it holds 1 entry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Chain or replace",
+      "chapter": "Chain or replace",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "It chains. Walk that bucket's chain, comparing keys. 12 against 17: different, and that was the last entry, so add 17 with value c at the end. Bucket 2 now chains 2 entries. Only the same key replaces. Put 12 again: compare 12 with 12, same key. Replace its value: a becomes d.",
+          "frames": [
+            6,
+            10
+          ],
+          "on_screen": "Compare marker moves 12 then (17 not found); (17, c) appended after 12 in bucket 2, size 3. Second put 12: compare hits (12, a); value flips a to d, update rule lit.",
+          "cues": {
+            "f6": "12 against 17",
+            "r_walk": "Walk that bucket's chain, comparing keys",
+            "f7": "add 17 with value c",
+            "f8": "Put 12 again",
+            "f9": "compare 12 with 12",
+            "f10": "a becomes d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Get",
+      "chapter": "Get",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Now get 17. Bucket 2 again, holding 2 entries. Compare 12 with 17: different, move on. Compare 17 with 17: same key. Found it: 17 holds c. Only bucket 2 was searched. The other buckets were never touched, and the table never looked at them at all.",
+          "frames": [
+            11,
+            14
+          ],
+          "on_screen": "get 17 hashes to bucket 2; compare marker steps 12 then 17; (17, c) gets the found mark and result c appears; other buckets stay dim.",
+          "cues": {
+            "f11": "get 17",
+            "f12": "move on",
+            "f13": "same key",
+            "f14": "17 holds c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "A missing key",
+      "chapter": "Missing and cost",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Last, get 22. Twenty-two mod 5 is 2, so bucket 2 once more. Compare 12, different. Compare 17, different, the last entry. No 22 in the chain, so get returns nothing. Each call walked one short chain, so it is O(1) on average, though a long chain could cost O(n). Your turn.",
+          "frames": [
+            15,
+            18
+          ],
+          "on_screen": "get 22 hashes to bucket 2; compare marker passes 12 and 17; 'nothing' (missing rule). Small bar: 'O(1) on average, O(n) worst case'. End card: 'Your turn.'",
+          "cues": {
+            "f15": "get 22",
+            "f16": "Compare 12, different",
+            "f17": "Compare 17",
+            "f18": "get returns nothing"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1), the time claim",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

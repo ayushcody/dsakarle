@@ -1,0 +1,319 @@
+{
+  "id": "hash-maps",
+  "kind": "lesson",
+  "title": "Hash Maps",
+  "lesson": "hash-maps",
+  "voice": "Charon",
+  "trace": {
+    "put-get": "data/put-get/trace.json",
+    "two-sum": "data/two-sum/trace.json"
+  },
+  "main_track": "put-get",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A library holds 1,000,000 books. How can the librarian hand you any one of them at once, without walking the shelves? Checking shelf after shelf could mean a million looks. Sorting the books helps, but you still hunt for the right spot every time. Now suppose the librarian works out the shelf from the title, with a fixed recipe. Same title, same shelf. Where would you walk?",
+          "on_screen": "Hero line (Fraunces): 'Which book, at once?' A wall of shelves drifts in on graph paper (slow push). A title goes through a small 'recipe' box and a shelf lights up; a second try with the same title lights the same shelf.",
+          "cues": {
+            "hook": "1,000,000 books",
+            "slow": "Checking shelf after shelf",
+            "recipe": "works out the shelf from the title"
+          },
+          "numbers_ok": {
+            "1000000": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "1": {
+              "why": "'any one of them', hook question",
+              "from": "lesson:hook.question"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the idea. Compute the place instead of searching for it. A hash function turns a key into a bucket number, so you go straight to one small bucket and ignore the rest. On average that is one step, whether the table holds ten books or a million.",
+          "on_screen": "A key slides through a 'hash' box and lands on a bucket; the other buckets dim. A small bar: 'ten books' and 'a million books', both one step.",
+          "cues": {
+            "aha": "Compute the place instead of searching for it",
+            "avg": "On average that is one step"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one small bucket', 'one step', the aha",
+              "from": "lesson:hook.aha"
+            },
+            "10": {
+              "why": "'ten books', the aha",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Hash maps show up everywhere. Python's dict and set are built on hash tables. Counting how often things appear, spotting duplicates, and finding a partner for each item all lean on the same trick: compute the place, then go there.",
+          "on_screen": "Simple line cards, no logos: 'dict / set' with a little bucket row, 'count words', 'seen before?'. Each links to the same bucket picture.",
+          "cues": {
+            "py": "Python's dict and set",
+            "uses": "Counting how often things appear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a library with one rule: do a little arithmetic on the title, and the answer is the shelf number. Anyone can work out where a title lives without asking. If a pair of titles land on the same shelf, they simply sit side by side. So a hash function turns a key into a bucket number, and you only ever search one small bucket, never the whole collection.",
+          "on_screen": "Line-art shelves; a title goes through arithmetic and a shelf number comes out. Books share a shelf, side by side. The click sentence lands on screen: 'Search one small bucket, never the whole collection.'",
+          "cues": {
+            "rule": "do a little arithmetic on the title",
+            "side": "sit side by side",
+            "click": "you only ever search one small bucket"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one rule', 'one small bucket'",
+              "from": "lesson:mentalModel.metaphor.0"
+            }
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now the real picture: 5 buckets. Key 8 hashes to bucket 3, so you look only there, and nowhere else. Keys 12 and 17 both land in bucket 2, a collision chain. Bucket 4 and the others are never touched. Compute the place, then walk to that spot alone.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: five buckets, key 8 hashing to bucket 3, the chain 12 and 17 in bucket 2. Callouts write on: 'key to bucket: look only here', 'collision chain', 'other buckets: never touched'.",
+          "cues": {
+            "buckets": "5 buckets",
+            "look": "look only there",
+            "chain": "a collision chain",
+            "never": "never touched"
+          },
+          "numbers_ok": {
+            "5": {
+              "why": "shape scene",
+              "from": "lesson:shape.scene"
+            },
+            "8": {
+              "why": "shape scene",
+              "from": "lesson:shape.scene"
+            },
+            "3": {
+              "why": "shape scene",
+              "from": "lesson:shape.scene"
+            },
+            "12": {
+              "why": "shape scene",
+              "from": "lesson:shape.scene"
+            },
+            "17": {
+              "why": "shape scene",
+              "from": "lesson:shape.scene"
+            },
+            "2": {
+              "why": "shape scene",
+              "from": "lesson:shape.scene"
+            },
+            "4": {
+              "why": "shape callout bucket:4",
+              "from": "lesson:shape.callouts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run put and get. Start with 5 empty buckets. Put 12. Twelve mod 5 is 2, so it goes into empty bucket 2. Put 8. Eight mod 5 is 3, so it goes into empty bucket 3. Now put 17. It also hashes to bucket 2, which holds 1 entry. Pause and guess. Does 17 chain after 12, or overwrite it?",
+          "track": "put-get",
+          "frames": [
+            0,
+            5
+          ],
+          "predict": {
+            "frame": 5,
+            "tag": "collision"
+          },
+          "on_screen": "The Stage at 2x: five empty buckets, rule rail lights Start, then Hash the key. Entries (12, a) and (8, b) land; key 17 points at bucket 2 with 12 in it. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "Start with 5 empty buckets",
+            "r_init": "Start with 5 empty buckets",
+            "f1": "Twelve mod 5 is 2",
+            "f2": "into empty bucket 2",
+            "f3": "Put 8",
+            "f4": "into empty bucket 3",
+            "f5": "which holds 1 entry"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "It chains. Walk that bucket's chain, comparing keys. 12 against 17 is different, so 17 goes at the end, and bucket 2 now chains 2 entries. Only the same key replaces. Put 12 again, compare 12 with 12, and the value a becomes d.",
+          "track": "put-get",
+          "frames": [
+            6,
+            10
+          ],
+          "on_screen": "Compare marker; (17, c) appended in bucket 2. Second put 12: compare hits (12, a); value flips from a to d (update rule lit).",
+          "cues": {
+            "f6": "12 against 17",
+            "r_walk": "Walk that bucket's chain, comparing keys",
+            "f7": "17 goes at the end",
+            "f8": "Put 12 again",
+            "f9": "compare 12 with 12",
+            "f10": "a becomes d"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Now get 17. Bucket 2 again. Compare 12 with 17, different, then 17 with 17, same. Found: 17 holds c. Only bucket 2 was searched. Then get 22: bucket 2 again. Compare 12, then 17, no match, so get returns nothing. Two Sum, in its own short, uses this to ask: have I seen the partner?",
+          "track": "put-get",
+          "frames": [
+            11,
+            18
+          ],
+          "on_screen": "get 17: found mark on (17, c), result c; other buckets dim. get 22: compare passes 12 and 17, 'nothing'. A track chip slides in under the stage: 'Two Sum'.",
+          "cues": {
+            "f11": "get 17",
+            "f12": "Compare 12 with 17",
+            "f13": "then 17 with 17",
+            "f14": "17 holds c",
+            "f15": "get 22",
+            "f16": "Compare 12,",
+            "f17": "then 17, no match",
+            "f18": "get returns nothing",
+            "two": "Two Sum, in its own short"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Reach for a hash map when you hear 'have I seen this before', when you count how often things appear, or when each item needs a partner you can name exactly. Not this: keys in order, or ranges like everything between 10 and 20. A hash scatters keys on purpose, so use sorting or a tree.",
+          "on_screen": "Problem cards sort into a pair of piles: 'duplicates?' and 'counts' go to 'reach for it'; 'next larger key' and 'between 10 and 20' go to 'not this'.",
+          "cues": {
+            "use": "have I seen this before",
+            "not": "Not this"
+          },
+          "numbers_ok": {
+            "10": {
+              "why": "range example",
+              "from": "lesson:recognise.notWhen.1"
+            },
+            "20": {
+              "why": "range example",
+              "from": "lesson:recognise.notWhen.1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for traps. A lookup is O(1) only on average. If many keys land in one bucket, a single lookup walks a long chain and costs O(n). A good hash function and resizing make that rare. And in Two Sum, look before you store. Store first, and a number can pair with itself.",
+          "on_screen": "First trap: all keys pile into one bucket; the chain stretches, 'O(n)' in error role. Second trap: pseudocode order 'store, then check' struck (error), 'check, then store' (found role).",
+          "cues": {
+            "avg": "only on average",
+            "order": "look before you store"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1), template time",
+              "from": "lesson:template.time"
+            },
+            "2": {
+              "why": "'Two Sum'",
+              "from": "lesson:examples.0.title"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Each put or get hashes the key, then walks one short chain: O(1) on average. A loop of n of them is O(n) in total. The map itself costs O(n) space, so you trade memory for time. Real maps add buckets as the load factor climbs, to keep chains short.",
+          "on_screen": "Complexity bar: 'time O(1) per lookup on average', 'O(n) for n lookups', 'space O(n)'. A growth strip: entries double, buckets double, chains stay short.",
+          "cues": {
+            "time": "O(1) on average",
+            "space": "O(n) space"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1), template time",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A hash function turns a key into a bucket, and you search only that bucket. Collisions chain, and only the same key replaces. On average each step is O(1). Self-test: why do real hash maps add more buckets as they fill up? Your turn: step through put and get, then try your own keys.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question card. End card: 'Your turn.' / 'Step through it, then try your own keys.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1), template time",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

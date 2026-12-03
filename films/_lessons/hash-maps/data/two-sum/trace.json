@@ -1,0 +1,1662 @@
+{
+  "tracer": "hash-maps/two-sum",
+  "title": "Two Sum",
+  "label": "Two Sum",
+  "lesson": "hash-maps",
+  "anchors": {
+    "init": "Start with an empty seen map",
+    "need": "Work out the partner we need: target − nums[i]",
+    "check": "Look for that partner in seen",
+    "store": "Not seen: remember nums[i] → i",
+    "found": "Seen it: that is the pair",
+    "done": "Return the pair (or nothing)"
+  },
+  "vars": [
+    {
+      "name": "target",
+      "role": "value"
+    },
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "need",
+      "label": "need = target − nums[i]",
+      "role": "value"
+    },
+    {
+      "name": "answer",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Find the pair",
+    "value": {
+      "nums": [
+        8,
+        3,
+        2,
+        4,
+        6
+      ],
+      "target": 9
+    }
+  },
+  "result": [
+    1,
+    4
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": null,
+        "need": null,
+        "answer": null
+      },
+      "say": "We want two numbers that add up to 9. The seen map starts empty. It will hold each number and its index.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 0,
+        "need": 1,
+        "answer": null
+      },
+      "say": "Index 0 holds 8. To make 9 we need 9 − 8 = 1.",
+      "at": "need",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Need 9 − 8 = 1. Is 1 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "Nothing stored equals 1 yet, so 8 goes into the map to wait for a later partner.",
+        "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": 1,
+                "hash": 1,
+                "bucket": 1
+              },
+              "marks": [
+                {
+                  "bucket": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 0,
+        "need": 1,
+        "answer": null
+      },
+      "say": "Look only in bucket 1: it is empty, so 1 was never seen.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": 8,
+                "hash": 8,
+                "bucket": 3
+              },
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 0,
+        "need": 1,
+        "answer": null
+      },
+      "say": "No partner yet, so store 8 → index 0 in bucket 3.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 1,
+        "need": 6,
+        "answer": null
+      },
+      "say": "Index 1 holds 3. To make 9 we need 9 − 3 = 6.",
+      "at": "need",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Need 9 − 3 = 6. Is 6 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "Nothing stored equals 6 yet, so 3 goes into the map to wait for a later partner.",
+        "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": 6,
+                "hash": 6,
+                "bucket": 1
+              },
+              "marks": [
+                {
+                  "bucket": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 1,
+        "need": 6,
+        "answer": null
+      },
+      "say": "Look only in bucket 1: it is empty, so 6 was never seen.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": 3,
+                "hash": 3,
+                "bucket": 3
+              },
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "bucket:3",
+                  "text": "chained"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 1,
+        "need": 6,
+        "answer": null
+      },
+      "say": "No partner yet. Store 3 → index 1 in bucket 3, chained after 8.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 2,
+        "need": 7,
+        "answer": null
+      },
+      "say": "Index 2 holds 2. To make 9 we need 9 − 2 = 7.",
+      "at": "need",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Need 9 − 2 = 7. Is 7 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "Nothing stored equals 7 yet, so 2 goes into the map to wait for a later partner.",
+        "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": 7,
+                "hash": 7,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 2,
+        "need": 7,
+        "answer": null
+      },
+      "say": "Look only in bucket 2: it is empty, so 7 was never seen.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": 2,
+                "hash": 2,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 2,
+        "need": 7,
+        "answer": null
+      },
+      "say": "No partner yet, so store 2 → index 2 in bucket 2.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 3,
+        "need": 5,
+        "answer": null
+      },
+      "say": "Index 3 holds 4. To make 9 we need 9 − 4 = 5.",
+      "at": "need",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Need 9 − 4 = 5. Is 5 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "Nothing stored equals 5 yet, so 4 goes into the map to wait for a later partner.",
+        "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": 5,
+                "hash": 5,
+                "bucket": 0
+              },
+              "marks": [
+                {
+                  "bucket": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 3,
+        "need": 5,
+        "answer": null
+      },
+      "say": "Look only in bucket 0: it is empty, so 5 was never seen.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 4,
+                    "value": 3
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 4,
+                "hash": 4,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 3,
+        "need": 5,
+        "answer": null
+      },
+      "say": "No partner yet, so store 4 → index 3 in bucket 4.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 4,
+                    "value": 3
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 4,
+        "need": 3,
+        "answer": null
+      },
+      "say": "Index 4 holds 6. To make 9 we need 9 − 6 = 3.",
+      "at": "need",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Need 9 − 6 = 3. Is 3 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "3 was stored from index 1, so 3 + 6 = 9.",
+        "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 4,
+                    "value": 3
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 3,
+                "hash": 3,
+                "bucket": 3
+              },
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 4,
+        "need": 3,
+        "answer": null
+      },
+      "say": "Look only in bucket 3: 3 is there, stored from index 1.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 4,
+                    "value": 3
+                  }
+                ]
+              ],
+              "hashing": null,
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 4,
+        "need": 3,
+        "answer": [
+          1,
+          4
+        ]
+      },
+      "say": "3 + 6 = 9, so indices 1 and 4 are the pair.",
+      "at": "found"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                8,
+                3,
+                2,
+                4,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: number → index",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 8,
+                    "value": 0
+                  },
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 4,
+                    "value": 3
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "target": 9,
+        "i": 4,
+        "need": null,
+        "answer": [
+          1,
+          4
+        ]
+      },
+      "say": "Done — return [1, 4]: 3 + 6 = 9.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty seen map",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "need",
+      "rule": "Work out the partner we need: target − nums[i]",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Look for that partner in seen",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "store",
+      "rule": "Not seen: remember nums[i] → i",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "need",
+      "rule": "Work out the partner we need: target − nums[i]",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Look for that partner in seen",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "store",
+      "rule": "Not seen: remember nums[i] → i",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "need",
+      "rule": "Work out the partner we need: target − nums[i]",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Look for that partner in seen",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "store",
+      "rule": "Not seen: remember nums[i] → i",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "need",
+      "rule": "Work out the partner we need: target − nums[i]",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "check",
+      "rule": "Look for that partner in seen",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "store",
+      "rule": "Not seen: remember nums[i] → i",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "need",
+      "rule": "Work out the partner we need: target − nums[i]",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "check",
+      "rule": "Look for that partner in seen",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "found",
+      "rule": "Seen it: that is the pair",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "done",
+      "rule": "Return the pair (or nothing)",
+      "from": 16,
+      "to": 16
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Need 9 − 8 = 1. Is 1 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "Nothing stored equals 1 yet, so 8 goes into the map to wait for a later partner.",
+      "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+    },
+    {
+      "frame": 4,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Need 9 − 3 = 6. Is 6 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "Nothing stored equals 6 yet, so 3 goes into the map to wait for a later partner.",
+      "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+    },
+    {
+      "frame": 7,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Need 9 − 2 = 7. Is 7 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "Nothing stored equals 7 yet, so 2 goes into the map to wait for a later partner.",
+      "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+    },
+    {
+      "frame": 10,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Need 9 − 4 = 5. Is 5 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "Nothing stored equals 5 yet, so 4 goes into the map to wait for a later partner.",
+      "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+    },
+    {
+      "frame": 13,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Need 9 − 6 = 3. Is 3 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "3 was stored from index 1, so 3 + 6 = 9.",
+      "hint": "Only the numbers before this one are in the map. Is the one we need among them?"
+    }
+  ]
+}
