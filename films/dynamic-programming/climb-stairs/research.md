@@ -11,3 +11,7 @@ None. Every claim (table of ways, each cell written once, big O of n, two variab
 
 ## Method note
 No web search was needed for this short.
+
+## Cost card
+
+`cost` = time O(n), space O(n), or O(1) rolling. Source: narration; dp examples[0].time/space.

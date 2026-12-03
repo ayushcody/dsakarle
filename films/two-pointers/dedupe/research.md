@@ -12,3 +12,7 @@ None. "Each number was read once by fast and written at most once" follows from 
 
 ## Dropped
 Nothing. Searches (WebSearch, standard mode; WebFetch was not used, so only search result summaries were read). Results were tutorials and blog posts, not primary references.
+
+## Cost card
+
+`cost` = time O(n), space O(1). Source: narration; two-pointers template.notes[3].

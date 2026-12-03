@@ -11,3 +11,7 @@ None.
 
 ## Method note
 No web search was needed.
+
+## Cost card
+
+`cost` = time O(n log n) avg, space O(log n) avg. Source: narration; sorting template.notes[2] (avg recursion stack).

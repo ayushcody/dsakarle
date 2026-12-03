@@ -17,3 +17,7 @@ checked by `node films/_kit/check-storyboard.mjs films/graphs/dijkstra`. Rule na
 
 ## Method note
 WebFetch was not used; verification relied on WebSearch result summaries only (no page bodies opened). A reviewer with open network access should open the URLs once before Gate 1 sign-off.
+
+## Cost card
+
+`cost` = time O(E log V), space omitted (not stated by the site; not verified). Source: narration; research.md verified (NetworkX/MIT); space not stated.

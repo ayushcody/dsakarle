@@ -12,3 +12,7 @@ None.
 
 ## Method note
 No web search was needed. Frames 12 to 24 are told in one fast-forward beat, with one short phrase per frame (all 13 frames are shown, none skipped). The predict is on frame 24 (`best-coin`: which coin is last for 6), and the answer is told in the next beat.
+
+## Cost card
+
+`cost` = time O(amount · coins), space O(amount). Source: narration; dp examples[2].time/space.

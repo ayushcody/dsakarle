@@ -14,3 +14,7 @@ Nothing needed dropping.
 
 ## Method note
 No web research was required for this short.
+
+## Cost card
+
+`cost` = time O(R·C), space O(R·C). Source: narration; bfs-dfs examples[1] time/space.

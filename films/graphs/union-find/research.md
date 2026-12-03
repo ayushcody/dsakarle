@@ -15,3 +15,7 @@ checked by `node films/_kit/check-storyboard.mjs films/graphs/union-find`. Rule 
 
 ## Method note
 WebFetch was not used; WebSearch summaries only. A reviewer with open network access should open the URLs once before Gate 1 sign-off.
+
+## Cost card
+
+`cost` = time O(α(n)) per find, space omitted (not stated by the site; not verified). Source: narration; research.md verified (Princeton/CMU); space not stated.

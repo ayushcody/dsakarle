@@ -22,3 +22,7 @@ None. No web claim is used, so nothing was searched. Space is not given as a for
 ## Compression
 Frames 15–24 are skipped: they repeat the same drop, add, tie pattern for b and c. The beat says so ("Skip ahead") and shows a fast-forward mark.
 Every shown frame is cued, and the answer frame 39 is shown. The second `expand-or-shrink` and all `new-best` predicts are left to the Stage.
+
+## Cost card
+
+`cost` = time O(n), space O(min(n, alphabet)). Source: narration; sliding-window examples[2].space O(min(n, alphabet size)).

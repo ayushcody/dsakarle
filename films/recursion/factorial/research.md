@@ -12,3 +12,7 @@ Rule cue: only `r_base` ("Base case: return 1") is used. The other anchors conta
 
 ## Method note
 WebFetch was not tried on blocked hosts; verification used WebSearch result summaries only, so a reviewer with open network access should open the URLs once before Gate 1 is signed off.
+
+## Cost card
+
+`cost` = time O(n), space O(n). Source: narration; research.md verified (HKU/Runestone).

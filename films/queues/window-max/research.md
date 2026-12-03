@@ -13,3 +13,7 @@ Nothing. (Heap alternative O(n log n) is in the site's recognise quiz but not sa
 
 ## Method note
 Search summaries only; a reviewer with open network access should open the URLs once before sign-off.
+
+## Cost card
+
+`cost` = time O(n), space O(k). Source: narration; queues examples[2].

@@ -12,3 +12,7 @@ Rule cue `r_hit` matches the anchor. Time O(n), space O(n) come from the lesson'
 
 ## Method note
 No web claims were needed. WebFetch was not tried on blocked hosts; verification used WebSearch result summaries only, so a reviewer with open network access should open the URLs once before Gate 1 is signed off.
+
+## Cost card
+
+`cost` = time O(n), space O(n). Source: narration; recursion examples[0].

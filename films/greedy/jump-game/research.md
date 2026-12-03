@@ -15,3 +15,7 @@ Reach = farthest index any jump so far can land on; stuck when index is past rea
 
 ## Method note
 Wording for rules with symbols (`= 0`, `−∞`, `+= 1`) is spoken naturally and is not tagged with an `r_` cue, because the checker strips symbols when comparing a cue with the anchor (see the batch review file).
+
+## Cost card
+
+`cost` = time O(n), space O(1). Source: narration; lesson examples[0].

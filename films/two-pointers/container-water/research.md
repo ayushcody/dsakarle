@@ -13,3 +13,7 @@ Same argument for moving the shorter wall and O(n)/O(1): Lei Mao, "Simple Proof 
 
 ## Dropped
 Nothing.
+
+## Cost card
+
+`cost` = time O(n), space O(1). Source: narration; two-pointers template/examples[2].

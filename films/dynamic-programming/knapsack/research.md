@@ -15,3 +15,7 @@ Counts such as "six numbers" and "two words" are declared in `numbers_ok` from t
 
 ## Method note
 One WebSearch run (standard mode, results are titles and URLs only; WebFetch not attempted). A reviewer with open network access should open the URLs once before Gate 1 sign-off.
+
+## Cost card
+
+`cost` = time O(n · W), space O(n · W). Source: narration (cells x O(1) per cell); research.md MIT 6.006 / Williams notes; dp template.notes[1] (full table).

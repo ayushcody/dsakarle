@@ -13,3 +13,7 @@ Nothing needed dropping.
 
 ## Method note
 No web research was required for this short.
+
+## Cost card
+
+`cost` = time O(V + E), space O(V). Source: narration; bfs-dfs template.time/space (general graph).

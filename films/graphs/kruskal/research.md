@@ -16,3 +16,7 @@ checked by `node films/_kit/check-storyboard.mjs films/graphs/kruskal`. Rule nam
 
 ## Method note
 WebFetch was not used; WebSearch summaries only. Reviewer with open network access should open the URLs once before Gate 1 sign-off.
+
+## Cost card
+
+`cost` = time O(E log E), space omitted (not stated by the site; not verified). Source: narration; research.md verified (Wikipedia/CMU); space not stated.

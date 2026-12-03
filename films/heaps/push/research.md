@@ -13,3 +13,7 @@ None. Dropped: nothing needed.
 
 ## Method note
 WebFetch was not used; verification used WebSearch result pages and summaries only. A reviewer with open network access should open the URLs once before Gate 1 is signed off.
+
+## Cost card
+
+`cost` = time O(log n) per push, space O(1) extra. Source: narration; heaps template.time/space (O(1) extra per repair).

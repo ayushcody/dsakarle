@@ -12,3 +12,7 @@ None. Every sentence restates the site's own frame text, template or notes.
 
 ## Method note
 No outside claims, so no web checks were needed for this short.
+
+## Cost card
+
+`cost` = time O(h), space O(1). Source: narration; bst template.time/space, examples[1].

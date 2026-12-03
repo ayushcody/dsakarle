@@ -4,3 +4,7 @@ All numbers come from `data/trace.json` (preset [4, 8, 15, 16, 23, 42], pos 2, r
 
 No outside claims. Dropped: none.
 Compression: frames 1-6 and 7-12 (phase 1 laps) are told with a fast-forward mark, one lap per sentence pair; the meeting frame 12 and the answer frame 15-16 are all shown.
+
+## Cost card
+
+`cost` = time O(n), space O(1). Source: narration; lesson template.

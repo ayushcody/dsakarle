@@ -15,3 +15,7 @@ Counts such as "six numbers" and "two words" are declared in `numbers_ok` from t
 
 ## Method note
 One WebSearch run (standard mode, results are titles and URLs only; WebFetch not attempted). A reviewer with open network access should open the URLs once before Gate 1 sign-off.
+
+## Cost card
+
+`cost` = time O(n²), space omitted (not stated by the site; not verified). Source: narration; lib/tracers/dynamic-programming/lis.ts; space not stated by site.

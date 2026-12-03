@@ -11,3 +11,7 @@ None. O(log n) time and O(1) space are `template.time/space`; the compare-with-l
 
 ## Method note
 No web lookup needed.
+
+## Cost card
+
+`cost` = time O(log n), space O(1). Source: narration; searching template/examples[1].

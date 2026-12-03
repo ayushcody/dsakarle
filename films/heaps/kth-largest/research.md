@@ -12,3 +12,7 @@ None.
 
 ## Method note
 WebFetch was not used; verification used WebSearch result pages and summaries only. A reviewer with open network access should open the URLs once before Gate 1 is signed off.
+
+## Cost card
+
+`cost` = time O(n log k), space O(k). Source: narration; heaps examples[0].time/space.

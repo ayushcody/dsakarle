@@ -15,3 +15,7 @@ Any real-world use of interval merging (calendars, ranges): not checked, not sai
 
 ## Method note
 Wording for rules with symbols (`= 0`, `−∞`, `+= 1`) is spoken naturally and is not tagged with an `r_` cue, because the checker strips symbols when comparing a cue with the anchor (see the batch review file).
+
+## Cost card
+
+`cost` = time O(n log n), space O(n). Source: narration; sorting examples[2] (space: O(n) for the output).

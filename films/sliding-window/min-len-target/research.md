@@ -20,3 +20,7 @@ None. No web claim is used, so nothing was searched. (The LeetCode problem numbe
 
 ## Compression
 Frames 12–27 (16 frames, the second pass of grow/shrink) are narrated in one fast-forward beat, with every frame still cued. The answer frame 28 is shown.
+
+## Cost card
+
+`cost` = time O(n), space O(1). Source: narration; sliding-window examples[1].

@@ -15,3 +15,7 @@ None.
 
 ## Method note
 WebSearch only; WebFetch was not used, so the URLs come from the search result list and summaries. A reviewer with open network access should open them once.
+
+## Cost card
+
+`cost` = time O(n log n), space O(1). Source: narration; research.md verified (Wikipedia/UW CSE 373: in place).
