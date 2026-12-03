@@ -1,0 +1,142 @@
+{
+  "id": "sliding-window/max-sum-k",
+  "kind": "short",
+  "title": "Fixed size (k)",
+  "lesson": "sliding-window",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are six numbers: 2, 1, 5, 1, 3, 2. Which 3 in a row add up to the most? Neighbours overlap, so don't add them all again. Slide one window, k equals 3 wide. Start with an empty window. Add nums of right to the window. Too big? Drop nums of left and move left on. Window is full, compare with the best. Then return the best sum.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Fixed size (k)' fades to the stage; nums 2 1 5 1 3 2 rise into cells; 'k = 3' written in the margin (Caveat); the window gauge is empty, best sum shows a dash. THE RULES rail writes in rule by rule as each is named; the first rule stays lit.",
+          "cues": {
+            "cells": "six numbers",
+            "k": "k equals 3 wide",
+            "f0": "Start with an empty window",
+            "r_init": "Start with an empty window",
+            "r_expand": "Add nums of right to the window",
+            "r_shrink": "Too big? Drop nums of left and move left on",
+            "r_record": "Window is full, compare with the best",
+            "r_done": "return the best sum"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "k from the preset",
+              "from": "trace:preset.value.k"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Fill the first window",
+      "chapter": "Fill the first window",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Right adds 2, then 1, so 2 plus 1 is 3. Then 5, and 2 plus 1 plus 5 is 8. The window is full, and there's nothing to beat yet, so 8 becomes the best sum. Now right moves on. Does the window just expand? Or expand, then shrink from the left? Pause and guess.",
+          "frames": [
+            1,
+            4
+          ],
+          "predict": {
+            "frame": 4,
+            "tag": "expand-or-shrink"
+          },
+          "on_screen": "right steps 0, 1, 2; each new cell flashes (changed); window bracket grows; window sum 2, 3, 8; on frame 4 cells 0–2 turn found, 'sum 8' note, best sum 8. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Right adds 2",
+            "f2": "2 plus 1 is 3",
+            "f3": "2 plus 1 plus 5 is 8",
+            "f4": "8 becomes the best sum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Slide",
+      "chapter": "Slide",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "It does both. Right adds 1, and the sum becomes 9. That's 4 numbers, one too many, so left drops the 2. The sum is back to 7. That's the trick: one add and one drop, never a fresh sum. And 7 is less than 8, so the best stays.",
+          "frames": [
+            5,
+            7
+          ],
+          "on_screen": "right steps to 3; 1 flashes in; '4 numbers, one too many' note; left steps to 1; the 2 goes discarded (faded, struck); window sum 9 -> 7; 'sum 7' note; best sum stays 8.",
+          "cues": {
+            "f5": "the sum becomes 9",
+            "f6": "The sum is back to 7",
+            "f7": "so the best stays"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Keep sliding. Add 3 to make 10, then drop 1 to make 9. And 9 beats 8, so it's the new best. Once more: add 2 to make 11, then drop 5. The sum falls to 6, less than 9. That was the last slide.",
+          "frames": [
+            8,
+            13
+          ],
+          "on_screen": "A quicker pace with a small fast-forward mark in the corner; two slides; on the new best, cells 2–4 turn found and best sum flashes 9; window sum 10, 9, 11, 6.",
+          "cues": {
+            "f8": "Add 3 to make 10",
+            "f9": "drop 1 to make 9",
+            "f10": "so it's the new best",
+            "f11": "add 2 to make 11",
+            "f12": "then drop 5",
+            "f13": "The sum falls to 6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The best one",
+      "chapter": "The best one",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. The best window is 5, 1, 3, and it sums to 9. Each number joined the window once and left at most once. So this takes big O of n time and big O of 1 space. Adding every window from scratch would cost about n times k. Your turn: step through it, then try your own numbers.",
+          "frames": [
+            14,
+            14
+          ],
+          "on_screen": "Cells 2–4 found with a check; 'Return the best sum' lit; best sum 9. Complexity bar: 'time O(n) · space O(1)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f14": "The best window is 5, 1, 3",
+            "cost": "big O of n time",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1) from the lesson template",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

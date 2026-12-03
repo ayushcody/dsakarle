@@ -1,0 +1,307 @@
+{
+  "id": "sliding-window",
+  "kind": "lesson",
+  "title": "Sliding Window",
+  "lesson": "sliding-window",
+  "voice": "Charon",
+  "trace": {
+    "fixed": "data/fixed/trace.json",
+    "variable": "data/variable/trace.json",
+    "no-repeats": "data/no-repeats/trace.json"
+  },
+  "main_track": "fixed",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A delivery app logs its orders hour by hour. How do you find the busiest 3-hour stretch without adding every stretch from scratch? With 24 hourly numbers, the slow way adds 22 stretches of 3: that's 66 additions. But hours 3 to 5 and hours 4 to 6 share two of their three hours. Why add those two again?",
+          "on_screen": "Hero line (Fraunces): 'The busiest 3-hour stretch?' A row of hourly order counts drifts in on graph paper (slow push). Two overlapping brackets, hours 3–5 and 4–6, draw on; the shared two cells tint.",
+          "cues": {
+            "hook": "busiest 3-hour stretch",
+            "slow": "66 additions",
+            "overlap": "share two of their three hours"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "the hook question",
+              "from": "lesson:hook.question"
+            },
+            "24": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "22": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "66": {
+              "why": "hook paragraph 1",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "5": {
+              "why": "'hours 3 to 5', hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "4": {
+              "why": "'hours 4 to 6', hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "6": {
+              "why": "'hours 4 to 6', hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "2": {
+              "why": "'share two', hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            }
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the idea. Don't rebuild the stretch. Move it. Subtract the hour that left, and add the hour that arrived. That's the same two steps whether the stretch is 3 hours long or 3,000. So about n times k additions becomes about n.",
+          "on_screen": "The bracket slides along a cell: the leaving cell gets a minus (Caveat), the arriving cell a plus. Margin note: 'move it, don't rebuild it'. A small bar: 'n × k' shrinks to 'n'.",
+          "cues": {
+            "aha": "Don't rebuild the stretch",
+            "cost": "about n times k additions"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'the same two steps', the aha",
+              "from": "lesson:hook.aha"
+            },
+            "3": {
+              "why": "'3 hours long', the aha",
+              "from": "lesson:hook.aha"
+            },
+            "3000": {
+              "why": "'or 3,000', the aha",
+              "from": "lesson:hook.aha"
+            }
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "This idea isn't only for puzzles. A moving average, like a stock's average price over recent weeks, is often updated the same way: add the newest value, drop the oldest. And network protocols such as TCP use a sliding window to limit how much data is in flight. Same picture, different jobs.",
+          "on_screen": "Simple line drawings side by side: a price line with a bracket sliding along it ('moving average'), and a row of packets with a bracket over the ones in flight ('TCP window'). No logos.",
+          "cues": {
+            "avg": "A moving average",
+            "tcp": "TCP use a sliding window"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture yourself at a train window. You see one slice of the landscape. As the train rolls on, a new tree appears at the front, and an old one slips off the back. You never look again at the middle. So never recompute the window. When it moves, add the one that entered and subtract the one that left.",
+          "on_screen": "Line-art train window over a strip of trees; the strip scrolls; one tree enters at the front (plus), one leaves at the back (minus). The click sentence lands on screen: 'Never recompute the window.'",
+          "cues": {
+            "train": "a train window",
+            "click": "never recompute the window"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one slice', the metaphor",
+              "from": "lesson:mentalModel.metaphor.0"
+            }
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now lay that frame over an array: 2, 1, 5, 1, 3, 2. The window is the stretch you're looking at, here 1, 5, 1. You add on the right, at the right pointer. You drop on the left, at the left pointer. Both pointers only move forward.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: cells, then the window bracket over 1 5 1, then the left and right pointer tags. Callouts write on as named: 'the window', 'add on the right', 'drop on the left'.",
+          "cues": {
+            "window": "The window is the stretch",
+            "right": "You add on the right",
+            "left": "You drop on the left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run it with k equals 3. The window starts empty. Right adds 2, then 1, so 2 plus 1 is 3. Then 5, and 2 plus 1 plus 5 is 8. The window is full, so 8 becomes the best sum. Right moves on. Does the window just expand? Or expand, then shrink from the left? Pause and guess.",
+          "track": "fixed",
+          "frames": [
+            0,
+            4
+          ],
+          "predict": {
+            "frame": 4,
+            "tag": "expand-or-shrink"
+          },
+          "on_screen": "The Stage at 2×: rule rail lights Start, then Add nums[right], then the compare rule; window sum 2, 3, 8; best sum 8; cells 0–2 found with 'sum 8'. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "The window starts empty",
+            "f1": "Right adds 2",
+            "f2": "2 plus 1 is 3",
+            "f3": "2 plus 1 plus 5 is 8",
+            "f4": "8 becomes the best sum"
+          },
+          "numbers_ok": {
+            "3": {
+              "why": "k from the preset",
+              "from": "fixed:preset.value.k"
+            }
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "It does both. Right adds 1, and the sum becomes 9, one too many numbers. Left drops the 2, and the sum is back to 7, less than the best of 8. Then add 3 to make 10, and drop 1 to make 9. That beats 8, so 9 is the new best. Last, add 2 to make 11, then drop 5, and the sum falls to 6. One add and one drop, every time.",
+          "track": "fixed",
+          "frames": [
+            5,
+            13
+          ],
+          "on_screen": "Three slides; the first at full pace, then quicker with a small fast-forward mark. Leaving cells go discarded, entering cells flash; window sum 9, 7, 10, 9, 11, 6; best sum 8, then 9 with cells 2–4 found.",
+          "cues": {
+            "f5": "the sum becomes 9",
+            "f6": "the sum is back to 7",
+            "f7": "less than the best of 8",
+            "f8": "add 3 to make 10",
+            "f9": "drop 1 to make 9",
+            "f10": "so 9 is the new best",
+            "f11": "add 2 to make 11",
+            "f12": "then drop 5",
+            "f13": "the sum falls to 6"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "The best window is 5, 1, 3, summing to 9. The lesson has two more windows, each in its own short. A variable-size window finds the shortest stretch adding up to at least 7. And a window with a set finds the longest stretch with no repeated letter.",
+          "track": "fixed",
+          "frames": [
+            14,
+            14
+          ],
+          "on_screen": "Cells 2–4 found with a check, best sum 9, 'Return the best sum' lit. Then two small track chips slide in under the stage: 'Variable size' and 'Longest without repeats'.",
+          "cues": {
+            "f14": "The best window is 5, 1, 3",
+            "variable": "A variable-size window",
+            "set": "a window with a set"
+          },
+          "numbers_ok": {
+            "7": {
+              "why": "target of the variable track's preset",
+              "from": "variable:preset.value.target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a window? Listen for contiguous, subarray or substring. Look for a given size, like k consecutive days, or for the longest or shortest stretch where a rule holds. Not this: two numbers anywhere in a sorted array. They aren't next to each other, so use two pointers.",
+          "on_screen": "Problem cards sort into two piles, 'reach for it' and 'not this': 'largest total of k consecutive days' -> sliding window; 'longest substring, at most two letters' -> sliding window; 'two numbers anywhere, sorted' -> two pointers.",
+          "cues": {
+            "use": "Listen for contiguous, subarray or substring",
+            "not": "Not this"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'two numbers' (recognise quiz item 2) and 'at most 2 different letters' (quiz item 4)",
+              "from": "lesson:recognise.quiz.1.problem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for negative numbers. To reach a sum of at least a target, you shrink expecting the sum to drop. But dropping a negative number raises it, so the window can't tell which way to go. And in a variable window, use a while loop, not an if: keep shrinking until the rule holds again.",
+          "on_screen": "First trap: a window with a negative cell; shrinking makes the sum go up; zigzag and ✕ (error role). Second trap: pseudocode line 'if too big' struck (error), rewritten 'while too big' (found role).",
+          "cues": {
+            "neg": "Watch for negative numbers",
+            "while": "use a while loop, not an if"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Right adds each element once, and left drops each at most once. That's at most 2n small steps: big O of n time. Double the array, and the work about doubles. A running sum is big O of 1 space. A set of letters grows with the window, up to the alphabet's size.",
+          "on_screen": "Complexity bar: 'time O(n)' with a growth strip (n doubles, work doubles); 'space O(1)' for a sum, 'O(min(n, alphabet))' for a set.",
+          "cues": {
+            "time": "big O of n time",
+            "space": "big O of 1 space"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'at most 2n small steps', template note 1",
+              "from": "lesson:template.notes.0"
+            },
+            "1": {
+              "why": "space O(1), template",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A window is a contiguous stretch with a running summary. When it moves, add what entered and subtract what left. Each element enters once and leaves at most once. Self-test: with a while loop inside the for loop, why is it still big O of n? Your turn: step through it, then try your own input.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

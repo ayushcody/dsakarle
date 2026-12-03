@@ -137,7 +137,7 @@ async function main() {
     const meta = lessonsInOrder().find((l) => l.slug === lessonSlug)
     const out = flag('--out') ?? resolve(ROOT, 'films', '_lessons', lessonSlug, 'data')
     mkdirSync(out, { recursive: true })
-    const keep = ['slug', 'hook', 'shape', 'mentalModel', 'stage', 'recognise', 'template', 'examples']
+    const keep = ['slug', 'hook', 'shape', 'mentalModel', 'stage', 'recognise', 'template', 'examples', 'conceptQuiz', 'practice']
     writeFileSync(join(out, 'lesson.json'), JSON.stringify({ meta, ...Object.fromEntries(keep.map((k) => [k, lesson[k]])) }, null, 2))
     console.log(`${lessonSlug}: lesson.json -> ${out}`)
     for (const t of ((lesson.stage as Json).tracks as Json[]) ?? []) {
