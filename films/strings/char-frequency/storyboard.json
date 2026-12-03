@@ -1,0 +1,155 @@
+{
+  "id": "strings/char-frequency",
+  "kind": "short",
+  "title": "Anagram check",
+  "lesson": "strings",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Are \"anagram\" and \"nagaram\" made of the same letters? Different lengths? Then it cannot be an anagram. Both have 7, so go on. Start with an empty count table. For each letter of s, add one to its count. For each letter of t, does it still have a count left? It does: subtract one. Return false when a count runs out, true if every letter was spent.",
+          "frames": [
+            0,
+            1
+          ],
+          "on_screen": "Title card \"Anagram check\" fades to the stage: s and t as two rows of cells, and an empty count table of five buckets below. THE RULES rail writes in rule by rule as each is named. After the init rule the table is empty and the note \"97 % 5 = 2\" writes beside bucket 2.",
+          "cues": {
+            "r_lengths": "Different lengths? Then it cannot be an anagram",
+            "f0": "Both have 7, so go on",
+            "f1": "Start with an empty count table",
+            "r_init": "Start with an empty count table",
+            "r_count": "For each letter of s, add one to its count",
+            "r_check": "For each letter of t, does it still have a count left?",
+            "r_spend": "It does: subtract one",
+            "r_done": "Return false when a count runs out, true if every letter was spent"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "add one, subtract one, from a count of 1",
+              "from": "trace:frames.2.vars.count"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Count s",
+      "chapter": "Count the letters of s",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Now count s. A goes in bucket 2, count 1. N goes in bucket 0, count 1. A again: count 2. G, bucket 3. R, bucket 4. A, count 3. Last, m also lands in bucket 4, chained after r. Now check t. Its first letter is n, in bucket 0. Does n have a count left? Pause and guess.",
+          "frames": [
+            2,
+            9
+          ],
+          "predict": {
+            "frame": 9,
+            "tag": "anagram-yet"
+          },
+          "on_screen": "The i pointer walks s; each letter hashes (code, then bucket) and drops into the table, counts changing flash. The early letters go at a quick pace. At the check the pointer moves to t, n is focused, bucket 0 lights, and the film holds; the site overlays the predict card.",
+          "cues": {
+            "f2": "A goes in bucket 2",
+            "f3": "N goes in bucket 0",
+            "f4": "A again: count 2",
+            "f5": "G, bucket 3",
+            "f6": "R, bucket 4",
+            "f7": "A, count 3",
+            "f8": "m also lands in bucket 4",
+            "f9": "Its first letter is n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Spend on t",
+      "chapter": "Spend the letters of t",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Yes, so spend it: n goes from 1 to 0. Next, a has 3 left, so spend one: 3 to 2. Then g has 1 left, so spend it: 1 to 0. Then a has 2 left, so spend one: 2 to 1. Same two moves each time: check, then spend.",
+          "frames": [
+            10,
+            16
+          ],
+          "on_screen": "The pointer i walks t. Each check lights the letter and its bucket; each spend flashes the count down. A small fast-forward mark appears after the first check-and-spend pair. Gauge: counts still to spend, 7 falling.",
+          "cues": {
+            "f10": "spend it: n goes from 1 to 0",
+            "f11": "a has 3 left",
+            "f12": "spend one: 3 to 2",
+            "f13": "g has 1 left",
+            "f14": "spend it: 1 to 0",
+            "f15": "a has 2 left",
+            "f16": "spend one: 2 to 1"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Fast-forward. R has 1 left, so spend it: r goes 1 to 0. The last a has 1 left too, so a goes 1 to 0. Finally m has 1 left, and m goes 1 to 0. Every letter of t found a count waiting, so nothing ran out.",
+          "frames": [
+            17,
+            22
+          ],
+          "on_screen": "Three more check-and-spend pairs at fast-forward pace; the counts in the table fall to 0 one by one; the gauge reaches 0.",
+          "cues": {
+            "f17": "R has 1 left",
+            "f18": "r goes 1 to 0",
+            "f19": "The last a has 1 left",
+            "f20": "a goes 1 to 0",
+            "f21": "m has 1 left",
+            "f22": "m goes 1 to 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "All 7 counts are back to 0, so \"anagram\" and \"nagaram\" are anagrams: true. That was one pass over s and one over t: big O of n time. The table holds one count per different letter, which is big O of 1 space for lowercase a to z. Your turn: try two words of your own.",
+          "frames": [
+            23,
+            23
+          ],
+          "on_screen": "Every cell of s and t turns found; table counts all 0; result true. Complexity bar: time O(n), space O(1) for a to z. End card: \"Your turn.\"",
+          "cues": {
+            "f23": "All 7 counts are back to 0",
+            "time": "big O of n time",
+            "space": "big O of 1 space",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "one pass, one count per letter",
+              "from": "trace:frames.2.vars.count"
+            },
+            "2": {
+              "why": "two words",
+              "from": "trace:frames.2.vars.bucket"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
