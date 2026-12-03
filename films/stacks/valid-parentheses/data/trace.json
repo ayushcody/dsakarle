@@ -1,0 +1,1453 @@
+{
+  "tracer": "stacks/valid-parentheses",
+  "title": "Valid parentheses",
+  "label": "Matching brackets",
+  "lesson": "stacks",
+  "anchors": {
+    "init": "Start with an empty stack",
+    "push": "Opener: push it",
+    "check": "Closer: compare it with the top (no match: invalid)",
+    "pop": "They match: pop the opener",
+    "done": "End of string: valid only if the stack is empty"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "ch",
+      "label": "character",
+      "role": "focus"
+    },
+    {
+      "name": "top",
+      "label": "top of stack",
+      "role": "ptrA"
+    },
+    {
+      "name": "open",
+      "label": "openers waiting",
+      "role": "value"
+    },
+    {
+      "name": "valid",
+      "label": "answer",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Nested and matched",
+    "value": {
+      "s": "{[()]}()"
+    }
+  },
+  "result": true,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "ch": null,
+        "top": null,
+        "open": 0,
+        "valid": null
+      },
+      "say": "We read \"{[()]}()\" left to right. The stack will hold openers still waiting for their closer.",
+      "at": "init",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is {. Do we push it, or pop the top?",
+        "options": [
+          "Push",
+          "Pop"
+        ],
+        "answer": "Push",
+        "why": "{ opens something that is still unclosed, so it goes on the stack to wait for }.",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "ch": "{",
+        "top": "{",
+        "open": 1,
+        "valid": null
+      },
+      "say": "{ is an opener. Push it: it waits for its partner }.",
+      "at": "push",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is [. Do we push it, or pop the top?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Push",
+        "why": "[ opens something that is still unclosed, so it goes on the stack to wait for ].",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{",
+                "["
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "ch": "[",
+        "top": "[",
+        "open": 2,
+        "valid": null
+      },
+      "say": "[ is an opener. Push it: it waits for its partner ].",
+      "at": "push",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is (. Do we push it, or pop the top?",
+        "options": [
+          "Push",
+          "Pop"
+        ],
+        "answer": "Push",
+        "why": "( opens something that is still unclosed, so it goes on the stack to wait for ).",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{",
+                "[",
+                "("
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "ch": "(",
+        "top": "(",
+        "open": 3,
+        "valid": null
+      },
+      "say": "( is an opener. Push it: it waits for its partner ).",
+      "at": "push",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is ). Do we push it, or pop the top?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Pop",
+        "why": ") closes something, so it is never pushed. It tries to pop its partner ( off the top.",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{",
+                "[",
+                "("
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "ch": ")",
+        "top": "(",
+        "open": 3,
+        "valid": null
+      },
+      "say": ") is a closer. Compare it with the top of the stack, (.",
+      "at": "check",
+      "predict": {
+        "tag": "match",
+        "kind": "choice",
+        "prompt": "The closer is ) and the top of the stack is (. Do they match?",
+        "options": [
+          "No",
+          "Yes"
+        ],
+        "answer": "Yes",
+        "why": ") closes (, so this is the opener it wants. Pop it.",
+        "hint": ") pairs with (."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{",
+                "["
+              ],
+              "incoming": {
+                "value": "(",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "ch": ")",
+        "top": "[",
+        "open": 2,
+        "valid": null
+      },
+      "say": ") closes (. Pop it: that pair is matched.",
+      "at": "pop",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is ]. Do we push it, or pop the top?",
+        "options": [
+          "Push",
+          "Pop"
+        ],
+        "answer": "Pop",
+        "why": "] closes something, so it is never pushed. It tries to pop its partner [ off the top.",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{",
+                "["
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "ch": "]",
+        "top": "[",
+        "open": 2,
+        "valid": null
+      },
+      "say": "] is a closer. Compare it with the top of the stack, [.",
+      "at": "check",
+      "predict": {
+        "tag": "match",
+        "kind": "choice",
+        "prompt": "The closer is ] and the top of the stack is [. Do they match?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "] closes [, so this is the opener it wants. Pop it.",
+        "hint": "] pairs with [."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{"
+              ],
+              "incoming": {
+                "value": "[",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "ch": "]",
+        "top": "{",
+        "open": 1,
+        "valid": null
+      },
+      "say": "] closes [. Pop it: that pair is matched.",
+      "at": "pop",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is }. Do we push it, or pop the top?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Pop",
+        "why": "} closes something, so it is never pushed. It tries to pop its partner { off the top.",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                },
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "{"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "ch": "}",
+        "top": "{",
+        "open": 1,
+        "valid": null
+      },
+      "say": "} is a closer. Compare it with the top of the stack, {.",
+      "at": "check",
+      "predict": {
+        "tag": "match",
+        "kind": "choice",
+        "prompt": "The closer is } and the top of the stack is {. Do they match?",
+        "options": [
+          "No",
+          "Yes"
+        ],
+        "answer": "Yes",
+        "why": "} closes {, so this is the opener it wants. Pop it.",
+        "hint": "} pairs with {."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [],
+              "incoming": {
+                "value": "{",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "ch": "}",
+        "top": null,
+        "open": 0,
+        "valid": null
+      },
+      "say": "} closes {. Pop it: that pair is matched.",
+      "at": "pop",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is (. Do we push it, or pop the top?",
+        "options": [
+          "Push",
+          "Pop"
+        ],
+        "answer": "Push",
+        "why": "( opens something that is still unclosed, so it goes on the stack to wait for ).",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "("
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "ch": "(",
+        "top": "(",
+        "open": 1,
+        "valid": null
+      },
+      "say": "( is an opener. Push it: it waits for its partner ).",
+      "at": "push",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The next character is ). Do we push it, or pop the top?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Pop",
+        "why": ") closes something, so it is never pushed. It tries to pop its partner ( off the top.",
+        "hint": "Is it an opener or a closer?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "("
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "ch": ")",
+        "top": "(",
+        "open": 1,
+        "valid": null
+      },
+      "say": ") is a closer. Compare it with the top of the stack, (.",
+      "at": "check",
+      "predict": {
+        "tag": "match",
+        "kind": "choice",
+        "prompt": "The closer is ) and the top of the stack is (. Do they match?",
+        "options": [
+          "No",
+          "Yes"
+        ],
+        "answer": "Yes",
+        "why": ") closes (, so this is the opener it wants. Pop it.",
+        "hint": ") pairs with (."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "found"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [],
+              "incoming": {
+                "value": "(",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "ch": ")",
+        "top": null,
+        "open": 0,
+        "valid": null
+      },
+      "say": ") closes (. Pop it: that pair is matched.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "{",
+                "[",
+                "(",
+                ")",
+                "]",
+                "}",
+                "(",
+                ")"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 7,
+                  "role": "found"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open brackets",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "ch": ")",
+        "top": null,
+        "open": 0,
+        "valid": true
+      },
+      "say": "The string ends and the stack is empty: every opener was closed, so the answer is true.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty stack",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "push",
+      "rule": "Opener: push it",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "at": "check",
+      "rule": "Closer: compare it with the top (no match: invalid)",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "pop",
+      "rule": "They match: pop the opener",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "check",
+      "rule": "Closer: compare it with the top (no match: invalid)",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "pop",
+      "rule": "They match: pop the opener",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Closer: compare it with the top (no match: invalid)",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "pop",
+      "rule": "They match: pop the opener",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "push",
+      "rule": "Opener: push it",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "check",
+      "rule": "Closer: compare it with the top (no match: invalid)",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "pop",
+      "rule": "They match: pop the opener",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "done",
+      "rule": "End of string: valid only if the stack is empty",
+      "from": 13,
+      "to": 13
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is {. Do we push it, or pop the top?",
+      "options": [
+        "Push",
+        "Pop"
+      ],
+      "answer": "Push",
+      "why": "{ opens something that is still unclosed, so it goes on the stack to wait for }.",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 1,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is [. Do we push it, or pop the top?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Push",
+      "why": "[ opens something that is still unclosed, so it goes on the stack to wait for ].",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 2,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is (. Do we push it, or pop the top?",
+      "options": [
+        "Push",
+        "Pop"
+      ],
+      "answer": "Push",
+      "why": "( opens something that is still unclosed, so it goes on the stack to wait for ).",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 3,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is ). Do we push it, or pop the top?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Pop",
+      "why": ") closes something, so it is never pushed. It tries to pop its partner ( off the top.",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 4,
+      "tag": "match",
+      "kind": "choice",
+      "prompt": "The closer is ) and the top of the stack is (. Do they match?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "answer": "Yes",
+      "why": ") closes (, so this is the opener it wants. Pop it.",
+      "hint": ") pairs with (."
+    },
+    {
+      "frame": 5,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is ]. Do we push it, or pop the top?",
+      "options": [
+        "Push",
+        "Pop"
+      ],
+      "answer": "Pop",
+      "why": "] closes something, so it is never pushed. It tries to pop its partner [ off the top.",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 6,
+      "tag": "match",
+      "kind": "choice",
+      "prompt": "The closer is ] and the top of the stack is [. Do they match?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "] closes [, so this is the opener it wants. Pop it.",
+      "hint": "] pairs with [."
+    },
+    {
+      "frame": 7,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is }. Do we push it, or pop the top?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Pop",
+      "why": "} closes something, so it is never pushed. It tries to pop its partner { off the top.",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 8,
+      "tag": "match",
+      "kind": "choice",
+      "prompt": "The closer is } and the top of the stack is {. Do they match?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "answer": "Yes",
+      "why": "} closes {, so this is the opener it wants. Pop it.",
+      "hint": "} pairs with {."
+    },
+    {
+      "frame": 9,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is (. Do we push it, or pop the top?",
+      "options": [
+        "Push",
+        "Pop"
+      ],
+      "answer": "Push",
+      "why": "( opens something that is still unclosed, so it goes on the stack to wait for ).",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 10,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The next character is ). Do we push it, or pop the top?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Pop",
+      "why": ") closes something, so it is never pushed. It tries to pop its partner ( off the top.",
+      "hint": "Is it an opener or a closer?"
+    },
+    {
+      "frame": 11,
+      "tag": "match",
+      "kind": "choice",
+      "prompt": "The closer is ) and the top of the stack is (. Do they match?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "answer": "Yes",
+      "why": ") closes (, so this is the opener it wants. Pop it.",
+      "hint": ") pairs with (."
+    }
+  ]
+}

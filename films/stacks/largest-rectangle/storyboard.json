@@ -1,0 +1,178 @@
+{
+  "id": "stacks/largest-rectangle",
+  "kind": "short",
+  "title": "Largest rectangle",
+  "lesson": "stacks",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are six bars, heights 2, 1, 5, 6, 2, 3. What is the largest rectangle that fits under them? Best starts at 0. Is the current bar shorter than the bar on top? Yes: pop that bar. Its rectangle is final. Push the current bar: it is still open. After the last bar, a height-0 sentinel closes what is left. Return the best area.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card fades to the stage: six bars as cells above an empty 'stack of open bars'. THE RULES rail writes in rule by rule as named.",
+          "cues": {
+            "f0": "Best starts at 0",
+            "r_compare": "Is the current bar shorter than the bar on top",
+            "r_pop": "Yes: pop that bar. Its rectangle is final",
+            "r_push": "Push the current bar: it is still open",
+            "r_flush": "After the last bar, a height-0 sentinel closes what is left",
+            "r_done": "Return the best area"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "bar height in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.heights"
+            },
+            "1": {
+              "why": "bar height in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.heights"
+            },
+            "5": {
+              "why": "bar height in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.heights"
+            },
+            "6": {
+              "why": "bar height in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.heights"
+            },
+            "3": {
+              "why": "bar height in the preset (composite scene cells are not harvested by the checker)",
+              "from": "trace:preset.value.heights"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Pop a short bar",
+      "chapter": "Pop a short bar",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Push bar 0, height 2. Bar 1 is 1. Is it shorter than the top? Yes, so pop bar 0. The stack is empty, so it reaches the left edge. Pause and guess: how wide is the tallest rectangle that uses bar 0's full height?",
+          "frames": [
+            1,
+            3
+          ],
+          "predict": {
+            "frame": 3,
+            "tag": "rect-width"
+          },
+          "on_screen": "Bar 0 drops onto the stack; bar 1 gets a focus ring, bar 0 a dashed compare outline; bar 0 lifts off. Film holds here; the site overlays the predict card.",
+          "cues": {
+            "f1": "Push bar 0",
+            "f2": "Is it shorter than the top",
+            "f3": "pop bar 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Measure and climb",
+      "chapter": "Measure and climb",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Width 1 times height 2 is 2, so best is 2. Push bar 1. Bar 2 is 5: push bar 2. Bar 3 is 6: push bar 3. Bar 4 is 2, shorter than 6, so pop bar 3. Width 1 times height 6 is 6. Shorter than 5 too, so pop bar 2, and bar 1 below reaches back to bar 2: width 2 times height 5 is 10.",
+          "frames": [
+            4,
+            15
+          ],
+          "on_screen": "A bracket over bar 0 with 'area 2'; best 2 (changed flash). Bars 1, 2, 3 stack in rising height (fast-forward mark); two pops; brackets 'area 6' then 'area 10'; best 6 then 10.",
+          "cues": {
+            "f4": "best is 2",
+            "f5": "Push bar 1",
+            "f6": "Bar 2 is 5",
+            "f7": "push bar 2",
+            "f8": "Bar 3 is 6",
+            "f9": "push bar 3",
+            "f10": "Bar 4 is 2",
+            "f11": "pop bar 3",
+            "f12": "Width 1 times height 6 is 6",
+            "f13": "Shorter than 5 too",
+            "f14": "pop bar 2",
+            "f15": "width 2 times height 5 is 10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Close what is left",
+      "chapter": "Close what is left",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Bar 4 is 2, not shorter than 1: push bar 4. Bar 5 is 3: push bar 5. A sentinel of height 0 closes the rest. Shorter than 3, so pop bar 5: width 1 times 3 is 3. Shorter than 2, so pop bar 4: width 4 times 2 is 8.",
+          "frames": [
+            16,
+            26
+          ],
+          "on_screen": "Bars 4 and 5 push on; a height-0 bar writes in at the right end; fast-forward through two pops, brackets 'area 3' then 'area 8'; best stays 10.",
+          "cues": {
+            "f16": "not shorter than 1",
+            "f17": "push bar 4",
+            "f18": "Bar 5 is 3",
+            "f19": "push bar 5",
+            "f20": "A sentinel of height 0",
+            "f21": "Shorter than 3",
+            "f22": "pop bar 5",
+            "f23": "width 1 times 3 is 3",
+            "f24": "Shorter than 2",
+            "f25": "pop bar 4",
+            "f26": "width 4 times 2 is 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The best one",
+      "chapter": "The best one",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Shorter than 1, so pop bar 1. Nothing is left, so it reaches the left edge: width 6 times height 1 is 6. Done. The largest rectangle covers bars 2 to 3, with area 10. Each bar is pushed once and popped once, so the pass is big O of n. Your turn.",
+          "frames": [
+            27,
+            30
+          ],
+          "on_screen": "Last pop and a full-width bracket 'area 6'; then bars 2 and 3 found with a check and a bracket 'area 10'; 'Return the best area' lit. Complexity bar 'time O(n)'. End card 'Your turn.'",
+          "cues": {
+            "f27": "Shorter than 1",
+            "f28": "pop bar 1",
+            "f29": "width 6 times height 1 is 6",
+            "f30": "Done"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "each bar pushed once, popped once, template note",
+              "from": "lesson:template.notes.0"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
