@@ -1,6 +1,6 @@
 # Storyboard schema (with frame sync)
 
-One file per film: `../dsakarle-films/<id>/storyboard.json`. It is compatible with `LV/scripts/make_audio.py`
+One file per film: `films/<id>/storyboard.json` (lesson films: `films/_lessons/<slug>/storyboard.json`). It is compatible with `LV/scripts/make_audio.py`
 (it reads `voice`, `character`, `scenes[].beats[].{id, speaker, narration}`), plus DSA Karle fields for sync.
 
 ```json

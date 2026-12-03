@@ -6,7 +6,7 @@
  *   npx tsx .claude/skills/dsakarle-films/scripts/export-frames.ts --lesson sliding-window [--out <dir>]
  *
  * Run from the repo root (tsx reads tsconfig.json there, so `@/` imports resolve).
- * Default output: ../dsakarle-films/<topic>/<algo>/data/ (outside the repo; films are heavy).
+ * Default output: films/<topic>/<algo>/data/ (lessons: films/_lessons/<slug>/data/). films/ is gitignored for media.
  *
  * Writes:
  *   trace.json   { tracer, title, label, lesson, anchors, vars, preset, result, frames[], ruleRuns[], predicts[] }
@@ -57,7 +57,7 @@ function lessonsInOrder(): Array<{ slug: string; title: string; path: string; st
 }
 
 function defaultOut(id: string) {
-  return resolve(ROOT, '..', 'dsakarle-films', ...id.split('/'), 'data')
+  return resolve(ROOT, 'films', ...id.split('/'), 'data')
 }
 
 async function exportTrack(id: string, presetIndex: number | undefined, outDir: string) {
@@ -135,7 +135,7 @@ async function main() {
     const lesson = readLesson(lessonSlug)
     if (!lesson) throw new Error(`no content/topics/${lessonSlug}.json`)
     const meta = lessonsInOrder().find((l) => l.slug === lessonSlug)
-    const out = flag('--out') ?? resolve(ROOT, '..', 'dsakarle-films', '_lessons', lessonSlug, 'data')
+    const out = flag('--out') ?? resolve(ROOT, 'films', '_lessons', lessonSlug, 'data')
     mkdirSync(out, { recursive: true })
     const keep = ['slug', 'hook', 'shape', 'mentalModel', 'stage', 'recognise', 'template', 'examples']
     writeFileSync(join(out, 'lesson.json'), JSON.stringify({ meta, ...Object.fromEntries(keep.map((k) => [k, lesson[k]])) }, null, 2))

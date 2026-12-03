@@ -1,8 +1,8 @@
 # Production: voice, render, encode, host, QA
 
-## Folders (outside the repo)
+## Folders (`films/` at the repo root; heavy outputs gitignored by `films/.gitignore`)
 ```
-../dsakarle-films/
+films/
   STATUS.md                         one row per film: exported · storyboard ✔ · voice ✔ · keyframes ✔ · rendered · published
   _kit/                             shared renderer (stage-renderer.md)
   _lessons/<slug>/                  lesson films

@@ -1,6 +1,6 @@
 # The film kit: one renderer for every film
 
-Build this once, in the pilot, at `../dsakarle-films/_kit/`. Every film imports it, which is what keeps 98 films
+Build this once, in the pilot, at `films/_kit/` (committed; only `node_modules/` is ignored). Every film imports it, which is what keeps 98 films
 in one design language. Agents making films never edit the kit.
 
 ```
