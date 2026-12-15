@@ -1,0 +1,180 @@
+{
+ "title": "Autocomplete",
+ "lesson": "tries",
+ "short": "tries/prefix-search",
+ "track": "autocomplete",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Morning at Arjun's signpost trail in the forest (the Tries film's world). Tara texts her cousin and types C, A, R: her phone stores cat, car, card and dog; which should it suggest? The trail morphs into the Stage's trie. Autocomplete follows C, A, R from the root at full pace, with the predict pause at car (a stored word or only a prefix?); then it collects every word below car, depth first. Signature at dusk: the picture rises back into the signpost trail and only the lanterns on the C-A-R road and below car light up, while the phone offers car and card.",
+ "running_example": "The Stage's Autocomplete preset 'Autocomplete: prefix \"car\"' (data/trace.json, 11 frames): words cat, car, card, dog; query car; 3 letters matched (frames 1-6), verdict on frame 7, collect car (8) and card (9), done (10): result car, card; 'took 3 steps, then we visited 2 nodes'.",
+ "signature": "s05: dusk. The trie diagram rises back into Arjun's signpost trail; the camera glides down to the trailhead behind Tara; the lanterns light one by one along the C, A, R roads (teal), then the car and card posts bloom found-green with their brass rings pulsing, while the cat and dog lanterns stay dark; on Tara's phone the chips car and card pop up.",
+ "look": "Arjun's signpost trail in the forest: sandy roads over moss, wooden posts with lanterns, brass word rings; the Stage's trie picture on a kraft board (node discs, inked edges with letters, double rings). Walked path teal, the node being checked coral, the node pointer indigo, words found found-green. Mood: morning (s01-s02) -> midday (s03-s04) -> dusk (s05-s06).",
+ "cost_source": "The Tries template runs tries/insert, not this tracer, so the cost is the template's own autocomplete note (content/topics/tries.json, template.notes): 'Autocomplete is two phases: O(L) to reach the prefix's node, then a depth-first walk over everything below it.' Shown as O(L) to reach the prefix, then 1 visit per node below; space: the template's O(total letters) for the trie. The numbers 3 steps and 2 visits come from the trace's done frame.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Type car",
+   "chapter": "The problem",
+   "visual": "Morning at the trailhead; the signpost trail (cat, car, card, dog) behind Tara; her phone HUD: she types C, A, R; the four word posts glow briefly as the words are named.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Tara is texting her cousin and types C, A, R. Her phone knows four words: cat, car, card and dog. Which ones should it suggest?",
+     "delivery": "Warm, easy; say the letters slowly and clearly."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Every word that starts with car, please!",
+     "delivery": "Bright, eager."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "A trail of letters",
+   "visual": "The trail morphs into the Stage's trie (posts sink into node discs, roads become inked edges with their letters, double rings on the word nodes, the kraft board slides under); the Stage's rules appear as named: start at the root, an edge for the next letter, follow it, collect every word below.",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Arjun's signpost trail is a trie: one letter on each road, and a double ring where a word ends. Autocomplete starts at the root. Is there an edge for the next letter? Follow it to the child. Then collect every word below.",
+     "delivery": "Clear and steady; a small beat before each rule."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Follow the letters",
+   "chapter": "Watch it run",
+   "visual": "Full pace, frames 1-7: the C edge checked (coral), followed (teal), then A, then R; the node pointer steps down; counter 'letters matched' 0 -> 3; the predict card on frame 6 (car: a stored word or only a prefix?), held 2.5 s; answer: a stored word, the double ring pulses.",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      1,
+      5
+     ],
+     "narration": "At the root, is there an edge for C? Yes, so we follow it. Is there an A below? Yes, follow it. And an R? Yes.",
+     "delivery": "Unhurried, one step per sentence."
+    },
+    {
+     "id": "s03b",
+     "frames": [
+      6,
+      6
+     ],
+     "narration": "Follow it, and we reach car. Is car a stored word, or only a prefix?",
+     "delivery": "Curious; a real question at the end."
+    },
+    {
+     "id": "s03c",
+     "frames": [
+      7,
+      7
+     ],
+     "gap_before": 2.5,
+     "narration": "A stored word: it wears the double ring. All three letters matched.",
+     "delivery": "Pleased, plain."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Collect below",
+   "chapter": "Collect every word",
+   "visual": "Frames 8-9: the second phase; car turns found-green and joins the list, then the walk goes down the D road and card turns green; counter 'words found' car, card.",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      8,
+      9
+     ],
+     "narration": "Now the second phase: collect every word below car, depth first. Car itself has a ring, so it goes on the list. Then down the D road: card.",
+     "delivery": "Brisk and clear; land on 'card'."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Car and card",
+   "chapter": "The answer",
+   "visual": "SIGNATURE (frame 10): dusk; the picture rises back into the signpost trail, the camera glides down behind Tara at the trailhead; lanterns light along C, A, R (teal), then car and card bloom found-green with their rings pulsing; cat and dog stay dark; Tara's phone offers car and card. Result 'car · card' bottom; cost card top; Arjun's line.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      10,
+      10
+     ],
+     "narration": "Autocomplete returns car and card, in three steps and two visits. Cat and dog are never visited.",
+     "delivery": "Warm and certain; a little wonder."
+    },
+    {
+     "id": "s05b",
+     "frames": [
+      10,
+      10
+     ],
+     "narration": "Reaching the prefix takes O of L steps, here three. Then one visit for every node below it.",
+     "delivery": "Calm and clear."
+    },
+    {
+     "id": "s05c",
+     "speaker": "Arjun",
+     "frames": [
+      10,
+      10
+     ],
+     "narration": "Three steps, however many words are stored!",
+     "delivery": "Playful, a little proud."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the trail at dusk, lanterns lit: 'Step through it yourself' with the Stage track name 'Autocomplete'.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      10,
+      10
+     ],
+     "narration": "Your turn. Open the Stage, pick Autocomplete, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

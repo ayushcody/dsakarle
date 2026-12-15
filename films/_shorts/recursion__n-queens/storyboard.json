@@ -1,0 +1,180 @@
+{
+ "title": "N-Queens: place, check, backtrack",
+ "lesson": "recursion",
+ "short": "recursion/n-queens",
+ "track": "n-queens",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Fair day at Arjun's toy stall (the Recursion film's world). On the fairground in front of the stall lies a 4 x 4 board, and Arjun dares Tara to seat four queens so none attacks another. The Stage's tracer goes one row at a time: try a column, skip it if an earlier queen attacks it, place the queen if it's safe, and backtrack when a row runs out. The first dead end (row 2) at full pace with a predict on frame 18; the backtrack, then the long search fast-forwarded; the first solution 1, 3, 0, 2.",
+ "running_example": "The Stage's N-Queens preset '4 queens: place, check, backtrack' (data/trace.json, 66 frames): queens placed 0 -> 4; first dead end row 2 (frames 10-19), backtracks on 19, 36, 41, 42; solution cols [1, 3, 0, 2] on frame 64. Squares tried 26 vs 4^4 = 256 one-per-row boards (code/examples.json).",
+ "signature": "s05: the safe board. On 'no two attack' the camera glides down to a low angle across the board while each queen in turn sends out her attack lines (row, column, both diagonals) as coral strips that run to the board's edge and touch no other queen; as the last line lands, all four queens turn found-green and green rings settle under them.",
+ "look": "The fair at the forest's edge, late afternoon: Arjun's striped toy stall behind a 4 x 4 wooden board on the ground; ivory and walnut squares, dark wooden queens. Row labels 0-3 on the left, col labels 0-3 along the top (the Stage's grid). The square being tried: a coral ring. Attacked: an error-red X, a red rod from the queen that attacks it and an 'attacked · same column/diagonal' pill. A queen placed coral, then settled; a backtracked queen lifts away coral; the solution found-green.",
+ "cost_source": "The Recursion lesson gives no N-Queens cost. Space O(n) is the lesson template's backtracking note (content/topics/recursion.json template.notes[1]: 'Extra space is the call stack plus the path, both at most n deep: O(n)'; here the path is cols). Time is shown, not named: squares tried (26) against all 4^4 = 256 one-per-row boards, and for n = 8, 876 against 16,777,216 (code/examples.py, the Stage's own code with a counter; the n = 4 count is asserted equal to the trace's 'try' frames).",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Four queens",
+   "chapter": "The problem",
+   "visual": "Arjun's stall at the fair; the empty 4 x 4 board on the ground; four queens drop in beside it. One queen (illustrative) shows her attack lines along row, column and both diagonals. Arjun's dare.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Fair day at Arjun's stall: a four by four board and four queens. A queen attacks along her row, her column and both diagonals.",
+     "delivery": "Warm, setting the scene; slow on 'row, column and both diagonals'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Arjun",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Place all four, Tara, and no queen may attack another!",
+     "delivery": "Playful dare, a little smug."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Place, check, backtrack",
+   "visual": "The camera rises to the Stage's picture: the board with rows 0-3 and cols 0-3; the Stage's four rules appear as named: try, conflict, safe, backtrack.",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "One row at a time. Try the next column. Conflict: an earlier queen attacks it, so skip it. Safe: put the queen down and recurse on the next row. Backtrack: if a row runs out, remove the queen above.",
+     "delivery": "Clear and steady; a small beat before each rule name."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "The first dead end",
+   "chapter": "Watch it run",
+   "visual": "Full pace, frames 1-18: row 0 col 0 safe, queen down; row 1 col 0 attacked (same column), col 1 attacked (same diagonal), col 2 safe; row 2: columns 0, 1, 2, 3 attacked, X by X. Predict card on frame 18.",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      1,
+      9
+     ],
+     "narration": "Row zero, column zero is safe: queen down. Row one: column zero shares her column, column one her diagonal. Column two is safe.",
+     "delivery": "Unhurried, one square per phrase."
+    },
+    {
+     "id": "s03b",
+     "frames": [
+      10,
+      18
+     ],
+     "narration": "Row two: zero is attacked, one is attacked, two is attacked, and three. Nothing left. What happens next?",
+     "delivery": "Ticking the columns off, a little faster each time; then slow down for a real question."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Back up a row",
+   "chapter": "Backtrack",
+   "visual": "Frame 19: row 1's queen lifts away (backtrack), tries col 3, safe (21). Then fast-forward frames 22-62 with the step counter: row 2 finds col 1, row 3 stuck, back up; row 2 runs out, row 1 runs out, row 0's queen moves to col 1; then every row finds a column.",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      19,
+      21
+     ],
+     "gap_before": 2.5,
+     "narration": "Backtrack! Row one's queen comes off and moves on to column three. Safe.",
+     "delivery": "The answer, pleased; then quick."
+    },
+    {
+     "id": "s04b",
+     "frames": [
+      22,
+      62
+     ],
+     "narration": "Now faster. Row two finds column one, but row three is stuck: back up. Row two runs out, then row one, so even row zero's queen moves. Then every row finds a column.",
+     "delivery": "Brisk and rhythmic, building to relief at the end."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Four safe queens",
+   "chapter": "Four safe queens",
+   "visual": "SIGNATURE: row 3 col 2 safe (63); on 'no two attack' the camera glides low across the board while each queen's attack lines run to the edge and miss every other queen; the queens turn found-green (64). Tara reads the answer (65). Cost card: 26 squares tried vs 256 boards; space O(n).",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      63,
+      64
+     ],
+     "narration": "Row three, column two: safe. Four queens, and no two attack each other.",
+     "delivery": "Satisfied, slower on 'no two attack each other'."
+    },
+    {
+     "id": "s05b",
+     "speaker": "Tara",
+     "frames": [
+      65,
+      65
+     ],
+     "narration": "Columns one, three, zero, two!",
+     "delivery": "Proud, reading it off the board."
+    },
+    {
+     "id": "s05c",
+     "frames": [
+      65,
+      65
+     ],
+     "narration": "It tried only twenty-six squares, not all two hundred fifty-six boards. Space is O of n: one queen per row.",
+     "delivery": "Calm and clear; a little weight on 'only'."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the fair at dusk, the solved board behind: 'Step through it yourself' with the Stage track name 'N-Queens: place, check, backtrack'.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      65,
+      65
+     ],
+     "narration": "Your turn. Open the Stage, pick N-Queens, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

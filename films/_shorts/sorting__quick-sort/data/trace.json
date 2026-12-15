@@ -1,0 +1,2351 @@
+{
+  "tracer": "sorting/quick-sort",
+  "title": "Quick sort",
+  "label": "Quick sort",
+  "lesson": "sorting",
+  "anchors": {
+    "init": "Sort the whole range",
+    "base": "One number (or none) is already sorted: stop",
+    "pivot": "Take the last number as the pivot; i and j start at lo",
+    "scan": "j looks at a number: is it less than the pivot?",
+    "swap": "Yes: swap it to the small side, i moves on",
+    "place": "Swap the pivot into slot i: its final place",
+    "recurse": "Sort the left side, then the right side",
+    "done": "Return the sorted numbers"
+  },
+  "vars": [
+    {
+      "name": "lo",
+      "role": "value"
+    },
+    {
+      "name": "hi",
+      "role": "value"
+    },
+    {
+      "name": "pivot",
+      "role": "focus"
+    },
+    {
+      "name": "i",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "role": "ptrB"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Eight numbers",
+    "value": {
+      "nums": [
+        4,
+        7,
+        1,
+        6,
+        2,
+        8,
+        3,
+        5
+      ]
+    }
+  },
+  "result": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          7,
+          1,
+          6,
+          2,
+          8,
+          3,
+          5
+        ],
+        "window": null
+      },
+      "vars": {
+        "lo": null,
+        "hi": null,
+        "i": null,
+        "j": null,
+        "pivot": null
+      },
+      "say": "Sort all 8 numbers. Each round picks a pivot, puts it in its final place, then sorts the two sides.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          7,
+          1,
+          6,
+          2,
+          8,
+          3,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:7",
+            "text": "pivot 5"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 0,
+        "j": 0,
+        "pivot": 5
+      },
+      "say": "Take the last number, 5, as the pivot. i is where the next small number goes; j scans from index 0.",
+      "at": "pivot",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 5. Next j lands on 4. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "4 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          7,
+          1,
+          6,
+          2,
+          8,
+          3,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 1,
+        "j": 0,
+        "pivot": 5
+      },
+      "say": "4 is less than 5 and already sits at slot 0, so the swap changes nothing. i moves on to 1.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 5. Next j lands on 7. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Leave it",
+        "why": "7 is not less than 5, so it stays where it is. It is already on the big side of i.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          7,
+          1,
+          6,
+          2,
+          8,
+          3,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 1,
+        "j": 1,
+        "pivot": 5
+      },
+      "say": "7 is not less than 5, so it stays put on the big side. j moves on.",
+      "at": "scan",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 5. Next j lands on 1. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "1 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          7,
+          6,
+          2,
+          8,
+          3,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 2,
+            "role": "changed"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 2,
+        "j": 2,
+        "pivot": 5
+      },
+      "say": "1 is less than 5: swap it with the number at slot 1 (7). i moves on to 2.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 5. Next j lands on 6. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Leave it",
+        "why": "6 is not less than 5, so it stays where it is. It is already on the big side of i.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          7,
+          6,
+          2,
+          8,
+          3,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 2,
+        "j": 3,
+        "pivot": 5
+      },
+      "say": "6 is not less than 5, so it stays put on the big side. j moves on.",
+      "at": "scan",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 5. Next j lands on 2. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "2 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          2,
+          6,
+          7,
+          8,
+          3,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "changed"
+          },
+          {
+            "index": 4,
+            "role": "changed"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 3,
+        "j": 4,
+        "pivot": 5
+      },
+      "say": "2 is less than 5: swap it with the number at slot 2 (7). i moves on to 3.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 5. Next j lands on 8. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Leave it",
+        "why": "8 is not less than 5, so it stays where it is. It is already on the big side of i.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          2,
+          6,
+          7,
+          8,
+          3,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 3,
+        "j": 5,
+        "pivot": 5
+      },
+      "say": "8 is not less than 5, so it stays put on the big side. j moves on.",
+      "at": "scan",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 5. Next j lands on 3. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "3 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          2,
+          3,
+          7,
+          8,
+          6,
+          5
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "changed"
+          },
+          {
+            "index": 6,
+            "role": "changed"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 4,
+        "j": 6,
+        "pivot": 5
+      },
+      "say": "3 is less than 5: swap it with the number at slot 3 (6). i moves on to 4.",
+      "at": "swap",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          2,
+          3,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 4,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 7,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "i": 4,
+        "j": null,
+        "pivot": 5
+      },
+      "say": "Swap the pivot with the number at slot 4 (7). 5 is in its final place: smaller on its left, the rest on its right.",
+      "at": "place",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          2,
+          3,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "i": null,
+        "j": null,
+        "pivot": null
+      },
+      "say": "Now sort the left side, indexes 0 to 3. The cells outside it are out of play for now.",
+      "at": "recurse",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          2,
+          3,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "focus"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "pivot 3"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "i": 0,
+        "j": 0,
+        "pivot": 3
+      },
+      "say": "Take the last number, 3, as the pivot. i is where the next small number goes; j scans from index 0.",
+      "at": "pivot",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 3. Next j lands on 4. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Leave it",
+        "why": "4 is not less than 3, so it stays where it is. It is already on the big side of i.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          4,
+          1,
+          2,
+          3,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "i": 0,
+        "j": 0,
+        "pivot": 3
+      },
+      "say": "4 is not less than 3, so it stays put on the big side. j moves on.",
+      "at": "scan",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 3. Next j lands on 1. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "1 is less than 3, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          4,
+          2,
+          3,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          },
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "i": 1,
+        "j": 1,
+        "pivot": 3
+      },
+      "say": "1 is less than 3: swap it with the number at slot 0 (4). i moves on to 1.",
+      "at": "swap",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 3. Next j lands on 2. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "2 is less than 3, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          4,
+          3,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "changed"
+          },
+          {
+            "index": 2,
+            "role": "changed"
+          },
+          {
+            "index": 3,
+            "role": "focus"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "i": 2,
+        "j": 2,
+        "pivot": 3
+      },
+      "say": "2 is less than 3: swap it with the number at slot 1 (4). i moves on to 2.",
+      "at": "swap",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 2,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "changed"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "i": 2,
+        "j": null,
+        "pivot": 3
+      },
+      "say": "Swap the pivot with the number at slot 2 (4). 3 is in its final place: smaller on its left, the rest on its right.",
+      "at": "place",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "i": null,
+        "j": null,
+        "pivot": null
+      },
+      "say": "Now sort the left side, indexes 0 to 1. The cells outside it are out of play for now.",
+      "at": "recurse",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "focus"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "pivot 2"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "i": 0,
+        "j": 0,
+        "pivot": 2
+      },
+      "say": "Take the last number, 2, as the pivot. i is where the next small number goes; j scans from index 0.",
+      "at": "pivot",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 2. Next j lands on 1. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "1 is less than 2, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          },
+          {
+            "index": 1,
+            "role": "focus"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "i": 1,
+        "j": 0,
+        "pivot": 2
+      },
+      "say": "1 is less than 2 and already sits at slot 0, so the swap changes nothing. i moves on to 1.",
+      "at": "swap",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "i": 1,
+        "j": null,
+        "pivot": 2
+      },
+      "say": "Every number was smaller, so the pivot 2 already sits at slot 1. It is in its final place.",
+      "at": "place",
+      "gauge": {
+        "value": 3,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 0,
+        "i": null,
+        "j": null,
+        "pivot": null
+      },
+      "say": "Index 0 is alone, so 1 is already in its final place. Empty and one-number ranges stop here.",
+      "at": "base",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 5,
+          "end": 7
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 7,
+        "i": null,
+        "j": null,
+        "pivot": null
+      },
+      "say": "Now sort the right side, indexes 5 to 7. The cells outside it are out of play for now.",
+      "at": "recurse",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 5,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:7",
+            "text": "pivot 7"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 7,
+        "i": 5,
+        "j": 5,
+        "pivot": 7
+      },
+      "say": "Take the last number, 7, as the pivot. i is where the next small number goes; j scans from index 5.",
+      "at": "pivot",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 7. Next j lands on 8. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Leave it",
+        "why": "8 is not less than 7, so it stays where it is. It is already on the big side of i.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7
+        ],
+        "window": {
+          "start": 5,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 5,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 7,
+        "i": 5,
+        "j": 5,
+        "pivot": 7
+      },
+      "say": "8 is not less than 7, so it stays put on the big side. j moves on.",
+      "at": "scan",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Numbers in their final place"
+      },
+      "predict": {
+        "tag": "swap-or-not",
+        "kind": "choice",
+        "prompt": "The pivot is 7. Next j lands on 6. Does it get swapped to the small side?",
+        "options": [
+          "Swap it left",
+          "Leave it"
+        ],
+        "answer": "Swap it left",
+        "why": "6 is less than 7, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+        "hint": "Compare the number with the pivot. Is it smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          7
+        ],
+        "window": {
+          "start": 5,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 6,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "changed"
+          },
+          {
+            "index": 6,
+            "role": "changed"
+          },
+          {
+            "index": 7,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 7,
+        "i": 6,
+        "j": 6,
+        "pivot": 7
+      },
+      "say": "6 is less than 7: swap it with the number at slot 5 (8). i moves on to 6.",
+      "at": "swap",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "window": {
+          "start": 5,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 6,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 6,
+            "role": "found"
+          },
+          {
+            "index": 7,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "lo": 5,
+        "hi": 7,
+        "i": 6,
+        "j": null,
+        "pivot": 7
+      },
+      "say": "Swap the pivot with the number at slot 6 (8). 7 is in its final place: smaller on its left, the rest on its right.",
+      "at": "place",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "window": null,
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "found"
+          },
+          {
+            "index": 6,
+            "role": "found"
+          },
+          {
+            "index": 7,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "lo": null,
+        "hi": null,
+        "i": null,
+        "j": null,
+        "pivot": null
+      },
+      "say": "Every number is in its final place: [1, 2, 3, 4, 5, 6, 7, 8].",
+      "at": "done",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Numbers in their final place"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Sort the whole range",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "pivot",
+      "rule": "Take the last number as the pivot; i and j start at lo",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap it to the small side, i moves on",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "scan",
+      "rule": "j looks at a number: is it less than the pivot?",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap it to the small side, i moves on",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "scan",
+      "rule": "j looks at a number: is it less than the pivot?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap it to the small side, i moves on",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "scan",
+      "rule": "j looks at a number: is it less than the pivot?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap it to the small side, i moves on",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "place",
+      "rule": "Swap the pivot into slot i: its final place",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "recurse",
+      "rule": "Sort the left side, then the right side",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "pivot",
+      "rule": "Take the last number as the pivot; i and j start at lo",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "scan",
+      "rule": "j looks at a number: is it less than the pivot?",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap it to the small side, i moves on",
+      "from": 13,
+      "to": 14
+    },
+    {
+      "at": "place",
+      "rule": "Swap the pivot into slot i: its final place",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "recurse",
+      "rule": "Sort the left side, then the right side",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "pivot",
+      "rule": "Take the last number as the pivot; i and j start at lo",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap it to the small side, i moves on",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "place",
+      "rule": "Swap the pivot into slot i: its final place",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "base",
+      "rule": "One number (or none) is already sorted: stop",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "recurse",
+      "rule": "Sort the left side, then the right side",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "pivot",
+      "rule": "Take the last number as the pivot; i and j start at lo",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "scan",
+      "rule": "j looks at a number: is it less than the pivot?",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "swap",
+      "rule": "Yes: swap it to the small side, i moves on",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "place",
+      "rule": "Swap the pivot into slot i: its final place",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "done",
+      "rule": "Return the sorted numbers",
+      "from": 26,
+      "to": 26
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 5. Next j lands on 4. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "4 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 2,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 5. Next j lands on 7. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Leave it",
+      "why": "7 is not less than 5, so it stays where it is. It is already on the big side of i.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 3,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 5. Next j lands on 1. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "1 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 4,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 5. Next j lands on 6. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Leave it",
+      "why": "6 is not less than 5, so it stays where it is. It is already on the big side of i.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 5,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 5. Next j lands on 2. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "2 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 6,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 5. Next j lands on 8. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Leave it",
+      "why": "8 is not less than 5, so it stays where it is. It is already on the big side of i.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 7,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 5. Next j lands on 3. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "3 is less than 5, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 11,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 3. Next j lands on 4. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Leave it",
+      "why": "4 is not less than 3, so it stays where it is. It is already on the big side of i.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 12,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 3. Next j lands on 1. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "1 is less than 3, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 13,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 3. Next j lands on 2. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "2 is less than 3, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 17,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 2. Next j lands on 1. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "1 is less than 2, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 22,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 7. Next j lands on 8. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Leave it",
+      "why": "8 is not less than 7, so it stays where it is. It is already on the big side of i.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    },
+    {
+      "frame": 23,
+      "tag": "swap-or-not",
+      "kind": "choice",
+      "prompt": "The pivot is 7. Next j lands on 6. Does it get swapped to the small side?",
+      "options": [
+        "Swap it left",
+        "Leave it"
+      ],
+      "answer": "Swap it left",
+      "why": "6 is less than 7, so it belongs with the small numbers. Swap it into slot i and the small side grows by one.",
+      "hint": "Compare the number with the pivot. Is it smaller?"
+    }
+  ]
+}

@@ -1,0 +1,1253 @@
+{
+  "tracer": "vectors/push-back",
+  "title": "Push back (and grow)",
+  "label": "Push back",
+  "lesson": "vectors",
+  "anchors": {
+    "init": "Start with an empty array of the given capacity",
+    "room": "Is there a free slot? (size < capacity)",
+    "grow": "Full: allocate a new array twice as big",
+    "copy": "Copy each old element into the new array",
+    "swap": "Switch to the new array, free the old one",
+    "write": "Write the value at index size, then size + 1",
+    "done": "Return how many copies the pushes cost"
+  },
+  "vars": [
+    {
+      "name": "size",
+      "role": "ptrA"
+    },
+    {
+      "name": "capacity",
+      "role": "value"
+    },
+    {
+      "name": "copies",
+      "label": "copies so far",
+      "role": "best"
+    },
+    {
+      "name": "value",
+      "label": "value to push",
+      "role": "focus"
+    },
+    {
+      "name": "i",
+      "label": "copy index i",
+      "role": "ptrB"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Fill up, then one doubling",
+    "value": {
+      "nums": [
+        7,
+        3,
+        5,
+        8,
+        9,
+        2
+      ],
+      "capacity": 4
+    }
+  },
+  "result": {
+    "items": [
+      7,
+      3,
+      5,
+      8,
+      9,
+      2
+    ],
+    "capacity": 8,
+    "copies": 4
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 0,
+            "role": "ptrA"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:0",
+            "text": "allocated, empty"
+          }
+        ]
+      },
+      "vars": {
+        "size": 0,
+        "capacity": 4,
+        "copies": 0,
+        "value": null,
+        "i": null
+      },
+      "say": "An empty vector: capacity 4, size 0. We will push 6 numbers, one at a time.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 0,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 0,
+        "capacity": 4,
+        "copies": 0,
+        "value": 7,
+        "i": null
+      },
+      "say": "Push 7: size is 0, capacity is 4. Is there a free slot?",
+      "at": "room",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 1,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 1,
+        "capacity": 4,
+        "copies": 0,
+        "value": 7,
+        "i": null
+      },
+      "say": "Slot 0 is free, so 7 goes straight in. Size is 1, capacity is 4.",
+      "at": "write",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 1,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 1,
+        "capacity": 4,
+        "copies": 0,
+        "value": 3,
+        "i": null
+      },
+      "say": "Push 3: size is 1, capacity is 4. Is there a free slot?",
+      "at": "room",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 2,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 2,
+        "capacity": 4,
+        "copies": 0,
+        "value": 3,
+        "i": null
+      },
+      "say": "Slot 1 is free, so 3 goes straight in. Size is 2, capacity is 4.",
+      "at": "write",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 2,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 2,
+        "capacity": 4,
+        "copies": 0,
+        "value": 5,
+        "i": null
+      },
+      "say": "Push 5: size is 2, capacity is 4. Is there a free slot?",
+      "at": "room",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 3,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 3,
+        "capacity": 4,
+        "copies": 0,
+        "value": 5,
+        "i": null
+      },
+      "say": "Slot 2 is free, so 5 goes straight in. Size is 3, capacity is 4.",
+      "at": "write",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 3,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 3,
+        "capacity": 4,
+        "copies": 0,
+        "value": 8,
+        "i": null
+      },
+      "say": "Push 8: size is 3, capacity is 4. Is there a free slot?",
+      "at": "room",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "room-or-resize",
+        "kind": "choice",
+        "prompt": "Size 3, capacity 4. Push 8 — what happens?",
+        "options": [
+          "Write it straight in",
+          "Grow to capacity 8, copy, then write"
+        ],
+        "answer": "Write it straight in",
+        "why": "Slot 3 is free, so 8 goes straight in. Nothing is copied.",
+        "hint": "Compare size with capacity. Is there a free slot?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          8
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 4,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 4,
+        "copies": 0,
+        "value": 8,
+        "i": null
+      },
+      "say": "Slot 3 is free, so 8 goes straight in. Size is 4, capacity is 4.",
+      "at": "write",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          8
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 4,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 4,
+        "copies": 0,
+        "value": 9,
+        "i": null
+      },
+      "say": "Push 9: size is 4, capacity is 4. Is there a free slot?",
+      "at": "room",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "room-or-resize",
+        "kind": "choice",
+        "prompt": "Size 4, capacity 4. Push 9 — what happens?",
+        "options": [
+          "Write it straight in",
+          "Grow to capacity 8, copy, then write"
+        ],
+        "answer": "Grow to capacity 8, copy, then write",
+        "why": "All 4 slots are taken, so index 4 is not in the block. The vector must move to a bigger one first.",
+        "hint": "Compare size with capacity. Is there a free slot?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 4",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                5,
+                8
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (2×)",
+            "scene": {
+              "kind": "array",
+              "label": "bigger",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 4,
+        "copies": 0,
+        "value": 9,
+        "i": null
+      },
+      "say": "No free slot: size equals capacity. Allocate a new array with capacity 8, twice as big.",
+      "at": "grow",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "copies",
+        "kind": "choice",
+        "prompt": "How many numbers get copied?",
+        "options": [
+          "4",
+          "5",
+          "8"
+        ],
+        "answer": "4",
+        "why": "Only the 4 numbers stored are copied, once each. The new slots are empty, so there is nothing to copy for them.",
+        "hint": "Each number that is in the vector now has to be carried over once."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 4",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                5,
+                8
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (2×)",
+            "scene": {
+              "kind": "array",
+              "label": "bigger",
+              "cells": [
+                7,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "copy 1 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 4,
+        "copies": 1,
+        "value": 9,
+        "i": 0
+      },
+      "say": "Copy 7 from old index 0 to new index 0. 1 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 4",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                5,
+                8
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (2×)",
+            "scene": {
+              "kind": "array",
+              "label": "bigger",
+              "cells": [
+                7,
+                3,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1",
+                  "text": "copy 2 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 4,
+        "copies": 2,
+        "value": 9,
+        "i": 1
+      },
+      "say": "Copy 3 from old index 1 to new index 1. 2 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 4",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                5,
+                8
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (2×)",
+            "scene": {
+              "kind": "array",
+              "label": "bigger",
+              "cells": [
+                7,
+                3,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "copy 3 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 4,
+        "copies": 3,
+        "value": 9,
+        "i": 2
+      },
+      "say": "Copy 5 from old index 2 to new index 2. 3 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Old array, capacity 4",
+            "scene": {
+              "kind": "array",
+              "label": "data",
+              "cells": [
+                7,
+                3,
+                5,
+                8
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "New array, capacity 8 (2×)",
+            "scene": {
+              "kind": "array",
+              "label": "bigger",
+              "cells": [
+                7,
+                3,
+                5,
+                8,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:3",
+                  "text": "copy 4 of 4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 4,
+        "copies": 4,
+        "value": 9,
+        "i": 3
+      },
+      "say": "Copy 8 from old index 3 to new index 3. 4 of 4 copied.",
+      "at": "copy",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          8,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 4,
+            "role": "ptrA"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "spare room"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "capacity": 8,
+        "copies": 4,
+        "value": 9,
+        "i": null
+      },
+      "say": "Switch to the new array and free the old one. Capacity is 8 now, so 4 slots are free.",
+      "at": "swap",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          8,
+          9,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 5,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "capacity": 8,
+        "copies": 4,
+        "value": 9,
+        "i": null
+      },
+      "say": "Write 9 at index 4. Size is 5, capacity is 8. That push cost 5 steps.",
+      "at": "write",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          8,
+          9,
+          null,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 5,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "capacity": 8,
+        "copies": 4,
+        "value": 2,
+        "i": null
+      },
+      "say": "Push 2: size is 5, capacity is 8. Is there a free slot?",
+      "at": "room",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          8,
+          9,
+          2,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 6,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "size": 6,
+        "capacity": 8,
+        "copies": 4,
+        "value": 2,
+        "i": null
+      },
+      "say": "Slot 5 is free, so 2 goes straight in. Size is 6, capacity is 8.",
+      "at": "write",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "data",
+        "cells": [
+          7,
+          3,
+          5,
+          8,
+          9,
+          2,
+          null,
+          null
+        ],
+        "pointers": [
+          {
+            "name": "size",
+            "index": 6,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 3,
+            "role": "visited"
+          },
+          {
+            "index": 4,
+            "role": "visited"
+          },
+          {
+            "index": 5,
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "size": 6,
+        "capacity": 8,
+        "copies": 4,
+        "value": null,
+        "i": null
+      },
+      "say": "6 pushes, 4 copies in total. That is under 2 × 6 = 12, so a push costs O(1) on average.",
+      "at": "done",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Slots in use"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty array of the given capacity",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "room",
+      "rule": "Is there a free slot? (size < capacity)",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "write",
+      "rule": "Write the value at index size, then size + 1",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "room",
+      "rule": "Is there a free slot? (size < capacity)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "write",
+      "rule": "Write the value at index size, then size + 1",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "room",
+      "rule": "Is there a free slot? (size < capacity)",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "write",
+      "rule": "Write the value at index size, then size + 1",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "room",
+      "rule": "Is there a free slot? (size < capacity)",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "write",
+      "rule": "Write the value at index size, then size + 1",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "room",
+      "rule": "Is there a free slot? (size < capacity)",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "grow",
+      "rule": "Full: allocate a new array twice as big",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "copy",
+      "rule": "Copy each old element into the new array",
+      "from": 11,
+      "to": 14
+    },
+    {
+      "at": "swap",
+      "rule": "Switch to the new array, free the old one",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "write",
+      "rule": "Write the value at index size, then size + 1",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "room",
+      "rule": "Is there a free slot? (size < capacity)",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "write",
+      "rule": "Write the value at index size, then size + 1",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "done",
+      "rule": "Return how many copies the pushes cost",
+      "from": 19,
+      "to": 19
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 7,
+      "tag": "room-or-resize",
+      "kind": "choice",
+      "prompt": "Size 3, capacity 4. Push 8 — what happens?",
+      "options": [
+        "Write it straight in",
+        "Grow to capacity 8, copy, then write"
+      ],
+      "answer": "Write it straight in",
+      "why": "Slot 3 is free, so 8 goes straight in. Nothing is copied.",
+      "hint": "Compare size with capacity. Is there a free slot?"
+    },
+    {
+      "frame": 9,
+      "tag": "room-or-resize",
+      "kind": "choice",
+      "prompt": "Size 4, capacity 4. Push 9 — what happens?",
+      "options": [
+        "Write it straight in",
+        "Grow to capacity 8, copy, then write"
+      ],
+      "answer": "Grow to capacity 8, copy, then write",
+      "why": "All 4 slots are taken, so index 4 is not in the block. The vector must move to a bigger one first.",
+      "hint": "Compare size with capacity. Is there a free slot?"
+    },
+    {
+      "frame": 10,
+      "tag": "copies",
+      "kind": "choice",
+      "prompt": "How many numbers get copied?",
+      "options": [
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": "4",
+      "why": "Only the 4 numbers stored are copied, once each. The new slots are empty, so there is nothing to copy for them.",
+      "hint": "Each number that is in the vector now has to be carried over once."
+    }
+  ]
+}

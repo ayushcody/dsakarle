@@ -1,0 +1,962 @@
+{
+  "tracer": "strings/palindrome",
+  "title": "Valid palindrome",
+  "label": "Palindrome",
+  "lesson": "strings",
+  "anchors": {
+    "init": "Put left at the start and right at the end",
+    "skip": "Not a letter or digit? Move that pointer on",
+    "compare": "Compare the two characters, ignoring case",
+    "match": "Same? Both pointers step inward",
+    "done": "Return false at a mismatch, true if the pointers meet"
+  },
+  "vars": [
+    {
+      "name": "left",
+      "role": "ptrA"
+    },
+    {
+      "name": "right",
+      "role": "ptrB"
+    },
+    {
+      "name": "result",
+      "label": "palindrome?",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Race car! (true)",
+    "value": {
+      "text": "Race car!"
+    }
+  },
+  "result": true,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 0,
+          "end": 8
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "left": 0,
+        "right": 8,
+        "result": null
+      },
+      "say": "Put left on the first character and right on the last. Letters and digits get compared; everything else is skipped.",
+      "at": "init",
+      "gauge": {
+        "value": 9,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "skip-or-compare",
+        "kind": "choice",
+        "prompt": "Left is on 'R' and right is on '!'. What happens next?",
+        "options": [
+          "Compare the two",
+          "Skip a character"
+        ],
+        "answer": "Skip a character",
+        "why": "'!' isn't a letter or digit, so right hops over it before anything is compared.",
+        "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:8",
+            "text": "skipped"
+          }
+        ]
+      },
+      "vars": {
+        "left": 0,
+        "right": 7,
+        "result": null
+      },
+      "say": "Right is on '!', not a letter or digit, so right moves in.",
+      "at": "skip",
+      "gauge": {
+        "value": 8,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "skip-or-compare",
+        "kind": "choice",
+        "prompt": "Left is on 'R' and right is on 'r'. What happens next?",
+        "options": [
+          "Skip a character",
+          "Compare the two"
+        ],
+        "answer": "Compare the two",
+        "why": "'R' and 'r' are both letters or digits, so they get compared.",
+        "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 0,
+          "end": 7
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "left": 0,
+        "right": 7,
+        "result": null
+      },
+      "say": "Compare 'R' with 'r', ignoring case.",
+      "at": "compare",
+      "gauge": {
+        "value": 8,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "match",
+        "kind": "choice",
+        "prompt": "Compare 'R' with 'r', ignoring case. Do they match?",
+        "options": [
+          "They differ",
+          "They match"
+        ],
+        "answer": "They match",
+        "why": "Ignoring case, 'R' and 'r' are the same, so both pointers step inward.",
+        "hint": "Lower-case both characters, then compare them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 1,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 7,
+            "role": "found"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 6,
+        "result": null
+      },
+      "say": "'R' and 'r' match once case is ignored. Both pointers step inward.",
+      "at": "match",
+      "gauge": {
+        "value": 6,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "skip-or-compare",
+        "kind": "choice",
+        "prompt": "Left is on 'a' and right is on 'a'. What happens next?",
+        "options": [
+          "Skip a character",
+          "Compare the two"
+        ],
+        "answer": "Compare the two",
+        "why": "'a' and 'a' are both letters or digits, so they get compared.",
+        "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 1,
+          "end": 6
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 7,
+            "role": "visited"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "left": 1,
+        "right": 6,
+        "result": null
+      },
+      "say": "Compare 'a' with 'a', ignoring case.",
+      "at": "compare",
+      "gauge": {
+        "value": 6,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "match",
+        "kind": "choice",
+        "prompt": "Compare 'a' with 'a', ignoring case. Do they match?",
+        "options": [
+          "They match",
+          "They differ"
+        ],
+        "answer": "They match",
+        "why": "Ignoring case, 'a' and 'a' are the same, so both pointers step inward.",
+        "hint": "Lower-case both characters, then compare them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 2,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 6,
+            "role": "found"
+          },
+          {
+            "index": 7,
+            "role": "visited"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 2,
+        "right": 5,
+        "result": null
+      },
+      "say": "'a' and 'a' match. Both pointers step inward.",
+      "at": "match",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "skip-or-compare",
+        "kind": "choice",
+        "prompt": "Left is on 'c' and right is on 'c'. What happens next?",
+        "options": [
+          "Skip a character",
+          "Compare the two"
+        ],
+        "answer": "Compare the two",
+        "why": "'c' and 'c' are both letters or digits, so they get compared.",
+        "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 2,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 6,
+            "role": "visited"
+          },
+          {
+            "index": 7,
+            "role": "visited"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "left": 2,
+        "right": 5,
+        "result": null
+      },
+      "say": "Compare 'c' with 'c', ignoring case.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "match",
+        "kind": "choice",
+        "prompt": "Compare 'c' with 'c', ignoring case. Do they match?",
+        "options": [
+          "They match",
+          "They differ"
+        ],
+        "answer": "They match",
+        "why": "Ignoring case, 'c' and 'c' are the same, so both pointers step inward.",
+        "hint": "Lower-case both characters, then compare them."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 3,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "found"
+          },
+          {
+            "index": 6,
+            "role": "visited"
+          },
+          {
+            "index": 7,
+            "role": "visited"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "left": 3,
+        "right": 4,
+        "result": null
+      },
+      "say": "'c' and 'c' match. Both pointers step inward.",
+      "at": "match",
+      "gauge": {
+        "value": 2,
+        "max": 9,
+        "label": "Characters still to check"
+      },
+      "predict": {
+        "tag": "skip-or-compare",
+        "kind": "choice",
+        "prompt": "Left is on 'e' and right is on the space. What happens next?",
+        "options": [
+          "Skip a character",
+          "Compare the two"
+        ],
+        "answer": "Skip a character",
+        "why": "The space isn't a letter or digit, so right hops over it before anything is compared.",
+        "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 3,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "visited"
+          },
+          {
+            "index": 1,
+            "role": "visited"
+          },
+          {
+            "index": 2,
+            "role": "visited"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "visited"
+          },
+          {
+            "index": 6,
+            "role": "visited"
+          },
+          {
+            "index": 7,
+            "role": "visited"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:4",
+            "text": "skipped"
+          }
+        ]
+      },
+      "vars": {
+        "left": 3,
+        "right": 3,
+        "result": null
+      },
+      "say": "Right is on the space, not a letter or digit, so right moves in.",
+      "at": "skip",
+      "gauge": {
+        "value": 1,
+        "max": 9,
+        "label": "Characters still to check"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "s",
+        "cells": [
+          "R",
+          "a",
+          "c",
+          "e",
+          "␣",
+          "c",
+          "a",
+          "r",
+          "!"
+        ],
+        "window": {
+          "start": 3,
+          "end": 3
+        },
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "found"
+          },
+          {
+            "index": 6,
+            "role": "found"
+          },
+          {
+            "index": 7,
+            "role": "found"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "left": 3,
+        "right": 3,
+        "result": true
+      },
+      "say": "The pointers met without a mismatch, so \"Race car!\" reads the same both ways: true.",
+      "at": "done",
+      "gauge": {
+        "value": 1,
+        "max": 9,
+        "label": "Characters still to check"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Put left at the start and right at the end",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "skip",
+      "rule": "Not a letter or digit? Move that pointer on",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the two characters, ignoring case",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "match",
+      "rule": "Same? Both pointers step inward",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the two characters, ignoring case",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "match",
+      "rule": "Same? Both pointers step inward",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "compare",
+      "rule": "Compare the two characters, ignoring case",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "match",
+      "rule": "Same? Both pointers step inward",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "skip",
+      "rule": "Not a letter or digit? Move that pointer on",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "done",
+      "rule": "Return false at a mismatch, true if the pointers meet",
+      "from": 9,
+      "to": 9
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "skip-or-compare",
+      "kind": "choice",
+      "prompt": "Left is on 'R' and right is on '!'. What happens next?",
+      "options": [
+        "Compare the two",
+        "Skip a character"
+      ],
+      "answer": "Skip a character",
+      "why": "'!' isn't a letter or digit, so right hops over it before anything is compared.",
+      "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+    },
+    {
+      "frame": 1,
+      "tag": "skip-or-compare",
+      "kind": "choice",
+      "prompt": "Left is on 'R' and right is on 'r'. What happens next?",
+      "options": [
+        "Skip a character",
+        "Compare the two"
+      ],
+      "answer": "Compare the two",
+      "why": "'R' and 'r' are both letters or digits, so they get compared.",
+      "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+    },
+    {
+      "frame": 2,
+      "tag": "match",
+      "kind": "choice",
+      "prompt": "Compare 'R' with 'r', ignoring case. Do they match?",
+      "options": [
+        "They differ",
+        "They match"
+      ],
+      "answer": "They match",
+      "why": "Ignoring case, 'R' and 'r' are the same, so both pointers step inward.",
+      "hint": "Lower-case both characters, then compare them."
+    },
+    {
+      "frame": 3,
+      "tag": "skip-or-compare",
+      "kind": "choice",
+      "prompt": "Left is on 'a' and right is on 'a'. What happens next?",
+      "options": [
+        "Skip a character",
+        "Compare the two"
+      ],
+      "answer": "Compare the two",
+      "why": "'a' and 'a' are both letters or digits, so they get compared.",
+      "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+    },
+    {
+      "frame": 4,
+      "tag": "match",
+      "kind": "choice",
+      "prompt": "Compare 'a' with 'a', ignoring case. Do they match?",
+      "options": [
+        "They match",
+        "They differ"
+      ],
+      "answer": "They match",
+      "why": "Ignoring case, 'a' and 'a' are the same, so both pointers step inward.",
+      "hint": "Lower-case both characters, then compare them."
+    },
+    {
+      "frame": 5,
+      "tag": "skip-or-compare",
+      "kind": "choice",
+      "prompt": "Left is on 'c' and right is on 'c'. What happens next?",
+      "options": [
+        "Skip a character",
+        "Compare the two"
+      ],
+      "answer": "Compare the two",
+      "why": "'c' and 'c' are both letters or digits, so they get compared.",
+      "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+    },
+    {
+      "frame": 6,
+      "tag": "match",
+      "kind": "choice",
+      "prompt": "Compare 'c' with 'c', ignoring case. Do they match?",
+      "options": [
+        "They match",
+        "They differ"
+      ],
+      "answer": "They match",
+      "why": "Ignoring case, 'c' and 'c' are the same, so both pointers step inward.",
+      "hint": "Lower-case both characters, then compare them."
+    },
+    {
+      "frame": 7,
+      "tag": "skip-or-compare",
+      "kind": "choice",
+      "prompt": "Left is on 'e' and right is on the space. What happens next?",
+      "options": [
+        "Skip a character",
+        "Compare the two"
+      ],
+      "answer": "Skip a character",
+      "why": "The space isn't a letter or digit, so right hops over it before anything is compared.",
+      "hint": "Only letters and digits count in a palindrome check. Is each pointer on one?"
+    }
+  ]
+}

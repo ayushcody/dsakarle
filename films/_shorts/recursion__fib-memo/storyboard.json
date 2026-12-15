@@ -1,0 +1,171 @@
+{
+ "title": "Memoization: never solve twice",
+ "lesson": "recursion",
+ "short": "recursion/fib-memo",
+ "track": "memoization",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Fair day at the toy stall (the Recursion film's world). Arjun asks Tara for fib(5). Plain recursion asks the same smaller questions again and again (15 calls); Tara keeps a notebook of answers instead: the memo. The run goes down to the base cases at full pace and fills slots 2 and 3; the predict stops on frame 16 (fib(2) is asked again: is it in the memo?); the two memo hits (frames 17 and 20) skip whole branches; fib(5) = 5 in 9 calls.",
+ "running_example": "The Stage's Memoization preset 'fib(5): watch the memo save calls' (data/trace.json, 22 frames): calls fib(5), fib(4), fib(3), fib(2), fib(1), fib(0); memo[2] = 1, memo[3] = 2; hits on fib(2) (frame 17, saves 2 calls) and fib(3) (frame 20, saves 4 calls); memo[4] = 3, memo[5] = 5; gauge 'Calls made (plain recursion: 15)' 1 -> 9.",
+ "signature": "s04: the memo hit. On frame 17 the call box fib(2) lights found-green; underneath it, in error red, the two calls plain recursion would have made (fib(1), fib(0)) grow down as ghosts, then fold up into the box and fly down into memo slot 2, which pulses green; a '2 calls saved' pill. The camera eases in low on the hit.",
+ "look": "The toy stall at the fair behind; the site's picture in front of it: the call tree (paper call boxes on thin rods; the active call coral, open calls on the stack with a coral strip, returned calls found-green with their answer) laid out where each call sits in plain recursion's tree; the memo row of six slots (0-5) on the ground below with the index under each slot and a coral 'k' pill on the slot being asked. Tara left, Arjun right, name pills on the ground.",
+ "cost_source": "The lesson's own worked example 'Fibonacci Number' (content/topics/recursion.json examples[0]): time O(n), space O(n), approach 'the work drops to one call per k' (asserted in code/make_data.py). The calls 9 vs 15 come from the trace's gauge.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Asked twice",
+   "chapter": "The problem",
+   "visual": "The toy stall: Arjun asks for fib(5); the rule fib(k) = fib(k-1) + fib(k-2) appears; plain recursion's 15 calls flicker in, fib(3) and fib(2) repeated in error red; Tara opens her notebook.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Arjun asks Tara for fib of five: the sum of fib of four and fib of three. But plain recursion asks the same smaller questions again and again. Fifteen calls!",
+     "delivery": "Warm, curious; slow on 'again and again'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Why solve the same question twice? I'll write each answer down!",
+     "delivery": "Bright idea, quick."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "A notebook of answers",
+   "visual": "The stall gives way to the site's picture: the root call fib(5) and the empty memo row, slots 0 to 5; the Stage's rules appear as named: call, miss, hit (base case and save join on their first run).",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "That notebook is a memo, one slot for each k. Every call checks its slot first. Empty? Ask the two smaller calls, then save the answer. Filled? That's a hit: return it at once.",
+     "delivery": "Clear and steady; a small beat before each rule."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Down to the base",
+   "chapter": "Watch it run",
+   "visual": "Full pace, frames 0-16: calls go down fib(5), fib(4), fib(3), fib(2), fib(1) (base, 1), fib(0) (base, 0); fib(2) = 1 into slot 2; fib(1); fib(3) = 2 into slot 3; then fib(4) asks fib(2) again: the predict card (frame 16).",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      0,
+      15
+     ],
+     "narration": "Fib of five: slot five is empty. Fib of four, empty too. Fib of three, then fib of two. Fib of one and fib of zero are base cases. So fib of two is one: slot two. Then fib of three is two: slot three.",
+     "delivery": "Unhurried, one call per phrase; pleased on each 'saved'."
+    },
+    {
+     "id": "s03b",
+     "frames": [
+      16,
+      16
+     ],
+     "narration": "Now fib of four asks fib of two again. Is it in the memo?",
+     "delivery": "Curious; slow down for the question."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "The memo hit",
+   "chapter": "The memo hit",
+   "visual": "SIGNATURE: frame 17, the hit: fib(2) found-green; the two calls plain recursion would make grow as red ghosts and fold into slot 2; then fib(4) = 2 + 1 = 3 into slot 4 (frame 18).",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      17,
+      18
+     ],
+     "gap_before": 2.5,
+     "narration": "Yes! Slot two holds one. A hit: no new calls, and two calls saved. So fib of four is three: slot four.",
+     "delivery": "Delighted on 'Yes', then calm."
+    },
+    {
+     "id": "s04b",
+     "speaker": "Arjun",
+     "frames": [
+      17,
+      18
+     ],
+     "narration": "The notebook answered before anyone had to work!",
+     "delivery": "Playful, a little proud."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Never solve twice",
+   "chapter": "Never solve twice",
+   "visual": "Frames 19-21: fib(5) asks fib(3): a second hit (4 calls saved, ghosts fold into slot 3); fib(5) = 3 + 2 = 5 into slot 5, found-green; counter 9 calls vs 15; cost card.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      19,
+      21
+     ],
+     "narration": "Fib of five asks fib of three: another hit, and four more calls saved. Fib of five is five. Nine calls, not fifteen.",
+     "delivery": "Brisk, then satisfied on 'five'."
+    },
+    {
+     "id": "s05b",
+     "frames": [
+      21,
+      21
+     ],
+     "narration": "Each k is solved once: O of n time, and O of n space for the memo.",
+     "delivery": "Calm and clear."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the fair at dusk: 'Step through it yourself' with the Stage track name 'Memoization: never solve twice'.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      21,
+      21
+     ],
+     "narration": "Your turn. Open the Stage, pick Memoization, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

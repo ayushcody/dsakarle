@@ -1,0 +1,4800 @@
+{
+  "tracer": "recursion/subsets",
+  "title": "Subsets",
+  "label": "Subsets: all of them",
+  "lesson": "recursion",
+  "anchors": {
+    "init": "Start with an empty path and call explore(0)",
+    "found": "Base case: every number decided, save a copy of the path",
+    "prune": "Prune: the path is full, so \"take\" is cut off",
+    "choose": "Choose: add nums[i] to the path",
+    "explore": "Explore: recurse on i + 1",
+    "unchoose": "Unchoose: remove it again",
+    "skip": "Skip: recurse on i + 1 without it",
+    "done": "Return every subset found"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "label": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "path",
+      "label": "path",
+      "role": "value"
+    },
+    {
+      "name": "saved",
+      "label": "saved",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 1,
+    "label": "LeetCode 78: [1, 2, 3], no limit",
+    "value": {
+      "nums": [
+        1,
+        2,
+        3
+      ],
+      "limit": 3
+    }
+  },
+  "result": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    []
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "path": [],
+        "saved": 0
+      },
+      "say": "Start with an empty path and nothing saved. explore(0) is the first call: no number is decided yet.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "explore(0) has path [] and decides about 1. Which branch does it run first?",
+        "options": [
+          "Take 1",
+          "Skip 1"
+        ],
+        "answer": "Take 1",
+        "why": "The code runs choose, explore, unchoose first, so the take branch for 1 comes before the skip branch.",
+        "hint": "Read the order of the lines: the guarded block comes before the last call."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1
+              ],
+              "capacity": 3,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "path": [
+          1
+        ],
+        "saved": 0
+      },
+      "say": "Choose 1: push it onto the path. path = [1].",
+      "at": "choose",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "path": [
+          1
+        ],
+        "saved": 0
+      },
+      "say": "explore(1) is pushed on the stack with path [1]. Now it decides about 2.",
+      "at": "explore",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "explore(1) has path [1] and decides about 2. Which branch does it run first?",
+        "options": [
+          "Skip 2",
+          "Take 2"
+        ],
+        "answer": "Take 2",
+        "why": "The code runs choose, explore, unchoose first, so the take branch for 2 comes before the skip branch.",
+        "hint": "Read the order of the lines: the guarded block comes before the last call."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2
+              ],
+              "capacity": 3,
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "path": [
+          1,
+          2
+        ],
+        "saved": 0
+      },
+      "say": "Choose 2: push it onto the path. path = [1,2].",
+      "at": "choose",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          1,
+          2
+        ],
+        "saved": 0
+      },
+      "say": "explore(2) is pushed on the stack with path [1,2]. Now it decides about 3.",
+      "at": "explore",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "explore(2) has path [1,2] and decides about 3. Which branch does it run first?",
+        "options": [
+          "Take 3",
+          "Skip 3"
+        ],
+        "answer": "Take 3",
+        "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+        "hint": "Read the order of the lines: the guarded block comes before the last call."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2,
+                3
+              ],
+              "capacity": 3,
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          1,
+          2,
+          3
+        ],
+        "saved": 0
+      },
+      "say": "Choose 3: push it onto the path. path = [1,2,3].",
+      "at": "choose",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2,
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1,
+          2,
+          3
+        ],
+        "saved": 0
+      },
+      "say": "explore(3) is pushed. All 3 numbers are decided, so it is the base case.",
+      "at": "explore",
+      "gauge": {
+        "value": 0,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3"
+              ],
+              "marks": [
+                {
+                  "id": "c3",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c3",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2,
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1,
+          2,
+          3
+        ],
+        "saved": 1
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of [1,2,3]. 1 subset saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "what-unchoose-does",
+        "kind": "choice",
+        "prompt": "Everything under \"take 3\" has returned and path is [1,2,3]. What does unchoose do to the path?",
+        "options": [
+          "Remove 3 (the last choice)",
+          "Empty the whole path",
+          "Add the next number"
+        ],
+        "answer": "Remove 3 (the last choice)",
+        "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [1,2] again.",
+        "hint": "It reverses the choose line, and nothing else."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "active"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2"
+              ],
+              "marks": [
+                {
+                  "id": "c2",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          1,
+          2
+        ],
+        "saved": 1
+      },
+      "say": "Everything under \"take 3\" has returned. Unchoose 3: pop it, so path = [1,2].",
+      "at": "unchoose",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+        "options": [
+          "Skip 3",
+          "Take 3 again"
+        ],
+        "answer": "Skip 3",
+        "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+        "hint": "Every number has exactly two branches."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c4"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1,
+          2
+        ],
+        "saved": 1
+      },
+      "say": "Skip 3: explore(3) is pushed with path [1,2]. Nothing is left to decide, so it is the base case.",
+      "at": "skip",
+      "gauge": {
+        "value": 1,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c4"
+              ],
+              "marks": [
+                {
+                  "id": "c4",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c4",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1,
+          2
+        ],
+        "saved": 2
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of [1,2]. 2 subsets saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "what-unchoose-does",
+        "kind": "choice",
+        "prompt": "Everything under \"take 2\" has returned and path is [1,2]. What does unchoose do to the path?",
+        "options": [
+          "Empty the whole path",
+          "Add the next number",
+          "Remove 2 (the last choice)"
+        ],
+        "answer": "Remove 2 (the last choice)",
+        "why": "Unchoose undoes only the last choice: 2 comes off, so the path is [1] again.",
+        "hint": "It reverses the choose line, and nothing else."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "active"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1"
+              ],
+              "marks": [
+                {
+                  "id": "c1",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "path": [
+          1
+        ],
+        "saved": 2
+      },
+      "say": "Everything under \"take 2\" has returned. Unchoose 2: pop it, so path = [1].",
+      "at": "unchoose",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "The take branch for 2 is done and undone. What does explore(1) do next?",
+        "options": [
+          "Take 2 again",
+          "Skip 2"
+        ],
+        "answer": "Skip 2",
+        "why": "The take branch is finished. The other branch leaves 2 out: explore(2) with the same path.",
+        "hint": "Every number has exactly two branches."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c5"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          1
+        ],
+        "saved": 2
+      },
+      "say": "Skip 2: explore(2) is pushed with the path unchanged, [1]. 2 stays out of this branch.",
+      "at": "skip",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "explore(2) has path [1] and decides about 3. Which branch does it run first?",
+        "options": [
+          "Take 3",
+          "Skip 3"
+        ],
+        "answer": "Take 3",
+        "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+        "hint": "Read the order of the lines: the guarded block comes before the last call."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c5"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                3
+              ],
+              "capacity": 3,
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          1,
+          3
+        ],
+        "saved": 2
+      },
+      "say": "Choose 3: push it onto the path. path = [1,3].",
+      "at": "choose",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c5",
+                "c6"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1,
+          3
+        ],
+        "saved": 2
+      },
+      "say": "explore(3) is pushed. All 3 numbers are decided, so it is the base case.",
+      "at": "explore",
+      "gauge": {
+        "value": 2,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c5",
+                "c6"
+              ],
+              "marks": [
+                {
+                  "id": "c6",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c6",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1,
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1,
+          3
+        ],
+        "saved": 3
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of [1,3]. 3 subsets saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 3,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "what-unchoose-does",
+        "kind": "choice",
+        "prompt": "Everything under \"take 3\" has returned and path is [1,3]. What does unchoose do to the path?",
+        "options": [
+          "Add the next number",
+          "Remove 3 (the last choice)",
+          "Empty the whole path"
+        ],
+        "answer": "Remove 3 (the last choice)",
+        "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [1] again.",
+        "hint": "It reverses the choose line, and nothing else."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "active"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c5"
+              ],
+              "marks": [
+                {
+                  "id": "c5",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          1
+        ],
+        "saved": 3
+      },
+      "say": "Everything under \"take 3\" has returned. Unchoose 3: pop it, so path = [1].",
+      "at": "unchoose",
+      "gauge": {
+        "value": 3,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+        "options": [
+          "Skip 3",
+          "Take 3 again"
+        ],
+        "answer": "Skip 3",
+        "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+        "hint": "Every number has exactly two branches."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c5",
+                "c7"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1
+        ],
+        "saved": 3
+      },
+      "say": "Skip 3: explore(3) is pushed with path [1]. Nothing is left to decide, so it is the base case.",
+      "at": "skip",
+      "gauge": {
+        "value": 3,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c5",
+                "c7"
+              ],
+              "marks": [
+                {
+                  "id": "c7",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c7",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                1
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          1
+        ],
+        "saved": 4
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of [1]. 4 subsets saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "what-unchoose-does",
+        "kind": "choice",
+        "prompt": "Everything under \"take 1\" has returned and path is [1]. What does unchoose do to the path?",
+        "options": [
+          "Remove 1 (the last choice)",
+          "Empty the whole path",
+          "Add the next number"
+        ],
+        "answer": "Remove 1 (the last choice)",
+        "why": "Unchoose undoes only the last choice: 1 comes off, so the path is [] again.",
+        "hint": "It reverses the choose line, and nothing else."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "active"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                }
+              ],
+              "stack": [
+                "c0"
+              ],
+              "marks": [
+                {
+                  "id": "c0",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "path": [],
+        "saved": 4
+      },
+      "say": "Everything under \"take 1\" has returned. Unchoose 1: pop it, so path = [].",
+      "at": "unchoose",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "The take branch for 1 is done and undone. What does explore(0) do next?",
+        "options": [
+          "Take 1 again",
+          "Skip 1"
+        ],
+        "answer": "Skip 1",
+        "why": "The take branch is finished. The other branch leaves 1 out: explore(1) with the same path.",
+        "hint": "Every number has exactly two branches."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "path": [],
+        "saved": 4
+      },
+      "say": "Skip 1: explore(1) is pushed with the path unchanged, []. 1 stays out of this branch.",
+      "at": "skip",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "explore(1) has path [] and decides about 2. Which branch does it run first?",
+        "options": [
+          "Skip 2",
+          "Take 2"
+        ],
+        "answer": "Take 2",
+        "why": "The code runs choose, explore, unchoose first, so the take branch for 2 comes before the skip branch.",
+        "hint": "Read the order of the lines: the guarded block comes before the last call."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2
+              ],
+              "capacity": 3,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "path": [
+          2
+        ],
+        "saved": 4
+      },
+      "say": "Choose 2: push it onto the path. path = [2].",
+      "at": "choose",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c9"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          2
+        ],
+        "saved": 4
+      },
+      "say": "explore(2) is pushed on the stack with path [2]. Now it decides about 3.",
+      "at": "explore",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "explore(2) has path [2] and decides about 3. Which branch does it run first?",
+        "options": [
+          "Take 3",
+          "Skip 3"
+        ],
+        "answer": "Take 3",
+        "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+        "hint": "Read the order of the lines: the guarded block comes before the last call."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c9"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2,
+                3
+              ],
+              "capacity": 3,
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          2,
+          3
+        ],
+        "saved": 4
+      },
+      "say": "Choose 3: push it onto the path. path = [2,3].",
+      "at": "choose",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c9",
+                "c10"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2,
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          2,
+          3
+        ],
+        "saved": 4
+      },
+      "say": "explore(3) is pushed. All 3 numbers are decided, so it is the base case.",
+      "at": "explore",
+      "gauge": {
+        "value": 4,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c9",
+                "c10"
+              ],
+              "marks": [
+                {
+                  "id": "c10",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c10",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2,
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          2,
+          3
+        ],
+        "saved": 5
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of [2,3]. 5 subsets saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "what-unchoose-does",
+        "kind": "choice",
+        "prompt": "Everything under \"take 3\" has returned and path is [2,3]. What does unchoose do to the path?",
+        "options": [
+          "Empty the whole path",
+          "Add the next number",
+          "Remove 3 (the last choice)"
+        ],
+        "answer": "Remove 3 (the last choice)",
+        "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [2] again.",
+        "hint": "It reverses the choose line, and nothing else."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "active"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c9"
+              ],
+              "marks": [
+                {
+                  "id": "c9",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          2
+        ],
+        "saved": 5
+      },
+      "say": "Everything under \"take 3\" has returned. Unchoose 3: pop it, so path = [2].",
+      "at": "unchoose",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+        "options": [
+          "Skip 3",
+          "Take 3 again"
+        ],
+        "answer": "Skip 3",
+        "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+        "hint": "Every number has exactly two branches."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c9",
+                "c11"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          2
+        ],
+        "saved": 5
+      },
+      "say": "Skip 3: explore(3) is pushed with path [2]. Nothing is left to decide, so it is the base case.",
+      "at": "skip",
+      "gauge": {
+        "value": 5,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c9",
+                "c11"
+              ],
+              "marks": [
+                {
+                  "id": "c11",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c11",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                2
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          2
+        ],
+        "saved": 6
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of [2]. 6 subsets saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "what-unchoose-does",
+        "kind": "choice",
+        "prompt": "Everything under \"take 2\" has returned and path is [2]. What does unchoose do to the path?",
+        "options": [
+          "Add the next number",
+          "Remove 2 (the last choice)",
+          "Empty the whole path"
+        ],
+        "answer": "Remove 2 (the last choice)",
+        "why": "Unchoose undoes only the last choice: 2 comes off, so the path is [] again.",
+        "hint": "It reverses the choose line, and nothing else."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "active"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8"
+              ],
+              "marks": [
+                {
+                  "id": "c8",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "path": [],
+        "saved": 6
+      },
+      "say": "Everything under \"take 2\" has returned. Unchoose 2: pop it, so path = [].",
+      "at": "unchoose",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "The take branch for 2 is done and undone. What does explore(1) do next?",
+        "options": [
+          "Take 2 again",
+          "Skip 2"
+        ],
+        "answer": "Skip 2",
+        "why": "The take branch is finished. The other branch leaves 2 out: explore(2) with the same path.",
+        "hint": "Every number has exactly two branches."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c12"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [],
+        "saved": 6
+      },
+      "say": "Skip 2: explore(2) is pushed with the path unchanged, []. 2 stays out of this branch.",
+      "at": "skip",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "explore(2) has path [] and decides about 3. Which branch does it run first?",
+        "options": [
+          "Take 3",
+          "Skip 3"
+        ],
+        "answer": "Take 3",
+        "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+        "hint": "Read the order of the lines: the guarded block comes before the last call."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c12"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                3
+              ],
+              "capacity": 3,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [
+          3
+        ],
+        "saved": 6
+      },
+      "say": "Choose 3: push it onto the path. path = [3].",
+      "at": "choose",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c13",
+                  "label": "i=3 [3]",
+                  "parent": "c12",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c12",
+                "c13"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          3
+        ],
+        "saved": 6
+      },
+      "say": "explore(3) is pushed. All 3 numbers are decided, so it is the base case.",
+      "at": "explore",
+      "gauge": {
+        "value": 6,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c13",
+                  "label": "i=3 [3]",
+                  "parent": "c12",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c12",
+                "c13"
+              ],
+              "marks": [
+                {
+                  "id": "c13",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c13",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [
+                3
+              ],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [
+          3
+        ],
+        "saved": 7
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of [3]. 7 subsets saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 7,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "what-unchoose-does",
+        "kind": "choice",
+        "prompt": "Everything under \"take 3\" has returned and path is [3]. What does unchoose do to the path?",
+        "options": [
+          "Remove 3 (the last choice)",
+          "Empty the whole path",
+          "Add the next number"
+        ],
+        "answer": "Remove 3 (the last choice)",
+        "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [] again.",
+        "hint": "It reverses the choose line, and nothing else."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "active"
+                },
+                {
+                  "id": "c13",
+                  "label": "i=3 [3]",
+                  "parent": "c12",
+                  "status": "returned",
+                  "result": "✓ [3]"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c12"
+              ],
+              "marks": [
+                {
+                  "id": "c12",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "path": [],
+        "saved": 7
+      },
+      "say": "Everything under \"take 3\" has returned. Unchoose 3: pop it, so path = [].",
+      "at": "unchoose",
+      "gauge": {
+        "value": 7,
+        "max": 8,
+        "label": "Subsets saved"
+      },
+      "predict": {
+        "tag": "include-or-skip",
+        "kind": "choice",
+        "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+        "options": [
+          "Skip 3",
+          "Take 3 again"
+        ],
+        "answer": "Skip 3",
+        "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+        "hint": "Every number has exactly two branches."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c13",
+                  "label": "i=3 [3]",
+                  "parent": "c12",
+                  "status": "returned",
+                  "result": "✓ [3]"
+                },
+                {
+                  "id": "c14",
+                  "label": "i=3 []",
+                  "parent": "c12",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c12",
+                "c14"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [],
+        "saved": 7
+      },
+      "say": "Skip 3: explore(3) is pushed with path []. Nothing is left to decide, so it is the base case.",
+      "at": "skip",
+      "gauge": {
+        "value": 7,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "pending"
+                },
+                {
+                  "id": "c13",
+                  "label": "i=3 [3]",
+                  "parent": "c12",
+                  "status": "returned",
+                  "result": "✓ [3]"
+                },
+                {
+                  "id": "c14",
+                  "label": "i=3 []",
+                  "parent": "c12",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8",
+                "c12",
+                "c14"
+              ],
+              "marks": [
+                {
+                  "id": "c14",
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "call:c14",
+                  "text": "saved a copy"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "path": [],
+        "saved": 8
+      },
+      "say": "Base case: all 3 numbers are decided. Save a copy of []. 8 subsets saved so far.",
+      "at": "found",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "i=0 []",
+                  "parent": null,
+                  "status": "returned",
+                  "result": "8 saved"
+                },
+                {
+                  "id": "c1",
+                  "label": "i=1 [1]",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c2",
+                  "label": "i=2 [1,2]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c3",
+                  "label": "i=3 [1,2,3]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2,3]"
+                },
+                {
+                  "id": "c4",
+                  "label": "i=3 [1,2]",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "✓ [1,2]"
+                },
+                {
+                  "id": "c5",
+                  "label": "i=2 [1]",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c6",
+                  "label": "i=3 [1,3]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1,3]"
+                },
+                {
+                  "id": "c7",
+                  "label": "i=3 [1]",
+                  "parent": "c5",
+                  "status": "returned",
+                  "result": "✓ [1]"
+                },
+                {
+                  "id": "c8",
+                  "label": "i=1 []",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "4 saved"
+                },
+                {
+                  "id": "c9",
+                  "label": "i=2 [2]",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c10",
+                  "label": "i=3 [2,3]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2,3]"
+                },
+                {
+                  "id": "c11",
+                  "label": "i=3 [2]",
+                  "parent": "c9",
+                  "status": "returned",
+                  "result": "✓ [2]"
+                },
+                {
+                  "id": "c12",
+                  "label": "i=2 []",
+                  "parent": "c8",
+                  "status": "returned",
+                  "result": "2 saved"
+                },
+                {
+                  "id": "c13",
+                  "label": "i=3 [3]",
+                  "parent": "c12",
+                  "status": "returned",
+                  "result": "✓ [3]"
+                },
+                {
+                  "id": "c14",
+                  "label": "i=3 []",
+                  "parent": "c12",
+                  "status": "returned",
+                  "result": "✓ []"
+                }
+              ],
+              "stack": [],
+              "marks": [
+                {
+                  "id": "c0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "path",
+              "cells": [],
+              "capacity": 3
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "path": [],
+        "saved": 8
+      },
+      "say": "explore(0) returns. 8 subsets found: the whole power set.",
+      "at": "done",
+      "gauge": {
+        "value": 8,
+        "max": 8,
+        "label": "Subsets saved"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty path and call explore(0)",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "choose",
+      "rule": "Choose: add nums[i] to the path",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "explore",
+      "rule": "Explore: recurse on i + 1",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "choose",
+      "rule": "Choose: add nums[i] to the path",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "explore",
+      "rule": "Explore: recurse on i + 1",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "choose",
+      "rule": "Choose: add nums[i] to the path",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "explore",
+      "rule": "Explore: recurse on i + 1",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "unchoose",
+      "rule": "Unchoose: remove it again",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "skip",
+      "rule": "Skip: recurse on i + 1 without it",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "unchoose",
+      "rule": "Unchoose: remove it again",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "skip",
+      "rule": "Skip: recurse on i + 1 without it",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "choose",
+      "rule": "Choose: add nums[i] to the path",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "explore",
+      "rule": "Explore: recurse on i + 1",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "unchoose",
+      "rule": "Unchoose: remove it again",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "skip",
+      "rule": "Skip: recurse on i + 1 without it",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "unchoose",
+      "rule": "Unchoose: remove it again",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "skip",
+      "rule": "Skip: recurse on i + 1 without it",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "choose",
+      "rule": "Choose: add nums[i] to the path",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "explore",
+      "rule": "Explore: recurse on i + 1",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "choose",
+      "rule": "Choose: add nums[i] to the path",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "explore",
+      "rule": "Explore: recurse on i + 1",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "unchoose",
+      "rule": "Unchoose: remove it again",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "skip",
+      "rule": "Skip: recurse on i + 1 without it",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "unchoose",
+      "rule": "Unchoose: remove it again",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "skip",
+      "rule": "Skip: recurse on i + 1 without it",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "choose",
+      "rule": "Choose: add nums[i] to the path",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "explore",
+      "rule": "Explore: recurse on i + 1",
+      "from": 32,
+      "to": 32
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 33,
+      "to": 33
+    },
+    {
+      "at": "unchoose",
+      "rule": "Unchoose: remove it again",
+      "from": 34,
+      "to": 34
+    },
+    {
+      "at": "skip",
+      "rule": "Skip: recurse on i + 1 without it",
+      "from": 35,
+      "to": 35
+    },
+    {
+      "at": "found",
+      "rule": "Base case: every number decided, save a copy of the path",
+      "from": 36,
+      "to": 36
+    },
+    {
+      "at": "done",
+      "rule": "Return every subset found",
+      "from": 37,
+      "to": 37
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "explore(0) has path [] and decides about 1. Which branch does it run first?",
+      "options": [
+        "Take 1",
+        "Skip 1"
+      ],
+      "answer": "Take 1",
+      "why": "The code runs choose, explore, unchoose first, so the take branch for 1 comes before the skip branch.",
+      "hint": "Read the order of the lines: the guarded block comes before the last call."
+    },
+    {
+      "frame": 2,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "explore(1) has path [1] and decides about 2. Which branch does it run first?",
+      "options": [
+        "Skip 2",
+        "Take 2"
+      ],
+      "answer": "Take 2",
+      "why": "The code runs choose, explore, unchoose first, so the take branch for 2 comes before the skip branch.",
+      "hint": "Read the order of the lines: the guarded block comes before the last call."
+    },
+    {
+      "frame": 4,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "explore(2) has path [1,2] and decides about 3. Which branch does it run first?",
+      "options": [
+        "Take 3",
+        "Skip 3"
+      ],
+      "answer": "Take 3",
+      "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+      "hint": "Read the order of the lines: the guarded block comes before the last call."
+    },
+    {
+      "frame": 7,
+      "tag": "what-unchoose-does",
+      "kind": "choice",
+      "prompt": "Everything under \"take 3\" has returned and path is [1,2,3]. What does unchoose do to the path?",
+      "options": [
+        "Remove 3 (the last choice)",
+        "Empty the whole path",
+        "Add the next number"
+      ],
+      "answer": "Remove 3 (the last choice)",
+      "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [1,2] again.",
+      "hint": "It reverses the choose line, and nothing else."
+    },
+    {
+      "frame": 8,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+      "options": [
+        "Skip 3",
+        "Take 3 again"
+      ],
+      "answer": "Skip 3",
+      "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+      "hint": "Every number has exactly two branches."
+    },
+    {
+      "frame": 10,
+      "tag": "what-unchoose-does",
+      "kind": "choice",
+      "prompt": "Everything under \"take 2\" has returned and path is [1,2]. What does unchoose do to the path?",
+      "options": [
+        "Empty the whole path",
+        "Add the next number",
+        "Remove 2 (the last choice)"
+      ],
+      "answer": "Remove 2 (the last choice)",
+      "why": "Unchoose undoes only the last choice: 2 comes off, so the path is [1] again.",
+      "hint": "It reverses the choose line, and nothing else."
+    },
+    {
+      "frame": 11,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "The take branch for 2 is done and undone. What does explore(1) do next?",
+      "options": [
+        "Take 2 again",
+        "Skip 2"
+      ],
+      "answer": "Skip 2",
+      "why": "The take branch is finished. The other branch leaves 2 out: explore(2) with the same path.",
+      "hint": "Every number has exactly two branches."
+    },
+    {
+      "frame": 12,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "explore(2) has path [1] and decides about 3. Which branch does it run first?",
+      "options": [
+        "Take 3",
+        "Skip 3"
+      ],
+      "answer": "Take 3",
+      "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+      "hint": "Read the order of the lines: the guarded block comes before the last call."
+    },
+    {
+      "frame": 15,
+      "tag": "what-unchoose-does",
+      "kind": "choice",
+      "prompt": "Everything under \"take 3\" has returned and path is [1,3]. What does unchoose do to the path?",
+      "options": [
+        "Add the next number",
+        "Remove 3 (the last choice)",
+        "Empty the whole path"
+      ],
+      "answer": "Remove 3 (the last choice)",
+      "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [1] again.",
+      "hint": "It reverses the choose line, and nothing else."
+    },
+    {
+      "frame": 16,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+      "options": [
+        "Skip 3",
+        "Take 3 again"
+      ],
+      "answer": "Skip 3",
+      "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+      "hint": "Every number has exactly two branches."
+    },
+    {
+      "frame": 18,
+      "tag": "what-unchoose-does",
+      "kind": "choice",
+      "prompt": "Everything under \"take 1\" has returned and path is [1]. What does unchoose do to the path?",
+      "options": [
+        "Remove 1 (the last choice)",
+        "Empty the whole path",
+        "Add the next number"
+      ],
+      "answer": "Remove 1 (the last choice)",
+      "why": "Unchoose undoes only the last choice: 1 comes off, so the path is [] again.",
+      "hint": "It reverses the choose line, and nothing else."
+    },
+    {
+      "frame": 19,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "The take branch for 1 is done and undone. What does explore(0) do next?",
+      "options": [
+        "Take 1 again",
+        "Skip 1"
+      ],
+      "answer": "Skip 1",
+      "why": "The take branch is finished. The other branch leaves 1 out: explore(1) with the same path.",
+      "hint": "Every number has exactly two branches."
+    },
+    {
+      "frame": 20,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "explore(1) has path [] and decides about 2. Which branch does it run first?",
+      "options": [
+        "Skip 2",
+        "Take 2"
+      ],
+      "answer": "Take 2",
+      "why": "The code runs choose, explore, unchoose first, so the take branch for 2 comes before the skip branch.",
+      "hint": "Read the order of the lines: the guarded block comes before the last call."
+    },
+    {
+      "frame": 22,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "explore(2) has path [2] and decides about 3. Which branch does it run first?",
+      "options": [
+        "Take 3",
+        "Skip 3"
+      ],
+      "answer": "Take 3",
+      "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+      "hint": "Read the order of the lines: the guarded block comes before the last call."
+    },
+    {
+      "frame": 25,
+      "tag": "what-unchoose-does",
+      "kind": "choice",
+      "prompt": "Everything under \"take 3\" has returned and path is [2,3]. What does unchoose do to the path?",
+      "options": [
+        "Empty the whole path",
+        "Add the next number",
+        "Remove 3 (the last choice)"
+      ],
+      "answer": "Remove 3 (the last choice)",
+      "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [2] again.",
+      "hint": "It reverses the choose line, and nothing else."
+    },
+    {
+      "frame": 26,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+      "options": [
+        "Skip 3",
+        "Take 3 again"
+      ],
+      "answer": "Skip 3",
+      "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+      "hint": "Every number has exactly two branches."
+    },
+    {
+      "frame": 28,
+      "tag": "what-unchoose-does",
+      "kind": "choice",
+      "prompt": "Everything under \"take 2\" has returned and path is [2]. What does unchoose do to the path?",
+      "options": [
+        "Add the next number",
+        "Remove 2 (the last choice)",
+        "Empty the whole path"
+      ],
+      "answer": "Remove 2 (the last choice)",
+      "why": "Unchoose undoes only the last choice: 2 comes off, so the path is [] again.",
+      "hint": "It reverses the choose line, and nothing else."
+    },
+    {
+      "frame": 29,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "The take branch for 2 is done and undone. What does explore(1) do next?",
+      "options": [
+        "Take 2 again",
+        "Skip 2"
+      ],
+      "answer": "Skip 2",
+      "why": "The take branch is finished. The other branch leaves 2 out: explore(2) with the same path.",
+      "hint": "Every number has exactly two branches."
+    },
+    {
+      "frame": 30,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "explore(2) has path [] and decides about 3. Which branch does it run first?",
+      "options": [
+        "Take 3",
+        "Skip 3"
+      ],
+      "answer": "Take 3",
+      "why": "The code runs choose, explore, unchoose first, so the take branch for 3 comes before the skip branch.",
+      "hint": "Read the order of the lines: the guarded block comes before the last call."
+    },
+    {
+      "frame": 33,
+      "tag": "what-unchoose-does",
+      "kind": "choice",
+      "prompt": "Everything under \"take 3\" has returned and path is [3]. What does unchoose do to the path?",
+      "options": [
+        "Remove 3 (the last choice)",
+        "Empty the whole path",
+        "Add the next number"
+      ],
+      "answer": "Remove 3 (the last choice)",
+      "why": "Unchoose undoes only the last choice: 3 comes off, so the path is [] again.",
+      "hint": "It reverses the choose line, and nothing else."
+    },
+    {
+      "frame": 34,
+      "tag": "include-or-skip",
+      "kind": "choice",
+      "prompt": "The take branch for 3 is done and undone. What does explore(2) do next?",
+      "options": [
+        "Skip 3",
+        "Take 3 again"
+      ],
+      "answer": "Skip 3",
+      "why": "The take branch is finished. The other branch leaves 3 out: explore(3) with the same path.",
+      "hint": "Every number has exactly two branches."
+    }
+  ]
+}

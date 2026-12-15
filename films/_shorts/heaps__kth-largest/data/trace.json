@@ -1,0 +1,2492 @@
+{
+  "tracer": "heaps/kth-largest",
+  "title": "K-th largest (Top K)",
+  "label": "K-th largest",
+  "lesson": "heaps",
+  "anchors": {
+    "init": "Start with an empty min-heap",
+    "push": "Push the next number from the stream",
+    "pop": "More than k numbers? Pop the smallest",
+    "done": "The root is the k-th largest"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "label": "i (stream position)",
+      "role": "ptrB"
+    },
+    {
+      "name": "num",
+      "label": "next number",
+      "role": "value"
+    },
+    {
+      "name": "size",
+      "label": "heap size",
+      "role": "value"
+    },
+    {
+      "name": "k",
+      "role": "value"
+    },
+    {
+      "name": "kth",
+      "label": "k-th largest so far",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "LeetCode 215: 4th largest of nine",
+    "value": {
+      "nums": [
+        3,
+        2,
+        3,
+        1,
+        2,
+        4,
+        5,
+        5,
+        6
+      ],
+      "k": 4
+    }
+  },
+  "result": 4,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": null,
+              "nodes": []
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "num": null,
+        "size": 0,
+        "k": 4,
+        "kth": null
+      },
+      "say": "Find the 4th largest of 3, 2, 3, 1, 2, 4, 5, 5, 6. Keep a min-heap that never holds more than 4 numbers.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "num": 3,
+        "size": 1,
+        "k": 4,
+        "kth": null
+      },
+      "say": "Push 3 from the stream. It settles at index 0, and the heap now holds 1 number.",
+      "at": "push",
+      "gauge": {
+        "value": 1,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 1 number and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Nothing: keep them all",
+        "why": "1 is not more than k = 4, so there is still room: all of them stay.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    null
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "num": 2,
+        "size": 2,
+        "k": 4,
+        "kth": null
+      },
+      "say": "Push 2 from the stream. It settles at index 0, and the heap now holds 2 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 2,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 2 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Nothing: keep them all",
+        "why": "2 is not more than k = 4, so there is still room: all of them stay.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h2",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                3,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "num": 3,
+        "size": 3,
+        "k": 4,
+        "kth": null
+      },
+      "say": "Push 3 from the stream. It settles at index 2, and the heap now holds 3 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 3,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 3 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Nothing: keep them all",
+        "why": "3 is not more than k = 4, so there is still room: all of them stay.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 2,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                1,
+                2,
+                3,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "num": 1,
+        "size": 4,
+        "k": 4,
+        "kth": 1
+      },
+      "say": "Push 1 from the stream. It settles at index 0, and the heap now holds 4 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 4 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Nothing: keep them all",
+        "why": "4 is not more than k = 4, so there is still room: all of them stay.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 1,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 2,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 2,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                1,
+                2,
+                3,
+                3,
+                2
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "num": 2,
+        "size": 5,
+        "k": 4,
+        "kth": 1
+      },
+      "say": "Push 2 from the stream. It settles at index 4, and the heap now holds 5 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 5,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Pop the smallest",
+        "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 2,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                2,
+                3,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "num": 2,
+        "size": 4,
+        "k": 4,
+        "kth": 2
+      },
+      "say": "The heap holds 5, one more than k = 4: pop the smallest, 1. Root 2 is now the 4th largest so far.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 2,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                2,
+                3,
+                3,
+                4
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "num": 4,
+        "size": 5,
+        "k": 4,
+        "kth": 2
+      },
+      "say": "Push 4 from the stream. It settles at index 4, and the heap now holds 5 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 5,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Pop the smallest",
+        "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 3,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                3,
+                3,
+                4
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "num": 4,
+        "size": 4,
+        "k": 4,
+        "kth": 2
+      },
+      "say": "The heap holds 5, one more than k = 4: pop the smallest, 2. Root 2 is now the 4th largest so far.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 2,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 3,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 4,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                2,
+                3,
+                3,
+                4,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "num": 5,
+        "size": 5,
+        "k": 4,
+        "kth": 2
+      },
+      "say": "Push 5 from the stream. It settles at index 4, and the heap now holds 5 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 5,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Pop the smallest",
+        "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                3,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "num": 5,
+        "size": 4,
+        "k": 4,
+        "kth": 3
+      },
+      "say": "The heap holds 5, one more than k = 4: pop the smallest, 2. Root 3 is now the 4th largest so far.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 3,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                3,
+                5,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "num": 5,
+        "size": 5,
+        "k": 4,
+        "kth": 3
+      },
+      "say": "Push 5 from the stream. It settles at index 4, and the heap now holds 5 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 5,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Pop the smallest",
+        "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                5,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "num": 5,
+        "size": 4,
+        "k": 4,
+        "kth": 3
+      },
+      "say": "The heap holds 5, one more than k = 4: pop the smallest, 3. Root 3 is now the 4th largest so far.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "visited"
+                },
+                {
+                  "index": 8,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 8,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 3,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 4,
+                  "children": [
+                    "h3",
+                    "h4"
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h4",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h4",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                3,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 8,
+        "num": 6,
+        "size": 5,
+        "k": 4,
+        "kth": 3
+      },
+      "say": "Push 6 from the stream. It settles at index 4, and the heap now holds 5 numbers.",
+      "at": "push",
+      "gauge": {
+        "value": 5,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      },
+      "predict": {
+        "tag": "push-then-pop",
+        "kind": "choice",
+        "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+        "options": [
+          "Nothing: keep them all",
+          "Pop the smallest"
+        ],
+        "answer": "Pop the smallest",
+        "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+        "hint": "Compare the heap size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "visited"
+                },
+                {
+                  "index": 8,
+                  "role": "focus"
+                }
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 8,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 8,
+        "num": 6,
+        "size": 4,
+        "k": 4,
+        "kth": 4
+      },
+      "say": "The heap holds 5, one more than k = 4: pop the smallest, 3. Root 4 is now the 4th largest so far.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The stream",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                3,
+                2,
+                3,
+                1,
+                2,
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "visited"
+                },
+                {
+                  "index": 8,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Min-heap as a tree",
+            "scene": {
+              "kind": "tree",
+              "root": "h0",
+              "nodes": [
+                {
+                  "id": "h0",
+                  "value": 4,
+                  "children": [
+                    "h1",
+                    "h2"
+                  ]
+                },
+                {
+                  "id": "h1",
+                  "value": 5,
+                  "children": [
+                    "h3",
+                    null
+                  ]
+                },
+                {
+                  "id": "h2",
+                  "value": 5,
+                  "children": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": "h3",
+                  "value": 6,
+                  "children": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "marks": [
+                {
+                  "id": "h0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "The same heap as an array: children of i are 2i+1 and 2i+2",
+            "scene": {
+              "kind": "array",
+              "label": "heap",
+              "cells": [
+                4,
+                5,
+                5,
+                6
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ],
+              "capacity": 5
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 9,
+        "num": null,
+        "size": 4,
+        "k": 4,
+        "kth": 4
+      },
+      "say": "The stream is over. The heap holds the 4 largest; its root, 4, is the 4th largest. Return 4.",
+      "at": "done",
+      "gauge": {
+        "value": 4,
+        "max": 4,
+        "label": "Heap size (k allowed)"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty min-heap",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "push",
+      "rule": "Push the next number from the stream",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "at": "pop",
+      "rule": "More than k numbers? Pop the smallest",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "push",
+      "rule": "Push the next number from the stream",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "pop",
+      "rule": "More than k numbers? Pop the smallest",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "push",
+      "rule": "Push the next number from the stream",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "pop",
+      "rule": "More than k numbers? Pop the smallest",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "push",
+      "rule": "Push the next number from the stream",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "pop",
+      "rule": "More than k numbers? Pop the smallest",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "push",
+      "rule": "Push the next number from the stream",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "pop",
+      "rule": "More than k numbers? Pop the smallest",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "done",
+      "rule": "The root is the k-th largest",
+      "from": 15,
+      "to": 15
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 1 number and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Nothing: keep them all",
+      "why": "1 is not more than k = 4, so there is still room: all of them stay.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 2,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 2 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Nothing: keep them all",
+      "why": "2 is not more than k = 4, so there is still room: all of them stay.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 3,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 3 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Nothing: keep them all",
+      "why": "3 is not more than k = 4, so there is still room: all of them stay.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 4,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 4 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Nothing: keep them all",
+      "why": "4 is not more than k = 4, so there is still room: all of them stay.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 5,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Pop the smallest",
+      "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 7,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Pop the smallest",
+      "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 9,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Pop the smallest",
+      "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 11,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Pop the smallest",
+      "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+      "hint": "Compare the heap size with k."
+    },
+    {
+      "frame": 13,
+      "tag": "push-then-pop",
+      "kind": "choice",
+      "prompt": "The heap now holds 5 numbers and k = 4. What happens before the next number?",
+      "options": [
+        "Nothing: keep them all",
+        "Pop the smallest"
+      ],
+      "answer": "Pop the smallest",
+      "why": "5 is more than k = 4. The heap may only keep the k largest, so the smallest of them has to go.",
+      "hint": "Compare the heap size with k."
+    }
+  ]
+}

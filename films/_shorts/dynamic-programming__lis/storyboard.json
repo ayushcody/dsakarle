@@ -1,0 +1,180 @@
+{
+ "title": "LIS: the longest climb",
+ "lesson": "dynamic-programming",
+ "short": "dynamic-programming/lis",
+ "track": "lis",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Afternoon at the hill fort (the Dynamic Programming film's world). Six old sandstone pillars stand in a row by the fort wall, as tall as the Stage's numbers: 10, 9, 2, 5, 3, 7. Tara wants the longest climb from left to right, only ever upward, skipping pillars when she likes. Each pillar gets a dp tile in front of it (the longest climb ending there, all 1 to start); each pillar looks back at every earlier one. The first looks run quickly, then one pillar (5) at full pace with a predict on 2 < 5; the rest fast-forwards; the biggest dp is 3, the walk-back reads 2, 3, 7, and Tara climbs it.",
+ "running_example": "The Stage's LIS preset '10, 9, 2, 5, 3, 7' (data/trace.json, 35 frames): dp 1 1 1 2 2 3, walk-back 7 -> 3 -> 2 (frames 31-34). 15 looks for 6 numbers and 4,950 for 100 come from code/examples.py (the Stage's double loop, counted; 15 asserted equal to the trace's 'check' frames).",
+ "signature": "s05: the climb. After the walk-back lights 7, 3 and 2 found-green, the camera drops low at the front-left and Tara hops up the climb itself: onto pillar 2, over the taller 5 onto pillar 3, and up onto pillar 7, each pillar glowing as she lands, the camera rising with her to a three-quarter view as she stands on top of 7.",
+ "look": "The hill fort in the afternoon: sandstone wall with merlons, the gate tower and its coral pennant, the valley below. Six sandstone pillars, height proportional to the number carved on each; in front of each a flat stone dp tile with its value. Pointer pills: j teal (the earlier pillar being looked back at), i indigo (the pillar being filled). The pillar being filled coral, the one it looks at amber, a skipped look grey with a cross, an extend an amber arc from j to i, the answer found-green.",
+ "cost_source": "The lesson template runs unique-paths, not LIS, so no LIS cost is written on the lesson page. Its time note gives the rule (time = states x work per state): 6 states, each looking back at every earlier number (the lesson's own LIS practice note: 'look back at every earlier smaller number'), so O(n²) time; the dp row is O(n) space. The growth is counted for real in code/examples.py: 15 looks for 6 numbers (equal to the trace's 15 'check' frames), 4,950 for 100.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Six stones",
+   "chapter": "The problem",
+   "visual": "Afternoon at the fort: six sandstone pillars by the wall, 10 9 2 5 3 7 carved on their faces, heights to match. A dashed coral arrow runs left to right over them: only ever up. Tara at the left end asks.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Six old stones stand by the fort wall: ten, nine, two, five, three, seven. Tara climbs from left to right, only ever upward, and she may skip stones.",
+     "delivery": "Warm, setting the scene; read the numbers slowly and evenly; stress 'only ever upward'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "What's the longest climb I can make?",
+     "delivery": "Curious and keen, looking up at the stones."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "One number per stone",
+   "visual": "A flat dp tile slides out in front of each pillar and shows 1 (frame 0). The Stage's three rules appear as named: start at 1, extend (smaller), skip (not smaller).",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Give each stone a number, dp: the longest climb that ends on it. Alone, every stone is a climb of one, so dp starts as all ones. Then each stone looks back at every earlier stone. Smaller: it can extend that climb. Not smaller: skip it.",
+     "delivery": "Clear and steady; a small beat before each rule."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "One stone",
+   "chapter": "One stone",
+   "visual": "Brisk first looks (frames 1-6): 9 looks back at 10 and skips; 2 looks back at 10 and 9 and skips both. Then stone 5 at full pace (7-11): 10, not smaller, cross; 9, not smaller, cross; 2 is smaller. Predict card on frame 11.",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      1,
+      6
+     ],
+     "narration": "Nine looks back at ten: not smaller, skip. Two looks back at ten and nine: no luck either.",
+     "delivery": "Light and quick."
+    },
+    {
+     "id": "s03b",
+     "frames": [
+      7,
+      11
+     ],
+     "narration": "Now five, one look at a time. Ten: not smaller. Nine: not smaller. Two is smaller! Can five extend the climb that ends on two?",
+     "delivery": "Slower, one look per phrase; a lift on 'Two is smaller!'; a real question at the end."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Fast-forward",
+   "chapter": "Fast-forward",
+   "visual": "The answer: an amber arc from 2 to 5, dp of 5 becomes max(1, 1 + 1) = 2. Then the rest fast-forwards with the step counter: 3 extends 2 (dp 2), 7 extends 2 and then 5 (dp 3), and 3 cannot beat that.",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      12,
+      12
+     ],
+     "gap_before": 2.5,
+     "narration": "Yes. Two's climb is one long, so five's becomes two.",
+     "delivery": "The answer, pleased and plain."
+    },
+    {
+     "id": "s04b",
+     "frames": [
+      13,
+      30
+     ],
+     "narration": "Faster now. Three also builds on two, for two. Seven builds on two, then on five, for three; and three can't beat that.",
+     "delivery": "Brisk and rhythmic, a smile."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "The longest climb",
+   "chapter": "The longest climb",
+   "visual": "SIGNATURE: the walk-back lights 7, 3 and 2 found-green; then the camera drops low at the front-left and Tara climbs: onto 2, over 5 onto 3, up onto 7, each pillar glowing as she lands, the camera rising with her. Cost card: 15 looks for 6 stones; O(n²) time, O(n) space.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      31,
+      34
+     ],
+     "narration": "The biggest dp is three, on seven. Walk back to a smaller stone with one less: three, then two.",
+     "delivery": "Calm and clear; slow on 'walk back'."
+    },
+    {
+     "id": "s05b",
+     "speaker": "Tara",
+     "frames": [
+      34,
+      34
+     ],
+     "narration": "Two, three, seven. Up, up, up!",
+     "delivery": "Delighted, a little out of breath, climbing."
+    },
+    {
+     "id": "s05c",
+     "frames": [
+      34,
+      34
+     ],
+     "narration": "Each stone looks back at every stone before it: O of n squared time. One row of dp: O of n space.",
+     "delivery": "Calm, plain; a small pause at each colon."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the fort at dusk, Tara on top of 7: 'Step through it yourself' with the Stage track name 'LIS: the longest climb'.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      34,
+      34
+     ],
+     "narration": "Your turn. Open the Stage, pick LIS, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

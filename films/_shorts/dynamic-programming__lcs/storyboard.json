@@ -1,0 +1,180 @@
+{
+ "title": "LCS: matching two strings",
+ "lesson": "dynamic-programming",
+ "short": "dynamic-programming/lcs",
+ "track": "lcs",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Late afternoon at the hill fort (the Dynamic Programming film's world). Two banners hang on the fort wall: Tara's reads A B C B, Arjun's B C A B. Which letters appear in both, in the same order? The banners' letters fly onto a slate board in front of the wall and become the Stage's LCS table: Tara's word down the side, Arjun's across the top. One cell (dp[1][1]) is filled at full pace, showing the two cells it reads; the rest fast-forwards, with a predict on the match at dp[2][4]; the corner says 3, and walking back from it reads out B C B.",
+ "running_example": "The Stage's LCS preset 'ABCB and BCAB' (data/trace.json, 40 frames): 25 cells, corner 3, walk-back B C B (frames 34-39). 'A then B' in s01 and the 16 letter pairs come from code/examples.py (checked against the trace).",
+ "signature": "s05: walking back. The camera glides from low at the bottom-right corner up along the board's diagonal as the walk-back cells turn found-green one by one (corner, diagonal, left, diagonal, diagonal), and on each match the two header letters flash green and a copy of the letter flies out of the board into the bottom line, building B C B from the right.",
+ "look": "The hill fort at golden late afternoon: sandstone wall with merlons, the gate tower and its coral pennant, the valley below. A slate board in a sandstone frame stands in front of the wall; the cells are pale stone tiles with big mono numbers. Tara teal (her word, the rows), Arjun indigo (his word, the columns); the cell being filled coral with a '?', the cells it reads amber with amber arrows, matches and the answer found-green.",
+ "cost_source": "Time O(m · n) and space O(m · n) are the lesson template's (content/topics/dynamic-programming.json template.time/space). The template runs unique-paths, not LCS, but its note gives the rule (time = states x work per state) and the LCS table has the same m x n cells at O(1) each; 16 letter pairs (4 x 4) from code/examples.json, asserted equal to the trace's 16 'check' frames.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Two banners",
+   "chapter": "The problem",
+   "visual": "Golden afternoon at the fort: two cloth banners on the wall, Tara's (teal band) A B C B and Arjun's (indigo band) B C A B, each of them standing under their own. On Tara's line, A and B ring coral in both banners.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Two banners hang on the fort wall. Tara's says A, B, C, B. Arjun's says B, C, A, B. Which letters appear in both, in the same order?",
+     "delivery": "Warm, setting the scene; read the letters slowly and evenly, a small pause at each comma; real question at the end."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "A then B is in both. Is there a longer one?",
+     "delivery": "Pleased to spot it, then curious."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "The table",
+   "visual": "A slate board rises in front of the wall; Tara's letters fly down its side, Arjun's across its top. Row 0 and column 0 fill with 0. The Stage's three rules appear as named: base, match, mismatch.",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      1
+     ],
+     "narration": "Tara's word goes down the side, Arjun's across the top. Each cell holds the longest match so far. Row zero and column zero are zero. Same letter: the diagonal, plus one. Different: the bigger of up and left.",
+     "delivery": "Clear and steady; a small beat before each rule."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "One cell",
+   "chapter": "One cell",
+   "visual": "Close on the top-left corner: dp[1][1] coral with '?', A against B; the three cells it can read glow amber; then arrows from up and left, and 0 is written. Then the camera pulls back and the fill runs faster, row by row, to dp[2][4]: B against B. Predict card on frame 16.",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      2,
+      3
+     ],
+     "narration": "Row one, column one: A against B. Different, so it reads the cells above and to the left, and keeps the bigger: zero.",
+     "delivery": "Unhurried, pointing with the voice at each cell."
+    },
+    {
+     "id": "s03b",
+     "frames": [
+      4,
+      16
+     ],
+     "narration": "Now faster, row by row. A meets A: one. Row two finds B straight away. Then B meets B again. How is this cell filled?",
+     "delivery": "Brisk and rhythmic; slow down for a real question at the end."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Fast-forward",
+   "chapter": "Fast-forward",
+   "visual": "The answer: an amber arrow from the diagonal, 1 + 1 = 2 in found-green. Then the rest fast-forwards with the step counter, matches adding one to their diagonal, until the corner lands on 3.",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      17,
+      17
+     ],
+     "gap_before": 2.5,
+     "narration": "A match: take the diagonal, one, and add one. Two.",
+     "delivery": "The answer, pleased and plain."
+    },
+    {
+     "id": "s04b",
+     "frames": [
+      18,
+      33
+     ],
+     "narration": "The rest fills the same way: every match adds one to its diagonal, and the corner lands on three.",
+     "delivery": "Brisk, a smile; land 'three' warmly."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Read it back",
+   "chapter": "Read it back",
+   "visual": "SIGNATURE: the camera glides from low at the corner up the board's diagonal while the walk-back cells turn found-green; on each match the two header letters flash green and a copy flies into the bottom line: B, C B, B C B. Arjun's line. Cost card: 16 letter pairs, one cell each; O(m · n) time and space.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      34,
+      39
+     ],
+     "narration": "Three letters long. Walk back from the corner: on a match, keep the letter and step diagonally. Otherwise, step to the bigger neighbour.",
+     "delivery": "Calm and clear, a little wonder; slow on 'walk back'."
+    },
+    {
+     "id": "s05b",
+     "speaker": "Arjun",
+     "frames": [
+      39,
+      39
+     ],
+     "narration": "B, C, B! It's hiding in both our banners.",
+     "delivery": "Delighted, reading it off the board."
+    },
+    {
+     "id": "s05c",
+     "frames": [
+      39,
+      39
+     ],
+     "narration": "One cell per pair of letters, each filled once: O of m times n time and space.",
+     "delivery": "Calm, plain; a small pause at the colon."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the fort at dusk, the finished board behind: 'Step through it yourself' with the Stage track name 'LCS: matching two strings'.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      39,
+      39
+     ],
+     "narration": "Your turn. Open the Stage, pick LCS, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

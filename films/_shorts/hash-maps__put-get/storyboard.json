@@ -1,0 +1,165 @@
+{
+ "title": "Put and get",
+ "lesson": "hash-maps",
+ "short": "hash-maps/put-get",
+ "track": "put-get",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  }
+ },
+ "story": "The village library (from the Hash Maps film): one bookcase with five shelves, and the brass hash machine beside it. Every key card goes into the machine, which names its shelf (key % 5). The Stage's preset runs on the bucket bookcase: put 12 and 8 straight in, put 17 collides with 12 in bucket 2 (predict), put 12 again only updates a to d, get 17 finds c, get 22 finds nothing. Only bucket 2 is ever searched.",
+ "running_example": "The Stage's Put & get preset 'Collisions and lookups' (data/trace.json, 19 frames): put 12 a, 8 b, 17 c, 12 d; get 17 -> c, get 22 -> nothing; table [[], [], [12:d, 17:c], [8:b], []].",
+ "signature": "s05: on 'Each lookup' the camera glides in low along shelf 2 while the other four shelves dim, the machine's beam lands on bucket 2 alone, and 17:c glows found-green.",
+ "look": "Morning in the village library: paper bookcases to the horizon, the brass and coral hash machine, the five-shelf bucket bookcase with key:value tiles. Tara teal, the hashed bucket coral, found green, nothing found error red, the update amber.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Five shelves",
+   "chapter": "The problem",
+   "visual": "The library field; one five-shelf bookcase and the brass machine; Tara at the machine.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "The village library stores cards by number on five shelves. Put a card away, then get it back later, without searching every shelf.",
+     "delivery": "Warm, calm; stress 'without'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Can the number itself tell us the shelf?",
+     "delivery": "Curious, bright."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Hash, then walk",
+   "visual": "The bookcase becomes the Stage's five buckets 0-4; the machine shows 'key % 5'; the Stage's rules on the rule card as they are named.",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Five buckets, zero to four. Hash the key to pick a bucket: key mod five. Then walk that bucket's chain, comparing keys. Put adds a new entry, or replaces a value. Get returns a value, or nothing.",
+     "delivery": "Clear and steady; a small beat before each rule."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Put",
+   "chapter": "Put",
+   "visual": "Frames 1-4: key 12 drops into the machine, '12 % 5 = 2', the beam lands on bucket 2, 12:a slides in; key 8 to bucket 3, 8:b.",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      1,
+      4
+     ],
+     "narration": "Put twelve, a. Twelve mod five is two, and bucket two is empty, so twelve goes straight in. Put eight, b: bucket three, also empty.",
+     "delivery": "Unhurried, one move per sentence."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Collision",
+   "chapter": "Collision",
+   "visual": "Frame 5: key 17 hashes to bucket 2 where 12 lives; the predict card, held; the answer: compare 12 with 17 (frame 6), 17:c chains after it (frame 7). Then put 12 d: same key, a becomes d (frames 8-10).",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      5,
+      5
+     ],
+     "narration": "Put seventeen, c. Seventeen mod five is two again, and twelve already lives there. What happens?",
+     "delivery": "Curious; a real question at the end."
+    },
+    {
+     "id": "s04b",
+     "frames": [
+      6,
+      7
+     ],
+     "gap_before": 2.5,
+     "narration": "Chain it. Compare twelve with seventeen: different, so seventeen joins the end of the chain.",
+     "delivery": "Pleased, plain."
+    },
+    {
+     "id": "s04c",
+     "frames": [
+      8,
+      10
+     ],
+     "narration": "Put twelve, d: bucket two, same key, so a becomes d. Nothing new is added.",
+     "delivery": "Brisk, light."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Get",
+   "chapter": "Get",
+   "visual": "SIGNATURE: get 17 walks bucket 2 and finds c (green); get 22 walks it and finds nothing (red); then the camera glides low along shelf 2 while the other shelves dim; cost card O(1) per lookup on average, O(n) space.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      11,
+      18
+     ],
+     "narration": "Get seventeen: bucket two, skip twelve, and there it is: c. Get twenty-two: bucket two again, no match, so get returns nothing. Each lookup searches one bucket: O of one on average. The map takes O of n space.",
+     "delivery": "Calm, clear; small pause before 'nothing'."
+    },
+    {
+     "id": "s05b",
+     "speaker": "Tara",
+     "frames": [
+      18,
+      18
+     ],
+     "narration": "Every get looked at just one shelf!",
+     "delivery": "Delighted, a little surprised."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the library at dusk, lamps glowing: 'Step through it yourself', Stage · Put & get.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      18,
+      18
+     ],
+     "narration": "Your turn. Open the Stage, pick Put and get, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}
