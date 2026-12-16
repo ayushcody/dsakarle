@@ -1,0 +1,293 @@
+{
+  "id": "recursion",
+  "kind": "lesson",
+  "title": "Recursion",
+  "lesson": "recursion",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "trace": {
+    "factorial": "../data/factorial/trace.json",
+    "subsets": "../data/subsets/trace.json",
+    "prune": "../data/prune/trace.json",
+    "n-queens": "../data/n-queens/trace.json",
+    "memoization": "../data/memoization/trace.json"
+  },
+  "main_track": "factorial",
+  "story": "Fair day in the village, at the forest's edge. Arjun minds the toy stall and dares Tara to count a closed set of Russian dolls, opening one at a time with no peeking. The call stack (the canteen plates, now sticky notes) is the tool she brings. Each doll asks the smaller doll the same question; the tiniest says 'just me, 1' and the answers flow back up: 4. The dolls become the site's call tree, fact(4) runs on the Stage's preset, then Tara walks a hedge maze with a string to find all subsets (backtracking). Plain Fibonacci wastes work; a memo notebook fixes it. Dusk brings the traps and lanterns light the recap.",
+  "running_example": "fact(4) from data/factorial/trace.json: calls down to fact(1) (stack depth 4), predict on frame 6, returns 1, 2, 6, 24. Dolls: 4 (code/examples.json). Subsets of [1, 2, 3] (data/subsets/trace.json): 8. Prune limit 2: 7. fib(5): 15 plain vs 9 memo calls; fib(30): 2,692,537 vs 59 (code). Self-test: max stack depth of fact(4) = 4.",
+  "signature": "s03: the camera dives into doll after doll in one seamless self-similar zoom (each top lifts away and the smaller doll grows to fill the frame) down to the tiniest solid doll, 'just me: 1'; then pulls back out as the answers 2, 3, 4 stack up above the dolls.",
+  "look": "The village fair at the forest's edge: a striped toy stall with a string of lamps, bunting, the painted dolls (muted folk colours: plum, ochre, cobalt, rose, so the role colours stay free), a hedge maze behind. Mood: bright late afternoon (s01-s05) -> golden hour for the maze and the race (s06-s08) -> dusk with lanterns for traps, spot it and the recap (s09-s11). Dark theme: a lit fair at night, mid-dark ground, lamps and fill light so no frame reads black. Role colours: Tara teal, Arjun indigo, the active call coral, base case / answers found green, mistakes error red.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "How many dolls?",
+      "visual": "Fair day at the toy stall by the forest edge. Arjun minds the stall; a closed set of painted nesting dolls on the counter. 'Open one at a time. No peeking.' Tara leans in. Title card: Recursion.",
+      "beats": [
+        {
+          "id": "s01a",
+          "narration": "It's fair day in the village, and Arjun is minding the toy stall. On the counter stands a set of painted Russian dolls, closed tight. The rule is simple: you may open one doll at a time, and you can't peek inside. So how do you count how many dolls are in the set?",
+          "delivery": "Warm storyteller opening, unhurried; a small pause after 'closed tight', and let the last question hang, curious.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s01b",
+          "speaker": "Arjun",
+          "narration": "Go on, Tara. Open them one at a time... and tell me how many there are.",
+          "delivery": "Arjun, playful and a little smug, a teasing challenge; slow down on 'one at a time'.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s01c",
+          "speaker": "Tara",
+          "narration": "But I can't see inside! How do I count what I can't see?",
+          "delivery": "Tara, curious and a bit puzzled, quick; stress the second 'see', rising on the question.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s01d",
+          "narration": "Hold on to that question. The answer is one of the most useful ideas in programming, and it's called recursion.",
+          "delivery": "Warm and inviting; a small pause before 'recursion', and say it clearly, like a title.",
+          "gap_before": -0.25
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "visual": "Callback to the Stacks film: three canteen plates on a pile, only the top one moves. The plates flatten into sticky notes: 'big job', 'smaller job', 'smallest job'; the top note is torn off. Label 'call stack'. The Stacks tool card drops into Tara's satchel.",
+      "beats": [
+        {
+          "id": "s02a",
+          "narration": "First, one tool you already have. Remember the canteen plates? You could only touch the top plate: put one on, or take one off. That's a stack. Today the plates become sticky notes. Each time a job has to wait for a smaller job, a new note goes on top of the pile. When the top job is done, you tear its note off. Programmers call this pile the call stack.",
+          "delivery": "Friendly reminder, a little nostalgic on 'canteen plates'; a beat after 'That's a stack', then stress 'call stack' at the end.",
+          "gap_before": -0.35
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Ask the smaller doll",
+      "visual": "SIGNATURE: the camera dives into doll after doll (a seamless self-similar zoom: each opened doll's top lifts away and the smaller doll inside grows to fill the frame), down to the tiniest solid doll, 'just me: 1'. Then the camera pulls back out as the answers stack up: 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4. The click sentence lands.",
+      "beats": [
+        {
+          "id": "s03a",
+          "narration": "So Tara opens the big doll... and finds a smaller doll inside. Here's the trick: that smaller doll is the same puzzle. How many dolls are in this one? So she asks it the same question. She opens it... another doll. The same question, again... and again.",
+          "delivery": "Building wonder, each 'same question' a little quieter, like diving deeper; a thinking pause at each ellipsis.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s03b",
+          "narration": "At last she holds the tiniest doll, the one that doesn't open. It's the only doll that knows its answer without asking anybody. It says, just me... one.",
+          "delivery": "Slow and hushed, a discovery; a pause before the final 'one', landed softly.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s03c",
+          "narration": "Now the answers flow back up. The doll around it says, one plus one, two. The next says, one plus two, three. And the big doll says, one plus three... four! Four dolls, and nobody ever looked at the whole set.",
+          "delivery": "Gaining speed and joy as the answers climb; real delight on 'four!', then calm on the last sentence.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s03d",
+          "narration": "That's the whole idea. Don't follow every doll in your head. Solve one small step, trust the smaller doll to answer, and make sure something stops.",
+          "delivery": "Clear and deliberate, a rule to remember; a short pause between the three parts, stress 'trust' and 'stops'.",
+          "gap_before": -0.25
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it",
+      "visual": "The dolls line up and morph into the site's call-tree picture: fact(3) waits for fact(2), which waits for fact(1) (base case, found green). The call stack column beside it, newest on top. Callouts in the lesson page's words. Formula docked at the bottom: fact(n) = n × fact(n − 1).",
+      "beats": [
+        {
+          "id": "s04a",
+          "narration": "Let's give the pieces their real names. The doll that answers straight away is the base case: the smallest problem, solved with no more calls. Every other doll is the recursive case. It calls the same function on something smaller, and uses what comes back.",
+          "delivery": "Steady teacher voice; stress 'base case' and 'recursive case', a brief pause after each.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s04b",
+          "narration": "Factorial multiplies a number by every number below it, so fact of three is three times fact of two. On the lesson page it's drawn as a call tree. Fact of three waits for fact of two, which waits for fact of one, the base case. And beside the tree is the call stack, with the newest call on top.",
+          "delivery": "Guiding the eye, unhurried; a slight pause at each 'waits for'; stress 'newest'.",
+          "gap_before": -0.25
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Watch it run",
+      "visual": "The Stage's factorial preset, fact(4), frame by frame (data/factorial/trace.json): calls go down, notes pile up to 4; predict pause on frame 6 (fact(1): base case or recurse?); returns 1, 2, 6, 24 climb back; the stack empties.",
+      "beats": [
+        {
+          "id": "s05a",
+          "narration": "Let's run the Stage's own example, fact of four. Four isn't one or less, so it isn't the base case. Fact of four calls fact of three, and a new note goes on the stack. Three isn't the base case either, so it calls fact of two. Then two calls fact of one. Now there are four notes on the stack.",
+          "delivery": "Brisk and rhythmic going down, one beat per call; slow on 'four notes on the stack'.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s05b",
+          "narration": "Pause. Fact of one was just called. Does it stop here, or call again?",
+          "delivery": "Slow, inviting a guess; stress 'stop', then leave space.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s05c",
+          "gap_before": 1.8,
+          "narration": "It stops. One is one or less, so this is the base case. It returns one, and its note comes off. Now the answers climb back. Fact of two returns two times one, which is two. Fact of three returns three times two, six. And fact of four returns four times six... twenty-four. The stack is empty, and that's the answer.",
+          "delivery": "Confident answer, then a steady climb, one beat per return; a small pause before 'twenty-four' and a pleased finish."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The maze and the string",
+      "visual": "Backtracking, the Stage's subsets track ([1, 2, 3]): a hedge maze at the fair where every fork is 'take' or 'skip' a number. Tara walks it holding a string (the path). At each dead end she saves a copy of the path; she winds the string back to the last fork (unchoose) and tries the other way. Eight subsets collect on a board.",
+      "beats": [
+        {
+          "id": "s06a",
+          "narration": "Recursion can also explore choices. Say Tara wants every possible group of the numbers one, two and three. At each number there's a choice: take it, or skip it. It's like a maze at the fair, where every fork is a choice. And Tara holds a string, so she always knows the path she took.",
+          "delivery": "Lively, a new adventure; light stress on 'take it, or skip it', warm on the string.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s06b",
+          "speaker": "Arjun",
+          "narration": "Why wind the string back? Just start the whole maze again!",
+          "delivery": "Arjun, cheeky, sure he's found a shortcut; quick, stress 'whole'.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s06c",
+          "narration": "Because she'd walk the same corridors again and again. Tara takes one, two and three, reaches the end, and saves a copy of her path. Then she winds the string back to the last fork... undoes that choice, and tries the other way. Choose, explore, unchoose. That's backtracking. Fork by fork, she finds all eight groups, right down to the empty one.",
+          "delivery": "Patient and clear; slow down on 'choose, explore, unchoose' with a beat between the words; satisfied on 'all eight'.",
+          "gap_before": -0.25
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Slow vs smart",
+      "visual": "Plain fib(5) call tree grows to 15 calls (fib(3) twice, fib(2) three times, repeats in error red) beside the memo version: 9 calls, two memo hits in found green, a notebook of answers. Counters 15 vs 9; then fib(30): 2,692,537 vs 59. 'explodes' vs 'a straight line'.",
+      "beats": [
+        {
+          "id": "s07a",
+          "narration": "Recursion can also waste work. Each Fibonacci number is the sum of the two before it, so fib of five is fib of four plus fib of three. Written plainly, every call makes two more calls. Count them: fifteen calls. And fib of three gets solved twice, fib of two, three times.",
+          "delivery": "Curious, a little concerned as the tree grows; stress 'twice' and 'three times'.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s07b",
+          "narration": "Now give it a memo, a notebook of answers. The first time a value is solved, write it down. The next time, just read it. Same answer, five, in only nine calls. For fib of thirty, plain recursion makes nearly two point seven million calls. With the memo? Fifty-nine. Plain, the work explodes. With a memo, it grows in a straight line.",
+          "delivery": "Building to a reveal; slow on 'two point seven million', a pause, then a quiet, satisfied 'Fifty-nine'.",
+          "gap_before": -0.25
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The other tracks",
+      "visual": "One vivid shot per other Stage track: 'Subsets with a size limit' (limit 2: the take-3 branch under [1,2] is cut with a coral scissor line, 7 subsets); 'N-Queens' (4 queens settle on a 4 × 4 board at columns 1, 3, 0, 2); 'Memoization' (the notebook fills).",
+      "beats": [
+        {
+          "id": "s08a",
+          "narration": "There's more to step through on the Stage. In Subsets with a size limit, a full path can't take another number, so one, two, three is never built, and seven groups come back. N-Queens places four queens on a small board, backtracking whenever a row has no safe square. And Memoization replays the notebook trick, call by call.",
+          "delivery": "Brisk tour-guide energy, one shot per sentence; a small pause between the tracks.",
+          "gap_before": -0.35
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Three traps",
+      "visual": "Dusk, lanterns on. Trap 1: a doll with no tiniest doll: dolls inside dolls forever; the stack of notes towers up and topples, 'stack overflow' in error red; fix: base case first (found green). Trap 2: count(doll) asks count(the same doll): nothing shrinks. Trap 3: no unchoose: the second answer comes out [1, 2, 3] instead of [1, 2].",
+      "beats": [
+        {
+          "id": "s09a",
+          "speaker": "Tara",
+          "narration": "What if a doll never ends? Like, a doll inside a doll... forever?",
+          "delivery": "Tara, half joking, half worried; slow on 'forever'.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s09b",
+          "narration": "Then you've forgotten the base case. Every call makes another call, the stack grows and grows, and the program crashes. That's a stack overflow. Python stops at around a thousand calls by default. The fix is a base case, checked first.",
+          "delivery": "Serious but calm; let 'grows and grows' build, then a steady, reassuring fix.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s09c",
+          "narration": "There's a sneakier version: a base case that's never reached. If counting a doll asks to count the very same doll, nothing gets smaller, and it's forever again. Every call must work on something smaller.",
+          "delivery": "A knowing, slightly playful warning; stress 'very same' and 'smaller'.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s09d",
+          "narration": "And in backtracking, it's easy to forget to unchoose. If Tara never takes three back off the path, her next answer should be one, two, but it comes out as one, two, three again. Unchoose must undo exactly what choose did.",
+          "delivery": "Clear, a touch of 'gotcha' on 'one, two, three again'; stress 'exactly'.",
+          "gap_before": -0.25
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Spot it",
+      "visual": "The lesson's example titles as cards sorted into 'reach for recursion' (Subsets, Permutations, Fibonacci Number) and 'not this' (only a count, with repeats -> dynamic programming; 100,000 calls deep -> a loop).",
+      "beats": [
+        {
+          "id": "s10a",
+          "narration": "So when should you reach for recursion? When a problem asks for all of something: all subsets, all permutations, every arrangement. Or when it holds a smaller copy of itself, like Fibonacci. But if you only need a count and the same small problems keep coming back, reach for dynamic programming. And if the calls could go a hundred thousand deep, use a loop.",
+          "delivery": "Brisk sorting rhythm; light emphasis on 'all of something' and 'smaller copy', then a cautionary tone for the last three.",
+          "gap_before": -0.35
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "Your turn",
+      "visual": "Evening at the stall, lanterns glowing. Three recap lines and the Stacks tool card back from the satchel. Self-test: 'fact(4): how tall does the stack get?' held through the pause; then four notes pile up (fact(4), fact(3), fact(2), fact(1)) and come off one by one: 4. End card 'Step through it yourself' on the Factorial: the call stack track.",
+      "beats": [
+        {
+          "id": "s11a",
+          "narration": "Here's what Tara learned today. A recursive function solves one small step, and calls itself on something smaller. The base case makes it stop. And every call that's waiting sits on the call stack, newest on top.",
+          "delivery": "Warm summary, unhurried; one beat between the lines.",
+          "gap_before": -0.35
+        },
+        {
+          "id": "s11b",
+          "speaker": "Tara",
+          "narration": "Let me try! For fact of four, how tall does the stack get?",
+          "delivery": "Tara, eager and quick; rise on 'how tall'.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s11c",
+          "narration": "Pause the video here, and count the notes.",
+          "delivery": "Slow and encouraging, then stop.",
+          "gap_before": -0.25
+        },
+        {
+          "id": "s11d",
+          "gap_before": 1.6,
+          "narration": "Four. Fact of four, three, two and one all wait on the stack at once, then come off one by one. Now step through it yourself, on the Factorial track.",
+          "delivery": "Pleased; a steady count on 'four, three, two and one'; slow and warm on the last line."
+        }
+      ]
+    }
+  ]
+}

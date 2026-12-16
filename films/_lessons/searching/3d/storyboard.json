@@ -1,0 +1,228 @@
+{
+  "title": "Searching",
+  "lesson": "searching",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "trace": {
+    "search": "../data/search/trace.json",
+    "min": "../data/min/trace.json"
+  },
+  "main_track": "search",
+  "story": "Morning in the hill village. Tara needs her friend Priya's number. Arjun finds it in his phone in two seconds (alphabetical: jump to P), while Tara digs through Grandma's drawer of five hundred shuffled paper slips, one at a time. Same question, different storage. Two tools from earlier films (jump to any index; halve a sorted list) drop into her satchel. Three rooms of books show the idea: a pile (scan), a shelf in order (halve), a catalogue card (jump). A sorted ring of numbers is cut and laid flat: a rotated sorted array, the lesson's own picture. The Stage's search track runs on 6 7 8 1 2 3 4 5 for 2, the sorted half lighting up each round. Scan races halving on a million names. Arjun asks about the minimum (the second track). Three traps, spot it, and a dusk recap with a self-test on the lesson's picture.",
+  "running_example": "search preset (data/search/trace.json): nums 6 7 8 1 2 3 4 5, target 2, found at index 4 in 3 rounds; predict on frame 2 (which half is sorted). min preset (data/min/trace.json): 4 5 6 7 0 1 2 -> 0 at index 4 in 3 rounds. code/examples.json: 500 slips -> up to 500 looks vs at most 9 halving looks vs about 1 jump; 1,000,000 -> 20 looks; plain binary search misses 7 (mids 3 5 6 7); duplicates 1 0 1 1 1; wrong yardstick on 1 2 3 4 5 returns 4; self-test target 5 in the shape -> keep the left half.",
+  "signature": "s04: a sorted ring of seven number tiles (0 1 2 4 5 6 7) turns slowly in the air; a coral blade cuts it between 2 and 4 and the ring unrolls into a straight shelf, 4 5 6 7 0 1 2, with the old seam (7 to 0) glowing coral as the drop. Then, in s05, the sorted half lights up amber under the row every round.",
+  "look": "The hill village in clear morning light (the TRW valley): Grandma's courtyard on the graph-paper ground with a tall paper phone slab and a wooden drawer of slips; the house of books (pile, shelf, catalogue box). The diagram is a row of paper tiles with index plates, lo teal, hi indigo, mid coral, the sorted half an amber glow strip, ruled-out cells sunk and grey, the answer found green. The day warms to golden dusk for the recap. Dark theme: the same village at night, lamps lit.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Phone vs drawer",
+      "visual": "Courtyard. Arjun's tall phone: the list jumps to P and Priya lights up (timer about 2 s). Tara at Grandma's drawer: slips lift one by one, a 'slips read' counter climbs toward 500. Title card 'Searching'.",
+      "beats": [
+        {
+          "id": "s01a",
+          "narration": "Tara needs to call her friend Priya. Arjun opens his phone, jumps to the letter P... and there's Priya, in about two seconds. But Grandma keeps her numbers on paper slips, shuffled together in a drawer. Five hundred of them. Any slip could be Priya's, so Tara reads them one at a time, and she might have to read all five hundred.",
+          "delivery": "Warm storyteller, light and brisk for the phone; slow down and sound a little weary for the drawer; stress 'two seconds' and 'all five hundred'."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Tara",
+          "narration": "It's the same question, and the same Priya! So why is the drawer so slow?",
+          "delivery": "Tara, frustrated but curious; stress 'same' both times, a real question on 'why'."
+        },
+        {
+          "id": "s01c",
+          "narration": "Because the question didn't change... the storage did. Today's lesson is searching. By the end, you'll know which search to pick, just by looking at how the data is kept.",
+          "delivery": "Calm and knowing; pause on the ellipsis, then land 'the storage did'; warm and inviting on the last sentence, stress 'how the data is kept'."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "visual": "Callback 1: a row of eight equal boxes numbered 0 to 7; a coral arc hops straight to box 4; card 'Jump to any box' drops into the satchel. Callback 2: sixteen sorted cards; each look folds half away, 16 to 8 to 4 to 2 to 1; card 'Halve a sorted list' drops in.",
+      "beats": [
+        {
+          "id": "s02a",
+          "narration": "Tara needs two tools, and she has used both before. Remember the corridor of lockers? Same-sized boxes, side by side, numbered from zero. Because of that, you can jump to any box, even the one in the middle, in a single step.",
+          "delivery": "Friendly reminder; a small smile on 'Remember'; stress 'any box' and 'single step'."
+        },
+        {
+          "id": "s02b",
+          "narration": "The second tool comes from the guessing game. When a list is sorted, open it in the middle, and ask: is my target before this, or after it? Either way, one look throws away half the list. Sixteen, then eight, then four, then two... then one.",
+          "delivery": "Playful and rhythmic; a real question at 'before this, or after it?'; count down the halves slowly, with a beat between each number."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Three ways to keep things",
+      "visual": "A house of books, three rooms left to right: a pile on the floor (spines read one by one), a shelf in title order (opened in the middle, half fades), a catalogue box (a card 'shelf 4, slot 12', a coral path straight to it). Then three counters: 500 / 9 / 1, and the click line.",
+      "beats": [
+        {
+          "id": "s03a",
+          "narration": "Here's the big idea, with books in a house. If the books are piled on the floor, you read every spine, one by one. If they sit on a shelf in title order, you open the middle, see whether your title comes before or after, and ignore the other half. And if the house has a catalogue card that says shelf four, slot twelve... you just walk straight there.",
+          "delivery": "Unhurried tour of three rooms; drag 'one by one' a little; brisk on the shelf; pause before 'you just walk straight there' and say it with a smile."
+        },
+        {
+          "id": "s03b",
+          "narration": "Same book, three ways to store it, and three very different amounts of work. With five hundred books, the pile can take five hundred looks. The sorted shelf takes nine, at most. The catalogue takes about one. So before you pick a search, ask how the data is stored. Raw means scan it. Sorted means halve it. Hashed means jump to it.",
+          "delivery": "Build the contrast: 'five hundred', 'nine', 'about one' each landing clearly; then slow and firm for the rule, a beat between the three short sentences."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it",
+      "visual": "Signature: the shelf becomes tiles. A sorted ring 0 1 2 4 5 6 7 turns in the air; a coral cut between 2 and 4; it unrolls into 4 5 6 7 0 1 2 with index plates; the seam 7 to 0 glows coral, 'the drop: where it wraps'. lo, hi and mid pointers arrive; the left half 4..7 lights amber, 'this half is in order'.",
+      "beats": [
+        {
+          "id": "s04a",
+          "narration": "Let's name things. Checking items one at a time, from the start, is called linear search. It works on anything, in any order. Halving needs a sorted list. But here's a twist. Take a sorted ring of numbers... cut it at one spot... and lay it out flat. Four, five, six, seven, then zero, one, two. This is a rotated sorted array.",
+          "delivery": "Clear and unhurried; stress 'linear search' and 'sorted'; then slow and a little magical from 'Take a sorted ring', with real pauses at each ellipsis; read the numbers evenly."
+        },
+        {
+          "id": "s04b",
+          "speaker": "Tara",
+          "narration": "Wait, it climbs, and then it drops from seven to zero! Is halving broken now?",
+          "delivery": "Tara, surprised and a bit worried; stress 'drops', rising worry on 'broken now?'"
+        },
+        {
+          "id": "s04c",
+          "narration": "Not quite. The spot where it drops is called the pivot. Put lo at the start, hi at the end, and check the middle, called mid. The drop can only be on one side of mid... so one half is always in order. Here, four to seven is in order. The cells that could still hold the target are called the search space.",
+          "delivery": "Reassuring; stress the new words 'pivot', 'lo', 'hi', 'mid' and 'search space'; pause on the ellipsis, then land 'one half is always in order' firmly."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Watch it run",
+      "visual": "The Stage's search track, all 14 frames of data/search/trace.json on the tile row 6 7 8 1 2 3 4 5: target card '2', lo/hi/mid pointers, the sorted half lit amber with the trace's labels, ruled-out cells sink grey, candidates-left counter 8, 4, 1. Predict pause on frame 2 (which half is sorted). Found green at index 4.",
+      "beats": [
+        {
+          "id": "s05a",
+          "narration": "Let's run it. The list is six, seven, eight, one, two, three, four, five, and we're looking for two. lo is zero, hi is seven, and mid is three, which holds one. One isn't two. So which half is in order? Here's a clue: the number at lo, six, is bigger than one. Pause. Which half is sorted?",
+          "delivery": "Steady, step-by-step; read the list slowly and evenly; slow right down after 'Here's a clue', then a real pause before 'Which half is sorted?'"
+        },
+        {
+          "id": "s05b",
+          "gap_before": 2.5,
+          "narration": "The right half. Six is bigger than one, so the drop hides on the left, and the right half, one to five, is in order. Does two fit between one and five? Yes, so we keep the right half. lo moves to four, and four cells are gone in a single step.",
+          "delivery": "Confident answer; stress 'right half'; a pleased 'Yes'; land 'four cells are gone' with satisfaction."
+        },
+        {
+          "id": "s05c",
+          "narration": "Round two. mid is five, which holds three. Not two. The number at lo is two, and two is no bigger than three, so the left half, two to three, is in order. Two fits inside it, so we keep it, and hi moves to four. Round three. lo, hi and mid all meet at index four... and it holds two. Found it, in just three rounds!",
+          "delivery": "Brisk checking rhythm for round two; slow and suspenseful from 'Round three'; pause on the ellipsis; small triumph on 'Found it', stress 'three rounds'."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Scan or halve",
+      "visual": "Two lanes over a long row of name cards: Tara scans left to right with a 'looks' counter racing toward 1,000,000; the halving bracket folds 1,000,000, 500,000, 250,000 ... with a 'looks' counter stopping at 20. Then three big-O plates: O(n), O(log n), O(1) average.",
+      "beats": [
+        {
+          "id": "s06a",
+          "narration": "Why does halving win by so much? Picture a sorted list of one million names. Scanning might check all one million. Halving cuts the list in half with every look: five hundred thousand, two hundred and fifty thousand, and so on. Within twenty looks, the name is found, or you know it isn't there.",
+          "delivery": "Curious, then impressed; drag 'all one million' a little; quick on the halves; stress 'twenty looks', slight pause before it."
+        },
+        {
+          "id": "s06b",
+          "narration": "Scanning is O of n: the work grows with the list. Halving is O of log n: double the list, and you need just one more look. A hash map is O of one, on average. But sorting a list first costs more than one scan, so for a single search on messy data... just scan it.",
+          "delivery": "Clear and measured; stress 'grows', 'one more look' and 'on average'; pause on the ellipsis, then a light, practical 'just scan it'."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "The other track: the minimum",
+      "visual": "Arjun beside the row 4 5 6 7 0 1 2 (the min track): mid compared with the last cell, three rounds, lo and hi close in on index 4; 0 turns found green. Card '▶ Stage: Find the minimum'.",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "Arjun",
+          "narration": "Okay, but what if I just want the smallest number in a rotated list?",
+          "delivery": "Arjun, steady and a bit playful, like he's testing Tara; stress 'smallest'."
+        },
+        {
+          "id": "s07b",
+          "narration": "That's the Stage's second track. Compare mid with the last cell. If mid is bigger, the drop is to its right, so lo jumps past mid. If it's smaller, mid might be the answer, so hi moves onto mid. On four, five, six, seven, zero, one, two, three rounds lead to zero, at index four.",
+          "delivery": "Brisk and clear; stress 'last cell', 'bigger' and 'smaller'; read the list evenly, then land 'zero, at index four'."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Three traps",
+      "visual": "Three vignettes on the tile row, each failing red then fixed green: (1) plain binary search for 7 goes right at mids 3, 5, 6, 7 and says 'not found'; fix: check which half is sorted, found at index 1. (2) 1 0 1 1 1: lo, mid and hi all hold 1, '?' over both halves; trim one cell; worst case O(n). (3) min of 1 2 3 4 5 compared with the first cell returns 4 (red); with the last cell returns 1 (green).",
+      "beats": [
+        {
+          "id": "s08a",
+          "narration": "Three traps catch almost everyone. The first is plain binary search on a rotated list. Look for seven. mid holds one, which is less than seven, so plain binary search goes right... and never comes back. It says seven isn't there, but it's sitting at index one. The fix: always ask which half is in order first.",
+          "delivery": "Friendly warning, a touch conspiratorial; pause on the ellipsis; stress 'never comes back' and 'index one'; firm on the fix."
+        },
+        {
+          "id": "s08b",
+          "narration": "The second is duplicates. In one, zero, one, one, one, the numbers at lo, mid and hi are all one, so you can't tell which half is sorted. You can only trim one cell at a time, and the worst case becomes O of n. The third is the wrong yardstick. To find the minimum, compare mid with the last cell, not the first. Compare with the first, and on a plain sorted list, you'll walk right past the answer.",
+          "delivery": "Even and clear; a puzzled tone on 'can't tell'; stress 'one cell at a time'; then wry on 'walk right past the answer'; stress 'last' against 'first'."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Spot it",
+      "visual": "Problem cards slide onto two tables: 'reach for it' (green): Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array, Search a 2D Matrix; 'not this' (red): unsorted data, a linked list.",
+      "beats": [
+        {
+          "id": "s09a",
+          "narration": "So when should you reach for this? When an array is sorted, or rotated from sorted, and you need O of log n. Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array, and Search a 2D Matrix all fit. But not when the data is unsorted, or it's a linked list, because you can't jump to the middle.",
+          "delivery": "Coaching tone; a real question at the start; an even, light list for the three problem names; slow down and land 'can't jump to the middle'."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Dusk",
+      "visual": "Golden dusk in the courtyard; three recap lines with the two tool cards out of the satchel. Self-test on the lesson's picture 4 5 6 7 0 1 2: target 5, mid holds 7 (held pause); then the left half lights amber, 5 fits, the right half sinks; '5 is at index 1'. End card '▶ Step through it yourself: Search a rotated array'.",
+      "beats": [
+        {
+          "id": "s10a",
+          "narration": "As the sun goes down, here's what Tara learned. Raw data means scan it. Sorted data means halve it, even when it's rotated, if you first ask which half is in order. And hashed data means jump straight to it.",
+          "delivery": "Warm and settling, slower than before; a small pause between the three lines; stress 'scan', 'halve' and 'jump'."
+        },
+        {
+          "id": "s10b",
+          "speaker": "Tara",
+          "narration": "My turn! I'm looking for five, and mid holds seven. Which half do I keep?",
+          "delivery": "Tara, bright and eager; quick on 'My turn!', stress 'five' and 'seven', a thinking lift on 'which half'."
+        },
+        {
+          "id": "s10c",
+          "narration": "Pause the video here... and work it out.",
+          "delivery": "Gentle and inviting; slow, with a real pause in the middle."
+        },
+        {
+          "id": "s10d",
+          "gap_before": 2.2,
+          "narration": "Four is no bigger than seven, so the left half, four to seven, is in order. Five fits inside it, so keep the left half. Now it's your turn. Open the Stage, and step through Search a rotated array yourself.",
+          "delivery": "Satisfied reveal; stress 'left half' both times; then warm and encouraging, stress 'your turn'."
+        }
+      ]
+    }
+  ]
+}

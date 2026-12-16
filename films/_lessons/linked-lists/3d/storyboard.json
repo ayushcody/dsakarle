@@ -1,0 +1,228 @@
+{
+  "title": "Linked Lists",
+  "lesson": "linked-lists",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "story": "The village fair's treasure hunt: every clue says only where the next one is hidden. Arjun wrote a new clue that must go between clue 2 and clue 3. Lockers (the arrays lesson) would make every later clue shift; the fair's little train shows the other way: carriages joined by couplings, where the order lives in the couplings. The train becomes the site's linked-list picture; Arjun walks it as curr while Tara holds the head; the insert re-hooks two couplings in slow motion while the rest of the train doesn't move an inch. Then the cost side by side, the other tracks, three traps, spot-it, and a dusk recap with a self-test.",
+  "running_example": "traverse 3,5,8,2 -> 18 (data/traverse); insert 25 after position 1 in 10,20,30,40 -> 10,20,25,30,40 (data/insert, main track); array insert shifts 2 (10,000 lockers: 9,998), trap reach 10,20,25 / lost 30,40, self-test head.next.next = 25 (code/examples.json).",
+  "main_track": "insert",
+  "signature": "s06: the coupling from 20 swings off 30 and onto the new carriage 25 in slow motion, 25's coupling already hooked to 30, while 30 and 40 sit on their marks with 'moved: 0'; s07 replays it beside the lockers where 30 and 40 slide one locker along.",
+  "look": "The hill village fair on a clear morning (bunting, striped tents, the little fair train on its track, the village and hills behind); afternoon for the run; a passing cloud for the traps; dusk with string lights for the recap. Nodes are paper carriages that morph into the site's node boxes; next links are thick ink arrows with big heads (coral while changing, green when the insert lands); null is a buffer stop labelled null. Tara teal = head, Arjun indigo = curr, focus coral, found green, error red.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The treasure hunt",
+      "visual": "Fairground; clue cards on posts with arrows drawing from one to the next; the hook question top centre; Arjun with a new card; a gap between clue 2 and 3 with a question mark.",
+      "beats": [
+        {
+          "id": "s01a",
+          "narration": "It's the day of the village fair, and the big event is the treasure hunt. Clue one says: look under the red bench. Under the bench is clue two: check the oak tree. Under the oak is clue three, and so on. Nobody holds the whole route. Each clue knows just one thing: where the next one is hidden."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Arjun",
+          "narration": "I wrote a brand new clue. It has to go between clue two and clue three!"
+        },
+        {
+          "id": "s01c",
+          "narration": "If the clues sat in a row of boxes, Arjun would have to shift every later clue one box along. Here, only two notes need to change. Which two? Let's find out."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "visual": "The locker corridor (arrays lesson): lockers 0..3 holding 10 20 30 40; 25 goes into locker 2, 30 and 40 slide along one locker each; moves counter 2; then 10,000 lockers -> 9,998 moves; the 'Lockers' tool card drops into Tara's satchel.",
+      "beats": [
+        {
+          "id": "s02a",
+          "narration": "First, one tool from the arrays lesson. Remember the locker corridor? Lockers bolted side by side, numbered from zero at the door. Here are four of them, holding ten, twenty, thirty and forty. Now put twenty-five into locker two. There's no gap, so thirty slides into locker three, and forty slides into locker four. That's two moves for four lockers. In a corridor of ten thousand lockers, the same insert takes nine thousand, nine hundred and ninety-eight moves."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "A train of carriages",
+      "visual": "The fair train: carriages on a track, each with its cargo number, couplings as thick arrows, the last coupling to a buffer stop; Tara holds the front carriage; the click sentence lands.",
+      "beats": [
+        {
+          "id": "s03a",
+          "narration": "Now picture the little fair train instead. Each carriage carries its cargo, a value. And each one has a single coupling that hooks it to the carriage behind it. The last carriage's coupling hooks to nothing at all. Tara holds only the front carriage. That's all she needs, because from the front, every coupling leads to the next one."
+        },
+        {
+          "id": "s03b",
+          "speaker": "Tara",
+          "narration": "So to reach the fourth carriage, I walk through the first three?"
+        },
+        {
+          "id": "s03c",
+          "narration": "Exactly. There's no shortcut: you follow the couplings one by one. But here's the good part. A carriage knows only its value and who comes next. So changing a coupling is changing the order."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it: a linked list",
+      "visual": "Match-cut: carriages lose wheels and roofs and become the site's node boxes 12 7 31 5; arrows labelled; head marker; null box; callouts value, next link, end: null.",
+      "beats": [
+        {
+          "id": "s04a",
+          "narration": "Programmers call this a linked list. Each carriage is a node. A node holds a value, like twelve, and a next link: the arrow to the node after it. This list reads twelve, seven, thirty-one, five. The first node is the head, and it's the only one you hold on to. Lose the head, and you lose the whole list. The last node's next link points to null, which means nothing here. It marks the end of the list."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Walk the list",
+      "visual": "Traverse preset 3 5 8 2: Arjun is curr and hops node to node along the arrows; total plate 0 3 8 16 18; visited nodes dim; curr walks off the end into null; nodes visited 4.",
+      "beats": [
+        {
+          "id": "s05a",
+          "narration": "Let's walk a list and add up its values: three, five, eight, two. Arjun plays curr, short for current: the node we're standing on. He starts at the head, and the total is zero. Visit three: the total is three. Then curr moves to curr.next. He follows the arrow to five, and the total is eight. Follow it to eight: sixteen. Follow it to two: eighteen."
+        },
+        {
+          "id": "s05b",
+          "narration": "Two is the last node. Its next link is null, so curr steps off the end — and the walk stops. Four nodes, four visits, each one exactly once. The work grows with the length of the list… so walking it is O of n.",
+          "delivery": "Calm and satisfied; a small pause before 'and the walk stops'; stress 'exactly once' and 'O of n'."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Slip in a clue",
+      "visual": "Insert preset (main track): 10 20 30 40 as carriages; curr hops once to 20; new carriage 25 rolls in on a siding, floating; predict card; slow-motion: 25's coupling hooks 30, then 20's coupling swings to 25; 30 and 40 sit on chalk marks, 'moved: 0'; links changed: 2.",
+      "beats": [
+        {
+          "id": "s06a",
+          "narration": "Now for Arjun's new clue. Our list is ten, twenty, thirty, forty — and we'll insert twenty-five after position one. Curr starts at the head, at position zero… and makes one hop, to twenty. Stop here. This is the node we insert after. Next, make a new node holding twenty-five. For now, it floats free: nothing points at it, and it points at nothing.",
+          "delivery": "Clear and unhurried, like setting up a puzzle; brief pause after 'position zero'; firm on 'Stop here'."
+        },
+        {
+          "id": "s06b",
+          "speaker": "Tara",
+          "narration": "Two couplings have to change… which one do we hook first?",
+          "delivery": "Curious and a little unsure; a thinking pause after 'change', rising on 'first'."
+        },
+        {
+          "id": "s06c",
+          "narration": "Pause the video here — and choose.",
+          "delivery": "Gentle invitation, slow; a beat before 'and choose'."
+        },
+        {
+          "id": "s06d",
+          "gap_before": 2.5,
+          "narration": "The new node's link goes first. node.next equals curr.next — so twenty-five points at thirty too, and the rest of the train is safe. Then, curr.next equals node, so twenty now points at twenty-five. Now look at the train. Thirty didn't move. Forty didn't move. Not one carriage slid an inch! Two links changed… and that's the whole insert: ten, twenty, twenty-five, thirty, forty.",
+          "delivery": "Slow and deliberate, savouring each link; read each dot as 'dot'; quiet wonder on 'Not one carriage slid an inch'; stress 'Two'."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Lockers vs links",
+      "visual": "Split: lockers on the left (30 and 40 slide, moves 2 then 9,998, O(n)), the train on the right (2 link writes, O(1)); then the catch: reaching position 999 = 999 hops vs 1 jump.",
+      "beats": [
+        {
+          "id": "s07a",
+          "narration": "Side by side, the difference is plain. In the lockers, an insert near the door shifts everything after it. Four lockers: two moves. Ten thousand lockers… nine thousand, nine hundred and ninety-eight moves. That grows with n, so it's O of n. In the list, once you stand on the right node, the insert is just two link writes — however long the list is. That's O of one.",
+          "delivery": "Even and comparing; let 'nine thousand, nine hundred and ninety-eight' land heavily; lighter and quicker on 'just two link writes'."
+        },
+        {
+          "id": "s07b",
+          "narration": "The catch is getting there. To reach position nine hundred and ninety-nine, a list makes nine hundred and ninety-nine hops from the head — while an array jumps straight there. So a list wins when you already hold the spot.",
+          "delivery": "Honest, slightly cautionary; stress 'catch' and 'already'."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The other moves",
+      "visual": "Three quick shots from the Stage presets: delete 30 from 10 20 30 40 (20's arrow bypasses to 40); reverse 1 2 3 4 (arrows flip, 4 3 2 1); merge 1 3 5 and 2 4 6 into 1..6.",
+      "beats": [
+        {
+          "id": "s08a",
+          "narration": "The same small moves do everything else. To delete thirty, the node before it simply points past it — straight to forty. To reverse, turn every arrow around… and one, two, three, four becomes four, three, two, one. To merge, zip two sorted lists — one, three, five and two, four, six — into one sorted list. Each of these has its own track on the Stage.",
+          "delivery": "Brisk and bright, a quick tour; a small pause before each 'To…'; stress 'past', 'around' and 'zip'."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Three traps",
+      "visual": "A cloud passes. Trap 1 in red: 20's coupling hooks 25 first, 25 then points at itself, 30 and 40 roll away (lost); fixed in green. Trap 2: curr on null asks for next, red 'crash' then the null check. Trap 3: 'list[3]' crossed out, walk 3 hops.",
+      "beats": [
+        {
+          "id": "s09a",
+          "narration": "Three traps catch almost everyone. First… the wrong order. Change twenty's link before the new node is hooked on, and twenty-five can only copy a link that now points at itself.",
+          "delivery": "Serious, a touch of warning; pause after 'First'; slow down on 'points at itself'."
+        },
+        {
+          "id": "s09b",
+          "speaker": "Tara",
+          "narration": "Oh no! Thirty and forty just rolled away!",
+          "delivery": "Genuine alarm, quick and bright; stress 'rolled away'."
+        },
+        {
+          "id": "s09c",
+          "narration": "Nothing points at them any more, so they're lost. Always hook the new node first. Second — null at the end. Asking null for its next link crashes, so check that curr isn't null before you step. Third — jumping to the k-th carriage. A list has no locker numbers, so you walk k steps from the head.",
+          "delivery": "Reassuring after the shock; firm on 'Always'; a steady, list-like pace for 'Second' and 'Third'."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Spot it",
+      "visual": "Cards sort into 'reach for a list' (Reverse Linked List, Merge Two Sorted Lists, Remove Nth Node From End) and 'not this' (k-th fast -> array, look up by value -> hash map, loops -> fast and slow pointers).",
+      "beats": [
+        {
+          "id": "s10a",
+          "narration": "So when do you reach for a linked list? When a problem hands you a head instead of an array — or when the job is rewiring the order. Reverse Linked List, Merge Two Sorted Lists, and Remove Nth Node From End all live here. Need the k-th element fast? Use an array. Looking something up by value? Use a hash map. And a list that loops back… that's a job for fast and slow pointers.",
+          "delivery": "Practical, quick-sorting tone; question-and-answer rhythm; a small pause before 'that's a job'."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "At dusk",
+      "visual": "Dusk at the fair, string lights; three recap lines with the Lockers tool card; Tara's self-test on the inserted list; the held pause; Arjun hops head -> 20 -> 25, which glows green; end card 'Step through it yourself' with the Insert track.",
+      "beats": [
+        {
+          "id": "s11a",
+          "narration": "The fair lights come on, and the treasure hunt is ready. Here's what Tara learned. A node holds a value and a next link — and you hold only the head. Reaching a spot means walking from the head, one link at a time. And once you're there, an insert or a delete is just a couple of link writes. Nothing slides.",
+          "delivery": "Warm, winding down at dusk; unhurried; stress 'only the head' and 'Nothing slides'."
+        },
+        {
+          "id": "s11b",
+          "speaker": "Tara",
+          "narration": "My turn to test you! After the insert… what does head dot next dot next hold?",
+          "delivery": "Playful and excited; a thinking pause after 'insert'; say 'head dot next dot next' slowly and clearly."
+        },
+        {
+          "id": "s11c",
+          "narration": "Pause the video here, and work it out.",
+          "delivery": "Soft, slow and encouraging."
+        },
+        {
+          "id": "s11d",
+          "gap_before": 2.2,
+          "narration": "Twenty-five. From the head at ten, one hop to twenty… and a second hop to twenty-five: Arjun's new clue. Now it's your turn. Open the Stage, pick Insert, and step through it yourself.",
+          "delivery": "Bright reveal, then a warm send-off; pause after 'twenty'; stress 'your turn'."
+        }
+      ]
+    }
+  ]
+}

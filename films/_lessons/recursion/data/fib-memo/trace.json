@@ -1,0 +1,2483 @@
+{
+  "tracer": "recursion/fib-memo",
+  "title": "Memoization",
+  "label": "Memoization: never solve twice",
+  "lesson": "recursion",
+  "anchors": {
+    "call": "Call fib(k), passing the shared memo",
+    "base": "Base case: k < 2 returns k",
+    "hit": "Memo hit: return the saved answer",
+    "compute": "Miss: ask fib(k - 1), then fib(k - 2)",
+    "store": "Save memo[k] = a + b and return it"
+  },
+  "vars": [
+    {
+      "name": "k",
+      "label": "k",
+      "role": "ptrB"
+    },
+    {
+      "name": "a",
+      "label": "fib(k - 1)",
+      "role": "value"
+    },
+    {
+      "name": "b",
+      "label": "fib(k - 2)",
+      "role": "value"
+    },
+    {
+      "name": "result",
+      "label": "returns",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "fib(5): watch the memo save calls",
+    "value": {
+      "n": 5
+    }
+  },
+  "result": 5,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 5,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(5) is called with an empty memo.",
+      "at": "call",
+      "gauge": {
+        "value": 1,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "in-memo",
+        "kind": "choice",
+        "prompt": "fib(5) was just called. Is fib(5) already in the memo?",
+        "options": [
+          "No, not yet",
+          "Yes, it is saved"
+        ],
+        "answer": "No, not yet",
+        "why": "Nothing has stored memo[5] yet, so this call must work it out from fib(4) and fib(3).",
+        "hint": "Look at slot 5 in the memo. Is it empty?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 5,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "memo[5] is empty, so fib(5) must ask fib(4) first, then fib(3).",
+      "at": "compute",
+      "gauge": {
+        "value": 1,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 4,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(4) is called. That is call number 2, and the stack is 2 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 2,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "in-memo",
+        "kind": "choice",
+        "prompt": "fib(4) was just called. Is fib(4) already in the memo?",
+        "options": [
+          "Yes, it is saved",
+          "No, not yet"
+        ],
+        "answer": "No, not yet",
+        "why": "Nothing has stored memo[4] yet, so this call must work it out from fib(3) and fib(2).",
+        "hint": "Look at slot 4 in the memo. Is it empty?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 4,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "memo[4] is empty, so fib(4) must ask fib(3) first, then fib(2).",
+      "at": "compute",
+      "gauge": {
+        "value": 2,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 3,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(3) is called. That is call number 3, and the stack is 3 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 3,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "in-memo",
+        "kind": "choice",
+        "prompt": "fib(3) was just called. Is fib(3) already in the memo?",
+        "options": [
+          "No, not yet",
+          "Yes, it is saved"
+        ],
+        "answer": "No, not yet",
+        "why": "Nothing has stored memo[3] yet, so this call must work it out from fib(2) and fib(1).",
+        "hint": "Look at slot 3 in the memo. Is it empty?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 3,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "memo[3] is empty, so fib(3) must ask fib(2) first, then fib(1).",
+      "at": "compute",
+      "gauge": {
+        "value": 3,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 2,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(2) is called. That is call number 4, and the stack is 4 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 4,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "in-memo",
+        "kind": "choice",
+        "prompt": "fib(2) was just called. Is fib(2) already in the memo?",
+        "options": [
+          "Yes, it is saved",
+          "No, not yet"
+        ],
+        "answer": "No, not yet",
+        "why": "Nothing has stored memo[2] yet, so this call must work it out from fib(1) and fib(0).",
+        "hint": "Look at slot 2 in the memo. Is it empty?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 2,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "memo[2] is empty, so fib(2) must ask fib(1) first, then fib(0).",
+      "at": "compute",
+      "gauge": {
+        "value": 4,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "pending"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3",
+                "c4"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 1,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(1) is called. That is call number 5, and the stack is 5 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 5,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "active"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3"
+              ],
+              "marks": [
+                {
+                  "id": "c4",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 1,
+        "a": null,
+        "b": null,
+        "result": 1
+      },
+      "say": "1 < 2 is the base case: fib(1) returns 1 with no memo needed.",
+      "at": "base",
+      "gauge": {
+        "value": 5,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "pending"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3",
+                "c5"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 0,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(0) is called. That is call number 6, and the stack is 5 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 6,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "active"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c3"
+              ],
+              "marks": [
+                {
+                  "id": "c5",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 0,
+        "a": null,
+        "b": null,
+        "result": 0
+      },
+      "say": "0 < 2 is the base case: fib(0) returns 0 with no memo needed.",
+      "at": "base",
+      "gauge": {
+        "value": 6,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "fib-returns",
+        "kind": "choice",
+        "prompt": "fib(1) gave 1 and fib(0) gave 0. What does fib(2) save and return?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": "1",
+        "why": "fib(2) = fib(1) + fib(0) = 1 + 0 = 1, and it goes into memo[2].",
+        "hint": "Add the two answers that came back."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "active"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2"
+              ],
+              "marks": [
+                {
+                  "id": "c3",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 2,
+        "a": null,
+        "b": 0,
+        "result": 1
+      },
+      "say": "fib(2) = 1 + 0 = 1. Save it in memo[2] so nobody solves it again.",
+      "at": "store",
+      "gauge": {
+        "value": 6,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "pending"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2",
+                "c6"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 1,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(1) is called. That is call number 7, and the stack is 4 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 7,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "active"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c2"
+              ],
+              "marks": [
+                {
+                  "id": "c6",
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 1,
+        "a": null,
+        "b": null,
+        "result": 1
+      },
+      "say": "1 < 2 is the base case: fib(1) returns 1 with no memo needed.",
+      "at": "base",
+      "gauge": {
+        "value": 7,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "fib-returns",
+        "kind": "choice",
+        "prompt": "fib(2) gave 1 and fib(1) gave 1. What does fib(3) save and return?",
+        "options": [
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": "2",
+        "why": "fib(3) = fib(2) + fib(1) = 1 + 1 = 2, and it goes into memo[3].",
+        "hint": "Add the two answers that came back."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "active"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 2"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1"
+              ],
+              "marks": [
+                {
+                  "id": "c2",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                2,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 3,
+        "a": null,
+        "b": 1,
+        "result": 2
+      },
+      "say": "fib(3) = 1 + 1 = 2. Save it in memo[3] so nobody solves it again.",
+      "at": "store",
+      "gauge": {
+        "value": 7,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "pending"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 2"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c7",
+                  "label": "fib(2)",
+                  "parent": "c1",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1",
+                "c7"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                2,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 2,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(2) is called. That is call number 8, and the stack is 3 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 8,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "in-memo",
+        "kind": "choice",
+        "prompt": "fib(2) was just called. Is fib(2) already in the memo?",
+        "options": [
+          "Yes, it is saved",
+          "No, not yet"
+        ],
+        "answer": "Yes, it is saved",
+        "why": "memo[2] was filled in earlier, so fib(2) answers at once instead of recursing again.",
+        "hint": "Look at slot 2 in the memo. Is it empty?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "active"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 2"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c7",
+                  "label": "fib(2)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 1 (memo)"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c1"
+              ],
+              "marks": [
+                {
+                  "id": "c7",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                2,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 2,
+        "a": null,
+        "b": null,
+        "result": 1
+      },
+      "say": "memo[2] holds 1, so fib(2) returns it at once. Plain recursion would make 2 more calls here.",
+      "at": "hit",
+      "gauge": {
+        "value": 8,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "fib-returns",
+        "kind": "choice",
+        "prompt": "fib(3) gave 2 and fib(2) gave 1. What does fib(4) save and return?",
+        "options": [
+          "4",
+          "2",
+          "3"
+        ],
+        "answer": "3",
+        "why": "fib(4) = fib(3) + fib(2) = 2 + 1 = 3, and it goes into memo[4].",
+        "hint": "Add the two answers that came back."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "active"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "= 3"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 2"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c7",
+                  "label": "fib(2)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 1 (memo)"
+                }
+              ],
+              "stack": [
+                "c0"
+              ],
+              "marks": [
+                {
+                  "id": "c1",
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                2,
+                3,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 4,
+        "a": null,
+        "b": 1,
+        "result": 3
+      },
+      "say": "fib(4) = 2 + 1 = 3. Save it in memo[4] so nobody solves it again.",
+      "at": "store",
+      "gauge": {
+        "value": 8,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "pending"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "= 3"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 2"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c7",
+                  "label": "fib(2)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 1 (memo)"
+                },
+                {
+                  "id": "c8",
+                  "label": "fib(3)",
+                  "parent": "c0",
+                  "status": "active"
+                }
+              ],
+              "stack": [
+                "c0",
+                "c8"
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                2,
+                3,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 3,
+        "a": null,
+        "b": null,
+        "result": null
+      },
+      "say": "fib(3) is called. That is call number 9, and the stack is 2 deep.",
+      "at": "call",
+      "gauge": {
+        "value": 9,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "in-memo",
+        "kind": "choice",
+        "prompt": "fib(3) was just called. Is fib(3) already in the memo?",
+        "options": [
+          "No, not yet",
+          "Yes, it is saved"
+        ],
+        "answer": "Yes, it is saved",
+        "why": "memo[3] was filled in earlier, so fib(3) answers at once instead of recursing again.",
+        "hint": "Look at slot 3 in the memo. Is it empty?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "active"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "= 3"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 2"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c7",
+                  "label": "fib(2)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 1 (memo)"
+                },
+                {
+                  "id": "c8",
+                  "label": "fib(3)",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "= 2 (memo)"
+                }
+              ],
+              "stack": [
+                "c0"
+              ],
+              "marks": [
+                {
+                  "id": "c8",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                2,
+                3,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 3,
+        "a": null,
+        "b": null,
+        "result": 2
+      },
+      "say": "memo[3] holds 2, so fib(3) returns it at once. Plain recursion would make 4 more calls here.",
+      "at": "hit",
+      "gauge": {
+        "value": 9,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      },
+      "predict": {
+        "tag": "fib-returns",
+        "kind": "choice",
+        "prompt": "fib(4) gave 3 and fib(3) gave 2. What does fib(5) save and return?",
+        "options": [
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": "5",
+        "why": "fib(5) = fib(4) + fib(3) = 3 + 2 = 5, and it goes into memo[5].",
+        "hint": "Add the two answers that came back."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "scene": {
+              "kind": "call-tree",
+              "calls": [
+                {
+                  "id": "c0",
+                  "label": "fib(5)",
+                  "parent": null,
+                  "status": "returned",
+                  "result": "= 5"
+                },
+                {
+                  "id": "c1",
+                  "label": "fib(4)",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "= 3"
+                },
+                {
+                  "id": "c2",
+                  "label": "fib(3)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 2"
+                },
+                {
+                  "id": "c3",
+                  "label": "fib(2)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c4",
+                  "label": "fib(1)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c5",
+                  "label": "fib(0)",
+                  "parent": "c3",
+                  "status": "returned",
+                  "result": "= 0"
+                },
+                {
+                  "id": "c6",
+                  "label": "fib(1)",
+                  "parent": "c2",
+                  "status": "returned",
+                  "result": "= 1"
+                },
+                {
+                  "id": "c7",
+                  "label": "fib(2)",
+                  "parent": "c1",
+                  "status": "returned",
+                  "result": "= 1 (memo)"
+                },
+                {
+                  "id": "c8",
+                  "label": "fib(3)",
+                  "parent": "c0",
+                  "status": "returned",
+                  "result": "= 2 (memo)"
+                }
+              ],
+              "stack": [],
+              "marks": [
+                {
+                  "id": "c0",
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "memo",
+              "cells": [
+                null,
+                null,
+                1,
+                2,
+                3,
+                5
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "k": 5,
+        "a": null,
+        "b": 2,
+        "result": 5
+      },
+      "say": "fib(5) = 3 + 2 = 5, saved in memo[5]. That took 9 calls; plain recursion needs 15.",
+      "at": "store",
+      "gauge": {
+        "value": 9,
+        "max": 15,
+        "label": "Calls made (plain recursion: 15)"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "compute",
+      "rule": "Miss: ask fib(k - 1), then fib(k - 2)",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "compute",
+      "rule": "Miss: ask fib(k - 1), then fib(k - 2)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "compute",
+      "rule": "Miss: ask fib(k - 1), then fib(k - 2)",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "compute",
+      "rule": "Miss: ask fib(k - 1), then fib(k - 2)",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "base",
+      "rule": "Base case: k < 2 returns k",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "base",
+      "rule": "Base case: k < 2 returns k",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "store",
+      "rule": "Save memo[k] = a + b and return it",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "base",
+      "rule": "Base case: k < 2 returns k",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "store",
+      "rule": "Save memo[k] = a + b and return it",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "hit",
+      "rule": "Memo hit: return the saved answer",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "store",
+      "rule": "Save memo[k] = a + b and return it",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "call",
+      "rule": "Call fib(k), passing the shared memo",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "hit",
+      "rule": "Memo hit: return the saved answer",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "store",
+      "rule": "Save memo[k] = a + b and return it",
+      "from": 21,
+      "to": 21
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "in-memo",
+      "kind": "choice",
+      "prompt": "fib(5) was just called. Is fib(5) already in the memo?",
+      "options": [
+        "No, not yet",
+        "Yes, it is saved"
+      ],
+      "answer": "No, not yet",
+      "why": "Nothing has stored memo[5] yet, so this call must work it out from fib(4) and fib(3).",
+      "hint": "Look at slot 5 in the memo. Is it empty?"
+    },
+    {
+      "frame": 2,
+      "tag": "in-memo",
+      "kind": "choice",
+      "prompt": "fib(4) was just called. Is fib(4) already in the memo?",
+      "options": [
+        "Yes, it is saved",
+        "No, not yet"
+      ],
+      "answer": "No, not yet",
+      "why": "Nothing has stored memo[4] yet, so this call must work it out from fib(3) and fib(2).",
+      "hint": "Look at slot 4 in the memo. Is it empty?"
+    },
+    {
+      "frame": 4,
+      "tag": "in-memo",
+      "kind": "choice",
+      "prompt": "fib(3) was just called. Is fib(3) already in the memo?",
+      "options": [
+        "No, not yet",
+        "Yes, it is saved"
+      ],
+      "answer": "No, not yet",
+      "why": "Nothing has stored memo[3] yet, so this call must work it out from fib(2) and fib(1).",
+      "hint": "Look at slot 3 in the memo. Is it empty?"
+    },
+    {
+      "frame": 6,
+      "tag": "in-memo",
+      "kind": "choice",
+      "prompt": "fib(2) was just called. Is fib(2) already in the memo?",
+      "options": [
+        "Yes, it is saved",
+        "No, not yet"
+      ],
+      "answer": "No, not yet",
+      "why": "Nothing has stored memo[2] yet, so this call must work it out from fib(1) and fib(0).",
+      "hint": "Look at slot 2 in the memo. Is it empty?"
+    },
+    {
+      "frame": 11,
+      "tag": "fib-returns",
+      "kind": "choice",
+      "prompt": "fib(1) gave 1 and fib(0) gave 0. What does fib(2) save and return?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": "1",
+      "why": "fib(2) = fib(1) + fib(0) = 1 + 0 = 1, and it goes into memo[2].",
+      "hint": "Add the two answers that came back."
+    },
+    {
+      "frame": 14,
+      "tag": "fib-returns",
+      "kind": "choice",
+      "prompt": "fib(2) gave 1 and fib(1) gave 1. What does fib(3) save and return?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": "2",
+      "why": "fib(3) = fib(2) + fib(1) = 1 + 1 = 2, and it goes into memo[3].",
+      "hint": "Add the two answers that came back."
+    },
+    {
+      "frame": 16,
+      "tag": "in-memo",
+      "kind": "choice",
+      "prompt": "fib(2) was just called. Is fib(2) already in the memo?",
+      "options": [
+        "Yes, it is saved",
+        "No, not yet"
+      ],
+      "answer": "Yes, it is saved",
+      "why": "memo[2] was filled in earlier, so fib(2) answers at once instead of recursing again.",
+      "hint": "Look at slot 2 in the memo. Is it empty?"
+    },
+    {
+      "frame": 17,
+      "tag": "fib-returns",
+      "kind": "choice",
+      "prompt": "fib(3) gave 2 and fib(2) gave 1. What does fib(4) save and return?",
+      "options": [
+        "4",
+        "2",
+        "3"
+      ],
+      "answer": "3",
+      "why": "fib(4) = fib(3) + fib(2) = 2 + 1 = 3, and it goes into memo[4].",
+      "hint": "Add the two answers that came back."
+    },
+    {
+      "frame": 19,
+      "tag": "in-memo",
+      "kind": "choice",
+      "prompt": "fib(3) was just called. Is fib(3) already in the memo?",
+      "options": [
+        "No, not yet",
+        "Yes, it is saved"
+      ],
+      "answer": "Yes, it is saved",
+      "why": "memo[3] was filled in earlier, so fib(3) answers at once instead of recursing again.",
+      "hint": "Look at slot 3 in the memo. Is it empty?"
+    },
+    {
+      "frame": 20,
+      "tag": "fib-returns",
+      "kind": "choice",
+      "prompt": "fib(4) gave 3 and fib(3) gave 2. What does fib(5) save and return?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": "5",
+      "why": "fib(5) = fib(4) + fib(3) = 3 + 2 = 5, and it goes into memo[5].",
+      "hint": "Add the two answers that came back."
+    }
+  ]
+}

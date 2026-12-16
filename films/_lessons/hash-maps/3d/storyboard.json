@@ -1,0 +1,248 @@
+{
+  "title": "Hash Maps & Sets",
+  "lesson": "hash-maps",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "story": "The village opens a library with one million books on ten thousand shelves. Tara wants one book, The Monsoon Map, and fears a million looks. Her brother Arjun, who helps at the library, walks straight to one shelf. His secret is the library's one rule: a little arithmetic machine turns any title into a shelf number, and the shelf is reached at once, like a numbered locker. The film names the parts (key, value, hash function, bucket, collision, chaining), runs the Stage's put and get preset on five buckets, races searching against hashing, uses the map for Two Sum at the library's bookmark sale, shows three traps, sorts problems, and ends at dusk with a self-test.",
+  "running_example": "put-get preset (data/put-get/trace.json): put 12 a, put 8 b, put 17 c, put 12 d, get 17 -> c, get 22 -> nothing, key % 5. Two Sum preset (data/two-sum/trace.json): nums 8 3 2 4 6, target 9 -> [1, 4]. Library numbers from code/examples.json: The Monsoon Map -> shelf 6404 of 10,000; Lantern Songs and Festival Poems both -> 2388. Self-test: key 6 -> bucket 1 (the lesson's shape).",
+  "signature": "s03: Arjun drops the title card into the brass hash machine; its gears spin, the digits 6404 roll up, and a shaft of light falls from the sky onto exactly one shelf in a field of ten thousand while every other shelf dims.",
+  "look": "Morning in the hill village (the TRW valley): a field of ten thousand paper bookcases on the graph-paper ground, receding into hazy hills under a clear sky. A brass and coral hash machine with turning gears. The diagram is one tall bookcase whose five shelves are the five buckets. The day warms to golden dusk for the recap, when the library lamps come on. Role colours: Tara teal, Arjun indigo (he walks i in Two Sum), focus coral, found green, mistakes red, the new entry amber.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A million books",
+      "chapter": "The question",
+      "visual": "Crane over a field of bookcases to the horizon; Tara at the door with a counter of looks; Arjun walks straight to one shelf and hands her the book; title card.",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "The village has a brand new library, with one million books. Tara wants just one of them, a book called The Monsoon Map. If she checks shelf after shelf, it could take a million looks. But her brother Arjun, who helps at the library, walks straight to one shelf, and hands it over."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Tara",
+          "narration": "How did you do that? You didn't even look around!"
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "That's our question today. How can you find any one thing at once, without searching for it? Arjun's trick has a name. It's called a hash map, and by the end of this film, you'll be able to use it yourself."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "chapter": "What you need first",
+      "visual": "Callback: the locker corridor, a jump arc straight to locker 7,342; card 'Jump by number' drops into Tara's satchel. Then the brass machine: a title goes in, gears turn, a number comes out; the same title twice gives the same number; card 'Title to number'.",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Tara needs two tools first, and she already has the first one. Remember the corridor of lockers? Every locker is the same width, numbered from zero. To reach locker seven thousand, three hundred and forty-two, you don't open any others. The number tells you exactly where it is, so you jump straight there. Jumping by number is instant."
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "But a book has a title, not a number. So the second tool is a little arithmetic machine. Drop a title in, it does a few sums with the letters, and out comes a number. Drop the same title in again, and you get the same number, every single time. This machine is called a hash function."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The library rule",
+      "chapter": "The idea",
+      "visual": "Signature: Arjun drops The Monsoon Map into the machine; gears spin; 6404 rolls up; a shaft of light lands on one shelf among ten thousand; the rest dim. Then Lantern Songs and Festival Poems both go to shelf 2388 and sit side by side. The click sentence lands.",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Now put the two tools together, and you get the library's one rule. Arjun drops the title into the machine. The gears turn... and out comes a number: shelf six thousand, four hundred and four. Now he jumps straight there, just like a locker. One shelf out of ten thousand.",
+          "delivery": "Quiet wonder that builds; let 'The gears turn...' hang, then land 'shelf six thousand, four hundred and four' clearly; stress 'one rule' and 'One shelf'."
+        },
+        {
+          "id": "s03b",
+          "speaker": "Tara",
+          "narration": "But wait... what if two different titles get the same shelf number?",
+          "delivery": "Tara, curious and a little worried; short pause after 'wait', lift on 'same'."
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "That happens — and it's fine. Lantern Songs and Festival Poems both come out as shelf two thousand, three hundred and eighty-eight. They simply sit side by side, and Arjun glances along that one short shelf. So here is the whole idea. A hash function turns a key into a bucket number, so you only ever search one small bucket — never the whole collection.",
+          "delivery": "Warm and reassuring; slow down for the last sentence, stress 'one small bucket', pause before 'never'."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it",
+      "chapter": "Name it",
+      "visual": "Match-cut: the camera pushes into one bookcase; it grows into the diagram: five shelves become buckets 0 to 4, with index plates; a title card becomes a key chip; the machine shows key % 5. Labels appear on the words: key, value, hash function, bucket, collision, chaining.",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Let's give every part its real name. The title you look things up by is the key. What you store under it is the value. The machine is the hash function, and each shelf is a bucket. Our keys will be small numbers, and our machine is just key mod five: divide by five, and keep the remainder. That gives five buckets, numbered zero to four. Two keys in one bucket is a collision... and keeping them side by side is called chaining.",
+          "delivery": "Clear and unhurried, like naming things on a tour; stress each new word: key, value, hash function, bucket, collision, chaining."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Put and get",
+      "chapter": "Watch it run",
+      "visual": "The Stage's put-get preset, frame by frame on the bucket bookcase: hash line at top, entry tiles chained on shelves, entries counter on the right. Predict pause on put 17 (collision). Compare highlights walk the chain; found green, missing red.",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Let's run it, step by step. Put key twelve, with the value A. Twelve mod five is two, so it goes into bucket two. Next, put eight, with the value B. Eight mod five is three, so bucket three. Now put seventeen, with the value C. Seventeen mod five is two again... and bucket two already holds twelve. Pause. What happens next?",
+          "delivery": "Steady, step-by-step pace; stress each remainder; slow right down at 'already holds twelve', then a real pause before 'What happens next?'"
+        },
+        {
+          "id": "s05b",
+          "speaker": "narrator",
+          "gap_before": 2.5,
+          "narration": "Seventeen is chained after twelve. The map compares seventeen with twelve, sees they're different keys, and adds the new entry at the end. Nothing is overwritten. Now put twelve again, this time with the value D. It goes to bucket two. Compare with twelve — it's the same key! So its value is replaced: A becomes D, and no new entry is added.",
+          "delivery": "Confident answer, then a small lift of surprise on 'it's the same key'; stress 'chained', 'overwritten' and 'replaced'."
+        },
+        {
+          "id": "s05c",
+          "speaker": "narrator",
+          "narration": "Now get seventeen. Seventeen mod five is two, so we look only in bucket two. Twelve? No. Seventeen? Yes — and its value is C. Last, get twenty-two. Twenty-two mod five is also two. Twelve? No. Seventeen? No. The chain ends, so get returns nothing. Each time, only one bucket was searched, and the other four were never touched.",
+          "delivery": "Brisk checking rhythm on the question-and-answer pairs; a pleased 'Yes'; slow and firm on the last sentence, stress 'one bucket'."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Search or compute",
+      "chapter": "Slow vs smart",
+      "visual": "Split race in the library: a searcher walks shelf after shelf with a looks counter racing toward 1,000,000 (O(n)); the machine computes one shelf: 1 bucket (O(1) on average). Then one bucket overfills into a long chain (red, O(n)) and the bookcase doubles its shelves and spreads them out (green).",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "So why is this so fast? The slow way checks the books one by one. With a million books, the work grows with the books. That's O of n. A hash map does one little sum, and checks one short bucket. Ten books or a million, it's about one step — O of one, on average.",
+          "delivery": "Thoughtful contrast; drag 'one by one' a little, then speed up for the hash map; stress 'one step', pause before 'O of one'."
+        },
+        {
+          "id": "s06b",
+          "speaker": "narrator",
+          "narration": "Why only on average? If many keys crowd into one bucket, its chain grows long, and a lookup has to walk all of it. In the worst case, that's O of n again. So real hash maps add more buckets as they fill up... and spread the keys out again, so every chain stays short.",
+          "delivery": "Honest, slightly cautionary; stress 'crowd' and 'worst case', then relax into the fix."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Two Sum",
+      "chapter": "Two Sum",
+      "visual": "The library's bookmark sale: five bookmarks priced 8 3 2 4 6 (indexes 0 to 4). Arjun walks i along them; a 'need' plate shows 9 minus the price; the seen bookcase stores number to index. At 6, need 3 is found in bucket 3 from index 1; answer [1, 4]. Counter card: 1,000 prices, 499,500 pairs vs 1,000 lookups.",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "Tara",
+          "narration": "I have exactly nine rupees. Which two bookmarks can I buy?",
+          "delivery": "Tara, excited and playful; stress 'nine', rising curiosity on 'which two'."
+        },
+        {
+          "id": "s07b",
+          "speaker": "narrator",
+          "narration": "This is a famous problem, called Two Sum. The slow way tries every pair. The smart way walks once, left to right, keeping a map of the prices it has passed. At each price, ask: which partner would make nine? Eight needs one. It isn't in the map, so store eight. Three needs six. Not there, so store three. Two needs seven, and four needs five. Neither is there... so store them both.",
+          "delivery": "Steady and a bit playful, a walking rhythm; stress 'partner'; each 'needs' line short and even."
+        },
+        {
+          "id": "s07c",
+          "speaker": "narrator",
+          "narration": "Finally, six needs three. Look only in bucket three — and three is there, stored from index one. So the answer is index one, and index four. One walk, and one quick lookup per price. For a thousand prices, every pair means about half a million checks. The map needs just a thousand lookups.",
+          "delivery": "Small triumph on 'three is there'; stress 'index one' and 'index four'; contrast 'half a million' against 'just a thousand'."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Three traps",
+      "chapter": "Traps",
+      "visual": "Three vignettes, each red then green: (1) keys come out 12, 17, 8, not 8, 12, 17; fix: sort them. (2) River Tales stored on shelf 4377, renamed River Tale, the machine sends you to shelf 8202: nothing there; fix: keys that never change. (3) Two Sum with 5 1 3 4 and target 10: store first and 5 pairs with itself [0, 0]; fix: check, then store.",
+      "beats": [
+        {
+          "id": "s08a",
+          "speaker": "narrator",
+          "narration": "Three traps catch almost everyone. The first is expecting order. A hash scatters keys on purpose, so twelve, seventeen and eight don't come out sorted. Need order? Then sort the keys. The second is changing a key after you store it. The new title gives a new shelf, so you look in the wrong place, and find nothing. That's why Python won't let a list be a key.",
+          "delivery": "Friendly warning, a touch conspiratorial; stress 'on purpose' and 'wrong place'; brief pause before each trap."
+        },
+        {
+          "id": "s08b",
+          "speaker": "narrator",
+          "narration": "And the third, in Two Sum: storing a number before you look for its partner. With five, one, three and four, and a target of ten... the five would find itself, and pair with itself. So always check first — then store.",
+          "delivery": "Wry, a little amused at 'find itself'; slow and firm on the rule, stress 'check first'."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Spot it",
+      "chapter": "Spot it",
+      "visual": "Problem cards slide onto two tables: 'reach for it' (green): Two Sum, Valid Anagram, Longest Consecutive Sequence; 'not this' (red): keys in sorted order, ranges like 10 to 20, keys only a to z.",
+      "beats": [
+        {
+          "id": "s09a",
+          "speaker": "narrator",
+          "narration": "So when should you reach for a hash map? When a problem asks: have I seen this before? Or, how many times? Or, where is the partner? Two Sum, Valid Anagram, and Longest Consecutive Sequence all ask that. But if you need the keys in order, or a range, like everything between ten and twenty, reach for something else. Or if your keys are just the letters a to z.",
+          "delivery": "Coaching tone; read the three questions as real questions, with a beat between them; a light, even list for the problem names."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Lamps on",
+      "chapter": "Recap",
+      "visual": "Dusk; library lamps glow; three recap lines; the two tool cards come back out of the satchel. Self-test: key 6 hovers over the machine (held); on the answer the beam lands on bucket 1, '6 % 5 = 1'. End card: 'Your turn. Step through it yourself' with the Stage track 'Put & get'.",
+      "beats": [
+        {
+          "id": "s10a",
+          "speaker": "narrator",
+          "narration": "As the lamps come on, here's what Tara learned. Jumping by number is instant. A hash function turns any key into that number — the same one, every time. And so you search one small bucket, never the whole library. That's O of one, on average.",
+          "delivery": "Warm and settling, slower than before; a small pause between the three lines; stress 'instant', 'same one' and 'one small bucket'."
+        },
+        {
+          "id": "s10b",
+          "speaker": "Tara",
+          "narration": "My turn! Five buckets, key mod five... so where does key six go?",
+          "delivery": "Tara, bright and eager; quick on 'My turn', a thinking pause before 'so where', stress 'six'."
+        },
+        {
+          "id": "s10c",
+          "speaker": "narrator",
+          "narration": "Pause the video here... and work it out.",
+          "delivery": "Gentle and inviting; slow, with a real pause in the middle."
+        },
+        {
+          "id": "s10d",
+          "speaker": "narrator",
+          "gap_before": 2.2,
+          "narration": "Six mod five is one, so key six goes into bucket one. Now it's your turn. Open the Stage, and step through put and get yourself.",
+          "delivery": "Satisfied reveal; stress 'bucket one'; then warm and encouraging, stress 'your turn'."
+        }
+      ]
+    }
+  ]
+}

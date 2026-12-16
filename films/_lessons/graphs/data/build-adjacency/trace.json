@@ -1,0 +1,3121 @@
+{
+  "tracer": "graphs/build-adjacency",
+  "title": "Build an adjacency list",
+  "label": "Build the lists",
+  "lesson": "graphs",
+  "anchors": {
+    "init": "Give every node an empty list of neighbours",
+    "read": "Take the next edge u-v",
+    "forward": "Add v to the list of u",
+    "back": "Undirected: also add u to the list of v",
+    "done": "Return the lists"
+  },
+  "vars": [
+    {
+      "name": "edge",
+      "label": "edge being stored",
+      "role": "focus"
+    },
+    {
+      "name": "stored",
+      "label": "edges stored",
+      "role": "value"
+    },
+    {
+      "name": "entries",
+      "label": "list entries",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Undirected: a diamond with a tail",
+    "value": {
+      "n": 5,
+      "directed": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "result": {
+    "adj": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": null,
+        "stored": 0,
+        "entries": 0
+      },
+      "say": "5 nodes and 5 edges to store. Every node starts with an empty list of neighbours.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Edges stored"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "focus"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-1",
+        "stored": 0,
+        "entries": 0
+      },
+      "say": "Next edge: 0-1. It works in both directions: from 0 you reach 1, and from 1 you reach 0.",
+      "at": "read",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "neighbours",
+        "kind": "choice",
+        "prompt": "Edge 0-1 is next. After it is added, who are node 0's neighbours?",
+        "options": [
+          "[1]",
+          "[]"
+        ],
+        "answer": "[1]",
+        "why": "1 is added to node 0's list, after nothing yet. The list is [1].",
+        "hint": "Start from what node 0's list holds now and add the node at the other end of the edge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "changed"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-1",
+        "stored": 0,
+        "entries": 1
+      },
+      "say": "Add 1 to node 0's list. From 0 you can now reach 1; its list is [1].",
+      "at": "forward",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "both-ways",
+        "kind": "choice",
+        "prompt": "1 is now in node 0's list. The edge 0-1 is undirected. What else must be stored?",
+        "options": [
+          "Nothing more: one entry is enough",
+          "Also add it to the other list"
+        ],
+        "answer": "Also add it to the other list",
+        "why": "An undirected edge works both ways, so 0 must also appear in node 1's list. Otherwise 1 could not find 0.",
+        "hint": "Could you walk from the other end of the edge?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "changed"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 1,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-1",
+        "stored": 0,
+        "entries": 2
+      },
+      "say": "Undirected, so also add 0 to node 1's list. Now 1 can find 0 too; its list is [0].",
+      "at": "back",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Edges stored"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [],
+                [],
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-2",
+        "stored": 1,
+        "entries": 2
+      },
+      "say": "Next edge: 0-2. It works in both directions: from 0 you reach 2, and from 2 you reach 0.",
+      "at": "read",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "neighbours",
+        "kind": "choice",
+        "prompt": "Edge 0-2 is next. After it is added, who are node 0's neighbours?",
+        "options": [
+          "[1]",
+          "[1, 2]"
+        ],
+        "answer": "[1, 2]",
+        "why": "2 is added to node 0's list, after [1]. The list is [1, 2].",
+        "hint": "Start from what node 0's list holds now and add the node at the other end of the edge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "changed"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-2",
+        "stored": 1,
+        "entries": 3
+      },
+      "say": "Add 2 to node 0's list. From 0 you can now reach 2; its list is [1, 2].",
+      "at": "forward",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "both-ways",
+        "kind": "choice",
+        "prompt": "2 is now in node 0's list. The edge 0-2 is undirected. What else must be stored?",
+        "options": [
+          "Also add it to the other list",
+          "Nothing more: one entry is enough"
+        ],
+        "answer": "Also add it to the other list",
+        "why": "An undirected edge works both ways, so 0 must also appear in node 2's list. Otherwise 2 could not find 0.",
+        "hint": "Could you walk from the other end of the edge?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "changed"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "0-2",
+        "stored": 1,
+        "entries": 4
+      },
+      "say": "Undirected, so also add 0 to node 2's list. Now 2 can find 0 too; its list is [0].",
+      "at": "back",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Edges stored"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [],
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-3",
+        "stored": 2,
+        "entries": 4
+      },
+      "say": "Next edge: 1-3. It works in both directions: from 1 you reach 3, and from 3 you reach 1.",
+      "at": "read",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "neighbours",
+        "kind": "choice",
+        "prompt": "Edge 1-3 is next. After it is added, who are node 1's neighbours?",
+        "options": [
+          "[0, 3]",
+          "[0]"
+        ],
+        "answer": "[0, 3]",
+        "why": "3 is added to node 1's list, after [0]. The list is [0, 3].",
+        "hint": "Start from what node 1's list holds now and add the node at the other end of the edge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "changed"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n1",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 1,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-3",
+        "stored": 2,
+        "entries": 5
+      },
+      "say": "Add 3 to node 1's list. From 1 you can now reach 3; its list is [0, 3].",
+      "at": "forward",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "both-ways",
+        "kind": "choice",
+        "prompt": "3 is now in node 1's list. The edge 1-3 is undirected. What else must be stored?",
+        "options": [
+          "Nothing more: one entry is enough",
+          "Also add it to the other list"
+        ],
+        "answer": "Also add it to the other list",
+        "why": "An undirected edge works both ways, so 1 must also appear in node 3's list. Otherwise 3 could not find 1.",
+        "hint": "Could you walk from the other end of the edge?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "changed"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  }
+                ],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "1-3",
+        "stored": 2,
+        "entries": 6
+      },
+      "say": "Undirected, so also add 1 to node 3's list. Now 3 can find 1 too; its list is [1].",
+      "at": "back",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Edges stored"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  }
+                ],
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "2-3",
+        "stored": 3,
+        "entries": 6
+      },
+      "say": "Next edge: 2-3. It works in both directions: from 2 you reach 3, and from 3 you reach 2.",
+      "at": "read",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "neighbours",
+        "kind": "choice",
+        "prompt": "Edge 2-3 is next. After it is added, who are node 2's neighbours?",
+        "options": [
+          "[0, 3]",
+          "[0]",
+          "[1]"
+        ],
+        "answer": "[0, 3]",
+        "why": "3 is added to node 2's list, after [0]. The list is [0, 3].",
+        "hint": "Start from what node 2's list holds now and add the node at the other end of the edge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "changed"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  }
+                ],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "2-3",
+        "stored": 3,
+        "entries": 7
+      },
+      "say": "Add 3 to node 2's list. From 2 you can now reach 3; its list is [0, 3].",
+      "at": "forward",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "both-ways",
+        "kind": "choice",
+        "prompt": "3 is now in node 2's list. The edge 2-3 is undirected. What else must be stored?",
+        "options": [
+          "Also add it to the other list",
+          "Nothing more: one entry is enough"
+        ],
+        "answer": "Also add it to the other list",
+        "why": "An undirected edge works both ways, so 2 must also appear in node 3's list. Otherwise 3 could not find 2.",
+        "hint": "Could you walk from the other end of the edge?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3",
+                  "role": "changed"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "2-3",
+        "stored": 3,
+        "entries": 8
+      },
+      "say": "Undirected, so also add 2 to node 3's list. Now 3 can find 2 too; its list is [1, 2].",
+      "at": "back",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Edges stored"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "focus"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "3-4",
+        "stored": 4,
+        "entries": 8
+      },
+      "say": "Next edge: 3-4. It works in both directions: from 3 you reach 4, and from 4 you reach 3.",
+      "at": "read",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "neighbours",
+        "kind": "choice",
+        "prompt": "Edge 3-4 is next. After it is added, who are node 3's neighbours?",
+        "options": [
+          "[1, 2, 4]",
+          "[1, 2]"
+        ],
+        "answer": "[1, 2, 4]",
+        "why": "4 is added to node 3's list, after [1, 2]. The list is [1, 2, 4].",
+        "hint": "Start from what node 3's list holds now and add the node at the other end of the edge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 3"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 0"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  },
+                  {
+                    "key": 4
+                  }
+                ],
+                []
+              ],
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "3-4",
+        "stored": 4,
+        "entries": 9
+      },
+      "say": "Add 4 to node 3's list. From 3 you can now reach 4; its list is [1, 2, 4].",
+      "at": "forward",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges stored"
+      },
+      "predict": {
+        "tag": "both-ways",
+        "kind": "choice",
+        "prompt": "4 is now in node 3's list. The edge 3-4 is undirected. What else must be stored?",
+        "options": [
+          "Nothing more: one entry is enough",
+          "Also add it to the other list"
+        ],
+        "answer": "Also add it to the other list",
+        "why": "An undirected edge works both ways, so 3 must also appear in node 4's list. Otherwise 4 could not find 3.",
+        "hint": "Could you walk from the other end of the edge?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 3"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 1"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  },
+                  {
+                    "key": 4
+                  }
+                ],
+                [
+                  {
+                    "key": 3
+                  }
+                ]
+              ],
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": "3-4",
+        "stored": 4,
+        "entries": 10
+      },
+      "say": "Undirected, so also add 3 to node 4's list. Now 4 can find 3 too; its list is [3].",
+      "at": "back",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Edges stored"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "The graph",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 2,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 2,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 4,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 4,
+                    "row": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n2",
+                  "to": "n3"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n1",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n2",
+                  "text": "deg 2"
+                },
+                {
+                  "id": "n3",
+                  "text": "deg 3"
+                },
+                {
+                  "id": "n4",
+                  "text": "deg 1"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Adjacency list: row i holds the neighbours of node i",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 0
+                  },
+                  {
+                    "key": 3
+                  }
+                ],
+                [
+                  {
+                    "key": 1
+                  },
+                  {
+                    "key": 2
+                  },
+                  {
+                    "key": 4
+                  }
+                ],
+                [
+                  {
+                    "key": 3
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "edge": null,
+        "stored": 5,
+        "entries": 10
+      },
+      "say": "All 5 edges stored as 10 list entries. Each undirected edge is stored twice, once from each end.",
+      "at": "done",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Edges stored"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Give every node an empty list of neighbours",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "read",
+      "rule": "Take the next edge u-v",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "forward",
+      "rule": "Add v to the list of u",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "back",
+      "rule": "Undirected: also add u to the list of v",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "read",
+      "rule": "Take the next edge u-v",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "forward",
+      "rule": "Add v to the list of u",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "back",
+      "rule": "Undirected: also add u to the list of v",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "read",
+      "rule": "Take the next edge u-v",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "forward",
+      "rule": "Add v to the list of u",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "back",
+      "rule": "Undirected: also add u to the list of v",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "read",
+      "rule": "Take the next edge u-v",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "forward",
+      "rule": "Add v to the list of u",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "back",
+      "rule": "Undirected: also add u to the list of v",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "read",
+      "rule": "Take the next edge u-v",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "forward",
+      "rule": "Add v to the list of u",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "back",
+      "rule": "Undirected: also add u to the list of v",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "done",
+      "rule": "Return the lists",
+      "from": 16,
+      "to": 16
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "neighbours",
+      "kind": "choice",
+      "prompt": "Edge 0-1 is next. After it is added, who are node 0's neighbours?",
+      "options": [
+        "[1]",
+        "[]"
+      ],
+      "answer": "[1]",
+      "why": "1 is added to node 0's list, after nothing yet. The list is [1].",
+      "hint": "Start from what node 0's list holds now and add the node at the other end of the edge."
+    },
+    {
+      "frame": 2,
+      "tag": "both-ways",
+      "kind": "choice",
+      "prompt": "1 is now in node 0's list. The edge 0-1 is undirected. What else must be stored?",
+      "options": [
+        "Nothing more: one entry is enough",
+        "Also add it to the other list"
+      ],
+      "answer": "Also add it to the other list",
+      "why": "An undirected edge works both ways, so 0 must also appear in node 1's list. Otherwise 1 could not find 0.",
+      "hint": "Could you walk from the other end of the edge?"
+    },
+    {
+      "frame": 4,
+      "tag": "neighbours",
+      "kind": "choice",
+      "prompt": "Edge 0-2 is next. After it is added, who are node 0's neighbours?",
+      "options": [
+        "[1]",
+        "[1, 2]"
+      ],
+      "answer": "[1, 2]",
+      "why": "2 is added to node 0's list, after [1]. The list is [1, 2].",
+      "hint": "Start from what node 0's list holds now and add the node at the other end of the edge."
+    },
+    {
+      "frame": 5,
+      "tag": "both-ways",
+      "kind": "choice",
+      "prompt": "2 is now in node 0's list. The edge 0-2 is undirected. What else must be stored?",
+      "options": [
+        "Also add it to the other list",
+        "Nothing more: one entry is enough"
+      ],
+      "answer": "Also add it to the other list",
+      "why": "An undirected edge works both ways, so 0 must also appear in node 2's list. Otherwise 2 could not find 0.",
+      "hint": "Could you walk from the other end of the edge?"
+    },
+    {
+      "frame": 7,
+      "tag": "neighbours",
+      "kind": "choice",
+      "prompt": "Edge 1-3 is next. After it is added, who are node 1's neighbours?",
+      "options": [
+        "[0, 3]",
+        "[0]"
+      ],
+      "answer": "[0, 3]",
+      "why": "3 is added to node 1's list, after [0]. The list is [0, 3].",
+      "hint": "Start from what node 1's list holds now and add the node at the other end of the edge."
+    },
+    {
+      "frame": 8,
+      "tag": "both-ways",
+      "kind": "choice",
+      "prompt": "3 is now in node 1's list. The edge 1-3 is undirected. What else must be stored?",
+      "options": [
+        "Nothing more: one entry is enough",
+        "Also add it to the other list"
+      ],
+      "answer": "Also add it to the other list",
+      "why": "An undirected edge works both ways, so 1 must also appear in node 3's list. Otherwise 3 could not find 1.",
+      "hint": "Could you walk from the other end of the edge?"
+    },
+    {
+      "frame": 10,
+      "tag": "neighbours",
+      "kind": "choice",
+      "prompt": "Edge 2-3 is next. After it is added, who are node 2's neighbours?",
+      "options": [
+        "[0, 3]",
+        "[0]",
+        "[1]"
+      ],
+      "answer": "[0, 3]",
+      "why": "3 is added to node 2's list, after [0]. The list is [0, 3].",
+      "hint": "Start from what node 2's list holds now and add the node at the other end of the edge."
+    },
+    {
+      "frame": 11,
+      "tag": "both-ways",
+      "kind": "choice",
+      "prompt": "3 is now in node 2's list. The edge 2-3 is undirected. What else must be stored?",
+      "options": [
+        "Also add it to the other list",
+        "Nothing more: one entry is enough"
+      ],
+      "answer": "Also add it to the other list",
+      "why": "An undirected edge works both ways, so 2 must also appear in node 3's list. Otherwise 3 could not find 2.",
+      "hint": "Could you walk from the other end of the edge?"
+    },
+    {
+      "frame": 13,
+      "tag": "neighbours",
+      "kind": "choice",
+      "prompt": "Edge 3-4 is next. After it is added, who are node 3's neighbours?",
+      "options": [
+        "[1, 2, 4]",
+        "[1, 2]"
+      ],
+      "answer": "[1, 2, 4]",
+      "why": "4 is added to node 3's list, after [1, 2]. The list is [1, 2, 4].",
+      "hint": "Start from what node 3's list holds now and add the node at the other end of the edge."
+    },
+    {
+      "frame": 14,
+      "tag": "both-ways",
+      "kind": "choice",
+      "prompt": "4 is now in node 3's list. The edge 3-4 is undirected. What else must be stored?",
+      "options": [
+        "Nothing more: one entry is enough",
+        "Also add it to the other list"
+      ],
+      "answer": "Also add it to the other list",
+      "why": "An undirected edge works both ways, so 3 must also appear in node 4's list. Otherwise 4 could not find 3.",
+      "hint": "Could you walk from the other end of the edge?"
+    }
+  ]
+}

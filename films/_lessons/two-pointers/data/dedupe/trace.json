@@ -1,0 +1,2016 @@
+{
+  "tracer": "two-pointers/dedupe",
+  "title": "Same-direction pointers",
+  "label": "Same direction",
+  "lesson": "two-pointers",
+  "anchors": {
+    "init": "slow marks the last unique number kept",
+    "read": "fast reads the next number",
+    "compare": "Is nums[fast] different from nums[slow]?",
+    "write": "New number: move slow on and copy it there",
+    "done": "Return how many unique numbers there are"
+  },
+  "vars": [
+    {
+      "name": "slow",
+      "role": "ptrA"
+    },
+    {
+      "name": "fast",
+      "role": "ptrB"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: 0, 0, 1, 1, 1, 2, 2, 3, 3, 4",
+    "value": {
+      "nums": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  "result": 5,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "1 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 0,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 0,
+        "fast": null
+      },
+      "say": "slow stays on the first number, 0. Everything up to slow is the unique prefix we keep.",
+      "at": "init",
+      "gauge": {
+        "value": 1,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "1 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 0,
+        "fast": 1
+      },
+      "say": "fast moves to index 1 and reads 0. slow is on 0.",
+      "at": "read",
+      "gauge": {
+        "value": 1,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 0, fast just read 0. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Skip it",
+        "why": "0 is the same as the last unique number, 0, so it's a duplicate. Skip it.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "1 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 0,
+        "fast": 1
+      },
+      "say": "0 equals slow's 0 — a duplicate, so skip it.",
+      "at": "compare",
+      "gauge": {
+        "value": 1,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "1 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 0,
+        "fast": 2
+      },
+      "say": "fast moves to index 2 and reads 1. slow is on 0.",
+      "at": "read",
+      "gauge": {
+        "value": 1,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 0, fast just read 1. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Write it",
+        "why": "1 is different from 0, so it's a new unique number. Copy it into the next slot.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "1 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "discarded"
+          },
+          {
+            "index": 0,
+            "role": "compare"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 0,
+        "fast": 2
+      },
+      "say": "1 is different from slow's 0 — a new number, so keep it.",
+      "at": "compare",
+      "gauge": {
+        "value": 1,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "2 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 2
+      },
+      "say": "slow steps to index 1 and 1 is copied there. The unique prefix grows.",
+      "at": "write",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "2 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 3
+      },
+      "say": "fast moves to index 3 and reads 1. slow is on 1.",
+      "at": "read",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 1, fast just read 1. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Skip it",
+        "why": "1 is the same as the last unique number, 1, so it's a duplicate. Skip it.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "2 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 3
+      },
+      "say": "1 equals slow's 1 — a duplicate, so skip it.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "2 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 4
+      },
+      "say": "fast moves to index 4 and reads 1. slow is on 1.",
+      "at": "read",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 1, fast just read 1. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Skip it",
+        "why": "1 is the same as the last unique number, 1, so it's a duplicate. Skip it.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "2 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 4,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 4
+      },
+      "say": "1 equals slow's 1 — a duplicate, so skip it.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "2 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 5
+      },
+      "say": "fast moves to index 5 and reads 2. slow is on 1.",
+      "at": "read",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 1, fast just read 2. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Write it",
+        "why": "2 is different from 1, so it's a new unique number. Copy it into the next slot.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "2 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 1,
+            "role": "compare"
+          },
+          {
+            "index": 5,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 5
+      },
+      "say": "2 is different from slow's 1 — a new number, so keep it.",
+      "at": "compare",
+      "gauge": {
+        "value": 2,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "3 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 5
+      },
+      "say": "slow steps to index 2 and 2 is copied there. The unique prefix grows.",
+      "at": "write",
+      "gauge": {
+        "value": 3,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "3 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 6
+      },
+      "say": "fast moves to index 6 and reads 2. slow is on 2.",
+      "at": "read",
+      "gauge": {
+        "value": 3,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 2, fast just read 2. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Skip it",
+        "why": "2 is the same as the last unique number, 2, so it's a duplicate. Skip it.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "3 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 6,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 6,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 6
+      },
+      "say": "2 equals slow's 2 — a duplicate, so skip it.",
+      "at": "compare",
+      "gauge": {
+        "value": 3,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "3 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 7
+      },
+      "say": "fast moves to index 7 and reads 3. slow is on 2.",
+      "at": "read",
+      "gauge": {
+        "value": 3,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 2, fast just read 3. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Write it",
+        "why": "3 is different from 2, so it's a new unique number. Copy it into the next slot.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "3 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 2,
+            "role": "compare"
+          },
+          {
+            "index": 7,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 7
+      },
+      "say": "3 is different from slow's 2 — a new number, so keep it.",
+      "at": "compare",
+      "gauge": {
+        "value": 3,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 7,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 7
+      },
+      "say": "slow steps to index 3 and 3 is copied there. The unique prefix grows.",
+      "at": "write",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 8
+      },
+      "say": "fast moves to index 8 and reads 3. slow is on 3.",
+      "at": "read",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 3, fast just read 3. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Skip it",
+        "why": "3 is the same as the last unique number, 3, so it's a duplicate. Skip it.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 8,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 8,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 8
+      },
+      "say": "3 equals slow's 3 — a duplicate, so skip it.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 9,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 9
+      },
+      "say": "fast moves to index 9 and reads 4. slow is on 3.",
+      "at": "read",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Unique numbers kept"
+      },
+      "predict": {
+        "tag": "write-or-skip",
+        "kind": "choice",
+        "prompt": "slow is on 3, fast just read 4. Write it or skip it?",
+        "options": [
+          "Write it",
+          "Skip it"
+        ],
+        "answer": "Write it",
+        "why": "4 is different from 3, so it's a new unique number. Copy it into the next slot.",
+        "hint": "Compare the number under fast with the number under slow."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 9,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 3,
+            "role": "compare"
+          },
+          {
+            "index": 9,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 9
+      },
+      "say": "4 is different from slow's 3 — a new number, so keep it.",
+      "at": "compare",
+      "gauge": {
+        "value": 4,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "5 unique"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "index": 4,
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "index": 9,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 4,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 4,
+        "fast": 9
+      },
+      "say": "slow steps to index 4 and 4 is copied there. The unique prefix grows.",
+      "at": "write",
+      "gauge": {
+        "value": 5,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "window": {
+          "start": 0,
+          "end": 4
+        },
+        "annotations": [
+          {
+            "target": "window",
+            "text": "5 unique"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          },
+          {
+            "index": 5,
+            "role": "discarded"
+          },
+          {
+            "index": 6,
+            "role": "discarded"
+          },
+          {
+            "index": 7,
+            "role": "discarded"
+          },
+          {
+            "index": 8,
+            "role": "discarded"
+          },
+          {
+            "index": 9,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 4,
+        "fast": 9
+      },
+      "say": "Return 5 — the first 5 slots hold the unique numbers [0, 1, 2, 3, 4].",
+      "at": "done",
+      "gauge": {
+        "value": 5,
+        "max": 10,
+        "label": "Unique numbers kept"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "slow marks the last unique number kept",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "write",
+      "rule": "New number: move slow on and copy it there",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "write",
+      "rule": "New number: move slow on and copy it there",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "write",
+      "rule": "New number: move slow on and copy it there",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "read",
+      "rule": "fast reads the next number",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "compare",
+      "rule": "Is nums[fast] different from nums[slow]?",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "write",
+      "rule": "New number: move slow on and copy it there",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "done",
+      "rule": "Return how many unique numbers there are",
+      "from": 23,
+      "to": 23
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 0, fast just read 0. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Skip it",
+      "why": "0 is the same as the last unique number, 0, so it's a duplicate. Skip it.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 3,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 0, fast just read 1. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Write it",
+      "why": "1 is different from 0, so it's a new unique number. Copy it into the next slot.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 6,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 1, fast just read 1. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Skip it",
+      "why": "1 is the same as the last unique number, 1, so it's a duplicate. Skip it.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 8,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 1, fast just read 1. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Skip it",
+      "why": "1 is the same as the last unique number, 1, so it's a duplicate. Skip it.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 10,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 1, fast just read 2. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Write it",
+      "why": "2 is different from 1, so it's a new unique number. Copy it into the next slot.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 13,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 2, fast just read 2. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Skip it",
+      "why": "2 is the same as the last unique number, 2, so it's a duplicate. Skip it.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 15,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 2, fast just read 3. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Write it",
+      "why": "3 is different from 2, so it's a new unique number. Copy it into the next slot.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 18,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 3, fast just read 3. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Skip it",
+      "why": "3 is the same as the last unique number, 3, so it's a duplicate. Skip it.",
+      "hint": "Compare the number under fast with the number under slow."
+    },
+    {
+      "frame": 20,
+      "tag": "write-or-skip",
+      "kind": "choice",
+      "prompt": "slow is on 3, fast just read 4. Write it or skip it?",
+      "options": [
+        "Write it",
+        "Skip it"
+      ],
+      "answer": "Write it",
+      "why": "4 is different from 3, so it's a new unique number. Copy it into the next slot.",
+      "hint": "Compare the number under fast with the number under slow."
+    }
+  ]
+}

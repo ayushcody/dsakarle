@@ -1,0 +1,302 @@
+{
+ "title": "Two Pointers",
+ "lesson": "two-pointers",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "trace": {
+  "converging": "../data/converging/trace.json",
+  "same-direction": "../data/same-direction/trace.json",
+  "container": "../data/container/trace.json"
+ },
+ "main_track": "converging",
+ "story": "Market day in the hill village. Tara has an $18 gift card, and the toy stall's shelf holds seven gifts priced 1, 2, 4, 6, 8, 10 and 15, sorted cheapest to priciest. Trying every pair works (21 pairs) but doesn't scale (4,950 for a hundred). Tara and Arjun stand at the two ends of the shelf: too cheap and the cheap end steps in, too dear and the pricey end steps in, because sorted order says which end can't help. The shelf becomes nums with left and right pointers, the Stage's converging track runs to 8 + 10 = 18 ([5, 6]), and the grid of every pair collapses a row or a column per look. Then the other tracks, three traps, spotting it, and a self-test.",
+ "running_example": "converging: nums = [1,2,4,6,8,10,15], target 18 -> indexes 4, 5 -> [5, 6] in 6 looks (data/converging/trace.json). Brute force reaches it on check 19 of 21. Self-test: conceptQuiz[1], [1,3,5,8] target 10 -> left moves to 3 (code/examples.json).",
+ "signature": "s06b: the pair grid of all 21 cells stands on the stall; with each look of the walk a whole row or column tips over and falls, until only the 8 + 10 cell is left standing, glowing green.",
+ "look": "The village market under bunting: a wooden toy stall with a striped coral-and-cream awning, a long shelf of gifts whose heights climb with their price (the 'slope' of sorted prices), paper houses and hills beyond. Mood arc: bright morning (s01) -> clear day (s02-s09) -> golden late afternoon (s10). Dark theme: an evening market. Role colours: Tara and left teal, Arjun and right indigo, the current sum coral, the answer found green, mistakes error red, discarded numbers grey.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "The gift card",
+   "chapter": "cold open",
+   "visual": "Morning market. The toy stall's shelf holds seven gifts whose heights climb with their price tags ($1 ... $15). Tara holds an $18 gift card (HUD card, top right). Every-pair counter: 21 pairs, then 4,950 for a hundred. Title card.",
+   "beats": [
+    {
+     "id": "s01a",
+     "speaker": "narrator",
+     "narration": "It's market day in the village, and Tara has a gift card worth eighteen dollars. At the toy stall, seven gifts stand on one long shelf, priced from cheapest to priciest: one, two, four, six, eight, ten, and fifteen dollars. Tara wants two gifts that cost exactly eighteen together.",
+     "delivery": "Warm and inviting, like opening a storybook; easy pace through the seven prices, a light beat after each comma; stress 'exactly eighteen'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "narration": "Exactly eighteen? Do I have to try every single pair?",
+     "delivery": "Curious, a little daunted; rising on 'Exactly eighteen?', small pause before 'every single pair'."
+    },
+    {
+     "id": "s01c",
+     "speaker": "narrator",
+     "narration": "She could. Seven gifts make twenty-one pairs, and trying them all does work... but a shop with a hundred gifts has four thousand, nine hundred and fifty pairs. There's a much faster way, and the shelf is already showing her the clue.",
+     "delivery": "Reassuring, then a turn of intrigue; slow and weighty on 'four thousand, nine hundred and fifty', brighter on 'much faster way'."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "What you need first",
+   "chapter": "prerequisites",
+   "visual": "Index digits 0-6 drop under the gifts (callback to the locker corridor); the gifts' tops trace a rising staircase line; two tool cards, Index and Sorted, drop into Tara's satchel.",
+   "beats": [
+    {
+     "id": "s02a",
+     "speaker": "narrator",
+     "narration": "Before the trick, two small tools. Remember the lockers from the arrays film? Every locker had a number, counting from zero at the door. The shelf works the same way. The cheapest gift sits at index zero, the next at index one, and the priciest sits at index six.",
+     "delivery": "Friendly and brisk; a smile on 'Remember the lockers?', stress 'zero', count the indexes lightly."
+    },
+    {
+     "id": "s02b",
+     "speaker": "narrator",
+     "narration": "The second tool is one word: sorted. Read the prices from left to right, and each one is bigger than the one before, like a staircase climbing up. So the left end always holds the cheapest gift still on the shelf, and the right end holds the priciest. That's the whole secret.",
+     "delivery": "Calm, building; let 'sorted' land on its own, glide up 'like a staircase climbing up', then quiet and confiding on 'That's the whole secret'."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Both ends of the shelf",
+   "chapter": "the idea",
+   "visual": "Arjun walks to the pricey end, Tara to the cheap end; each lifts a gift. 1 + 15 = 16 on the scale card, two short. The $1 gift's six pairs fade as ghost links; Tara steps in. The click sentence lands on a docked card.",
+   "beats": [
+    {
+     "id": "s03a",
+     "speaker": "Arjun",
+     "narration": "I'll guard the pricey end. Tara, you take the cheap end!",
+     "delivery": "Steady and a bit playful, a big brother taking charge; stress 'pricey', quick and cheerful on the second half."
+    },
+    {
+     "id": "s03b",
+     "speaker": "narrator",
+     "narration": "Tara picks up the one dollar gift, and Arjun picks up the fifteen. Together, that's sixteen dollars... two short of eighteen.",
+     "delivery": "Even and clear; a small pause after 'sixteen dollars', gentle on 'two short'."
+    },
+    {
+     "id": "s03c",
+     "speaker": "Tara",
+     "narration": "Sixteen is too little. So which of us should move?",
+     "delivery": "Thinking aloud, curious; small pause after 'too little', stress 'which'."
+    },
+    {
+     "id": "s03d",
+     "speaker": "narrator",
+     "narration": "Think about the one dollar gift. Its best partner is the priciest gift on the shelf, and even that only reaches sixteen. So the one can't be in any answer. It's out, with all six of its pairs, after a single look. Tara steps in.",
+     "delivery": "Patient, leading the listener; slow on 'even that only reaches sixteen', firm on 'It's out', satisfied on 'after a single look'."
+    },
+    {
+     "id": "s03e",
+     "speaker": "narrator",
+     "narration": "That's the whole idea. Sorted order makes every move safe. A sum that's too small can only be fixed by a bigger left number... and a sum that's too big, only by a smaller right number.",
+     "delivery": "Clear and certain, the key line of the film; stress 'every move safe', a thinking pause before 'and a sum that's too big'."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Name it: two pointers",
+   "chapter": "name it",
+   "visual": "The gifts morph into the site's picture: nums = 1 2 4 6 8 10 15 with indexes 0-6; a teal 'left' pointer on 1 ('smallest'), an indigo 'right' pointer on 15 ('largest'), the coral span between them ('move the one that helps').",
+   "beats": [
+    {
+     "id": "s04a",
+     "speaker": "narrator",
+     "narration": "Programmers draw the shelf like this. It becomes an array called nums: one, two, four, six, eight, ten, fifteen, with indexes zero to six. Tara's spot becomes a pointer called left, on the smallest number. Arjun's spot is a pointer called right, on the largest.",
+     "delivery": "Clear teacher voice, unhurried; a light beat between the seven values, stress 'left' and 'right'."
+    },
+    {
+     "id": "s04b",
+     "speaker": "narrator",
+     "narration": "A pointer is just an index you can move. These two walk toward each other, so this shape is called converging pointers. And the rule fits in five words: move the one that helps.",
+     "delivery": "Warm and tidy, wrapping it up; stress 'converging', slow and deliberate on 'move the one that helps'."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Watch it run",
+   "chapter": "watch it run",
+   "visual": "The Stage's converging track (data/converging/trace.json), frame by frame: sum card, target 18, discarded numbers sink grey. Predict pause on frame 5 (4 + 15 = 19), held 2.5 s. Found green on 8 and 10; answer [5, 6].",
+   "beats": [
+    {
+     "id": "s05a",
+     "speaker": "narrator",
+     "narration": "Let's run it, exactly as the Stage does. Left is on one, and right is on fifteen. One plus fifteen is sixteen, below eighteen, so left moves on to two. Two plus fifteen is seventeen. Still below, so left moves on to four. Now, four plus fifteen... is nineteen.",
+     "delivery": "Steady demo rhythm, one step per sentence; a short beat after each move, a little suspense before 'is nineteen'."
+    },
+    {
+     "id": "s05b",
+     "speaker": "narrator",
+     "narration": "Nineteen is too big. Pause here... which pointer moves?",
+     "delivery": "Slow down; stress 'too big', drop almost to a hush on 'Pause here', and let the question hang."
+    },
+    {
+     "id": "s05c",
+     "speaker": "narrator",
+     "narration": "Right moves. Four is already the smallest number still in play, so fifteen can't pair with anything. It's out. Right steps back to ten. Four plus ten is fourteen, too small, so left moves on to six. Six plus ten is sixteen, too small again, so left moves on to eight. And eight plus ten...",
+     "delivery": "Pleased reveal on 'Right moves', then a brisk, even walk; stress 'It's out', slow and expectant on the last 'And eight plus ten'.",
+     "gap_before": 2.5
+    },
+    {
+     "id": "s05d",
+     "speaker": "Tara",
+     "narration": "Eighteen! The eight and the ten!",
+     "delivery": "Real surprise and delight, bright and quick; stress 'Eighteen!'."
+    },
+    {
+     "id": "s05e",
+     "speaker": "narrator",
+     "narration": "Found it. The pair sits at indexes four and five. Counting from one, the way LeetCode does, the answer is five and six. That took six looks, and neither pointer ever moved backwards.",
+     "delivery": "Satisfied and warm; small pause after 'Found it', stress 'six looks' and 'never'."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Every pair, or one walk?",
+   "chapter": "slow vs smart",
+   "signature": true,
+   "visual": "SIGNATURE: the 21-cell pair grid stands on the stall. The slow way scans cell by cell to its 19th check. Then the walk replays and the grid collapses a whole row or column per look until only 8 + 10 stands. Counters: 19 checks vs 6 checks; 4,950 vs at most 99; O(n²) vs O(n).",
+   "beats": [
+    {
+     "id": "s06a",
+     "speaker": "narrator",
+     "narration": "Here is every possible pair, all twenty-one, laid out as a grid. The slow way checks them one by one, from the top. It finally reaches eight and ten on its nineteenth check.",
+     "delivery": "Calm and a little dry, letting the grid speak; stress 'twenty-one', tired and slow on 'nineteenth check'."
+    },
+    {
+     "id": "s06b",
+     "speaker": "narrator",
+     "narration": "Now watch the two pointers. One plus fifteen is too small, and the whole row for the one falls away. Two is too small, so another row goes. Four plus fifteen is too big, and the whole column for fifteen goes. Then the four, then the six... and on the sixth look, only eight and ten are left standing.",
+     "delivery": "Building energy with each collapse, a rhythm like falling dominoes; stress 'whole row', 'whole column', a held beat before 'only eight and ten'."
+    },
+    {
+     "id": "s06c",
+     "speaker": "narrator",
+     "narration": "With a hundred prices, the slow way can need four thousand, nine hundred and fifty checks. Two pointers need ninety-nine at most, because every look rules out one number for good. That's O of n squared, against O of n.",
+     "delivery": "Measured and confident; slow on the big number, crisp on 'ninety-nine at most', stress 'for good'."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "The other tracks",
+   "chapter": "the other tracks",
+   "visual": "Same direction: [0,0,1,1,1,2,2,3,3,4], slow (teal) and fast (indigo) walk forward, the unique prefix turns green: 5. Container: walls [1,8,6,2,5,4,8,3,7], the shorter wall steps in, best water 49.",
+   "beats": [
+    {
+     "id": "s07a",
+     "speaker": "narrator",
+     "narration": "Two pointers come in another shape, too. In the same direction track, both pointers start at the front. Fast reads ahead, and slow marks the last number kept. The sorted list zero, zero, one, one, one, two, two, three, three, four shrinks to five unique numbers, right in place.",
+     "delivery": "Light and quick, a tour guide; even rhythm through the list, stress 'five unique numbers'."
+    },
+    {
+     "id": "s07b",
+     "speaker": "narrator",
+     "narration": "And in Container With Most Water, the pointers start on the widest pair of walls, and the shorter wall always steps in. The best container holds forty-nine. Remember Trapping Rain Water? Tara and Arjun's two lanterns made this same walk.",
+     "delivery": "Warm, with a nod of recognition on 'Trapping Rain Water'; stress 'shorter wall', 'forty-nine'."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Three traps",
+   "chapter": "traps",
+   "visual": "On the nums row: (1) both pointers move every time: 16, 12, 12, they meet on 6, error red, 8 + 10 never checked; then one-at-a-time in found green. (2) shuffled shelf [10,1,4,8,2,6,15]: the 10 is dropped early, red; fix: sort first or use a hash map. (3) target 30: left <= right pairs 15 with itself, red; fix: left < right.",
+   "beats": [
+    {
+     "id": "s08a",
+     "speaker": "Arjun",
+     "narration": "What if we both step in every time? Twice as fast!",
+     "delivery": "Playful, pleased with his shortcut; stress 'both', cheeky on 'Twice as fast!'."
+    },
+    {
+     "id": "s08b",
+     "speaker": "narrator",
+     "narration": "Let's see. One plus fifteen, too small, and both move. Two plus ten, both move. Four plus eight, both move, and they meet on the six. The eight and the ten were never checked together. So only move the pointer that can't help.",
+     "delivery": "Patient and kind, gently proving him wrong; even steps, a small pause before 'never checked together', firm on 'only'."
+    },
+    {
+     "id": "s08c",
+     "speaker": "narrator",
+     "narration": "The second trap is an unsorted shelf. Mix the prices up, and a small sum no longer tells you the left number is useless. Here, the ten gets dropped too early, and the pair is missed. So sort first, or use a hash map.",
+     "delivery": "Clear and cautionary; stress 'unsorted', a turn on 'Here', practical on the fix."
+    },
+    {
+     "id": "s08d",
+     "speaker": "narrator",
+     "narration": "The third trap is using one gift twice. Keep left strictly less than right. Otherwise a target of thirty would pair the fifteen... with itself.",
+     "delivery": "Light, almost amused; stress 'strictly', a little pause before 'with itself'."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Spot it",
+   "chapter": "spot it",
+   "visual": "Cards sort into 'reach for it' (Two Sum II, Valid Palindrome, Container With Most Water) and 'not this' (unsorted + positions -> hash map; a stretch by a rule -> sliding window; a loop in a list -> fast & slow).",
+   "beats": [
+    {
+     "id": "s09a",
+     "speaker": "narrator",
+     "narration": "So when should you reach for two pointers? When the data is sorted and you need a pair that hits a target, like Two Sum Two. When you compare the two ends of something, like Valid Palindrome. And when you squeeze in from both sides, like Container With Most Water.",
+     "delivery": "Upbeat and confident, ticking off a list; a beat before each 'like', stress 'sorted' and 'two ends'."
+    },
+    {
+     "id": "s09b",
+     "speaker": "narrator",
+     "narration": "But if the list is unsorted and you need the original positions, reach for a hash map. A stretch that grows and shrinks by a rule is a sliding window. And a loop in a linked list needs fast and slow pointers.",
+     "delivery": "Same pace, a gentle turn on 'But'; stress 'hash map', 'sliding window', 'fast and slow'."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Two gifts, one walk",
+   "chapter": "recap and your turn",
+   "visual": "Golden late afternoon: Tara and Arjun leave the stall with the $8 and $10 gifts. Three recap lines plus the Index and Sorted cards. Self-test: [1, 3, 5, 8], target 10, pointers on 1 and 8, 9 -> held pause -> left moves to 3, the 1 drops. End card: Your turn, Stage track Converging.",
+   "beats": [
+    {
+     "id": "s10a",
+     "speaker": "narrator",
+     "narration": "The sun is low, and Tara has her two gifts. Here's what she learned. Sorted order tells you which end can't help. Too small, and the left steps in. Too big, and the right steps in. Every look drops one number for good, so one walk is enough.",
+     "delivery": "Warm, unhurried, a little proud; slow on 'The sun is low', clear and even through the three lessons, stress 'one walk is enough'."
+    },
+    {
+     "id": "s10b",
+     "speaker": "narrator",
+     "narration": "Now you try. The pointers sit on the ends of one, three, five, and eight, and the target is ten. One plus eight is nine. What happens next?",
+     "delivery": "Playful challenge; clear on the four numbers, slow and inviting on 'What happens next?'."
+    },
+    {
+     "id": "s10c",
+     "speaker": "narrator",
+     "narration": "Left moves forward to three. Nine is below ten, so the one is dropped for good. Now open the converging track, and step through it yourself.",
+     "delivery": "Pleased reveal, then encouraging and warm; stress 'three', a smile on 'step through it yourself'.",
+     "gap_before": 2.2
+    }
+   ]
+  }
+ ]
+}

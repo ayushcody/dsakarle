@@ -1,0 +1,228 @@
+{
+  "title": "Dynamic Arrays",
+  "lesson": "vectors",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "trace": {
+    "push": "../data/push/trace.json",
+    "pop": "../data/pop/trace.json"
+  },
+  "main_track": "push",
+  "story": "Moving House. In the hill village, Tara's family lives in a flat of four rooms in one long row; the flats on both sides belong to the neighbours. Four rooms, four people, and a cousin at the door. After a callback to the locker corridor (an array is fixed in size, slots side by side), the family rents a flat twice as big and a truck carries one box per person across in one trip. That move buys spare rooms, so the next cousins just walk in. The flat morphs into the lesson page's picture (data, size, capacity), the Stage's push track runs frame by frame with a predict pause, and a time-lapse shows the flats doubling 4 -> 8 -> 16 while the tower of copy-bricks stays under the 2n line. Arjun's plus-one rule races doubling and its tower bursts through the line. Pop back gets one shot, three traps fail red then green, the examples are sorted, and at dusk Tara sets the self-test.",
+  "running_example": "Stage track push (data/push/trace.json): nums [7, 3, 5, 8, 9, 2], capacity 4 -> capacity 8, 4 copies; predict pause on frame 9. Story: 16 people from a 4-room flat, doubling: moves at 5 (carry 4) and 9 (carry 8), 12 boxes < 32; plus-one: 114 boxes; 1000 pushes: 499500 vs 1023. Self-test: 9 pushes from capacity 1 -> 1 + 2 + 4 + 8 = 15 copies (< 18). All in code/examples.json.",
+  "signature": "The time-lapse: the family's flats double 4 -> 8 -> 16 down the lane while the moving truck drops one brick per box on a tower beside a glowing 2n line; the line climbs steadily with every arrival, the tower jumps only at a move, and it never catches the line (12 bricks against 32).",
+  "look": "The hill village from Trapping Rain Water on a moving day: a clear morning (cold open), a bright midday for the move and the run, warm late afternoon for the time-lapse and the race, and dusk with lit windows for the recap. Flats are paper blocks with warm windows; neighbours' flats are grey with a hatched 'taken' plate. Role colours: Tara teal, Arjun indigo, the size pointer teal (ptrA), the next slot coral, copies amber (bricks, boxes), answers found green, mistakes error red.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A cousin at the door",
+      "visual": "Morning. A row of paper flats; Tara's family flat has 4 lit rooms, one person in each; grey neighbours' flats on both sides. A cousin with a suitcase walks up to the door. Tara asks. Push-in on the full flat; the hook question docks top centre; title 'Dynamic Arrays'.",
+      "beats": [
+        {
+          "id": "s01a",
+          "narration": "In the hill village, Tara's family lives in a flat with four rooms, all in one row. Four rooms, and four people, one in each. The flats on both sides belong to the neighbours. Then, one morning, there's a knock at the door. It's cousin Meera, with her suitcase, and she's come to stay."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Tara",
+          "narration": "Four rooms, four people, and Meera's at the door. Where does she sleep?"
+        },
+        {
+          "id": "s01c",
+          "narration": "Computers face this exact problem all the time. In Python you can call list dot append a million times, and it feels instant. Yet an array is a block of memory bought in one piece, and whatever sits right after it may already belong to something else. So where does the new item go? That's today's lesson: dynamic arrays."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "visual": "The locker corridor from the Arrays film: 8 same-width lockers bolted side by side, numbered 0-7; a tape measure runs 3 widths from the door to locker 3; at the end a brick wall marked 'next classroom'. A tool card 'Array: fixed size, side by side' drops into Tara's satchel.",
+      "beats": [
+        {
+          "id": "s02a",
+          "narration": "Before we help Tara, remember the locker corridor from the arrays film? An array is a row of same-sized lockers, bolted side by side. That's why you can jump straight to locker three: start at the door and walk three widths. But the corridor was built with a fixed number of lockers. When the last one is full, you can't bolt on another, because the wall beyond belongs to the next classroom. So that's the one tool we need: an array has a fixed size, and its slots sit side by side."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Moving house",
+      "visual": "Midday. A new flat of 8 rooms down the lane. A moving truck drives between the flats carrying 4 amber boxes, one per person; a box counter reads 1..4. Meera walks into the fifth room; old keys go back. Arjun's line. Then three more cousins walk straight into free rooms, no truck. The click line docks at the bottom.",
+      "beats": [
+        {
+          "id": "s03a",
+          "narration": "Here's what Tara's family does. They don't squeeze into the hallway. They rent a flat twice as big, with eight rooms, just down the lane. A truck carries everyone's things across in one trip: one box per person, so four boxes for four people. Then Meera takes the fifth room, and the old keys go back to the landlord."
+        },
+        {
+          "id": "s03b",
+          "speaker": "Arjun",
+          "narration": "That was a lot of carrying, just for one cousin!"
+        },
+        {
+          "id": "s03c",
+          "narration": "It was. But look what it bought: three empty rooms. When the next three cousins arrive, each one just walks into a free room. No truck, no boxes. Moving costs as much as the family is big, but it buys that many spare rooms."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it",
+      "visual": "Match-morph: the 8 rooms flatten into the site's array 'data' of 8 cells; 4 people become value tiles 7 3 9 4; empty rooms become dashed empty cells. Brackets and labels: 'size = 4' over the used cells, 'capacity = 8' over all; the coral size pointer under index 4: 'next push lands here'.",
+      "beats": [
+        {
+          "id": "s04a",
+          "narration": "Now let's draw it the way the lesson page does. The flat becomes an array called data, with eight slots. The four filled slots hold the values seven, three, nine and four. The number of slots in use is the size: four. The number of slots in total is the capacity: eight. And the next push lands at index size, which is index four. An array that moves when it's full is called a dynamic array. In C plus plus it's a vector, and in Python it's a list."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Watch it run",
+      "visual": "The Stage's push track (data/push/trace.json): an empty vector of capacity 4, values 7 3 5 8 drop in one at a time with the size pointer stepping; HUD counters size, capacity, copies. Predict pause on frame 9: 'Pause. What happens next?'. Then a new array of 8 rises beside it, 4 amber copy arcs carry 7 3 5 8 across (copies 1..4), the old array fades (freed), 9 lands at index 4, then 2 at index 5. Done: 6 pushes, 4 copies < 12.",
+      "beats": [
+        {
+          "id": "s05a",
+          "narration": "Now we run the push track from the Stage. We start with an empty vector: capacity four, size zero. Push seven... is there a free slot? Yes, so seven goes in at index zero. Push three, into index one. Push five, into index two. Push eight, into index three. Every one of those was a single write. Now the size is four, and the capacity is four.",
+          "delivery": "Calm, even demo pace; a short beat after each push; stress 'single write'."
+        },
+        {
+          "id": "s05b",
+          "narration": "Next, we push nine. Pause here... what happens next?",
+          "delivery": "Slow down; drop almost to a hush on 'Pause here', and let the question hang."
+        },
+        {
+          "id": "s05c",
+          "gap_before": 2.5,
+          "narration": "There's no free slot, so the vector moves. It allocates a new array with capacity eight, twice as big. Then it copies the four numbers across, one by one: seven, three, five, and eight. That's four copies. It frees the old array, and writes nine at index four. That one push cost five steps.",
+          "delivery": "Answer with quiet confidence; count the four numbers slowly, one per beat; stress 'five steps'."
+        },
+        {
+          "id": "s05d",
+          "narration": "The last push, two, goes straight into index five. Six pushes, and only four copies in all... less than twelve, which is two for every push.",
+          "delivery": "Light and satisfied; small pause before 'less than twelve'; stress 'only four'."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Why it stays cheap",
+      "visual": "SIGNATURE time-lapse, warm afternoon: the family grows from 4 to 16. Flats double 4 -> 8 -> 16 down the lane; at each move the truck carries the boxes and each box drops as an amber brick onto a tower; a glowing coral line marked '2n' climbs two bricks per arrival. Counters: people n, bricks. The tower jumps only at a move and never catches the line: 12 vs 32. 'amortised O(1)' docks at the bottom.",
+      "beats": [
+        {
+          "id": "s06a",
+          "narration": "Now let's speed up time, and watch the family grow to sixteen. Every box the truck carries becomes a brick on this tower, and this glowing line is the limit: two bricks for every person who has arrived. The fifth person arrives... the flat doubles to eight, and four bricks go on. The next three walk straight in. The ninth arrives... the flat doubles to sixteen, and eight bricks go on. Then seven more walk straight in.",
+          "delivery": "Storyteller, a touch brisker like a time-lapse; stress 'doubles' each time; easy on 'walk straight in'."
+        },
+        {
+          "id": "s06b",
+          "speaker": "Tara",
+          "narration": "Look... the tower never catches the line!",
+          "delivery": "Tara, curious then delighted; tiny pause after 'Look', stress 'never'."
+        },
+        {
+          "id": "s06c",
+          "narration": "Never. Sixteen people, twelve bricks, and the line is at thirty-two. Each move carries as many boxes as there are people, and it buys exactly that many free rooms. So, spread over all the pushes, the copying comes to less than two extra steps per push. Programmers call that amortised O of one.",
+          "delivery": "Warm, a little proud; pause after 'Never.'; slow down on 'less than two extra steps per push'."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Plus one, or double?",
+      "visual": "Split race at the same 2n line: left tower 'plus one room' (indigo label, Arjun), right tower 'double' (teal, Tara); counters climb with code values; the plus-one tower bursts through the line to 114 (error red), doubling stops at 12 (found green). Then a big-number card: 1,000 pushes: 499,500 vs 1,023; 'n²/2' vs 'under 2n'.",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "Arjun",
+          "narration": "Why double, though? Why not just rent one extra room each time?",
+          "delivery": "Arjun, steady and a bit playful, like he has a cheaper plan; stress 'one extra room'."
+        },
+        {
+          "id": "s07b",
+          "narration": "Let's race the two. On the left, Arjun's rule: one more room. On the right, doubling. With one more room, every arrival finds the flat full, so every arrival means a move. For sixteen people, that's a hundred and fourteen boxes, and the tower bursts straight through the line. For a thousand people, one more room carries almost half a million boxes. Doubling carries one thousand and twenty-three. Plus one grows like n squared... doubling stays under two n.",
+          "delivery": "Sports-commentary energy, still clear; stress 'a hundred and fourteen' and 'half a million'; slow, settled close on the last line."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The other track: pop back",
+      "visual": "One shot of the pop track (data/pop/trace.json): 9 numbers in 16 slots; pops lower the size pointer and the values stay greyed; at size 4 = 16 / 4 the array shrinks to 8 with 4 amber copy arcs. Card: 'Pop back has its own track'.",
+      "beats": [
+        {
+          "id": "s08a",
+          "narration": "The Stage has one more track: pop back. Popping just lowers the size. Nothing is erased, and nothing moves. In the Stage's version, the vector shrinks only when it falls to a quarter full, here from sixteen slots to eight, copying the four numbers still in use. Pop back has its own track on the Stage.",
+          "delivery": "Relaxed aside; stress 'nothing moves' and 'a quarter full'."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Three traps",
+      "visual": "Three vignettes on the array, each failing in error red then fixed in found green: (1) 'every push is slow?' 16 push chips, 14 green single writes, 2 amber moves; (2) size 5, capacity 8: reading slot 6 -> red '?', fixed 'read up to size'; (3) a pointer arrow into the old block, which fades away: red 'dangling', fixed 'fetch it again'.",
+      "beats": [
+        {
+          "id": "s09a",
+          "narration": "Three mistakes catch almost everyone. The first is thinking every push is slow. Of Tara's sixteen pushes, fourteen were a single write; only the two moves cost more. The second is mixing up size and capacity. With size five and capacity eight, slot six holds nothing real yet. So read up to the size, never up to the capacity. The third is keeping an old address. After a move, the old block is freed, so a pointer into it points at nothing. Fetch it again after any push.",
+          "delivery": "Friendly warning tone; a clear pause before each 'The first', 'The second', 'The third'; stress 'size', 'capacity', 'nothing'."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Spot it",
+      "visual": "Cards sorted into two trays on a table in the lane: 'reach for it' (found green): Concatenation of Array, Min Stack, Insert Delete GetRandom O(1); 'not this' (error red): 'inserts in the middle', 'look up by name', 'exact size known'.",
+      "beats": [
+        {
+          "id": "s10a",
+          "narration": "So when should you reach for a vector? Concatenation of Array, Min Stack, and Insert Delete Get Random all lean on one. You build a list without knowing how long it will get, and you mostly add at the end. But not when you insert in the middle all the time, look things up by name, or know the exact size up front.",
+          "delivery": "Brisk and practical; say the three problem names clearly as titles; small turn of voice on 'But not when'."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "Everyone has a room",
+      "visual": "Dusk, windows glowing in the 16-room flat. Three recap lines and the array tool card. Tara's self-test: 'Capacity 1, 9 pushes: how many copies?' with flats 1, 2, 4, 8, 16 held unbuilt; on the answer the moves play 1 + 2 + 4 + 8 = 15 (found green) under 18. End card: 'Step through it yourself' - Stage track 'Push back'.",
+      "beats": [
+        {
+          "id": "s11a",
+          "narration": "Dusk falls on the village, and everyone has a room. Here's what Tara learned. A vector is an array that moves when it's full. Each move doubles the capacity, and copies everything across once. And because each move buys that many free rooms, a push costs O of one, on average.",
+          "delivery": "Gentle, winding down; slow the three lessons slightly; stress 'on average'."
+        },
+        {
+          "id": "s11b",
+          "speaker": "Tara",
+          "narration": "My turn! Start with one room, and push nine times. How many copies?",
+          "delivery": "Tara, excited and quick; real lift on 'My turn!'; stress 'nine'; a curious rise on the question."
+        },
+        {
+          "id": "s11c",
+          "narration": "Pause the video, and work it out.",
+          "delivery": "Quiet, inviting; slow; a gentle smile in the voice."
+        },
+        {
+          "id": "s11d",
+          "gap_before": 2.2,
+          "narration": "The answer is fifteen. The moves copy one, then two, then four, then eight, fifteen in all, still under eighteen, which is two per push. Now step through it yourself, on the Stage's push back track.",
+          "delivery": "Bright reveal on 'fifteen'; count the moves evenly; warm, encouraging close."
+        }
+      ]
+    }
+  ]
+}

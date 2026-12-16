@@ -1,0 +1,253 @@
+{
+ "id": "heaps",
+ "kind": "lesson",
+ "title": "Heaps & Priority Queues",
+ "lesson": "heaps",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "trace": {
+  "push": "../data/push/trace.json",
+  "pop": "../data/pop/trace.json",
+  "kth-largest": "../data/kth-largest/trace.json"
+ },
+ "main_track": "push",
+ "story": "The Emergency Room. Evening at the valley clinic: forty people wait with priority cards (1 is most urgent) and more keep arriving; Tara at the triage desk wonders whether she must re-sort all forty every time. After two tools (the lantern tree from Binary Trees, the locker corridor from Arrays), Arjun pins the cards on a wall pyramid where every card is no bigger than the two below it: only partly sorted, but the most urgent is always on top. The pyramid becomes the lesson page's min-heap, and in the signature shot the tree falls level by level into one array. The Stage's push track runs with a predict pause, the doctor's door opens for pop, a race shows one path of five steps against forty cards re-sorted, the k-th largest track gets one shot, three traps fail red then green, examples sort into trays, and in the quiet clinic Tara sets the self-test.",
+ "running_example": "Stage track push (data/push/trace.json): push 5 3 8 6 2 4 -> [2, 3, 4, 6, 5, 8]; swaps per push 0 1 0 0 2 1; predict pause on frame 4 (3 under 5: swap). Pop track: heap [2, 4, 3, 6, 5, 9, 7], pop twice -> 2, 3, leaves [4, 5, 7, 6, 9]. K-th largest: 3 2 3 1 2 4 5 5 6, k = 4 -> 4. Cost: 40 cards = 6 levels, climb at most 5; a million = 20 levels. Self-test: children of index 3 are 7 and 8. All in code/examples.json.",
+ "signature": "The tree and the array are the same thing: the pyramid's cards lift off the wall level by level and fall into one row of seven cells while the cords stretch into arcs, then the arcs from cell 1 land on cells 3 and 4.",
+ "look": "A calm village clinic in the evening: sage-green walls, warm wooden benches and desk, a teal triage desk, the doctor's door with an amber 'now calling' lamp, rain-free dusk outside the windows turning to night with warm lamps by the end. Cards are warm paper; role colours: coral focus (moving card), indigo the parent being compared, found green the root / answer, amber the popped or most-urgent newcomer, error red for traps. Nobody is hurt or shown unwell: patients are calm seated figures with cards.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Who goes next?",
+   "visual": "Evening at the valley clinic. A calm waiting room: a bench of patients, each holding a priority card (code: bench), more benches behind, a docked counter '40 waiting'. Tara at the triage desk with a clipboard; the doctor's door lamp 'NOW CALLING'. A new arrival's card '2' slides onto the desk. The question card stays unanswered; title 'Heaps'.",
+   "beats": [
+    {
+     "id": "s01a",
+     "narration": "Evening, at the valley clinic. Forty people are waiting, and more keep arriving. At the desk, each one gets a priority card. One means most urgent, and bigger numbers can wait a little. So first come, first served is the wrong rule here. When the doctor's door opens, the most urgent card must go next.",
+     "delivery": "Calm, warm storyteller; unhurried; stress 'Forty' and 'most urgent'; a small turn of voice on 'the wrong rule'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "narration": "A two just walked in! Do I re-sort all forty cards, every time someone arrives?",
+     "delivery": "Tara, a little flustered but curious; real surprise on 'A two'; let the question rise on 'every time'."
+    },
+    {
+     "id": "s01c",
+     "narration": "You could. Sorting after every arrival works, but it redoes almost all of its work, each time. Tonight, we'll find a smarter way to keep the most urgent card on top. It's called a heap.",
+     "delivery": "Gentle and reassuring; slow down on 'almost all of its work'; a smile on 'smarter', and land 'a heap' as the title."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "What you need first",
+   "visual": "Tool 1: the lantern tree from the Binary Trees film: one top lantern, two below it, ropes as links; pills 'root' and 'children'. Card 'Binary tree: up to two children' drops into Tara's satchel. Tool 2: the locker corridor from the Arrays film: six numbered boxes 0-5; a coral jump straight to box 4. Card 'Array: jump to any index' joins it.",
+   "beats": [
+    {
+     "id": "s02a",
+     "narration": "You need two tools first. Remember the lantern tree, from the festival? Each lantern hangs from one parent, and holds at most two children below it. That's a binary tree, and the lantern at the very top is the root.",
+     "delivery": "Friendly recap pace; a lift on 'Remember the lantern tree'; stress 'at most two', and a small pause before 'the root'."
+    },
+    {
+     "id": "s02b",
+     "narration": "And remember the locker corridor? An array is a row of numbered boxes, starting at zero, and you can jump straight to any box by its index. Hold on to both... tonight, they turn out to be the same thing.",
+     "delivery": "Same easy pace; light and quick on 'jump straight to'; a thinking pause at the ellipsis, then a hint of mystery on 'the same thing'."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "The pyramid board",
+   "visual": "Arjun pins seven priority cards on a wall board in a pyramid (the lesson's shape: 2; 4, 3; 9, 5, 8, 6), cards linked by cords. On 'no bigger than the two cards' a coral bracket shows one parent and its two children with '<=' pills. On 'aren't in order' the siblings 4 and 3, then 9 and 5, flash amber. The click line docks at the top; the root card glows found green.",
+   "beats": [
+    {
+     "id": "s03a",
+     "narration": "Arjun has an idea. He pins the cards on the wall in a little pyramid, with one simple rule. Every card must be no bigger than the two cards hanging just below it. It's like a company where every boss beats their own team.",
+     "delivery": "Bright, a little conspiratorial on 'Arjun has an idea'; slow and clear on the rule; stress 'no bigger'."
+    },
+    {
+     "id": "s03b",
+     "speaker": "Arjun",
+     "narration": "So the smallest card always ends up on top. I never have to search!",
+     "delivery": "Arjun, steady and pleased with himself, a bit playful; stress 'never'."
+    },
+    {
+     "id": "s03c",
+     "narration": "Exactly. But look closely. Four sits left of three, and nine sits left of five. The rows aren't in order at all. The pyramid is only partly sorted... and that's enough. The most urgent card is always on top, and fixing one change only walks one short path.",
+     "delivery": "Warm agreement on 'Exactly'; slower on the two pairs; a thinking pause at the ellipsis, then confident on 'that's enough'; stress 'one short path'."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Name it: a min-heap",
+   "visual": "The board becomes the lesson page's picture: min-heap tree 2; 4, 3; 9, 5, 8, 6 with pills 'min-heap', 'parent <= both children' and 'smallest is always the root'. SIGNATURE: the tree's cards lift off level by level and fall into one array row below, cells 0-6, while the cords stretch into arcs; arcs from cell 1 to cells 3 and 4 glow coral: 'its children: cells 3 and 4'. Then the row rises back into the tree, and both stay on screen.",
+   "beats": [
+    {
+     "id": "s04a",
+     "narration": "Let's give it its real name. This is a min-heap: a binary tree with one rule, every parent is less than or equal to its children. So the smallest value is always the root. And here's the surprise... the tree is really an array.",
+     "delivery": "Clear naming tone; a small pause before 'min-heap'; stress 'every parent'; a hush of delight on 'the tree is really an array'."
+    },
+    {
+     "id": "s04b",
+     "narration": "Read it row by row, left to right, and it drops into one array: two, four, three, nine, five, eight, six. There are no gaps, because every level fills from the left. The children of index i sit at two i plus one, and two i plus two. So the children of index one are cells three and four.",
+     "delivery": "Rhythmic as the cards fall, one number per beat; slow and careful on 'two i plus one, and two i plus two'; stress 'three and four'."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Watch it run: push",
+   "visual": "The Stage's push track (data/push/trace.json) with tree above and array below, both updating together. Pushes 5, 3, 8, 6, 2, 4. A new card lands in the next free cell (coral), compares with its parent (indigo ring), swaps by trading places in both views at once. HUD: 'values pushed' counter. Predict pause on frame 4 (3 under 5). Push 2 climbs two levels to the root. Done: [2, 3, 4, 6, 5, 8], root found green.",
+   "beats": [
+    {
+     "id": "s05a",
+     "narration": "Let's run the Stage's push track. We push five, three, eight, six, two and four, one at a time. Five goes in first, and becomes the root. Then three arrives. A new card always goes into the next free slot, at the end of the array, so the tree stays complete. Now three sits under its parent, five.",
+     "delivery": "Calm, even demo pace; read the six numbers slowly; stress 'next free slot' and 'at the end'."
+    },
+    {
+     "id": "s05b",
+     "narration": "Pause here... in a min-heap, does three swap with five, or stop where it is?",
+     "delivery": "Drop almost to a hush on 'Pause here'; let the question hang, with a tiny pause before 'or stop'."
+    },
+    {
+     "id": "s05c",
+     "gap_before": 2.5,
+     "narration": "It swaps. Three is smaller than five, so three climbs to the root, and five drops down. Eight comes next. Its parent is three, which isn't bigger, so eight stays put. Six settles under five, the same way.",
+     "delivery": "Answer with quiet confidence on 'It swaps'; stress 'smaller'; relaxed and quicker through eight and six."
+    },
+    {
+     "id": "s05d",
+     "speaker": "Tara",
+     "narration": "Ooh, here comes a two. That's the most urgent one yet!",
+     "delivery": "Tara, excited and quick; real delight on 'Ooh'; stress 'most urgent'."
+    },
+    {
+     "id": "s05e",
+     "narration": "Two goes in at index four, under five. Two is smaller, so they swap. Now its parent is three... smaller again, so they swap once more, and two reaches the root. Last comes four, at index five. It swaps past eight, then stops under two. The array is two, three, four, six, five, eight. Every push walked one short path.",
+     "delivery": "Building like a little climb on the two swaps; a short pause at the ellipsis; settle for the last push; read the final array slowly; stress 'one short path'."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "The doctor calls: pop",
+   "visual": "The Stage's pop track (data/pop/trace.json) on the heap 2 4 3 6 5 9 7. The doctor's door lamp lights; the root card 2 flies out through the door (found green). The last card 7 (index 6) jumps up into the empty root, the array shrinks to six. 7 compares children 4 and 3 (the smaller, 3, rings coral), swaps down to index 2; one child 9, not smaller: it stops. 3 glows on top.",
+   "beats": [
+    {
+     "id": "s06a",
+     "narration": "Now the doctor's door opens. Pop takes the root, two, the most urgent card. But that leaves a hole at the top. So the last card, seven, moves up into the empty seat, and the heap shrinks by one. Seven is much too big for the top, so it has to sink.",
+     "delivery": "Steady and clear; a small lift on 'the doctor's door opens'; stress 'the last card'; slower on 'it has to sink'."
+    },
+    {
+     "id": "s06b",
+     "narration": "Seven looks at its two children, four and three, and swaps with the smaller one, three. Why the smaller? Because three can sit above both of them. At its new spot, seven has just one child, nine. Nine isn't smaller, so seven stops there. Three is now on top, ready for the next call.",
+     "delivery": "Thoughtful; stress 'smaller'; a curious rise on 'Why the smaller?', then the answer plainly; warm close on 'ready for the next call'."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "One path, not forty",
+   "visual": "Two halves of the clinic wall. Left: forty small cards in a row; 're-sort' sweeps every card; counter 'cards touched' to 40. Right: the same forty cards as a six-level tree of small tokens; a new card 1 joins at the bottom and climbs one coral path to the root; counter 'swaps' to 5, 'levels' 6. Then the tree grows to a million: '20 levels'. Cost line docks: 'push and pop: O(log n)  peek: O(1)'.",
+   "beats": [
+    {
+     "id": "s07a",
+     "narration": "So how much work does the heap save? Re-sorting the waiting room looks at every card, all forty of them, every time someone arrives. The heap never does. A tree of forty cards has only six levels, so even the most urgent newcomer climbs at most five steps. And with a million cards, it's still only twenty levels.",
+     "delivery": "Building contrast; stress 'every card' and 'all forty'; brisk and bright on 'only six levels'; a little awe on 'a million', then calm on 'twenty levels'."
+    },
+    {
+     "id": "s07b",
+     "narration": "Double the waiting room, and the tree grows by about one level. That's why push and pop cost order log n, and peeking at the top costs order one. You just read index zero.",
+     "delivery": "Calm and certain; stress 'one level'; say 'order log n' and 'order one' slowly and clearly; light and easy on the last line."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "The other track",
+   "visual": "The Stage's k-th largest track (data/kth-largest/trace.json): the stream 3 2 3 1 2 4 5 5 6 on a row at the top; a small min-heap below grows to five, then the smallest pops out (amber), sixteen frames at speed. 'k = 4'. Ends holding 4 5 5 6, root 4 found green: 'the 4th largest'.",
+   "beats": [
+    {
+     "id": "s08a",
+     "narration": "One more Stage track has its own short. To find the fourth largest of nine numbers, keep a min-heap that never holds more than four. Whenever a fifth number gets in, pop the smallest. At the end, the heap holds four, five, five and six, and its root, four, is the answer.",
+     "delivery": "Brisk tour-guide energy; stress 'never more than four'; clear count on the four numbers; land 'four, is the answer' with a small pause before it."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Three traps",
+   "visual": "Three vignettes, each failing in error red, then fixed in found green. (1) The push result array 2 3 4 6 5 8 read left to right: 6 before 5 flashes red 'a heap is not sorted'; then popping gives 2 3 4 5 6 8 in green. (2) Two library cards: 'Python heapq, Java PriorityQueue: min on top' (green 2 root) vs 'C++ priority_queue: max on top' (8 root, red until labelled 'check which one'). (3) The forty-card row re-sorting, struck red; the one coral path, green.",
+   "beats": [
+    {
+     "id": "s09a",
+     "narration": "Now, three traps. First, a heap is not sorted. Our array reads two, three, four, six, five... and six comes before five. Only the root is promised. To get everything in order, keep popping.",
+     "delivery": "Friendly warning tone; slow on the array; a beat at the ellipsis, then stress 'six comes before five'; firm and simple on 'keep popping'."
+    },
+    {
+     "id": "s09b",
+     "narration": "Second, min or max? Python's heapq and Java's PriorityQueue give you a min-heap, but C++'s priority queue is a max-heap by default. So check which one you've got. And third, don't re-sort the whole list for every arrival... that's exactly the work a heap saves you.",
+     "delivery": "Clear pause before 'Second' and 'And third'; say the library names carefully; stress 'max-heap'; a knowing smile on the last line."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Spot it",
+   "visual": "Two trays on the triage desk: 'reach for it' (found green) takes Kth Largest Element in an Array, Kth Largest Element in a Stream and Last Stone Weight; 'not this' (error red) takes 'sorted once: just sort', 'next larger than x: a search tree' and 'arrival order: a queue'.",
+   "beats": [
+    {
+     "id": "s10a",
+     "narration": "So, when should you reach for a heap? When you keep needing the smallest, or the largest, of something that keeps changing. Kth Largest Element in an Array, Kth Largest Element in a Stream, and Last Stone Weight all ask exactly that. But if you need everything sorted just once, simply sort it. If you're searching for one particular value, use a search tree. And if people leave in the order they arrived, a plain queue is enough.",
+     "delivery": "Brisk and practical; say the problem names clearly, like titles; a small turn of voice on 'But'; even rhythm through the three 'not this' cases."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "A quiet clinic",
+   "visual": "Late evening; the waiting room nearly empty, lamps lit. Three recap lines and both tool cards from the satchel. Tara's self-test: a nine-card heap array (code: selftest) with index 3 in coral; 'where are the children of index 3?' Pause, then arcs to cells 7 and 8 (found green), '2 x 3 + 1 = 7, 2 x 3 + 2 = 8'. End card: 'Step through it yourself', Stage track 'Push (sift up)'.",
+   "beats": [
+    {
+     "id": "s11a",
+     "narration": "The clinic is quiet now. Three things to remember. A heap keeps every parent no bigger than its children, so the best is always on top. Push climbs up, and pop sinks down, one short path each. And the tree is just an array.",
+     "delivery": "Gentle, winding down; slow the three lessons slightly, a breath between them; stress 'always on top' and 'just an array'."
+    },
+    {
+     "id": "s11b",
+     "speaker": "Tara",
+     "narration": "My turn! In the array, where are the children of index three?",
+     "delivery": "Tara, excited and quick; real lift on 'My turn!'; a curious rise on the question."
+    },
+    {
+     "id": "s11c",
+     "narration": "Pause the video, and work it out.",
+     "delivery": "Quiet and inviting; slow; a gentle smile in the voice."
+    },
+    {
+     "id": "s11d",
+     "gap_before": 2.0,
+     "narration": "Indexes seven and eight. Two times three, plus one, is seven... and plus two, is eight. Now open the push track on the Stage, and step through it yourself.",
+     "delivery": "Bright reveal on 'seven and eight'; count calmly with a small pause at the ellipsis; warm, encouraging close on 'step through it yourself'."
+    }
+   ]
+  }
+ ]
+}
