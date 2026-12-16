@@ -37,7 +37,7 @@ export function fposAt(t, keys, d = 0.5) {
 export const cueKeys = (c, a, b, start) => [[0, start ?? a], ...Array.from({ length: b - a + 1 }, (_, k) => [c("f" + (a + k)), a + k]).filter(([t]) => t < 1e8)];
 
 export const WIDE = { pos: [0, 3.3, 14.4], look: [0, 2.0, 0.8] };
-export const NEAR = { pos: [-1.5, 3.0, 11.4], look: [-1.5, 1.45, 0.8] };
+export const NEAR = { pos: [0.1, 3.3, 13.6], look: [0.1, 2.12, 0.8] };
 
 const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: o.r ?? 0.85, transparent: true, emissive: new THREE.Color(o.e ?? "#000000"), emissiveIntensity: 0 });
 
@@ -124,7 +124,7 @@ export function rig(W, o = {}) {
       const sk = (f) => f.at === "skip";
       const skOp = sk(A0) && sk(B0) ? 1 : sk(A0) ? 1 - uu : sk(B0) ? uu : 0;
       const sf = sk(B0) && u >= 0.5 ? B0 : sk(A0) ? A0 : B0;
-      if (skOp > 0.01) pin(W, no, [px(sf.pj), Math.max(0.9, ph(sf.pj) - 1.1), PZ + PW / 2 + 0.1], fade * skOp * (s.ptrOp ?? 1), { refDist: rd, minPx: 44 }); else no.style.opacity = 0;
+      if (skOp > 0.01) pin(W, no, [px(sf.pj) - 0.2, Math.max(0.9, ph(sf.pj) - 1.2), PZ + PW / 2 + 0.1], fade * skOp * (s.ptrOp ?? 1), { refDist: rd, minPx: 44 }); else no.style.opacity = 0;
       // extends: an arc from j to i
       const kA = A0.at === "extend" ? `${A0.pj},${A0.pi}` : null, kB = B0.at === "extend" && k < LAST ? `${B0.pj},${B0.pi}` : null;
       arcs.forEach((q, key) => {

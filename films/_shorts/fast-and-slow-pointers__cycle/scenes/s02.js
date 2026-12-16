@@ -13,8 +13,8 @@ export default function create(ctx) {
   const chips = RULES.map(() => tag(W, "", { size: 40 }));
   const cam = camRig([
     { t: 0, pos: [X(0) - 3.4, 3.6, 9.6], look: [X(2), 1.0, -2.2] },
-    { t: 0.2, pos: [0.4, 7.4, 17.6], look: [0.6, -0.6, -1.6], d: c("tara", 5) },
-    { t: c("each", 10) - 0.4, pos: [0.0, 7.8, 18.4], look: [0.4, -0.9, -1.6], d: 3.0 },
+    { t: 0.2, pos: [-0.6, 7.4, 17.6], look: [-0.4, -0.6, -1.6], d: c("tara", 5) },
+    { t: c("each", 10) - 0.4, pos: [-0.9, 7.8, 18.4], look: [-0.5, -0.9, -1.6], d: 3.0 },
   ]);
   const thick = (x, z) => clamp(0.12 + clamp((x - (X(1) + 0.9)) / 1.8) + fogMask(x, z));
   function frame(t) {

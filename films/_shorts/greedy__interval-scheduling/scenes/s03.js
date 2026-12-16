@@ -10,7 +10,7 @@ export default function create(ctx) {
   const tara = member(W, "Tara");
   const rule = dock(W), vars = dock(W);
   const cam = camRig([
-    { t: 0, pos: [0.2, 6.0, 16.4], look: [0.2, 1.7, -0.6] },
+    { t: 0, pos: [0.2, 7.6, 16.4], look: [0.2, 2.6, -0.6] },
     { t: 0.2, ...CAM_RUN, d: 4 },
   ]);
   function frame(t) {

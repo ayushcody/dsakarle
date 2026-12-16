@@ -16,3 +16,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/d
 Truth: every value on screen comes from `data/trace.json` via `code/make_data.py` (scenes/data.js); the rig files (run.js, hudkit.js) live in this folder only; fort.js and tree.js are the DP lesson's, copied unchanged.
 Cost: O(m · n) time · O(m · n) space from the lesson's template, whose tracer is unique-paths (content/topics/dynamic-programming.json), asserted in make_data.py.
 Known issues: With all 10 routes drawn the threads overlap on shared edges (intended: the bundle shows how many routes share each stone); in gray the two route colours read as one, and the counter carries the count.
+
+Review fix 2026-12-16: s03 pills: "above" now lies on cell (0, 1) and "left" on cell (1, 0), anchored to the stone, for the whole time they show (it sat over column 2 before). Narration unchanged. Draft re-rendered (103.4 s), no cue/camera warnings, lint 0, motion_check PASS, board re-checked.

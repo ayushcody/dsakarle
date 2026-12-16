@@ -13,9 +13,9 @@ export default function create(ctx) {
   const arcs = PAIRS.map(([a, b]) => { const h = 1.25 + 0.42 * (b - a); return line(W, [[X(a), 1.05, ZR], [X(a) + 0.12 * (b - a), h * 0.85, ZR], [(X(a) + X(b)) / 2, h, ZR], [X(b) - 0.12 * (b - a), h * 0.85, ZR], [X(b), 1.05, ZR]], { r: 0.055, color: P.found }); });
   const cost = tag(W, "", { size: 40 });
   const cam = camRig([
-    { t: 0, pos: [-0.9, 5.6, 18.8], look: [-0.9, 1.6, ZR] },
-    { t: 0.3, pos: [-3.6, 7.2, 17.4], look: [-2.0, 1.9, ZR], d: 5.0, e: E.inOut },
-    { t: c("arjun", 14) - 0.8, pos: [-0.8, 6.2, 19.0], look: [-1.0, 1.9, ZR], d: 3.0 },
+    { t: 0, pos: [-0.9, 5.8, 20.6], look: [-0.9, 1.6, ZR] },
+    { t: 0.3, pos: [-2.8, 7.6, 20.2], look: [-1.0, 1.9, ZR], d: 5.0, e: E.inOut },
+    { t: c("arjun", 14) - 0.8, pos: [-0.8, 6.4, 20.8], look: [-1.0, 1.9, ZR], d: 3.0 },
   ]);
   const arcT = (k) => c("found", 3) + k * 0.55;
   function frame(t) {

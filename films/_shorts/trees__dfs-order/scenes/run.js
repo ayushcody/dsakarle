@@ -6,12 +6,14 @@ import D from "./data.js";
 export const written = (F, i) => (F.vars.out.includes(D.layout[i].v) ? 1 : 0);
 /** [node, side] of a null child being checked on this frame (the trace's "left is null" / "right is null"). */
 export const nullHot = (F) => { if (F.at !== "base" || !F.ann.length) return null; const a = F.ann[F.ann.length - 1]; return [a.i, a.text.startsWith("left") ? "left" : "right"]; };
+/** a right leaf with a left sibling beside it: curr goes on its right, off the sibling's number */
+export const crowded = (i) => D.layout[i].side === "right" && !D.layout.some((n) => n.parent === i) && D.layout.some((n) => n.parent === D.layout[i].parent && n.side === "left");
 export function run(W) {
   const P = W.P, r = rig(W), st = notes(W, 4), out = card2(W);
   return {
     r,
     set(t, fp, s = {}) {
-      const Fr = r.set(t, fp, { nullOp: 1, lit: written, nullHot, ...s });
+      const Fr = r.set(t, fp, { nullOp: 1, lit: written, nullHot, ptrRight: crowded, ...s });
       const F = frameAt(fp), k = Math.floor(fp + 1e-6), u = clamp(fp - k), prev = D.frames[Math.max(0, Math.round(fp) - 1)];
       const items = F.vars.stack === "empty" ? [] : F.vars.stack.split(" > ").map((v) => `dfs(${v})`);
       const pushed = prev && F.vars.depth > prev.vars.depth;

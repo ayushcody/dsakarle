@@ -15,4 +15,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/s
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js).
 Cost: the lesson template (content/topics/stacks.json) gives space O(n) but **no time for push/pop as a whole run**; time is taken from the lesson overview ("Push, pop and peek each take O(1) time"), shown as O(1) per operation.
 Words: 206.
-Known issues: Tara's name pill is hidden in s01 (it clipped at the frame edge in the close shot).
+Draft re-rendered 2026-12-16 from the current sources (102.5 s, lint 0, motion_check PASS).
+Known issues: in s04 the "Empty stack" rule card touches the counter's edge (no text hidden); Tara's name pill is hidden in s01 (it clipped at the frame edge in the close shot).

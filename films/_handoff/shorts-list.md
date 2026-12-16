@@ -17,7 +17,7 @@ Status: ⬜ to make · 🟡 in progress · ✅ done (QA PASS, published, validat
 | 9 | Foundations | Linked Lists | `linked-lists/traverse` | Traverse | 🟡 built on stand-in, draft review passed; waiting for Gemini voice |
 | 10 | Foundations | Linked Lists | `linked-lists/insert-after` | Insert | 🟡 built on stand-in, draft review passed; waiting for Gemini voice |
 | 11 | Foundations | Linked Lists | `linked-lists/delete` | Delete | 🟡 built on stand-in, draft review passed; waiting for Gemini voice |
-| 12 | Foundations | Linked Lists | `linked-lists/reverse` | Reverse | 🔄 **pilot**: built on stand-in voice, draft review; waiting for Gemini voice |
+| 12 | Foundations | Linked Lists | `linked-lists/reverse` | Reverse | 🟡 built on stand-in, draft review passed; waiting for Gemini voice |
 | 13 | Foundations | Linked Lists | `linked-lists/merge-sorted` | Merge two sorted lists | 🟡 built on stand-in, draft review passed; waiting for Gemini voice |
 | 14 | Foundations | Stacks | `stacks/push-pop` | Push & pop | 🟡 built on stand-in, draft review passed; waiting for Gemini voice |
 | 15 | Foundations | Stacks | `stacks/valid-parentheses` | Matching brackets | 🟡 built on stand-in, draft review passed; waiting for Gemini voice |

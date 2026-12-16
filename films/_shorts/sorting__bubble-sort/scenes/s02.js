@@ -41,7 +41,7 @@ export default function create(ctx) {
     if (at) text(rule, ruleCard(P, at));
     hud(rule, RULEX, 120, at ? win(t, c(RULES[0][0]) - 0.1, 1e9, 0.3) : 0, { ax: -50, scale: 1 + 0.04 * RULES.reduce((m, [k]) => Math.max(m, Math.sin(Math.PI * clamp((t - c(k) + 0.1) / 0.35))), 0) });
     text(vars, varsCard(P, counterRows(P, F[0])));
-    hud(vars, 1860, 150, win(t, c("nums", 1.5) + 0.4, 1e9, 0.4), { ax: -100 });
+    hud(vars, 1860, 100, win(t, c("nums", 1.5) + 0.4, 1e9, 0.4), { ax: -100 });
   }
   return { W, frame };
 }

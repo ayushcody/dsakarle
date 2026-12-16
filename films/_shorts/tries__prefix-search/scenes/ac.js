@@ -50,7 +50,7 @@ export function rig(W, T) {
       // the node pointer, in front of the node (towards the camera), sliding as the trace moves it
       const pa = A.ptr ?? B.ptr ?? "t-", pb = B.ptr ?? A.ptr ?? "t-", a = T.pos(pa), b = T.pos(pb);
       const has = (A.ptr ? 1 : 0) * (1 - (B.ptr ? 0 : uu)) + (A.ptr ? 0 : B.ptr ? uu : 0);
-      ptr.set({ x: lerp(a[0], b[0], uu) - 1.05, z: lerp(a[2], b[2], uu) + 0.15, fade: has * (s.ptrOp ?? 1), refDist: s.refDist ?? 14 });
+      ptr.set({ x: lerp(a[0], b[0], uu) - 1.6, z: lerp(a[2], b[2], uu) + 0.15, fade: has * (s.ptrOp ?? 1), refDist: s.refDist ?? 14 });
       const tx = s.taraX ?? TARA[0], tz = s.taraZ ?? TARA[1];
       tara.set({ x: tx, z: tz, pz: 0.75, face: 1, scale: s.taraScale ?? 1.7, fade: s.cast ?? 1, hop: s.taraHop ?? 0, nameOp: s.nameOp ?? 1, refDist: s.castRef ?? 12 });
       ph.set({ x: tx + 0.5, y: 0.82, z: tz + 0.5, scale: 1.7, fade: s.cast ?? 1 });

@@ -31,7 +31,7 @@ export default function create(ctx) {
         const hop = 0.35 * Math.sin(Math.PI * clamp(w - k + 0.5));
         return { ...d, lift: d.lift + hop, tint: P.changed, tintK: 0.6, edge: P.amber };
       } });
-    arjun.set({ x: 7.4, z: RZ + 0.3, pillDz: 0.7, face: -1, scale: 1.3, refDist: 10, nameOp: 1 });
+    arjun.set({ x: 7.4, z: RZ + 0.3, pillDz: 0.7, face: -1, scale: 1.3, refDist: 10, nameOp: 1 - win(t, c("three") - 0.6, c("cost") + 2.2, 0.4) }); // no pill while the glide passes right beside him
     const tt = c("tara"), hop = t > tt && t < tt + 0.6 ? Math.sin(Math.PI * (t - tt) / 0.6) * 0.3 : 0;
     tara.set({ x: -1.85, z: RZ + 0.3, pillDz: 0.7, face: 1, hop, scale: 1.3, refDist: 10, nameOp: 1 });
     const f = frameAt(fp);

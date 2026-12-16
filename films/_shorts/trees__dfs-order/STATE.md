@@ -15,3 +15,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/t
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js). Cost: Binary Trees lesson template (content/topics/trees.json), whose tracer is this one (trees/dfs-order): O(n) time, O(h) space.
 Known: the garland is a single 3D tube, so near the 5 and the 4 it passes in front of the lantern rims for a moment. The narration names pre-order only (the preset the trace runs); in-order is Arjun's closing hint.
+
+Review fix 2026-12-16: rebuilt on the current tk.js; s02 rule chips raised so chip 3 clears node 4; curr stands right of node 1 (it covered 5) and fades across when it changes side. Narration unchanged. Draft re-rendered (104.0 s), no cue/camera warnings, lint 0, motion_check PASS, board re-checked.

@@ -14,4 +14,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/s
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js); time/space O(n) / O(n) from the lesson template (content/topics/stacks.json).
 Words: 202.
-Known issues: none open.
+Draft re-rendered 2026-12-16 from the current sources (100.9 s, lint 0, motion_check PASS). Fixed: camera pulled back, Tara moved right and the counter raised, so the "top" tag no longer covers Tara and Arjun's pill is whole in s02.
+Known issues: in s05 the counter covers the top of the empty stack's right wall.

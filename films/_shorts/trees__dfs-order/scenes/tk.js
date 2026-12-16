@@ -129,9 +129,10 @@ export function rig(W, o = {}) {
       const a = pa === null ? (pb === null ? null : at(pb)) : at(pa), b = pb === null ? a : at(pb);
       const pop = (pa === null) !== (pb === null) ? (pb === null ? 1 - u : u) : pa === null ? 0 : 1;
       if (a) {
-        const x = lerp(a[0], b[0], mv), y = lerp(a[1], b[1], mv) + Math.sin(Math.PI * mv) * 0.7;
-        const rs = s.ptrRight ? lerp(s.ptrRight(pa ?? pb) ? 1 : 0, s.ptrRight(pb ?? pa) ? 1 : 0, mv) : 0; // on the node's right instead
-        pin(W, ptr, [x + lerp(-cf.R - 0.75, cf.R + 0.75, rs), y + 0.15, 0.3], fade * pop * (s.ptr ?? 1) * (1 - lant), { refDist: s.refDist ?? 13 });
+        const sa = s.ptrRight?.(pa ?? pb) ? 1 : 0, sb = s.ptrRight?.(pb ?? pa) ? 1 : 0, swap = sa !== sb; // on the node's right instead
+        const x = swap ? (mv < 0.5 ? a[0] : b[0]) : lerp(a[0], b[0], mv), y = swap ? (mv < 0.5 ? a[1] : b[1]) : lerp(a[1], b[1], mv) + Math.sin(Math.PI * mv) * 0.7;
+        const rs = mv < 0.5 ? sa : sb, sop = swap ? Math.abs(2 * mv - 1) : 1; // changing sides it fades out and in, so it never slides across a number
+        pin(W, ptr, s.ptrUp ? [x, y + cf.R + 0.5, 0.3] : [x + lerp(-cf.R - 0.75, cf.R + 0.75, rs), y + 0.15, 0.3], fade * pop * sop * (s.ptr ?? 1) * (1 - lant), { refDist: s.refDist ?? 13 });
       } else pin(W, ptr, [0, 0, 0], 0);
       // annotations ("depth 1") as amber pills to the right of their lantern
       LAY.forEach((n, i) => {

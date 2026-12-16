@@ -32,7 +32,7 @@ export default function create(ctx) {
     text(rule, ruleCard(P, f));
     hud(rule, 960, 120, win(t, c("f1") - 0.2, c("p4") - 0.3, 0.3), { ax: -50 });
     text(turned, counter(P, "arrows turned", `${f.turned} / ${D.turnedMax}`, { size: 76, color: f.turned ? P.coralInk : P.ink, edge: f.turned ? P.coral : P.rule }));
-    hud(turned, 1700, 300, win(t, c("f2") + 0.3, 1e9, 0.3), { ax: -50, ay: -50, scale: 1 + 0.08 * Math.sin(Math.PI * clamp((t - c("f2") - 0.6) / 0.4)) });
+    hud(turned, 1700, 150, win(t, c("f2") + 0.3, 1e9, 0.3), { ax: -50, ay: -50, scale: 1 + 0.08 * Math.sin(Math.PI * clamp((t - c("f2") - 0.6) / 0.4)) });
     // predict: frame 4's question, held through the pause, then answered on frame 5
     const q = D.predicts.find((p) => p.frame === 4), ans = ramp(t, c("f5"), 0.4);
     text(pred, `<div style="background:${P.raised};border:3px solid ${ans > 0.5 ? P.found : P.coral};border-radius:18px;padding:16px 36px;box-shadow:0 18px 50px rgba(0,0,0,.18);text-align:center">

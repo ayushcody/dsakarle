@@ -13,7 +13,7 @@ export default function create(ctx) {
   const cam = camRig([
     { t: 0, pos: [X(1) + 0.8, 5.8, 15.0], look: [X(1) + 0.8, 0.2, -0.8] },
     { t: 0.2, pos: [X(3) - 0.4, 6.0, 15.6], look: [X(3) - 0.4, 0.1, -0.8], d: c("f4", 5) },
-    { t: c("p4", 8) - 0.4, pos: [X(3) + 1.0, 6.4, 16.4], look: [X(3) + 1.0, -0.1, -0.8], d: 2.6 },
+    { t: c("p4", 8) - 0.4, pos: [X(3) + 1.0, 6.4, 16.4], look: [X(3) + 1.0, 0.5, -0.8], d: 2.6 },
   ]);
   const K = keysFor(c, 2, 3, 5);
   const KS = K.map(([t0, f, d]) => [f === 4 ? c("s4") : t0, f, d]);
@@ -29,7 +29,7 @@ export default function create(ctx) {
     text(rule, ruleCard(P, f.at));
     hud(rule, 960, 120, win(t, c("f3") - 0.2, c("p4") - 0.7, 0.3) + win(t, c("f5") + 2.8, 1e9, 0.3), { ax: -50 });
     text(vals, valuesCard(P, f, { fs: frameAt(fs) }));
-    hud(vals, 1880, 250, win(t, 0, 1e9, 0.3), { ax: -100 });
+    hud(vals, 1880, 60, win(t, 0, 1e9, 0.3), { ax: -100 });
     text(pred, predictCard(P, q, ans, body));
     hud(pred, 960, 128, win(t, c("p4") - 0.2, c("f5") + 2.4, 0.35), { ax: -50, scale: 0.97 + 0.03 * ramp(t, c("p4") - 0.2, 0.4, E.outBack) });
     void NULLX;

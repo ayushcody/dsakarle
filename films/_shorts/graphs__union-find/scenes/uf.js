@@ -43,6 +43,8 @@ export function pic(W) {
     },
   };
 }
+/** s02 (and the start of s03): the same view aimed further back, so the node row sits below the four-line rules card. */
+export const CAM_RULES = { pos: [0, 11.4, 13.6], look: [0, 0, -1.6] };
 export const CAM = { pos: [0, 11.0, 13.2], look: [0, 0, 0.4] };
 /** The frame on screen at t from keys [[t0, frame], ...], gliding 0.5 s into each new frame (fractional frame position). */
 export function fpAt(t, keys, glide = 0.5) { let fp = keys[0][1]; for (const [tk, f] of keys) if (t >= tk) fp = f - 1 + clamp((t - tk) / glide); return Math.max(fp, keys[0][1]); }

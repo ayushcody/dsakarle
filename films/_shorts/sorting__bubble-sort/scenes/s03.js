@@ -25,7 +25,7 @@ export default function create(ctx) {
     text(rule, ruleCard(P, f.at));
     hud(rule, RULEX, 120, win(t, 0.1, 1e9, 0.3), { ax: -50 });
     text(vars, varsCard(P, counterRows(P, f)));
-    hud(vars, 1860, 150, 1, { ax: -100 });
+    hud(vars, 1860, 100, 1, { ax: -100 });
     void X;
   }
   return { W, frame };

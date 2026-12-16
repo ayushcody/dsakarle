@@ -38,6 +38,12 @@ export function fposAt(t, keys, d = 0.7) {
   for (let i = 1; i < keys.length; i++) f += (keys[i][1] - keys[i - 1][1]) * ramp(t, keys[i][0], d, E.inOut);
   return f;
 }
+/** The tree's label, read from the trace: "as a tree" until the tree first satisfies the max-heap rule (the end of the
+ *  build), "max-heap" while the trace maintains it (swap the root out, shrink, sift again), "sorted" on the done frame. */
+const isHeap = (tr) => Object.entries(tr).every(([i, v]) => +i === 0 || tr[(+i - 1) >> 1] >= v);
+const BUILT = D.frames.findIndex((f) => isHeap(f.tree)), DONE = D.frames.findIndex((f) => f.at === "done"), FIRST_OUT = D.frames.findIndex((f) => f.at === "extract");
+if (BUILT < 0 || BUILT >= FIRST_OUT || !isHeap(D.frames[FIRST_OUT - 1].tree)) throw new Error("heap label: the trace's heap is not built before the first extract");
+const treeLabel = (i) => (i >= DONE ? "sorted" : i >= BUILT ? "max-heap" : "as a tree");
 const where = (m, v) => { for (const [k, x] of Object.entries(m)) if (x === v) return +k; return -1; };
 
 export function rig(W, o = {}) {
@@ -52,7 +58,7 @@ export function rig(W, o = {}) {
   const pI = pill(W, "i", { size: 44, weight: 700, font: "mono", color: P.teal, style: `border:3px solid ${P.teal}` });
   const pC = pill(W, "child", { size: 44, weight: 700, font: "mono", color: P.indigo, style: `border:3px solid ${P.indigo}` });
   const bracket = winFrame(W, { color: P.coral });
-  const lblN = pill(W, "nums", { size: 44, font: "mono", color: P.ink2 }), lblT = pill(W, "max-heap", { size: 44, font: "mono", color: P.ink2 });
+  const lblN = pill(W, "nums", { size: 44, font: "mono", color: P.ink2 }), lblT = pill(W, "", { size: 44, font: "mono", color: P.ink2 });
   const tara = member(W, "Tara", null), arjun = member(W, "Arjun", null);
   const F = D.frames, LAST = F.length - 1;
   const ROLE = (r) => (r === "focus" ? [P.coral, 0.48] : r === "compare" ? [P.indigo, 0.38] : r === "changed" ? [P.coral, 0.22] : r === "found" ? [P.found, 0.62] : [null, 0]);
@@ -110,6 +116,7 @@ export function rig(W, o = {}) {
         pin(W, el, [lerp(pa[0], pb[0], uu) + dx, lerp(pa[1], pb[1], uu) + CW / 2, ZT], fade * treeOp * (s.ptrOp ?? 1) * has, { refDist: 12, ax: -100 });
       }
       pin(W, lblN, [AX(0) - CW / 2 - 0.15, DY + 0.55, ZN], fade * (s.lblOp ?? 1), { refDist: 12, ax: -100 });
+      text(lblT, treeLabel(S.i));
       pin(W, lblT, [TP(0)[0] + CW / 2 + 0.25, TP(0)[1] + CW / 2, ZT], fade * treeOp * (s.lblOp ?? 1), { refDist: 12, ax: 0 });
       const cast = s.cast ?? 1;
       tara.set({ x: -5.0, z: 0.2, pz: 0.5, face: 1, scale: 1.5, fade: fade * cast, hop: s.taraHop ?? 0, nameOp: s.nameOp ?? 1 });

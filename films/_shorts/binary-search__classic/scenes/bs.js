@@ -4,7 +4,7 @@
 //   lo = the teal arrow (Tara's end of the row), hi = the indigo arrow (Arjun's end), mid = the coral marker,
 //   the coral frame = the window still in play; dropped cells sink and grey, the compared cell rings coral,
 //   the answer rises found-green.
-import { E, ramp, win, lerp, clamp, bump, studio, eyebrow, tag, hud, pin, pill, text, tara as mkTara, arjun as mkArjun } from "./lib.js";
+import { E, ramp, win, lerp, clamp, bump, studio, eyebrow, tag, hud, pin, pill, text, tara as mkTara, arjun as mkArjun, v3 } from "./lib.js";
 import { cinematic } from "./cine.js";
 import { station, row, moodOf, PY } from "./world.js";
 import D from "./data.js";
@@ -37,12 +37,26 @@ F.forEach((f, i) => {
   KNOWN.push({ lo: f.lo ?? p.lo, hi: f.hi ?? p.hi, mid: f.mid ?? p.mid, win: f.win ?? p.win });
 });
 
+/** pin(), but the pill is nudged so its whole box stays inside the frame; once its owner is well outside, it fades out. */
+export function pinIn(W, el, p, op, o = {}) {
+  const q = v3(p[0], p[1], p[2]), dist = W.camera.position.distanceTo(q); q.project(W.camera);
+  const x = (q.x * 0.5 + 0.5) * 1920, y = (-q.y * 0.5 + 0.5) * 1080;
+  const s = Math.max(o.refDist ? clamp(o.refDist / dist, 0.35, 2.5) : 1, (o.minPx ?? 40) / el.__size);
+  const hw = el.offsetWidth * s / 2 + 24, hh = el.offsetHeight * s / 2 + 24;
+  const dx = clamp(x, hw, 1920 - hw) - x, dy = clamp(y, hh, 1080 - hh) - y;
+  const off = Math.max(Math.abs(dx) / hw, Math.abs(dy) / (hh * 1.6));
+  pin(W, el, p, op * (1 - clamp((off - 1) / 0.4)), { ...o, dx, dy });
+}
+
 /** The row rig. r.set(t, fpos, {fade, morph(i) → {lift, dz, fade}, idxOp, nameOp, ptrOp, winOp, state(i), lift(i),
  *  taraAt, arjunAt, cast, refDist}) */
 export function rig(W, o = {}) {
   const P = W.P, R = row(W, { z: RZ, S });
   const X = (i) => R.X(i, N);
-  const tara = mkTara(W, { lantern: false }), arjun = mkArjun(W, { lantern: false });
+  const tara = mkTara(W, { lantern: false, name: null }), arjun = mkArjun(W, { lantern: false, name: null });
+  const pillOf = (who, color) => pill(W, who, { size: 38, weight: 700, color });  // the kit's name pill, kept in frame
+  const names = { tara: pillOf("Tara", P.teal), arjun: pillOf("Arjun", P.indigo) };
+  const namePin = (el, a) => pinIn(W, el, [a.x, (a.y ?? 0) - 0.05, a.z + 0.7], a.fade * (a.nameOp ?? 1), { refDist: a.refDist });
   const has = (f, i, role) => (f.marks[String(i)] ?? []).includes(role);
   return {
     R, X,
@@ -78,8 +92,8 @@ export function rig(W, o = {}) {
       const cast = s.cast ?? fade;
       const tA = { x: X(0) - 2.2, z: RZ + 0.5, face: 1, scale: 1.4, refDist: 11, nameOp: s.nameOp ?? 1, ...(s.taraAt ?? {}) };
       const aA = { x: X(N - 1) + (o.arjunDx ?? 1.6), z: RZ + 0.5, face: -1, scale: 1.4, refDist: 11, nameOp: s.nameOp ?? 1, ...(s.arjunAt ?? {}) };
-      tara.set({ ...tA, fade: cast * (tA.fade ?? 1), glow: 0.3 });
-      arjun.set({ ...aA, fade: cast * (aA.fade ?? 1), glow: 0.3 });
+      const tS = { ...tA, fade: cast * (tA.fade ?? 1), glow: 0.3 }, aS = { ...aA, fade: cast * (aA.fade ?? 1), glow: 0.3 };
+      tara.set(tS); arjun.set(aS); namePin(names.tara, tS); namePin(names.arjun, aS);
     },
   };
 }

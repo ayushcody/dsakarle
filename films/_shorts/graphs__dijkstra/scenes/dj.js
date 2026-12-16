@@ -5,6 +5,9 @@ import { clamp, graphView, layout, row, pill, pin, text, G, D, N, graphState } f
 export const POS = layout(G);
 /** The frame on screen at t from keys [[t0, frame], ...] and how long it has been up. */
 export function frameAt(t, keys) { let k = keys[0][1], t0 = keys[0][0]; for (const [tk, f] of keys) if (t >= tk) { k = f; t0 = tk; } return { k, since: t - t0 }; }
+/** s02: aimed further back, so the whole graph and its cost tags sit below the five-line rules card (the dist row docks top right, beside the card). */
+export const CAM_RULES = { pos: [0.4, 13.6, 15.6], look: [0.4, 0, -4.1] };
+export const ROW_RULES = { x: 1860, y: 120, ax: -100, ay: 0, cw: 84 };
 export const CAMS = { pos: [0, 11.6, 15.8], look: [0, 0, -0.5] };
 
 export function pic(W) {
@@ -29,7 +32,7 @@ export function pic(W) {
       gv.set({ ...st, houses: s.houses ?? 0, glow: s.glow ?? 0.1, t, refDist: 13, badgeOp: s.badgeOp ?? 1, weightOp: s.weightOp ?? 1, fade: s.fade ?? 1 });
       const done = F.at === "finish";
       const hi = done ? Object.fromEntries(F.dist.map((_, i) => [i, P.found])) : F.at === "update" ? { [F.vars.v]: P.amber } : {};
-      dRow(F.dist, 960, 1045, s.rowOp ?? 0, { hi, edge: done ? P.found : P.rule, capColor: done ? P.foundInk : undefined, cw: 96 });
+      dRow(F.dist, s.row?.x ?? 960, s.row?.y ?? 1045, s.rowOp ?? 0, { ax: s.row?.ax, ay: s.row?.ay, hi, edge: done ? P.found : P.rule, capColor: done ? P.foundInk : undefined, cw: s.row?.cw ?? 96 });
       return F;
     },
   };

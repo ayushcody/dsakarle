@@ -15,3 +15,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/t
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js); rows HUD from the trace's group frames and vars.level, queue tags from the trace's queue. Cost: the Binary Trees lesson template's tracer is dfs-order, so time/space come from the lesson's own worked example "Binary Tree Level Order Traversal" (trees.json, tracer trees/level-order): O(n) time, O(w) space.
 Known: as the end card fades in (s06, ~92 s) the top two rows show through it for about half a second. In s03 the predict card replaces the rule card while it is held.
+
+Review fix 2026-12-16: rebuilt and re-rendered on the current tk.js (the old draft was stale); no source changes. Narration unchanged. Draft re-rendered (100.1 s), no cue/camera warnings, lint 0, motion_check PASS, board re-checked.

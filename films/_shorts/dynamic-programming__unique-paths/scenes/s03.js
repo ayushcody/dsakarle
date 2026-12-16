@@ -39,8 +39,9 @@ export default function create(ctx) {
     hud(rule, 960, 110, win(t, 0.2, 1e9, 0.3), { ax: -50 });
     text(cnt, filledCard(P, fr));
     void cnt; // the close shot keeps the top right for the stones; the counter returns in s04
-    pin(W, ab, [ctX(1) + 0.95, 0.9, ctZ(0) + 0.2], win(t, T.above, T.f3 + 0.6, 0.3), { refDist: 8.5, ax: 0 });
-    pin(W, lf, [ctX(0) - 0.2, 0.9, ctZ(1) + 1.0], win(t, T.left, T.f3 + 0.6, 0.3), { refDist: 8.5 });
+    // both pills lie on the stone they name: 'above' on cell (0, 1), 'left' on cell (1, 0), under its value, clear of the arcs
+    pin(W, ab, [ctX(1) + 0.56, 0.3, ctZ(0) + 0.56], win(t, T.above, T.f3 + 0.6, 0.3), { refDist: 8.5 });
+    pin(W, lf, [ctX(0) - 0.2, 0.3, ctZ(1) + 0.6], win(t, T.left, T.f3 + 0.6, 0.3), { refDist: 8.5 });
     text(form, line1(P, formula(P, fr), { edge: P.coral }));
     hud(form, 1500, 930, win(t, T.read, 1e9, 0.3), { ax: -50, ay: -50 });
   }

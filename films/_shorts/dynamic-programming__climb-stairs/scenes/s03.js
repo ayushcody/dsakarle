@@ -4,7 +4,7 @@
 // Then the camera pulls back to the whole row for "Every cell adds the two cells below it".
 import { camRig, tag, hud, pin, pill, text } from "./lib.js";
 import { setup, mono, stairX, FACE_Z } from "./fort.js";
-import { row, E, ramp, win, clamp } from "./run.js";
+import { row, E, ramp, win, clamp, lerp } from "./run.js";
 import { fAt, ruleCard, counterCard, line1 } from "./hudkit.js";
 import D from "./data.js";
 
@@ -40,11 +40,12 @@ export default function create(ctx) {
     hud(rule, 960, 110, win(t, 0.2, 1e9, 0.3), { ax: -50 });
     text(cnt, filledCard(P, fr));
     hud(cnt, 1700, 300, win(t, 0.3, 1e9, 0.3), { ax: -50, ay: -50 });
-    pin(W, small, [stairX(1), -0.45, FACE_Z + 0.4], win(t, T.small, T.f3, 0.3), { refDist: 9 });
-    pin(W, big, [stairX(0), -1.05, FACE_Z + 0.4], win(t, T.big, T.f3, 0.3), { refDist: 9 });
+    pin(W, small, [stairX(1) - 0.14, -0.45, FACE_Z + 0.4], win(t, T.small, T.f3, 0.3), { refDist: 9 });
+    pin(W, big, [stairX(0), -0.88, FACE_Z + 0.4], win(t, T.big, T.f3, 0.3), { refDist: 9 });
     text(form, line1(P, formula(P, fr), { edge: P.coral }));
-    hud(form, 960, 930, win(t, T.f3 - 0.6, 1e9, 0.3), { ax: -50, ay: -50 });
-    void clamp; void E;
+    // right of the step pills while they are up (both readable), then to the centre as the camera pulls back
+    hud(form, lerp(1400, 960, ramp(t, T.every - 0.2, 1.6, E.inOut)), 930, win(t, T.f3 - 0.6, 1e9, 0.3), { ax: -50, ay: -50 });
+    void clamp;
   }
   return { W, frame };
 }

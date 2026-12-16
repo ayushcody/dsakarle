@@ -10,7 +10,7 @@ export default function create(ctx) {
   const r = rig(W);
   const res = tag(W, "", { size: 40 }), cost = tag(W, "", { size: 40 });
   const cam = camRig([
-    { t: 0, pos: [0.4, 12.6, 18.6], look: [0.2, 0.3, -0.6] },
+    { t: 0, pos: [0.4, 12.6, 18.6], look: [0.2, 0.3, -1.8] },
     { t: 0.2, pos: [0, 7.0, 17.0], look: [0, 0.6, 2.2], d: 2.6, e: E.inOut },
     { t: 2.9, pos: [0, 16.0, 15.6], look: [0, 0.2, 0.5], d: 4.4, e: E.inOut },
     { t: c("each", 14) - 0.8, pos: [0.8, 12.8, 19.4], look: [0.6, 0.2, 1.0], d: 2.8 },

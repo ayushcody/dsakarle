@@ -9,7 +9,7 @@ import D from "./data.js";
 export const S = F[0].arrays[0].cells;                         // "{[()]}()"
 export const G = 1.05, X0 = -6.6, ZR = 4.4, SX = 2.6, SZ = 4.4;
 export const X = (j) => X0 + j * G;
-export const BASE = { pos: [-1.0, 5.8, 19.4], look: [-1.0, 1.6, ZR] };
+export const BASE = { pos: [-1.0, 6.0, 21.2], look: [-1.0, 1.6, ZR] };
 export const BEHIND = 1.2;
 export const rigOf = (W) => {
   const r = stackRig(W, { x: SX, z: SZ, cap: 4, w: 1.6, h: 0.62, gap: 0.08, size: 80, side: 1, inAbove: true, fromOf: (B) => [X(B.vars.i), 0.2, ZR] });
@@ -34,9 +34,9 @@ export function rowOf(W) {
     },
   };
 }
-export const tara = (W) => member(W, "Tara", "top");
+export const tara = (W) => member(W, "Tara", "top", { pillDz: 1.2 });
 export const arjun = (W) => member(W, "Arjun", "i", { pillDz: 1.2 + 1.0 });
-export const TARA = { x: SX + 1.75, z: SZ + 0.1 };
+export const TARA = { x: SX + 3.35, z: SZ + 0.1 };
 /** Arjun's spot at fractional frame fp: behind the tile being read */
 export const arjunX = (fp) => {
   const k = Math.min(Math.floor(fp), F.length - 1), u = clamp(fp - k), a = F[k].vars.i, b = F[Math.min(k + 1, F.length - 1)].vars.i;
@@ -53,7 +53,7 @@ export function hudOf(W) {
       const rows = [[L.ch, v.ch ?? dash, P.indigo], [L.top, v.top ?? dash, P.teal], [L.open, String(v.open), P.ink]];
       if (v.valid !== null) rows.push([L.valid, String(v.valid), P.foundInk]);
       text(cnt, counterCard(P, rows, { minW: 300, edge: v.valid ? P.found : P.rule }));
-      hud(cnt, 1840, 150, op, { ax: -100, scale: o.scale ?? 1 });
+      hud(cnt, 1840, 50, op, { ax: -100, scale: o.scale ?? 1 });
     },
   };
 }

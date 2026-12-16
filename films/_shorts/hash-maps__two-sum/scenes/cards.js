@@ -1,7 +1,7 @@
 // cards.js: the short's HUD in the approved "cinematic short v1" layout (films/_handoff/DECISIONS.md):
 // rule card top centre (the Stage's own anchor words), one counter top right, step counter or result bottom centre,
 // predict card in the rule card's place, end card over the world. Plus the cast with ground pills and fposAt().
-import { walker, pill, pin, tag, hud, text, clamp, lerp, E, ramp, win } from "./lib.js";
+import { walker, pill, pin, tag, hud, text, clamp, lerp, E, ramp, win, v3 } from "./lib.js";
 
 export const mono = (s, c) => `<span style="font-family:'JetBrains Mono',monospace;${c ? `color:${c};` : ""}">${s}</span>`;
 /** A plain docked HUD line on a card. */
@@ -44,6 +44,17 @@ export function endCard(W, label) {
     hud(mark, 1824, 1010, ek, { ax: -100, ay: -100 });
   };
 }
+/** pin(), but the pill is nudged so its whole box stays inside the frame; once its owner is well outside, it fades out. */
+export function pinIn(W, el, p, op, o = {}) {
+  const q = v3(p[0], p[1], p[2]), dist = W.camera.position.distanceTo(q); q.project(W.camera);
+  const x = (q.x * 0.5 + 0.5) * 1920, y = (-q.y * 0.5 + 0.5) * 1080;
+  const s = Math.max((o.scale ?? 1) * (o.refDist ? clamp(o.refDist / dist, 0.35, 2.5) : 1), (o.minPx ?? 40) / el.__size);
+  const hw = el.offsetWidth * s / 2 + 24, hh = el.offsetHeight * s / 2 + 24;
+  const dx = clamp(x, hw, 1920 - hw) - x, dy = clamp(y, hh, 1080 - hh) - y;
+  const off = Math.max(Math.abs(dx) / hw, Math.abs(dy) / (hh * 1.6));
+  pin(W, el, p, op * (1 - clamp((off - 1) / 0.4)), { ...o, dx, dy });
+}
+
 /** A cast member with a name pill on the ground in front of them (never above the head). */
 export function member(W, who, role, o = {}) {
   const P = W.P, col = who === "Tara" ? P.teal : P.indigo;
@@ -53,7 +64,7 @@ export function member(W, who, role, o = {}) {
     set(s = {}) {
       const sc = s.scale ?? 1.55, fade = s.fade ?? 1;
       w.set({ x: s.x ?? 0, y: s.y ?? 0, z: s.z ?? 0, fade, face: s.face ?? 1, scale: sc, hop: s.hop ?? 0, refDist: 12 });
-      pin(W, name, [s.x ?? 0, 0.06, (s.z ?? 0) + (s.pz ?? 1.1)], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 12, scale: s.nameScale ?? 1 });
+      pinIn(W, name, [s.x ?? 0, 0.06, (s.z ?? 0) + (s.pz ?? 1.1)], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 12, scale: s.nameScale ?? 1 });
     },
   };
 }

@@ -21,7 +21,7 @@ export default function create(ctx) {
     brow(t, DUR);
     const dusk = ramp(t, 0, 3, E.inOutSine);
     W.mood({ sun: lerp(0.45, 0.95, dusk), aperture: 0.0009, bloom: 0.5 });
-    cor.set(t, { camX: 3, clock: 55, lantern: 0.15 + 0.5 * dusk });
+    cor.set(t, { camX: 3, clock: 55, treeFade: 0, lantern: 0.15 + 0.5 * dusk });
     r.set(t, D.frames.length - 1, { ptrOp: 0.4, ann: false });
     arjun.set({ x: 7.4, z: RZ + 0.3, pillDz: 0.7, face: -1, scale: 1.3, refDist: 10, nameOp: 0 });
     tara.set({ x: -1.85, z: RZ + 0.3, pillDz: 0.7, face: 1, scale: 1.3, refDist: 10, nameOp: 0 });

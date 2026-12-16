@@ -9,7 +9,7 @@ export default function create(ctx) {
   const tara = member(W, "Tara");
   const rule = dock(W), vars = dock(W);
   const cam = camRig([
-    { t: 0, pos: [0.0, 4.6, 17.6], look: [0.0, 3.8, -0.8] },
+    { t: 0, pos: [0.0, 9.2, 17.0], look: [0.0, 3.0, -0.8] },
     { t: 0.2, ...CAM_RUN, d: 4 },
   ]);
   function frame(t) {
@@ -19,7 +19,7 @@ export default function create(ctx) {
     const fp = fposAt(t, cueKeys(c, 0, 4), 0.6);
     const F = R.set(t, fp, {});
     rule.set(ruleHtml(P, F.at), 960, 130, win(t, 0.2, 1e9, 0.3), { ay: 0 });
-    vars.set(counterHtml(P, "last end", String(F.vars.last_end), { color: P.amberInk, sub: `merged ${F.vars.merged.join(", ") || "—"}` }), 1880, 300, 1, { ax: -100, ay: 0, scale: 1 + 0.08 * bump(t, c("f4"), 0.5) });
+    vars.set(counterHtml(P, "last end", String(F.vars.last_end), { color: P.amberInk, sub: `merged ${F.vars.merged.join(", ") || "—"}` }), 76, 300, 1, { ax: 0, ay: 0, scale: 1 + 0.08 * bump(t, c("f4"), 0.5) });
     tara.set({ x: -7.4, z: 0.4, face: 1, nameOp: 0 });
   }
   return { W, frame };

@@ -29,7 +29,7 @@ export default function create(ctx) {
     text(rule, ruleCard(P, f));
     hud(rule, 820, 120, win(t, 0.1, c("p9") - 0.3, 0.3) + win(t, c("f10") + 2.2, 1e9, 0.3), { ax: -50 });
     text(pred, predictCard(P, q, t >= c("f10")));
-    hud(pred, 960, 110, win(t, c("p9") - 0.2, c("f10") + 2.2, 0.35), { ax: -50 });
+    hud(pred, 820, 120, win(t, c("p9") - 0.2, c("f10") + 2.2, 0.35), { ax: -50 });
     text(cnt, counterCard(P, f, { edge: f.vars.copies ? P.amber : P.rule }));
     hud(cnt, 1840, 150, 1, { ax: -100, scale: 1 + 0.05 * Math.sin(Math.PI * clamp((t - c("f16")) / 0.4)) });
   }

@@ -38,14 +38,15 @@ export default function create(ctx) {
     moodOf(W, 0.6, { bloom: 0.5 });
     fo.set(t, { fireflies: 0.6 * ramp(t, c("deepest"), 2) });
     const onPath = (i) => { const k = path.indexOf(i); return k >= 0 && t >= tP[k]; };
-    R.set(t, 15, { ptr: 1 - ramp(t, c("returns") + 0.6, 0.4), stackOp: 1 - ramp(t, 0.2, 0.5), sidesOp: win(t, -1, c("deepest") - 0.4, 0.4),
+    R.set(t, 15, { ptrUp: true, ptr: 1 - ramp(t, c("returns") + 0.6, 0.4), stackOp: 1 - ramp(t, 0.2, 0.5), sidesOp: win(t, -1, c("deepest") - 0.4, 0.4),
       annT: (i) => (i === 0 ? c("returns") : -1), ann: (x) => x.startsWith("depth"),
       roleOf: (F, i) => (onPath(i) ? "found" : null), lit: (F, i) => (onPath(i) ? 0.25 : 1),
       linkColor: (i) => (onPath(i) && path.includes(L[i].parent) ? P.found : null),
       scale: (i) => 1 + 0.14 * Math.sin(Math.PI * clamp((t - (path.includes(i) ? tP[path.indexOf(i)] : -9)) / 0.5)) });
     kids.forEach((i, k) => {
       const a = R.r.pos(i), b = R.r.pos(L[i].parent), u = ramp(t, tRise(i), 0.9, E.inOut);
-      const x = lerp(a[0], b[0] + (L[i].side === "left" ? -1 : 1) * (TREE.R + 0.3), u), y = lerp(a[1] + TREE.R + 0.35, b[1] + 0.15, u);
+      const low = L[i].parent !== 0; // under 20 the tags stay low, clear of its own "depth" tag; at the root they land beside it (curr sits above)
+      const x = lerp(a[0], b[0] + (L[i].side === "left" ? -1 : 1) * (TREE.R + (low ? 0.02 : 0.3)), u), y = lerp(a[1] + TREE.R + (low ? 0.1 : 0.35), b[1] + (low ? -0.52 : 0.15), u);
       pin(W, tags[k], [x, y, 0.5], win(t, tRise(i) - 0.15, tRise(i) + 1.3, 0.2), { refDist: 13 });
     });
     const rk = ramp(t, c("deepest"), 0.8, E.out);

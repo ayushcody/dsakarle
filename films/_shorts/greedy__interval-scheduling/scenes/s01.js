@@ -11,7 +11,7 @@ export default function create(ctx) {
   const cam = camRig([
     { t: 0, pos: [-1.4, 7.6, 20.0], look: [-0.4, 3.0, -6.0] },
     { t: 0.1, pos: [-0.6, 5.0, 14.6], look: [-0.4, 1.4, -2.2], d: c("tara", 8) - 0.6 },
-    { t: c("tara", 8) - 0.4, pos: [-4.2, 3.4, 9.6], look: [-3.6, 1.2, -1.6], d: 2.2 },
+    { t: c("tara", 8) - 0.4, pos: [-3.4, 4.0, 11.4], look: [-2.8, 2.0, -1.6], d: 2.2 },
   ]);
   function frame(t) {
     const cm = cam(t); W.look(cm.pos, cm.look, t);

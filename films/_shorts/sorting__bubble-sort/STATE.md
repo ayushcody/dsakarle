@@ -13,6 +13,7 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/s
 | s06 Your turn | s06a | 21 | late light, end card, Stage · Bubble sort | 9 s |
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js): cells, marks, window, vars (end, j, swapped), pass count, settle order (check frames).
+Draft re-rendered 2026-12-16 from the current sources (100.1 s, lint 0, motion_check PASS). Fixed: the pass/swapped counter is 50 px higher (s02-s05), clear of the "settled" tag.
 **Cost source:** NOT in the lesson (the Sorting template runs merge-sort and its notes cover insertion/merge/quick only). Standard costs, web-checked: Wikipedia "Bubble sort" infobox (worst/average O(n²) comparisons and swaps, O(1) auxiliary space) and its line that the name comes from larger elements "bubbling" to the top. https://en.wikipedia.org/wiki/Bubble_sort (checked 2026-12-15).
 201 words. Predict: frame 19, tag sorted-yet. Chapters: The problem, Pass one, Faster, Bubbling up.
 World: `scenes/desk.js` copied unchanged from the Sorting lesson film; `scenes/srt.js` is the shared rig of the three simple-sort shorts (identical copy in each folder); s01-s04 and s06 are the same files in all three, keyed off data.js `algo`.

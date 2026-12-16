@@ -7,7 +7,7 @@ export default function create(ctx) {
   const { W, P, DUR, c, brow, bd } = setup(ctx, { seed: 31 });
   const X = pic(W), rule = dock(W);
   const K = [[0, 0], [c("f1"), 1], [c("f2"), 2], [c("f3"), 3], [c("f4"), 4], [c("f5"), 5], [c("f6"), 6]];
-  const cam = camRig([{ t: 0, pos: [0.6, 12.6, 14.2], look: [0.6, 0, -2.4] }, { t: 0.3, ...CAMS, d: 3.2 }, { t: 3.6, pos: [-0.6, 11.2, 15.2], look: [-0.6, 0, -0.5], d: Math.max(3, DUR - 4) }]);
+  const cam = camRig([{ t: 0, ...CAMS }, { t: 0.3, pos: [-0.6, 11.2, 15.2], look: [-0.6, 0, -0.5], d: Math.max(3, DUR - 1) }]);
   function frame(t) {
     const cm = cam(t); W.look(cm.pos, cm.look, t);
     brow(t, DUR);

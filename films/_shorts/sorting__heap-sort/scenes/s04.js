@@ -14,8 +14,8 @@ export default function create(ctx) {
   const cam = camRig([
     { t: 0, pos: [-0.8, 3.4, 12.2], look: [-0.8, 3.25, 0] },
     { t: 0.2, pos: [0, 3.5, 13.0], look: [0, 2.95, 0], d: 3.0 },
-    { t: c("f11", 7) - 0.6, pos: [-1.0, 3.6, 11.8], look: [0.5, 3.2, -0.4], d: 2.0, e: E.inOut },
-    { t: c("f11", 7) + 1.4, pos: [3.4, 3.0, 10.6], look: [1.3, 2.1, -0.2], d: 3.0, e: E.inOut },
+    { t: c("f11", 7) - 0.6, pos: [-1.0, 3.6, 12.2], look: [0.5, 3.3, -0.4], d: 2.0, e: E.inOut },
+    { t: c("f11", 7) + 1.4, pos: [3.4, 3.5, 11.6], look: [1.3, 3.0, -0.2], d: 3.0, e: E.inOut },
   ]);
   const K = [[0, 5], ...[6, 7, 8, 9, 10].map((k) => [c("f" + k), k])];
   function frame(t) {

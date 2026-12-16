@@ -25,7 +25,7 @@ export default function create(ctx) {
     text(cnt, counterCard(P, f));
     hud(cnt, 1840, 150, 1, { ax: -100 });
     text(step, line1(P, `<span style="color:${P.coralInk}">▸▸</span> step ${mono(String(f.i))} <span style="color:${P.ink3}">of</span> ${mono(String(F.length - 1))}`, { size: 48 }));
-    hud(step, 960, 930, win(t, c("faster") - 0.1, 1e9, 0.3), { ax: -50, ay: -50 });
+    hud(step, 1840, 930, win(t, c("faster") - 0.1, 1e9, 0.3), { ax: -100, ay: -50 }); // under the counter card, clear of Tara's pill
   }
   return { W, frame };
 }

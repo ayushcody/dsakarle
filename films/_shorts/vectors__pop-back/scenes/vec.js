@@ -48,7 +48,7 @@ export function member(W, who, role, o = {}) {
     set(s = {}) {
       const sc = s.scale ?? 1.1, fade = s.fade ?? 1;
       w.set({ x: s.x ?? 0, y: s.y ?? 0, z: s.z ?? 0, fade, face: s.face ?? 1, scale: sc, refDist: 12 });
-      pin(W, name, [s.x ?? 0, 0.06, (s.z ?? 0) + (s.pillDz ?? 0.5)], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 12, scale: s.nameScale ?? 1 });
+      pin(W, name, [(s.x ?? 0) + (s.pillDx ?? 0), 0.06, (s.z ?? 0) + (s.pillDz ?? 0.5)], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 12, scale: s.nameScale ?? 1 });
     },
   };
 }
@@ -62,7 +62,7 @@ export function line1(P, html, o = {}) {
 export function ruleCard(P, f) {
   const v = f.vars, q = v.capacity / 4, keep = v.size > q;
   const sub = f.at === "check" ? `<div style="font-family:'JetBrains Mono',monospace;font-size:46px;color:${keep ? P.ink2 : P.coralInk};margin-top:4px">${v.size} ${keep ? "&gt;" : "≤"} ${v.capacity} ÷ 4 = ${q} <span style="font-family:Inter,sans-serif;font-weight:650">· ${keep ? "keep" : "shrink"}</span></div>` : "";
-  return line1(P, `<div style="white-space:normal;max-width:1200px">${D.anchors[f.at]}</div>` + sub, { size: 48, edge: P.coral, bw: 3 });
+  return line1(P, `<div style="white-space:normal;text-wrap:balance;max-width:1200px">${D.anchors[f.at]}</div>` + sub, { size: 48, edge: P.coral, bw: 3 });
 }
 /** The right-column counter card: size, capacity, copies. */
 export function counterCard(P, f, o = {}) {
@@ -74,7 +74,7 @@ export function counterCard(P, f, o = {}) {
 export function predictCard(P, p, ans) {
   return `<div style="background:${P.raised};border:3px solid ${ans ? P.found : P.coral};border-radius:18px;padding:14px 36px;box-shadow:0 18px 50px rgba(0,0,0,.18);text-align:center">
     <div style="font-size:32px;font-weight:650;letter-spacing:0.08em;text-transform:uppercase;color:${ans ? P.foundInk : P.coralInk}">${ans ? "Answer" : "Pause · what happens next?"}</div>
-    <div style="font-size:52px;font-weight:650;color:${ans ? P.foundInk : P.ink};margin-top:6px">${ans ? p.answer : p.prompt}</div></div>`;
+    <div style="font-size:52px;font-weight:650;color:${ans ? P.foundInk : P.ink};margin-top:6px;white-space:normal;text-wrap:balance;max-width:1080px">${ans ? p.answer : p.prompt.replace(/\. /, ".<br>")}</div></div>`;
 }
 
 /** The array rig. r.set(t, fpos, {fade, cast, oldFade, newFade, wave, taraAt, arjunAt}) */
@@ -123,8 +123,9 @@ export function rig(W, o = {}) {
       else tara.set({ x: lerp(ta[0], tb[0], tk), z: lerp(ta[1], tb[1], tk), y: tHop, fade: fade * cast, face: tb[0] >= ta[0] ? 1 : -1, nameOp: s.nameOp ?? 1 });
       const aa = arjunAt(A), ab = arjunAt(B);
       const aHop = aa[0] !== ab[0] ? Math.sin(Math.PI * u) * 0.45 : 0;
+      // (his pill sits over the next, still empty slot, so it never covers the number just copied)
       if (s.arjunAt) arjun.set({ ...s.arjunAt, fade: (s.arjunAt.fade ?? 1) * fade * cast });
-      else arjun.set({ x: lerp(aa[0], ab[0], tk), z: aa[1], y: aHop, fade: fade * cast * lerp(aa[2], ab[2], u), face: ab[0] >= aa[0] ? 1 : -1, nameOp: s.nameOp ?? 1 });
+      else arjun.set({ pillDx: 1.7, x: lerp(aa[0], ab[0], tk), z: aa[1], y: aHop, fade: fade * cast * lerp(aa[2], ab[2], u), face: ab[0] >= aa[0] ? 1 : -1, nameOp: s.nameOp ?? 1 });
     },
   };
 }

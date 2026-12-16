@@ -20,3 +20,5 @@ Predict: frame 6, tag is-word: "We reached 'car'. Is 'car' a stored word or just
 Known: the predict and rule cards (top centre) cover the root node of the trie while shown; in s05 the found-green car→card road is large in the foreground during the glide. In the trace, frame 9 does not mark the car→card edge visited, so it stays unmarked in s04 (as on the Stage); s05/s06 colour it found to show the bloom.
 
 Fix 2026-12-15: counter caption raised to 44 px (cards.js); the phone's "To: cousin" line is dropped in s01/s05 (world.js left unchanged). Rebuilt (no warnings), lint 0, draft re-rendered, motion_check PASS, board re-checked.
+
+Review fix 2026-12-16: s03 counter caption on two lines, so it clears "Is there an edge for the next letter?"; the node pointer stands further left, off the edge letter being checked (ac.js, s02-s04). Still known: the predict card and the s04 rule card cover the root (and part of c); the query card touches the card node's ring in the predict hold. Narration unchanged. Draft re-rendered (103.9 s), no cue/camera warnings, lint 0, motion_check PASS, board re-checked.

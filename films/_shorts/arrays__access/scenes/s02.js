@@ -31,7 +31,7 @@ export default function create(ctx) {
       addrOp: 1, addrOf: (i) => (i === 0 ? ramp(t, c("start"), 0.4) : 0), addrHot: t >= c("start") && t < c("rules") ? 0 : undefined,
     });
     pin(W, size, [BX(2), 1.85, RZ], win(t, c("bytes"), c("rules") - 0.2, 0.3), { refDist: 9, minPx: 44 });
-    text(init, ruleCard(P, "init"));
+    text(init, ruleCard(P, "init", { style: "max-width:1560px;white-space:nowrap" }));
     hud(init, 960, 120, win(t, c("knows") - 0.1, c("rules") - 0.2, 0.3), { ax: -50 });
     RULES.forEach(([cueName, anchor], i) => {
       const a = D.anchors[anchor], j = a.indexOf(": ");

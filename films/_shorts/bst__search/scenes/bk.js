@@ -42,7 +42,7 @@ export function member(W, who, role = "") {
       const fade = s.fade ?? 1, r = s.role ?? role;
       text(name, r ? `${who} <span style="font-family:'JetBrains Mono',monospace;opacity:.9">· ${r}</span>` : who);
       w.set({ x: s.x ?? 0, y: s.y ?? 0, z: s.z ?? 0, fade, face: s.face ?? 1, scale: s.scale ?? 1.6, refDist: 12, hop: s.hop ?? 0, glow: 0.3 });
-      pin(W, name, [s.x ?? 0, 0.06, (s.z ?? 0) + 1.05], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 12 });
+      pin(W, name, [(s.x ?? 0) + (s.side ?? 0) * 2.05, 0.06, (s.z ?? 0) + lerp(1.05, -0.35, Math.abs(s.side ?? 0))], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 12 });
     },
   };
 }
@@ -135,7 +135,9 @@ export function doors(W, o = {}) {
         if (!pa) { m.set({ fade: 0, nameOp: 0 }); return; }
         const pop = a && b ? 1 : a ? 1 - u : u, e = E.inOut(u);
         const off = name === "curr" ? 0.55 : -0.55;
-        m.set({ x: lerp(pa[0], pb[0], e) + off, z: lerp(pa[1], pb[1], e) + 1.0, face: 1, scale: 1.25, fade: (s.ptrs ?? 1) * pop, nameOp: (s.ptrs ?? 1) * pop, role: name, hop: Math.sin(Math.PI * (a && b && (a[0] !== b[0] || a[1] !== b[1]) ? u : 0)) * 0.5 });
+        // the name pill stands beside the walker (curr right, parent left) where the node has children it would hide
+        const kids = (F) => (F[name] && Object.values(F.hang).includes(F[name]) ? 1 : 0), side = lerp(kids(a ? A : B), kids(b ? B : A), e) * Math.sign(off);
+        m.set({ x: lerp(pa[0], pb[0], e) + off, z: lerp(pa[1], pb[1], e) + 1.0, face: 1, scale: 1.25, side, fade: (s.ptrs ?? 1) * pop, nameOp: (s.ptrs ?? 1) * pop, role: name, hop: Math.sin(Math.PI * (a && b && (a[0] !== b[0] || a[1] !== b[1]) ? u : 0)) * 0.5 });
       });
       return Fr;
     },

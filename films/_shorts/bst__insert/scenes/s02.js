@@ -11,7 +11,7 @@ export default function create(ctx) {
   const chips = RULES.map(() => tag(W, "", { size: 40 }));
   const cam = camRig([
     { t: 0, pos: [2.0, 6.2, 16.5], look: [1.4, 1.4, -0.6] },
-    { t: 0.3, pos: [0.6, 16.4, 12.6], look: [0.6, 0, -2.4], d: 3.4 },
+    { t: 0.3, pos: [0.6, 16.4, 10.2], look: [0.6, 0, -4.8], d: 3.4 },
   ]);
   function frame(t) {
     const cm = cam(t); W.look(cm.pos, cm.look, t);

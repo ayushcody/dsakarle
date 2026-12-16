@@ -26,7 +26,7 @@ export default function create(ctx) {
     rule.set(ruleHtml(P, F.at), 960, 130, win(t, c("ans") + 2.0, 1e9, 0.3), { ay: 0 });
     const hold = clamp((t - c("p5") - 0.8) / 2.4);
     pred.set(predictHtml(P, `${mono("8–10", P.coralInk, 54)} starts at 8, last end 6: merge or new?`, `${mono(q.answer, P.foundInk, 54)} &nbsp;<span style="font-size:40px;color:${P.ink2}">8 &gt; 6: a gap</span>`, ans, hold), 960, 130, inPred ? win(t, 0.1, c("ans") + 2.0, 0.3) : 0, { ay: 0 });
-    vars.set(counterHtml(P, "last end", String(F.vars.last_end), { color: P.amberInk, sub: `merged ${F.vars.merged.join(", ")}` }), 1880, 300, 1, { ax: -100, ay: 0, scale: 1 + 0.08 * bump(t, c("f6"), 0.5) + 0.08 * bump(t, c("f10"), 0.5) });
+    vars.set(counterHtml(P, "last end", String(F.vars.last_end), { color: P.amberInk, sub: `merged ${F.vars.merged.join(", ")}` }), 76, 300, 1, { ax: 0, ay: 0, scale: 1 + 0.08 * bump(t, c("f6"), 0.5) + 0.08 * bump(t, c("f10"), 0.5) });
     tara.set({ x: -7.4, z: 0.4, face: 1, nameOp: 0 });
   }
   return { W, frame };

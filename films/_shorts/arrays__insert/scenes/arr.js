@@ -3,7 +3,7 @@
 // towards the next frame, so every slide, write, delete, pointer move and mark on screen is a real step of the tracer.
 // The row stands in the locker corridor (world.js, copied from the Arrays lesson film): box i sits in front of locker i.
 // Values are tracked by identity (every value in a preset is distinct), so a number that moves slides between slots.
-import { studio, eyebrow, walker, pill, pin, tag, text, hud, clamp, lerp, E, ramp, win, pointer } from "./lib.js";
+import { studio, eyebrow, walker, pill, pin, tag, text, hud, clamp, lerp, E, ramp, win, pointer, v3 } from "./lib.js";
 import { cinematic } from "./cine.js";
 import { corridor, arrayRow } from "./world.js";
 import D from "./data.js";
@@ -37,6 +37,17 @@ export function fposAt(t, keys, d = 0.7) {
 /** The trace frame on screen at fpos (rounded). */
 export const frameAt = (fpos) => D.frames[clamp(Math.round(fpos), 0, D.frames.length - 1)];
 
+/** pin(), but the pill is nudged so its whole box stays inside the frame; once its owner is well outside, it fades out. */
+export function pinIn(W, el, p, op, o = {}) {
+  const q = v3(p[0], p[1], p[2]), dist = W.camera.position.distanceTo(q); q.project(W.camera);
+  const x = (q.x * 0.5 + 0.5) * 1920, y = (-q.y * 0.5 + 0.5) * 1080;
+  const s = Math.max(o.refDist ? clamp(o.refDist / dist, 0.35, 2.5) : 1, (o.minPx ?? 40) / el.__size);
+  const hw = el.offsetWidth * s / 2 + 24, hh = el.offsetHeight * s / 2 + 24;
+  const dx = clamp(x, hw, 1920 - hw) - x, dy = clamp(y, hh, 1080 - hh) - y;
+  const off = Math.max(Math.abs(dx) / hw, Math.abs(dy) / (hh * 1.6));
+  pin(W, el, p, op * (1 - clamp((off - 1) / 0.4)), { ...o, dx, dy });
+}
+
 /** A cast member with a name pill (who · role) on the ground in front of them, never above the head. */
 export function member(W, who, role, o = {}) {
   const P = W.P, col = who === "Tara" ? P.teal : P.indigo;
@@ -47,7 +58,7 @@ export function member(W, who, role, o = {}) {
     set(s = {}) {
       const sc = s.scale ?? 1.3, fade = s.fade ?? 1, x = s.x ?? 0, y = s.y ?? 0, z = s.z ?? 0, face = s.face ?? 1;
       w.set({ x, y, z, fade, face, scale: sc, hop: s.hop ?? 0 });
-      pin(W, name, [x, 0.06, z + (s.pillDz ?? 0.95)], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 9, minPx: 44 });
+      pinIn(W, name, [x, 0.06, z + (s.pillDz ?? 0.95)], fade * (s.nameOp ?? 1), { refDist: s.refDist ?? 9, minPx: 44 });
       // a number the character carries, held up beside them (a key value: >= 72 px)
       const has = s.carry !== undefined && s.carry !== null;
       if (has) text(carry, `<span style="background:${P.raised};border:3px solid ${s.carryEdge ?? P.amber};border-radius:14px;padding:0 20px;color:${s.carryColor ?? P.ink}">${s.carry}</span>`);

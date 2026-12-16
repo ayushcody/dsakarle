@@ -14,3 +14,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/s
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js); time/space from the lesson template.
 Trimmed 2026-12-12 to 220 words (from 240) so the stand-in is 1:48 (107.7 s). Known: single-letter names (a, n, g, r, m, s, t) are the voice risk, listed in the prompt. Bucket labels are 56 px at full frame (~45 px on screen at the widest shot).
+
+Review fixes 2026-12-16: the letter/bucket/count card is narrower (the sum '97 % 5 =' at 48 px, the bucket number still 76 px) and the s03/s04 camera sits the picture lower, so 'anagram', the rule and the predict card are all clear; step counter lowered to match. Narration unchanged. 107.7 s, lint 0, motion check PASS, board `keyframes/final`.

@@ -16,4 +16,5 @@ Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.j
 **Cost source:** NOT in the lesson (the Sorting template runs merge-sort; its notes don't cover selection sort). Standard costs, web-checked: Wikipedia "Selection sort" infobox (O(n²) comparisons in every case, O(n) swaps, O(1) auxiliary space; n−1 swaps in total, one per pass). https://en.wikipedia.org/wiki/Selection_sort (checked 2026-12-15).
 199 words. Predict: frame 12, tag new-min. Chapters: The problem, Slot zero, Faster, One swap per pass.
 World: `scenes/desk.js` copied unchanged from the Sorting lesson film; `scenes/srt.js` shared rig (identical copy in each simple-sort short).
-Known: s04c fast-forwards frames 15-22 at 0.45 s each after "Slots two and three go the same way", partly past the end of the spoken line (held by `_extra`).
+Draft re-rendered 2026-12-16 from the current sources (100.7 s, lint 0, motion_check PASS).
+Known: in s05 the "pass 2" pill touches the cost card's edge (no text hidden). s04c fast-forwards frames 15-22 at 0.45 s each after "Slots two and three go the same way", partly past the end of the spoken line (held by `_extra`).

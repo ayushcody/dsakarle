@@ -12,9 +12,9 @@ export default function create(ctx) {
   const rule = tag(W, "", { size: 40 }), vars = tag(W, "", { size: 40 }), step = tag(W, "", { size: 40 }), pred = tag(W, "", { size: 40 });
   const q = D.predicts.find((p) => p.frame === 7);
   const cam = camRig([
-    { t: 0, pos: [0.4, 12.6, 18.4], look: [0.4, 0.3, -1.0] },
-    { t: 0.2, pos: [1.2, 12.2, 17.8], look: [1.0, 0.3, -0.8], d: c("p7", 4) },
-    { t: c("f9", 12) - 0.6, pos: [0.4, 12.6, 18.6], look: [0.2, 0.3, -0.6], d: 3.0 },
+    { t: 0, pos: [0.4, 12.6, 18.4], look: [0.4, 0.3, -2.0] },
+    { t: 0.2, pos: [1.2, 12.2, 17.8], look: [1.0, 0.3, -2.0], d: c("p7", 4) },
+    { t: c("f9", 12) - 0.6, pos: [0.4, 12.6, 18.6], look: [0.2, 0.3, -1.8], d: 3.0 },
   ]);
   const ff = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
   const K = [[0, 6], [c("f7"), 7], [c("f8"), 8], [c("f9"), 9], [c("f10"), 10], [c("f11"), 11], [c("f12"), 12], ...ff.map((n) => [c("f" + n), n])];
@@ -32,7 +32,7 @@ export default function create(ctx) {
     text(vars, varsCard(P, f));
     hud(vars, 1860, 150, 1, { ax: -100 });
     text(step, line1(P, `<span style="color:${P.coralInk}">▸▸</span> step ${mono(String(f.i))} <span style="color:${P.ink3}">of</span> ${mono(String(F.length - 1))}`, { size: 48 }));
-    hud(step, 960, 1000, win(t, 0.1, c("p7") - 0.3, 0.3) + win(t, c("f9") - 0.2, 1e9, 0.3), { ax: -50, ay: -100 });
+    hud(step, 960, 1060, win(t, 0.1, c("p7") - 0.3, 0.3) + win(t, c("f9") - 0.2, 1e9, 0.3), { ax: -50, ay: -100 });
   }
   return { W, frame };
 }

@@ -13,7 +13,7 @@ export default function create(ctx) {
   const q = D.predicts.find((p) => p.frame === 7);
   const cam = camRig([
     { t: 0, ...CAM_RUN },
-    { t: 0.2, pos: [-0.6, 4.8, 12.6], look: [-0.6, 1.4, -1.4], d: 3 },
+    { t: 0.2, pos: [-0.6, 4.8, 12.6], look: [-0.6, 1.95, -1.4], d: 3 },
     { t: c("ans") + 1.6, ...CAM_RUN, d: 3 },
   ]);
   function frame(t) {

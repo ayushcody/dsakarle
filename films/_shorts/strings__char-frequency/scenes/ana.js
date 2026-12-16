@@ -64,7 +64,7 @@ export function varsCard(P, f) {
   const row = (k, val, col) => `<div style="display:flex;align-items:baseline;justify-content:space-between;gap:26px"><span style="font-size:44px;color:${P.ink3};font-family:Inter,sans-serif;font-weight:600">${k}</span><span style="font-size:76px;color:${col}">${val}</span></div>`;
   return `<div style="background:${P.raised};border:2px solid ${P.rule};border-radius:18px;padding:8px 30px 12px;box-shadow:0 18px 50px rgba(0,0,0,.18);font-family:'JetBrains Mono',monospace;font-weight:700;line-height:1.05;min-width:360px">
     ${row("letter", v.ch ? `'${v.ch}'` : "–", P.coralInk)}
-    ${row("bucket", h ? `${h.hash} % ${D.nb} = ${h.bucket}` : "–", P.ink)}
+    ${row("bucket", h ? `<span style="font-size:48px;color:${P.ink2}">${h.hash} % ${D.nb} = </span>${h.bucket}` : "–", P.ink)}
     ${row("count", v.count ?? "–", P.amberInk ?? P.amber)}</div>`;
 }
 /** The predict card: the trace's own question, then its answer. */

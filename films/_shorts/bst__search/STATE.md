@@ -14,4 +14,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/b
 | s06 Your turn | s06a | 6 | End card over the garden at dusk (door 6 open, ruled-out lanterns dark): "Step through it yourself", Stage · Search. | 8.0 s |
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js): doors keyed by node id, x = in-order rank; the gauge is the trace's "Nodes still possible". Cost: the BST lesson template's tracer is bst/insert, so time/space come from the lesson's worked example "Search in a Binary Search Tree" (bst.json, tracer bst/search): O(h) time, O(1) space.
-Known: in s03 Arjun's walker stands over the 10 tile when he is at the root. The trace has its own predict on frame 1 too; the short uses frame 3's.
+Known: The trace has its own predict on frame 1 too; the short uses frame 3's.
+Review fix (2026-12-16): name pills stand beside the walker at nodes that have children, so no node number is hidden (bk.js); draft re-rendered, lint 0, motion_check PASS.

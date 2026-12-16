@@ -15,3 +15,4 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/b
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js); the copied value is the trace's frame 6 values map, the row the trace's final tree in order. Cost: the BST lesson template's tracer is bst/insert, so time/space come from the lesson's worked example "Delete Node in a BST" (tracer bst/delete): O(h) time, O(1) space.
 Known: the trace also has a predict on frame 3 (which case); the short uses frame 4's. In s05 the old door 4 is semi-transparent while it sinks (by design). 104.6 s is within the 108 s limit.
+Review fix (2026-12-16): name pills stand beside the walker at nodes that have children, so no node number is hidden (bk.js); draft re-rendered, lint 0, motion_check PASS.

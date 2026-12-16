@@ -11,7 +11,7 @@ export default function create(ctx) {
   const step = tag(W, "", { size: 40 });
   const cam = camRig([
     { t: 0, pos: BASE.pos, look: BASE.look },
-    { t: 0.2, pos: [-0.9, 5.6, 18.8], look: [-0.9, 1.6, ZR], d: Math.max(3, c("f12", 12)) },
+    { t: 0.2, pos: [-0.9, 5.8, 20.6], look: [-0.9, 1.6, ZR], d: Math.max(3, c("f12", 12)) },
   ]);
   const K = keysFor(c, 5, 6, 12);
   function frame(t) {

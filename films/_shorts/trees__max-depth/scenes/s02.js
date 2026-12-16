@@ -31,7 +31,7 @@ export default function create(ctx) {
       text(chips[i], `<div style="background:${P.raised};border:3px solid ${P.coral};border-radius:16px;padding:10px 22px;box-shadow:0 14px 40px rgba(0,0,0,.16);font-size:44px;text-align:left;font-weight:650;color:${P.ink}">
         <span style="font-family:'JetBrains Mono',monospace;color:${P.coralInk}">${i + 1}</span>&nbsp; ${a}</div>`);
       const kk = ramp(t, c(cueName) - 0.1 + (i === 1 ? 0.35 : 0), 0.45, E.out);
-      hud(chips[i], 1860, 280 + i * 112, kk, { ax: -100, ay: -50, scale: 0.96 + 0.04 * kk });
+      hud(chips[i], 1860, 160 + i * 105, kk, { ax: -100, ay: -50, scale: 0.96 + 0.04 * kk });
     });
   }
   return { W, frame };

@@ -31,7 +31,7 @@ export default function create(ctx) {
     hud(rule, 960, 120, win(t, c("f1") - 0.2, c("p1") - 0.3, 0.3) + win(t, c("end"), 1e9, 0.3), { ax: -50 });
     const ans = t >= c("f2");
     text(pred, predictCard(P, ans ? `${big(mover, P.foundInk, 72)} moves in, from index ${big(q.answer, P.ink, 72)}` : q.prompt, null, ans));
-    hud(pred, 960, 120, win(t, c("p1") - 0.2, c("end") - 0.2, 0.35), { ax: -50 });
+    hud(pred, 890, 120, win(t, c("p1") - 0.2, c("end") - 0.2, 0.35), { ax: -50 });
     text(gauge, counter(P, f.gauge.label, `${f.gauge.value} / ${f.gauge.max}`));
     hud(gauge, 1700, 330, win(t, 0.2, 1e9, 0.3), { ax: -50, ay: -50 });
     void E; void ramp;

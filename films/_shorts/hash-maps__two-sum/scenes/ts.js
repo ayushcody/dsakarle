@@ -45,7 +45,7 @@ export function rig(W) {
     set(t, tr, s = {}) {
       const { f, tf, appear, ai, moving } = tr;
       const roles = D.nums.map((_, i) => (s.roles ? s.roles[i] : f.marks[i]) ?? null);
-      row.set(t, { x0: RX, z: RZ, roles, rise: s.rise ?? 1, refDist: 11 });
+      row.set(t, { x0: RX, z: RZ, roles, hop: s.rowHop, rise: s.rise ?? 1, refDist: 11 });
       const from = [row.X(f.ptr ?? 0, RX), 1.2, RZ];
       bc.set(t, { x: BX, z: 0, view: { buckets: f.buckets, marks: s.bmarks ?? f.bmarks }, appear, from, roleK: ramp(t, tf, 0.3), fade: s.mapFade ?? 1,
         refDist: 13, tileRef: 12, idxOp: s.idxOp ?? 1, dimOthers: s.dimOthers ?? 0, hi: s.hi });

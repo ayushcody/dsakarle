@@ -18,7 +18,7 @@ export default function create(ctx) {
   const pole = arrow(W, { color: P.found, r: 0.035, hl: 0.01, hr: 0.01 });
   const Y = TOPY + 1.9;
   const cam = camRig([
-    { t: 0, pos: [X(3) + 1.0, 6.4, 16.4], look: [X(3) + 1.0, -0.1, -0.8] },
+    { t: 0, pos: [X(3) + 1.0, 6.4, 16.4], look: [X(3) + 1.0, 0.5, -0.8] },
     { t: c("ran", 3) - 1.8, pos: [X(2) + 3.0, 3.0, 18.0], look: [X(2) + 0.8, 2.6, -0.6], d: 3.0, e: E.inOutSine },
     { t: c("ran", 3) + 1.4, pos: [X(2) - 1.4, 2.8, 18.0], look: [X(2) - 0.2, 2.6, -0.6], d: 5.0, e: E.inOutSine },
     { t: c("arjun", 14) - 0.8, pos: [X(2), 6.4, 17.6], look: [X(2), 1.0, -0.8], d: 3.0 },

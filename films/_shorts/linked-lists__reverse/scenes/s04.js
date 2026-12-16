@@ -28,7 +28,7 @@ export default function create(ctx) {
     text(rule, ruleCard(P, f));
     hud(rule, 960, 120, win(t, c("f6") - 0.2, c("f12") + 1.6, 0.3), { ax: -50 });
     text(turned, counter(P, "arrows turned", `${f.turned} / ${D.turnedMax}`, { size: 76, color: f.turned === D.turnedMax ? P.foundInk : P.coralInk, edge: f.turned === D.turnedMax ? P.found : P.coral }));
-    hud(turned, 1700, 300, win(t, 0.2, 1e9, 0.3), { ax: -50, ay: -50 });
+    hud(turned, 1700, 150, win(t, 0.2, 1e9, 0.3), { ax: -50, ay: -50 });
     text(step, line1(P, `<span style="color:${P.coralInk}">▸▸</span> step ${mono(String(f.i))} <span style="color:${P.ink3}">of</span> ${mono(String(D.frames.length - 1))}`, { size: 48 }));
     hud(step, 960, 900, win(t, c("faster") - 0.1, c("f12") + 1.6, 0.3), { ax: -50, ay: -50 });
     void E; void clamp; void ramp;

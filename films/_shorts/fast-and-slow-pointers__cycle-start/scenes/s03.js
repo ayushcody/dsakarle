@@ -27,7 +27,7 @@ export default function create(ctx) {
     text(rule, ruleCard(P, f.at));
     hud(rule, 960, 120, win(t, c("f1") - 0.2, 1e9, 0.3), { ax: -50 });
     text(vals, valuesCard(P, f, { fs: frameAt(fs), same: f.found.length > 0 }));
-    hud(vals, 1880, 250, win(t, 0.2, 1e9, 0.3), { ax: -100, scale: 1 + 0.06 * Math.sin(Math.PI * clamp((t - c("f12")) / 0.45)) });
+    hud(vals, 1880, 60, win(t, 0.2, 1e9, 0.3), { ax: -100, scale: 1 + 0.06 * Math.sin(Math.PI * clamp((t - c("f12")) / 0.45)) });
     text(step, stepCard(P, f.i, D.frames.length - 1));
     hud(step, 960, 1010, win(t, c("f4") - 0.2, 1e9, 0.3), { ax: -50, ay: -100 });
     pin(W, met, [X(D.meet), TOPY + 2.3, 0.2], win(t, c("f12") + 0.2, 1e9, 0.3), { refDist: 14, minPx: 64 });

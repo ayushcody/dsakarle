@@ -14,3 +14,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/b
 
 Truth: every value from `data/trace.json` (the lesson's find trace) via `code/make_data.py` (scenes/data.js); time/space from the lesson template (its tracer matches).
 Known: "twenty-three"/"thirty-eight" are hyphenated, so cues avoid them; check the real voice says 23, not 33.
+
+Review fixes 2026-12-16: rebuilt from the current sources (only the storyboard's description of the s05 camera differed from the old build; narration and prompt identical). Name pills stay inside the frame (`pinIn` in bs.js). 100.0 s, lint 0, motion check PASS, board `keyframes/final`. Known: the s05 cost card partly covers the board's small 'FOUND' heading (the big 23 is clear).

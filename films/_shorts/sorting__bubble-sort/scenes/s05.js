@@ -37,7 +37,7 @@ export default function create(ctx) {
     text(cost, costCard(P));
     hud(cost, 960, 110, win(t, c("time") - 0.1, 1e9, 0.4), { ax: -50 });
     text(vars, varsCard(P, counterRows(P, F[LAST]), { edge: P.found }));
-    hud(vars, 1860, 150, win(t, 0, c("bubbles") - 0.3, 0.3) + win(t, c("time") + 0.3, 1e9, 0.3), { ax: -100 });
+    hud(vars, 1860, 100, win(t, 0, c("bubbles") - 0.3, 0.3) + win(t, c("time") + 0.3, 1e9, 0.3), { ax: -100 });
     void lerp;
   }
   return { W, frame };

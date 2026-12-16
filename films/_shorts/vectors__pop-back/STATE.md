@@ -14,3 +14,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/v
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js); time/space from the lesson template.
 Trimmed 2026-12-12 to 219 words (from 246) so the stand-in is 1:47 (107.3 s), leaving room for a slower real voice under the 120 s cap.
+
+Review fixes 2026-12-16: s03's step counter moved to the right, under the counter card, clear of 'Tara · size'; s04's predict card is two lines and clears the counter card; while copying, Arjun's pill sits over the next empty slot instead of the number just copied; s05's tally moved down, clear of Tara's pill. Narration unchanged. 107.3 s, lint 0, motion check PASS, board `keyframes/final`.

@@ -27,7 +27,7 @@ export default function create(ctx) {
     r.set(t, 18 + ramp(t, 0.05, 0.6), { wave, newFade: 1 - ramp(t, c("space"), 0.5), cast: 1 - ramp(t, c("space"), 0.6) });
     home.set({ x0: FX, z: ZN, rise, fade: rise > 0.01 ? 1 : 0, occ: [...Array(cap)].map((_, i) => (i < D.result.items.length ? 1 : 0)), glow: 0.6 });
     text(tally, line1(P, `pops ${mono(String(D.ops), P.teal)} <span style="color:${P.ink3}">·</span> copies ${mono(String(D.result.copies), P.amberInk)}`, { size: 56, edge: P.found, bw: 3 }));
-    hud(tally, 960, 930, win(t, c("six"), 1e9, 0.4), { ax: -50, ay: -50 });
+    hud(tally, 960, 1030, win(t, c("six"), 1e9, 0.4), { ax: -50, ay: -100 });
     text(cost, line1(P, `${mono(D.time, P.foundInk)} per pop <span style="color:${P.ink3}">·</span> ${mono(D.space, P.coralInk)} space`, { size: 60, weight: 700, edge: P.found, bw: 3 }));
     hud(cost, 960, 110, win(t, c("one") - 0.1, 1e9, 0.4), { ax: -50 });
   }

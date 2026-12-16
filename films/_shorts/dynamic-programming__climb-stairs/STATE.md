@@ -16,3 +16,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/d
 Truth: every value on screen comes from `data/trace.json` via `code/make_data.py` (scenes/data.js); the rig files (run.js, hudkit.js) live in this folder only; fort.js and tree.js are the DP lesson's, copied unchanged.
 Cost: O(n) time · O(n) space from the lesson's worked example 'Climbing Stairs' (content/topics/dynamic-programming.json; space is the part before 'or O(1)'), asserted in make_data.py.
 Known issues: In the gray board the amber (read) and coral (being filled) cells are only weakly separated; the arcs and the i pointer carry the meaning. 217 words (two over the ~215 target).
+
+Review fix 2026-12-16: s03: the dp[2] formula sits right of the "small step" / "big step" pills while they are up, then glides to the centre as the camera pulls back; pills nudged off the i pointer and the frame edge. Narration unchanged. Draft re-rendered (106.1 s), no cue/camera warnings, lint 0, motion_check PASS, board re-checked.

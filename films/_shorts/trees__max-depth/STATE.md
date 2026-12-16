@@ -15,3 +15,5 @@ Voice: **waiting** for Gemini (prompt: `films/_review/voice-scripts/FOR-GEMINI/t
 
 Truth: every value from `data/trace.json` via `code/make_data.py` (scenes/data.js); the call stack is curr and its ancestors in the trace's tree (the open calls); the predict's "sides gave" numbers are the children's own depth annotations at frame 13. Cost: the Binary Trees lesson template's tracer is dfs-order, so time/space come from the lesson's worked example "Maximum Depth of Binary Tree" (trees.json, tracer trees/max-depth): O(n) time, O(h) space.
 Known: stand-in is 106.6 s, close to the 108 s limit; a slower Gemini read could pass it (the s02 line is the one to trim first). In the crane shot 7's lantern sits partly behind 15's tag.
+
+Review fix 2026-12-16: curr fades across when it changes side (7 to 20), so it never crosses 20's number; in s05 curr stands above the root, clear of the rising tags, and the 1s rising to 20 stay below its "depth 2" tag; s02 rule chips raised so chip 4 clears node 7. Narration unchanged. Draft re-rendered (106.6 s), no cue/camera warnings, lint 0, motion_check PASS, board re-checked.

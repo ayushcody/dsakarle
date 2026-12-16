@@ -32,7 +32,7 @@ export default function create(ctx) {
     text(pred, predictCard(P, q, t >= c("f" + (PF + 1))));
     hud(pred, 760, 110, inPred, { ax: -50 });
     text(vars, varsCard(P, counterRows(P, f)));
-    hud(vars, 1860, 150, 1, { ax: -100 });
+    hud(vars, 1860, 100, 1, { ax: -100 });
     text(step, stepCard(P, f));
     hud(step, 960, 1040, win(t, 0.2, p0 - 0.1, 0.3) + win(t, p1 + 0.4, 1e9, 0.3), { ax: -50, ay: -100 });
   }

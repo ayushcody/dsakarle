@@ -8,7 +8,7 @@ import { pill, pin, clamp, lerp, E, N } from "./tk.js";
 import D from "./data.js";
 
 export const LZ = -3.0, TZ = 1.5, TX = -7.4, TZv = 1.2;
-export const CAM_RUN = { pos: [0.2, 5.4, 14.2], look: [0.2, 1.1, -0.8] };
+export const CAM_RUN = { pos: [0.2, 5.4, 14.2], look: [0.2, 1.60, -0.8] };
 export const GIVEN = D.frames[0].parts[0].cells;           // tile identity: the given order
 export const parse = (s) => s.split("–").map(Number);
 export const X = (i) => (i - 1.5) * 2.3;

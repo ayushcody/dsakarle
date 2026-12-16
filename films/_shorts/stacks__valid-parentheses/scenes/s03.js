@@ -16,7 +16,7 @@ export default function create(ctx) {
   const body = q.prompt.replace("The next character is ", "Next: <span style=\"font-family:'JetBrains Mono',monospace;color:" + P.coralInk + "\">").replace(". Do", "</span>. Do");
   const cam = camRig([
     { t: 0, pos: BASE.pos, look: BASE.look },
-    { t: 0.3, pos: [-0.6, 5.4, 18.0], look: [-0.8, 1.6, ZR], d: Math.max(3, c("p3", 9) - 0.5) },
+    { t: 0.3, pos: [-0.7, 5.7, 20.2], look: [-0.8, 1.6, ZR], d: Math.max(3, c("p3", 9) - 0.5) },
     { t: c("f5", 14) + 0.8, pos: BASE.pos, look: BASE.look, d: 3.0 },
   ]);
   const K = keysFor(c, 0, 1, 5);

@@ -25,13 +25,14 @@ export default function create(ctx) {
     brow(t, DUR);
     world(t, { sun: 0.5, storm: 0.05, haze: 0.3, glow: 0.4 });
     const fp = fposAt(t, K, 0.8), fs = fposAt(t, KS, 0.8);
-    r.set(t, fp, { fposSlow: fs });
+    // Tara's pill is hidden while she jumps back to the head: the camera is still panning, so it would be cut at the left edge
+    r.set(t, fp, { fposSlow: fs, taraName: 1 - win(t, c("f13") - 0.1, c("f13") + 2.4, 0.3) });
     const f = frameAt(fp), ans = t >= c("a15");
     pin(W, met, [X(D.meet), TOPY + 2.3, 0.2], win(t, 0, c("f14"), 0.3), { refDist: 14, minPx: 64 });
     text(rule, ruleCard(P, f.at));
     hud(rule, 960, 120, win(t, 0.1, c("p14") - 0.7, 0.3) + win(t, c("a15") + 2.8, 1e9, 0.3), { ax: -50 });
     text(vals, valuesCard(P, f, { fs: frameAt(fs), same: f.found.length > 0 }));
-    hud(vals, 1880, 250, win(t, 0, 1e9, 0.3), { ax: -100 });
+    hud(vals, 1880, 60, win(t, 0, 1e9, 0.3), { ax: -100 });
     text(pred, predictCard(P, q, ans, body, answer));
     hud(pred, 960, 128, win(t, c("p14") - 0.2, c("a15") + 2.4, 0.35), { ax: -50, scale: 0.97 + 0.03 * ramp(t, c("p14") - 0.2, 0.4, E.outBack) });
   }

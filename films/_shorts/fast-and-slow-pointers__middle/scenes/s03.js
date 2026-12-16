@@ -7,7 +7,7 @@ export default function create(ctx) {
   const r = rig(W);
   const rule = tag(W, "", { size: 40 }), vals = tag(W, "", { size: 40 });
   const cam = camRig([
-    { t: 0, pos: [-0.9, 8.2, 20.6], look: [-0.9, -1.1, -1.2] },
+    { t: 0, pos: [-1.3, 8.2, 21.8], look: [-1.3, -1.1, -1.2] },
     { t: 0.2, pos: [X(1) - 0.6, 5.6, 14.6], look: [X(1) - 0.2, 0.3, -0.8], d: 3.0 },
     { t: c("f2", 6) - 0.2, pos: [X(1) + 0.8, 5.8, 15.0], look: [X(1) + 0.8, 0.2, -0.8], d: 3.0 },
   ]);
@@ -23,7 +23,7 @@ export default function create(ctx) {
     text(rule, ruleCard(P, f.at));
     hud(rule, 960, 120, win(t, c("f1") - 0.2, 1e9, 0.3), { ax: -50 });
     text(vals, valuesCard(P, f, { fs: frameAt(fs) }));
-    hud(vals, 1880, 250, win(t, 0.2, 1e9, 0.3), { ax: -100 });
+    hud(vals, 1880, 60, win(t, 0.2, 1e9, 0.3), { ax: -100 });
     void E;
   }
   return { W, frame };

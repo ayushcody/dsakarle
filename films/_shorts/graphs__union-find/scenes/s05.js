@@ -20,7 +20,7 @@ export default function create(ctx) {
     { t: 0, pos: [0, 11.8, 13.6], look: [0, 0, 1.2] },
     { t: 0.3, ...CAM, d: 3 },
     { t: tg - 0.4, pos: [rx, 15.6, rz + 8.6], look: [rx, 0, rz + 1.6], d: 3.2 },
-    { t: c("tara", 16) - 0.6, pos: [-3.2, 8.6, 11.6], look: [-3.0, 0.4, 2.0], d: 2.6 },
+    { t: c("tara", 16) - 0.6, pos: [-0.5, 10.2, 13.2], look: [-0.4, 0.4, 0.9], d: 2.6 },
   ]);
   function frame(t) {
     const cm = cam(t); W.look(cm.pos, cm.look, t);

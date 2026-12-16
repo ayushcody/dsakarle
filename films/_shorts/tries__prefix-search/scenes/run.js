@@ -17,7 +17,7 @@ export function hudRun(W) {
       text(cnt, counter(P, "words found", ws.length ? ws.join(" ") : "&nbsp;", { size: 72, color: P.foundInk, edge: ws.length ? P.found : P.rule }));
     } else {
       const full = f.matched === D.gaugeMax;
-      text(cnt, counter(P, "letters matched", `${f.matched} <span style="color:${P.ink3};font-size:52px">/ ${D.gaugeMax}</span>`, { size: 72, color: full ? P.teal : P.ink, edge: full ? P.teal : P.rule }));
+      text(cnt, counter(P, "letters<br>matched", `${f.matched} <span style="color:${P.ink3};font-size:52px">/ ${D.gaugeMax}</span>`, { size: 72, color: full ? P.teal : P.ink, edge: full ? P.teal : P.rule }));
     }
     hud(cnt, 1850, 110, o.cntOp ?? 1, { ax: -100 });
     const m = f.vars.matched.length;

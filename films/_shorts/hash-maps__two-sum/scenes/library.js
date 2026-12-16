@@ -404,7 +404,7 @@ export function numRow(W, vals, o = {}) {
       vals.forEach((v, i) => {
         const role = s.roles?.[i], rc = roleCol[role], rise = Array.isArray(s.rise) ? s.rise[i] : (s.rise ?? 1);
         tiles[i].set({ x: x0 + i * gap, z, y: s.y ?? 0, fade: f * clamp(rise * 2), scale: lerp(0.6, 1, rise), tint: rc ?? TILE, tintK: rc ? (role === "visited" ? 0.6 : 0.5) : 1, edge: rc && role !== "visited" ? rc : P.edge,
-          color: role === "found" ? P.foundInk : role === "visited" ? P.ink3 : P.ink, refDist: s.refDist ?? 11, lift: role === "focus" ? 0.15 : 0 });
+          color: role === "found" ? P.foundInk : role === "visited" ? P.ink3 : P.ink, refDist: s.refDist ?? 11, lift: (role === "focus" ? 0.15 : 0) + (s.hop?.[i] ?? 0) });
         pin(W, idx[i], [x0 + i * gap, (s.y ?? 0) + 0.02, z + 0.95], f * (s.idxOp ?? 1) * rise, { refDist: s.refDist ?? 11 });
       });
     },
