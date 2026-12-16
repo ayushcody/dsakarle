@@ -34,8 +34,19 @@ export function ThemedPoster({ poster, className }: { poster: Film['poster']; cl
  * player in place (never a modal). The explorable picture can open it at a chapter.
  */
 export function LessonFilmCard({ film, title }: LessonFilmCardProps) {
-  const [open, setOpen] = useState<{ at: number | null; nonce: number } | null>(null)
+  const [open, setOpen] = useState<{ at: number | null; nonce: number; auto?: boolean } | null>(null)
   const boxRef = useRef<HTMLDivElement>(null)
+
+  // Arriving from the Films page (/learn/<slug>#lesson-film): show the player ready to play. It never
+  // starts on its own, because a film has sound and the learner has not pressed play on this page yet.
+  useEffect(() => {
+    if (window.location.hash !== '#lesson-film') return
+    setOpen({ at: null, nonce: 1, auto: false })
+    // The player is taller than the card the browser scrolled to, so centre it once it has rendered.
+    // Instant, not smooth: the page's smooth scrolling is cut short by the browser's own jump to the anchor.
+    const id = window.setTimeout(() => boxRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior }), 250)
+    return () => window.clearTimeout(id)
+  }, [])
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -69,7 +80,7 @@ export function LessonFilmCard({ film, title }: LessonFilmCardProps) {
           film={film}
           label={`${title}, the ${minutes}-minute film`}
           startAt={open.at}
-          autoStart
+          autoStart={open.auto !== false}
           onStepThrough={film.track ? (frame) => toStage({ track: film.track, frame }) : undefined}
           onTryOwn={() => toStage({ track: film.track, mode: 'playground' })}
         />

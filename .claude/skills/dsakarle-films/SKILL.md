@@ -10,6 +10,10 @@ replace it. **A film is the Stage, narrated.** It is drawn from the same tracer 
 colour roles, so when the learner presses *Step through from here*, the film hands over to the live Stage on the same
 picture.
 
+> **Lesson films use the cinematic format (v2, Dec 2026).** They are 3D story films with Tara and Arjun in the hill village,
+> as in the Trapping Rain Water film. Read `references/cinematic-lesson-film.md` and the per-film plan in `references/series-plan.md`
+> first; where they differ from the flat rules below, they win for lesson films. Algorithm shorts keep the flat Stage format.
+
 `K = .claude/skills/dsakarle-films` (this folder). `LV = ~/.claude/skills/learn-video` (voice, QA and lock scripts).
 Films are built in `films/` at the repo root (`films/<topic>/<algo>/`, `films/_lessons/<slug>/`, `films/_kit/`).
 Only code, traces, research and storyboards are committed there; `films/.gitignore` keeps audio, builds, keyframes and
@@ -20,8 +24,10 @@ metadata (`content/films/*.json`) and components.
 1. **The tracer is the truth.** Every value, pointer, window and step in a film comes from `trace.json`
    (`K/scripts/export-frames.ts`), which runs the real algorithm. Never type a number by hand. Any claim the site does
    not already make (history, real-world uses, complexity edge cases) is checked on the web, and its source is noted in `research.md`.
-2. **One design language.** Use only the site's tokens, fonts and role colours (`references/design-language.md`), at 2× scale.
-   No gradients, glow, neon, 3D, stock footage or music beds. If something wouldn't fit on the site, it doesn't go in a film.
+2. **One design language.** Use only the site's tokens, fonts and role colours (`references/design-language.md`).
+   Algorithm shorts are flat, at 2× scale: no gradients, glow, 3D, stock footage or music beds. Lesson films are cinematic 3D
+   worlds graded in the same palette and role colours (`references/cinematic-lesson-film.md`), with no stock footage and no
+   music under speech.
 3. **Same pixels.** Scene geometry comes from the site's own pure layout code, bundled by `K/scripts/bundle-stage.mjs`.
    Do not re-implement a layout.
 4. **Films serve the interaction.** Every film ends by handing the learner back to the Stage ("Your turn"). Chapters map to
@@ -33,11 +39,22 @@ metadata (`content/films/*.json`) and components.
    Never print a key. If no key works, stop and say so.
 7. **Accessible by default.** Every film has captions (WebVTT), a transcript, keyboard controls, no autoplay with sound,
    and a reduced-motion path. Colour is never the only signal (role cues come from `semantics.ts`).
+8. **Clear in the site's player.** Lesson films are watched at 360–760 px wide. Follow the clarity rules (text ≥ 44 px at 1080p,
+   values ≥ 72 px, at most 3 text elements, one subject per moment), and pass the phone test and the grayscale test at Gate 2.
+9. **One narrator voice.** Gemini **Charon**, Indian English, set by the storyboard's `"voice"` plus `"narrator"` block (the voice the user
+   picked from `films/_review/voices/`, recorded in `references/cinematic-lesson-film.md`). It never changes between films.
+10. **No warping lines.** Renders have no motion blur, so a fast camera makes lockers, tiles and grid lines strobe and crawl
+   the wrong way (the Arrays warp). The picture moves at most **24 px per frame**; a big move is a **cut**, never a whip, rush
+   or warp, and so is any pass close to shelves or walls or swing over ~20°/s across a busy background; no streaks or speed
+   lines; no coplanar surfaces and no two characters in one spot; gear teeth and spokes turn under a third of their spacing
+   per frame; no shader noise seeded by film time (it decays into 1 px stripes).
+   The build must print no CAMERA WARNINGS or CAMERA NOTES, and `python3 films/_kit3d/motion_check.py <draft>.mp4` must say
+   RESULT PASS before review (`references/production.md`, No warping lines).
 
 ## The two film formats (+ loops)
 | Format | Count | Length | Where it shows |
 |---|---|---|---|
-| **Lesson film** | one per lesson (23) | 3–5 min | top of `/learn/<slug>`, "Watch the film" |
+| **Lesson film** (cinematic v2) | one per lesson (23) | 6–8 min | top of `/learn/<slug>`, "Watch the film" |
 | **Algorithm short** | one per tracer (75) | 60–120 s | **Film** tab in the Stage on `/visualize/<topic>/<algo>` and in the lesson |
 | **Loops** | cut from the films | 3–5 s, silent | gallery card hover, and inside explorable-picture hotspots |
 
@@ -101,6 +118,8 @@ Run `npx tsx K/scripts/export-frames.ts --list` for the live catalogue: it curre
 - Track batch status in `films/STATUS.md`, with one row per film: exported, storyboard ✔, voice ✔, keyframes ✔, rendered, published.
 
 ## References (read when the step comes up)
+- `references/cinematic-lesson-film.md`: **lesson films (v2)**: story arc, cast, clarity rules, craft, voice and sound, lessons from TRW, gates
+- `references/series-plan.md`: the plan for all 23 lesson films (world, opener, idea, run, signature, traps)
 - `references/design-language.md`: the film bible (canvas, type, colour roles, motion grammar, frame layout, light/dark)
 - `references/film-formats.md`: lesson film and algorithm short beat structures, narration voice, the optional learner character
 - `references/storyboard.md`: storyboard schema with frame sync, plus an example

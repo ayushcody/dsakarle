@@ -59,7 +59,42 @@ Allow CORS for the site origin (needed for captions and range requests).
 Complete `out/manifest.partial.json` with the CDN URLs and write `content/films/<file>.json` in the repo (file name: id with
 `/` → `__`, for example `sliding-window__max-sum-k.json`; lesson films `lesson__sliding-window.json`). Then run `npm run validate`.
 
+## No warping lines (3D lesson films)
+A render has no motion blur: each frame of a move is a sharp copy of the last, shifted. Once thin repeating lines (lockers,
+tiles, rails, grid) shift by more than about half their spacing per frame, the eye pairs the wrong lines and they crawl
+backwards. The Arrays draft did this in its warp (14,000 units/s), its whip pans (150–1,100°/s) and its fly-ins, and a shadow
+catcher in the floor's plane z-fought (patches flickering every frame). Every film also had 1 px stripes flipping over every
+surface from about 0:25 to 2:00: the kit's film grain hashed (pixel + 7.31 × frame number) × 444, and past ~25 s float32
+lost the bits it needed.
+- **Speed limit: 24 px of screen motion per frame** (1080p, 30 fps, 32° lens): about a 22°/s pan, a sideways glide of 0.38 ×
+  the subject distance per second, or a push-in of 1 × the subject distance per second. `camRig` measures every move and
+  slows or cuts any that is faster; `build.mjs` then runs `camera_check.mjs`, which steps every scene in Node and prints
+  CAMERA NOTES (moves camRig changed: restage them yourself) and CAMERA WARNINGS (custom camera code over the limit, banned
+  effects, frames whose `frame(t)` throws). Both must be empty. Their model sees the floor and the subject only, so it
+  misses shelves or walls beside a moving camera (the hash-maps library flights: 9-18 px/frame there, 22-56 rendered) and
+  the far background in a swing, which moves ~1.1 px/frame per °/s of turn (a 36°/s swing streamed the tries forest past):
+  pass close to such things, or swing over ~20°/s across a busy background, only by cutting.
+- **Go far by cutting** on the cue (a camRig key with `cut: true`). No whip pans, rush dollies, warps or long eased flights,
+  including rides that follow a subject. Objects that slide across the frame obey the same limit at their nearest point
+  (scrolling scenery and track too: the sliding-window sleepers ran 55 px a frame), or cut/fade. Gear teeth and spokes turn
+  under a third of their spacing per frame (the hash-maps gears strobed backwards), and a per-item animation shortens as items
+  come faster (a brick dropping 2.2 units onto a tower 45 times a second landed somewhere new every frame). A speed that
+  changes over time moves things by its integral, never t × speed (the sorting paper rain surged to 185 px a frame).
+- **No streaks, speed lines, warp or motion-blur effects** (the build greps for them).
+- **Shader noise keeps small inputs.** Any hash, grain or dither in a shader takes pixel coordinates plus a small frame term
+  (`mod(frame, 251.)`), never raw film time or a growing frame number: float32 holds 24 bits, and the noise turns into stripes.
+- **No coplanar surfaces:** every layer at its own height (kit floor at floorY − 0.01, shadow catcher at − 0.005; a scene's
+  ground at floorY or above), and a prop's trim 5 mm proud of its body (the strings tiles' rim shared their underside and
+  z-fought wherever a row stood above the camera). Two characters never share a spot: give each a lane or a side (the
+  hare stood on the tortoise after the catch and their bodies swapped colour every frame); the build flags it. Textures
+  mipmapped with anisotropy 8; fine repeating lines low-contrast (alpha ≤ 0.25).
+- **Check every draft:** `python3 films/_kit3d/motion_check.py out/<draft>.mp4 --stills out/motion` flags LINES (lines moving
+  > 32 px/frame over 6% of the frame, or strobing), FLICKER (z-fighting; fast-rolling counters are skipped), STREAK (speed
+  lines) and STRIPES (1 px stripes over the flat picture: broken grain or dither, shadow acne), with timestamps and a still
+  each. Fix every FIX and re-render before review.
+
 ## QA checklist per film
+- [ ] No warping lines: no CAMERA WARNINGS/NOTES at build, and `motion_check.py` on the draft says RESULT PASS
 - [ ] `RESULT PASS` (edges, gaps, loudness, no blank stretch) in both themes
 - [ ] Every on-screen value matches `trace.json`; the rule names match `anchors`
 - [ ] Transcript diff clean; captions in sync (spot-check 3 points)

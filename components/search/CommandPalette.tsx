@@ -104,6 +104,19 @@ const ACTIONS: QuickAction[] = [
     run: (router) => router.push('/visualize'),
   },
   {
+    id: 'films',
+    label: 'Watch the films',
+    hint: 'A narrated film for every lesson',
+    keywords: 'films video watch movie lesson story narrated',
+    icon: (
+      <svg {...iconProps}>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M10 9.5v5l4.5-2.5z" />
+      </svg>
+    ),
+    run: (router) => router.push('/films'),
+  },
+  {
     id: 'gym',
     label: 'Open Pattern Gym',
     hint: 'Drill spotting the right pattern',

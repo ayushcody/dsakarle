@@ -6,7 +6,7 @@ import { visualEntries } from '@/lib/visualize'
 
 /** Pages. Films are listed with their pages in /sitemap-video.xml (app/sitemap-video.xml/route.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ['/', '/paths', '/visualize', '/dashboard', '/gym', '/map', '/practice', '/about']
+  const staticPaths = ['/', '/paths', '/visualize', '/films', '/dashboard', '/gym', '/map', '/practice', '/about']
   return [
     ...staticPaths.map((path) => ({
       url: `${SITE_URL}${path === '/' ? '' : path}`,
