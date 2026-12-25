@@ -1,47 +1,31 @@
-# Publishing the films (Cloudflare R2 + Vercel)
+# Publishing the films (Oracle server + Vercel)
 
-The site deploys from `main` on Vercel. Film media (`public/films-media`, about 8 GB) is git-ignored and too big for
-Vercel, so it is served from an R2 bucket at `https://media.dsakarle.ayushchougula.in`.
+The site deploys from `main` on Vercel. Film media (`public/films-media`, about 13.4 GB) is git-ignored and too big for
+Vercel, so the Oracle server (`pawsos-oracle`) serves it at `https://dsakarle-media.ayushchougula.in`.
+PawsOS runs on the same server; the scripts here only add to `/srv/dsakarle-media` and one Caddy file.
 
 ## 1. One-time setup, in the Cloudflare dashboard (owner only)
-1. **R2 → Create bucket:** `dsakarle-films`, location automatic.
-2. **Bucket → Settings → Custom domains → Connect domain:** `media.dsakarle.ayushchougula.in`
-   (the zone is already on Cloudflare, so the DNS record is added for you). Leave the `r2.dev` address disabled.
-3. **Bucket → Settings → CORS policy → Edit:** paste `films/_kit3d/r2-cors.json`. The player loads video and
-   captions with `crossOrigin="anonymous"`, so captions fail without it.
-4. **R2 → Manage API tokens → Create API token:** permission *Object Read & Write*, applied to `dsakarle-films` only.
-5. Put the token in `~/.config/r2/dsakarle.env` and lock it (never paste it into chat, a commit or a command line):
+DNS for `ayushchougula.in` → **Add record**: type **A**, name **dsakarle-media**, address **130.210.20.132**,
+proxy status **DNS only** (grey cloud, like `goa`). Caddy then gets the HTTPS certificate itself.
+Don't use a name under `dsakarle` (like `media.dsakarle`): the live site has no DNS record of its own and relies on the
+`*` wildcard, which stops covering `dsakarle` as soon as a name exists below it.
 
-   ```
-   R2_ACCOUNT_ID=<account id from the R2 overview page>
-   R2_ACCESS_KEY_ID=<Access Key ID>
-   R2_SECRET_ACCESS_KEY=<Secret Access Key>
-   R2_BUCKET=dsakarle-films
-   R2_PUBLIC_BASE=https://media.dsakarle.ayushchougula.in
-   ```
-
-   then `chmod 600 ~/.config/r2/dsakarle.env`.
-
-## 2. Upload and check (any time media changes)
+## 2. Publish (first time, and any time media changes)
 ```bash
-python3 films/_kit3d/r2_upload.py --dry-run     # what would go up
-python3 films/_kit3d/r2_upload.py               # uploads new or changed files only; checksums every upload
-python3 films/_kit3d/r2_upload.py --verify      # every file: 200, right size and type, CORS header
+films/_kit3d/publish_films.sh
 ```
+It checks the DNS record, uploads new or changed files (checksummed), installs `oracle-media.caddy` (backing up the
+live settings, and restoring them if PawsOS stops answering), checks every file from the public address, points
+`content/films` at it with `?v=<content hash>`, then runs the site checks and a build. It never commits or pushes.
 
-## 3. Point the site at R2
-```bash
-node films/_kit3d/media_base.mjs https://media.dsakarle.ayushchougula.in
-npm run check && npm run build
-```
-Each link gets `?v=<content hash>`, so files can be cached for a year and a re-rendered film still shows at once.
-`node films/_kit3d/media_base.mjs /films-media` switches back to the local copies.
+- One film only: `python3 films/_kit3d/oracle_media.py --only <lesson>__<algo>`
+- Back to local links: `node films/_kit3d/media_base.mjs /films-media`
+- If PawsOS's own setup rewrites `/etc/caddy/Caddyfile`, run `publish_films.sh` again: it re-adds the import line.
+- The server keeps the only online copy, so keep `public/films-media` (or a backup of it) too.
 
-## 4. Go live
+## 3. Go live
 Commit the `content/films` change, open a pull request from `feat/films-render` into `main`, check Vercel's preview
 (play a film with captions on, in light and dark, on a phone too), then merge. Vercel deploys `main`.
 
-## Later: each voiced short
-`finish_film.sh` → `publish.mjs … --short <lesson>/<algo>` (writes local links) → `r2_upload.py --only <lesson>__<algo>`
-→ `media_base.mjs https://media.dsakarle.ayushchougula.in` (re-links it with its hash) → `npm run validate` → commit.
-The shorts add about 3–4 GB, which takes the bucket past R2's free 10 GB.
+## Alternative: Cloudflare R2
+`r2_upload.py` and `r2-cors.json` do the same job with an R2 bucket (setup steps in `r2_upload.py`). Not used now.

@@ -1,5 +1,5 @@
 // Point every film's media links (content/films/*.json) at a base: the R2 address to go live, or back to local.
-//   node films/_kit3d/media_base.mjs https://media.dsakarle.ayushchougula.in    go live (adds ?v=<content hash>)
+//   node films/_kit3d/media_base.mjs https://dsakarle-media.ayushchougula.in    go live (adds ?v=<content hash>)
 //   node films/_kit3d/media_base.mjs /films-media                               back to the local copies, no hash
 //   node films/_kit3d/media_base.mjs <base> --check                             change nothing; exit 1 if any file would change
 // A link is any string that ends in a path under public/films-media, whatever base it has now, so the script can be

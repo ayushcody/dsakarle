@@ -15,7 +15,7 @@ export default function create(ctx) {
   const cam = camRig([
     { t: 0, pos: [2.0, 2.2, 9.0], look: [2.0, 1.2, 0.4] },
     { t: c("pic", 1) - 0.2, ...rowCam(1), d: 3.2 },
-    { t: c("r1", 7) - 0.3, ...rowCam(1.03, 0, { ly: 0.8 }), d: 2.6 },
+    { t: c("r1", 7) - 0.3, ...rowCam(1.03, 0, { ly: 0.25 }), d: 2.6 },
   ]);
   const vt = ["v0", "v1", "v2", "v3", "v4"];
   function frame(t) {

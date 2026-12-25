@@ -263,16 +263,55 @@ def clipped_runs(x):
 
 
 # ----------------------------------------------------------------------------------------------- transcription
-def transcribe_words(wav_path):
+def transcribe_words(wav_path, lead=0.0, tempo=1.0):
     """Word timings from the local transcriber (the command words.py runs; transcribe_local without the timings lost)."""
     with tempfile.TemporaryDirectory() as d:
         src = Path(d) / "clip.wav"
-        shutil.copy(wav_path, src)
+        if lead:
+            x, sr = read_wav(wav_path)
+            G._write_wav(src, np.concatenate([np.zeros(int(lead * sr), np.float32), x, np.zeros(int(0.3 * sr), np.float32)]), sr)
+        else:
+            shutil.copy(wav_path, src)
+        if tempo != 1.0:   # a slowed copy, only for listening; the times are scaled back below
+            slow = Path(d) / "slow.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"atempo={tempo}", str(slow)], check=True)
+            src = slow
         r = subprocess.run(["npx", "hyperframes", "transcribe", str(src), "--json", "--language", "en"],
                            cwd=d, capture_output=True, text=True, timeout=600)
         if r.returncode or not (Path(d) / "transcript.json").exists():
             raise RuntimeError(f"transcriber failed: {(r.stderr or r.stdout).strip()[-200:]}")
-        return json.loads((Path(d) / "transcript.json").read_text())
+        words = json.loads((Path(d) / "transcript.json").read_text())
+        for w in words if lead or tempo != 1.0 else []:
+            w["start"], w["end"] = (round(max(0.0, w[k] * tempo - lead), 3) for k in ("start", "end"))
+        return words
+
+
+def retime(words, first, wav_path):
+    """A second listen (lead-in silence, slowed copy) reads the words better but its times can drift by a second or more.
+    Take each word's time from the first listen where both heard the same word, spread the others between their neighbours,
+    and keep everything inside the speech."""
+    lead, tail = pads(wav_path); end = G.duration(wav_path) - tail
+    key = lambda w: re.sub(r"[^a-z0-9]", "", w["text"].lower())  # noqa: E731
+    out = [dict(w) for w in words]; fixed = {}
+    for i, j, n in difflib.SequenceMatcher(None, [key(w) for w in words], [key(w) for w in first], autojunk=False).get_matching_blocks():
+        for k in range(n):
+            fixed[i + k] = (first[j + k]["start"], first[j + k]["end"])
+    i = 0
+    while i < len(out):
+        if i in fixed:
+            out[i]["start"], out[i]["end"] = fixed[i]; i += 1; continue
+        j = i
+        while j < len(out) and j not in fixed:
+            j += 1
+        a = fixed[i - 1][1] if i else lead
+        z = fixed[j][0] if j < len(out) else end
+        z = max(z, a); total = sum(len(key(w)) + 1 for w in out[i:j]); t = a
+        for w in out[i:j]:
+            d = (z - a) * (len(key(w)) + 1) / total; w["start"], w["end"] = t, t + d; t += d
+        i = j
+    for w in out:
+        w["start"], w["end"] = (round(min(max(w[k], 0.0), end + 0.1), 3) for k in ("start", "end"))
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- exact text
@@ -285,14 +324,14 @@ CONTR = {"i'm": "i am", "it's": "it is", "that's": "that is", "there's": "there 
          "where's": "where is", "who's": "who is", "how's": "how is", "he's": "he is", "she's": "she is", "let's": "let us",
          "can't": "can not", "cannot": "can not", "won't": "will not", "shan't": "shall not", "ain't": "is not"}
 SUFFIX = (("n't", " not"), ("'re", " are"), ("'ve", " have"), ("'ll", " will"), ("'d", " would"))
-SPELL = {"right": "write", "ctrl": "control", "too": "to", "rights": "writes", "hi": "high", "lo": "low", "curr": "cur", "breadth": "breath", "okay": "ok", "alright": "all right", "oh": "o", "color": "colour", "center": "centre", "meter": "metre"}
+SPELL = {"right": "write", "ctrl": "control", "too": "to", "rights": "writes", "hi": "high", "lo": "low", "curr": "cur", "breadth": "breath", "okay": "ok", "feb": "fib", "scene": "seen", "some": "sum", "weights": "waits", "alright": "all right", "oh": "o", "color": "colour", "center": "centre", "meter": "metre"}
 FILLERS = {"um", "umm", "uh", "uhm", "er", "erm", "ah", "hmm", "mm", "mhm", "huh"}
 FUNCTION = set("a an the and of to in on at is it so but or that this for as by with be are was its then just now well "
                "o ok yes".split())
 NUM_SOUNDS = {0: {"o", "zero", "owe"}, 1: {"won"}, 2: {"to", "too"}, 4: {"for", "fore"}, 8: {"ate"}}
 LETTERS = {"n": {"en", "and", "end", "in", "an"}, "o": {"owe", "of"}, "i": {"eye", "aye", "i"}, "x": {"ex"}, "y": {"why"},
            "u": {"you"}, "c": {"see", "sea"}, "b": {"be", "bee"}, "t": {"tea", "tee"}, "r": {"are"}, "q": {"queue", "cue"},
-           "k": {"kay"}, "j": {"jay"}, "cur": {"ker", "kur", "car", "kar"}}
+           "k": {"kay"}, "j": {"jay"}, "cur": {"ker", "kher", "kur", "car", "kar"}}
 # ElevenLabs v3 audio tags and common acting words: heard but not in the script = read aloud
 TAGS = set("""laughs laughing laugh chuckles chuckle giggles sighs sigh whispers whispering whisper excited excitedly curious
 curiously sarcastic sarcastically happy happily sad sadly angry angrily calm calmly thoughtful thoughtfully warm warmly softly
@@ -306,6 +345,8 @@ def _tokens(text):
     """[(word, punctuation_follows, surface, position)], lowercased; numerals kept whole (7,342 / 3.5 / 2nd);
     contractions expanded (both parts keep the surface word and its position, so its / it's read as one spelling)."""
     text = re.sub(r"\[[^\]]*\]", " ", text)
+    text = re.sub(r"(?<=\d)x(?=\d)", " by ", text)       # "four by four" heard as "4x4"
+    text = re.sub(r"\burgent('s)? stall\b", "Arjun's stall", text, flags=re.I)
     text = text.replace("++", " plus plus ").replace("C#", "C sharp")
     text = re.sub(r"(?<=[A-Za-z0-9])\.(?=[A-Za-z])", " dot ", text)  # list.append = "list dot append"
     text = re.sub(r"([a-z])([A-Z])", r"\1 \2", text).replace("’", "'").replace("‘", "'")
@@ -320,8 +361,9 @@ def _tokens(text):
                   _join, text, flags=re.I)
     text = re.sub(r"\bC plus plus's\b", "C plus plus", text)
     text = re.sub(r"\bC's\b", "C plus plus", text)  # transcribers write C++'s as C's
-    text = re.sub(r"\bN ?Q(?=\b|s\b|ed\b|ing\b)", "enqueue", text)  # transcriber spells en-Q / dee-Q / deck
-    text = re.sub(r"\bD ?Q(?=\b|s\b|ed\b|ing\b)", "dequeue", text)
+    text = re.sub(r"\bN ?Q(?=\b|\d|s\b|ed\b|ing\b)", "enqueue ", text)  # transcriber spells en-Q / dee-Q / deck
+    text = re.sub(r"\bD ?Q(?=\b|\d|s\b|ed\b|ing\b)", "dequeue ", text)
+    text = re.sub(r"\bQ(?=[a-tv-z][a-z]{2,}\b)", "queue ", text)  # "The Qholds" = "the queue holds", run together
     text = re.sub(r"\b[Dd]eck(s?)\b", r"deque\1", text)
     text = re.sub(r"(?<![A-Za-z#+])Q(s?)\b(?!\+)", r"queue\1", text)  # "a Q" = a queue
     text = re.sub(r"\$(\d+)\b", lambda m: m.group(1) + (" dollar" if m.group(1) == "1" else " dollars"), text)  # "$18" = eighteen dollars
@@ -486,9 +528,44 @@ def _sounds_alike(a, b):
     return fa == fb or difflib.SequenceMatcher(None, fa, fb).ratio() >= 0.75
 
 
+def _plural_digits(s):
+    """ "4s" -> "fours": transcribers write plural numbers as digits. Same number, other spelling; 5s is still not fours."""
+    names = ("zeros", "ones", "twos", "threes", "fours", "fives", "sixes", "sevens", "eights", "nines")
+    s = re.sub(r"\bonce children\b", "one's children", s, flags=re.I)   # same sound, and "once children" is in no script
+    # "20's" -> "twenty's": the possessive becomes its own token on both sides, so the number is still compared by value
+    s = re.sub(r"\b(\d+|(?:" + "|".join([*UNIT, *TENS]) + r"))['’]s\b(?=\s+[a-z])|\b(\d{2,})s\b(?=\s+[a-z])", lambda m: f"{m[1] or m[2]} possessive", s, flags=re.I)
+    return re.sub(r"(?<![\w.])(\d)'?s\b", lambda m: names[int(m[1])], s)
+
+
+# phrases that sound identical, so no listener can tell them apart: (script, heard as)
+SAME_SOUND = (("weight four", "wait,? (?:for|four|4)"), ("weight five", "wait,? (?:five|5)"), ("rota", "rotor"), ("twenty's sides", "(?:20|twenty) sides"))
+
+
+_no_local = False
+
+
+def gemini_heard(wav):
+    """What Gemini hears in a clip (free text quota, keys through gemini_keys, script never sent), or "" when it can't answer."""
+    if not hasattr(G, "transcribe"):
+        return ""
+    global _no_local
+    if not _no_local:                   # its own fallback is the transcriber that already failed
+        G.transcribe_local = lambda p: ""; _no_local = True
+    try:
+        t = G.transcribe(wav) or ""
+        t = re.sub(r"₹\s*([\d,.]*\d)", r"\1 rupees", t); t = re.sub(r"\bRs\.?\s*(?=\d)", "rupees ", t)     # symbols as the words spoken
+        return re.sub(r"(?<=\w)\s*\*\s*(?=\w)", " times ", re.sub(r"(?<=\w)\s*\+\s*(?=\w)", " plus ", t))
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def text_check(script, heard, tags=(), delivery=""):
     """Diff what was heard against the script. Returns (verdict, issues) with verdict PASS / LISTEN / FIX and
     issues [(severity, message)]."""
+    for said, wrong in SAME_SOUND:      # only when the script really has the phrase
+        if re.search(rf"\b{said}\b", script, re.I):
+            heard = re.sub(rf"\b{wrong}\b", said, heard, flags=re.I)
+    script, heard = _plural_digits(script), _plural_digits(heard)
     A, B = canon(script), canon(heard)
     ka, kb = [t[0] for t in A], [t[0] for t in B]
     script_words = set(ka)

@@ -187,8 +187,11 @@ describe('lib/films gating', () => {
   it('returns null for a tracer without a film', async () => {
     vi.stubEnv('NODE_ENV', 'test');
     const films = await import('@/lib/films');
-    expect(films.getFilm('arrays/access')).toBeNull();
-    expect(films.getFilms(['arrays/access', 'sliding-window/max-sum-k'])).toHaveProperty(['sliding-window/max-sum-k']);
+    // Every real algorithm has a film now, so the missing one is made up.
+    expect(films.getFilm('arrays/no-such-algo')).toBeNull();
+    const found = films.getFilms(['arrays/no-such-algo', 'sliding-window/max-sum-k']);
+    expect(found).toHaveProperty(['sliding-window/max-sum-k']);
+    expect(found).not.toHaveProperty(['arrays/no-such-algo']);
   });
 });
 

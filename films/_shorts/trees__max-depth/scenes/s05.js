@@ -25,7 +25,7 @@ export default function create(ctx) {
   const pole = line(W, [[rx, y0 + 0.5, 0.3], [rx, y0 - deep * TREE.dy - 0.5, 0.3]], { color: P.ink2, r: 0.05 });
   const notch = [...Array(deep + 1)].map((_, d) => line(W, [[rx - 0.35, y0 - d * TREE.dy, 0.3], [rx + 0.35, y0 - d * TREE.dy, 0.3]], { color: P.found, r: 0.06 }));
   const nlab = notch.map((_, d) => pill(W, mono(String(d + 1), P.foundInk, 50, 700), { size: 44 }));
-  const tP = [c("p3"), c("p20"), c("p15")];
+  const tP = [c("path3"), c("path20"), c("path15")];
   const cam = camRig([
     { t: 0, pos: [0.2, 3.1, 14.4], look: [0.0, 2.3, 0] },
     { t: 0.2, pos: [-0.8, 3.0, 14.6], look: [-0.8, 2.4, 0], d: c("deepest", 6) - 0.4 },

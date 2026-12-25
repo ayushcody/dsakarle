@@ -57,10 +57,13 @@ if (SHORT && !sync.length) throw new Error("a short needs f<N> cues (trace frame
 // words on the film's clock, beat by beat, using the script's own text for the words (the transcriber writes digits)
 const beats = sb.scenes.flatMap((s) => s.beats);
 const sentences = [], cues = [];
+const manifestPath = path.join(dir, "audio/manifest.json");
+const MANIFEST = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
 for (const b of beats) {
   if (!(b.id in starts)) throw new Error(`beat ${b.id} not in video/index.html; rebuild first`);
   const ws = JSON.parse(fs.readFileSync(path.join(dir, "build/words", `${b.id}.json`), "utf8"));
-  const t0 = starts[b.id], end = t0 + (ws.at(-1)?.end ?? 2);
+  const len = MANIFEST[b.id]?.duration_s ?? Infinity;   // the last word's end can run past the clip: keep captions inside it
+  const t0 = starts[b.id], end = t0 + Math.max((ws.at(-1)?.start ?? 0) + 0.1, Math.min(ws.at(-1)?.end ?? 2, len - 0.1));
   // split the script into sentences and spread them over the beat by word share, snapped to word timings
   const parts = b.narration.match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g).map((s) => s.trim()).filter(Boolean);
   const nW = parts.map((p) => p.split(/\s+/).length), sum = nW.reduce((a, c) => a + c, 0);
@@ -85,9 +88,11 @@ for (const s of sentences) {
   let t = s.t;
   for (const c of chunks) { const d = ((s.end - s.t) * c.length) / len; cues.push({ a: t, z: t + d, text: c }); t += d; }
 }
+// every caption stays at least 0.8 s: one squeezed by the next starts earlier, taking the time from the one before it
+for (let i = cues.length - 2; i > 0; i--) if (cues[i + 1].a - cues[i].a < 0.8) cues[i].a = Math.max(cues[i - 1].a + 0.8, cues[i + 1].a - 0.8);
 const ts = (x) => { const h = Math.floor(x / 3600), m = Math.floor((x % 3600) / 60), s = (x % 60).toFixed(3).padStart(6, "0"); return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${s}`; };
 const wrap = (txt) => { if (txt.length <= 42) return txt; const mid = txt.length / 2; const i = [...txt.matchAll(/ /g)].map((m) => m.index).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0]; return txt.slice(0, i) + "\n" + txt.slice(i + 1); };
-fs.writeFileSync(path.join(media, "captions.en.vtt"), "WEBVTT\n\n" + cues.map((c, i) => `${i + 1}\n${ts(c.a)} --> ${ts(Math.max(c.a + 0.8, c.z))}\n${wrap(c.text)}\n`).join("\n"));
+fs.writeFileSync(path.join(media, "captions.en.vtt"), "WEBVTT\n\n" + cues.map((c, i) => `${i + 1}\n${ts(c.a)} --> ${ts(Math.min(cues[i + 1]?.a ?? Infinity, Math.max(c.a + 0.8, c.z)))}\n${wrap(c.text)}\n`).join("\n"));
 
 // films are rendered in light only now: when there is no dark encode, the dark slot plays the light film
 const src = (th) => (fs.existsSync(path.join(media, `${th}-1080.mp4`)) ? th : "light");

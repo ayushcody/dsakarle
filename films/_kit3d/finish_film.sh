@@ -13,7 +13,10 @@ if [ "${SKIP_IMPORT:-0}" != 1 ]; then
   python3 $R/films/_kit3d/import_voice.py $F $R/films/_review/voice-scripts/inbox-gemini/$S --keep --source gemini "$@" 2>&1 | grep -E "WROTE|beats|NOT IMPORTED|sources"
 fi
 python3 $R/films/_kit3d/import_voice.py $F --audit 2>&1 | grep -E "beats|MIXED"
+MISS=$(python3 -c "import json,os,sys;f=sys.argv[1];print(' '.join(b['id'] for s in json.load(open(f+'/storyboard.json'))['scenes'] for b in s['beats'] if not os.path.exists(f'{f}/audio/{b[\"id\"]}.wav')))" "$F")
+if [ -n "$MISS" ]; then echo "STOP $S: no audio for $MISS"; exit 4; fi
 python3 $R/films/_kit3d/level_clips.py $F 2>&1 | grep -E "^level|SKIPPED"   # per-clip spread <= 1.5 LU for qa_video
+python3 $R/films/_kit3d/level_clips.py $F 2>&1 | grep -E "^level|SKIPPED"   # again: the limiter can leave a lifted clip a little low
 B=$(node $R/films/_kit3d/build.mjs $F 2>&1 | grep -v MODULE_TYPE)
 W=$(echo "$B" | sed -n '/CUE WARNINGS:/,/^camera:/p' | grep -vE "CUE WARNINGS:|^camera:")
 echo "$B" | grep -E "^camera:|motion|WARN" | grep -vE "CUE WARNINGS:|CAMERA WARNINGS:"

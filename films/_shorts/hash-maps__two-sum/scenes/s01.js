@@ -17,7 +17,7 @@ export default function create(ctx) {
     const cm = cam(t); W.look(cm.pos, cm.look, t);
     brow(t, DUR);
     W.mood({ sun: 0.1, aperture: 0.0006, bloom: 0.42 }); bd.set(t, { cloudFade: 0.75 }); field.set({ dim: 0.25 });
-    r.set(t, tr(t), { rise: D.nums.map((_, i) => ramp(t, c(`p${i}`, 1 + i) - 0.1, 0.5, E.outBack)), mapFade: 0, arjunFade: 0, arjunName: 0, taraHop: speakHop(t, c("tara")) });
+    r.set(t, tr(t), { rise: D.nums.map((_, i) => ramp(t, c(`num${i}`, 1 + i) - 0.1, 0.5, E.outBack)), mapFade: 0, arjunFade: 0, arjunName: 0, taraHop: speakHop(t, c("tara")) });
     text(q, line1(P, `two prices that add up to ${mono(D.target, P.coralInk)}`, { size: 52, edge: P.coral }));
     hud(q, 960, 110, win(t, c("nine") - 0.1, 1e9, 0.35), { ax: -50 });
     void prices;

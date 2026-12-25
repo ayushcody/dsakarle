@@ -27,7 +27,7 @@ Imported clips go to audio/<beat>.wav with their manifest entry, and build/words
 isn't needed unless a clip is slowed). Sources move to <inbox>/done/ unless --keep. --dry-run checks everything and
 writes nothing into the film. Exit code 1 if any clip is FIX or the film mixes sources.
 """
-import argparse, json, re, shutil, sys, tempfile
+import argparse, hashlib, json, re, shutil, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -176,6 +176,32 @@ for bid, r in res.items():
     b = beats[bid]
     r["heard"] = " ".join(w["text"] for w in r["words"])
     r["text"], r["text_issues"] = V.text_check(b["narration"], r["heard"], tags.get(bid, ()), b.get("delivery", ""))
+    if r["text"] == "FIX":  # second opinion: the transcriber can drop a lone first word ("Seven.") when speech starts at once
+        for tempo in (1.0, 0.85):
+            words2 = V.transcribe_words(r["wav"], lead=0.6, tempo=tempo)
+            heard2 = " ".join(w["text"] for w in words2)
+            text2, issues2 = V.text_check(b["narration"], heard2, tags.get(bid, ()), b.get("delivery", ""))
+            if text2 != "FIX":
+                r.update(words=V.retime(words2, r["words"], r["wav"]), heard=heard2, text=text2, text_issues=issues2)
+                r["notes"].append(f"first transcript was wrong; passed on another one with lead-in silence, tempo {tempo}")
+                break
+        else:  # third opinion: Gemini, which is not shown the script; its words must pass the same check
+            memo = REPO / "films/_review/voice-scripts/gemini-heard"; memo.mkdir(exist_ok=True)     # the render's import repeats this check:
+            memo = memo / f"{hashlib.sha1(Path(r['wav']).read_bytes()).hexdigest()}.txt"            # same audio, same accepted transcript
+            check3 = lambda h: V.text_check(b["narration"], h, tags.get(bid, ()), b.get("delivery", ""))   # noqa: E731
+            if memo.exists():
+                good = [memo.read_text()]
+            else:                       # five listens, at least four must be right: one lucky listen proves nothing
+                with ThreadPoolExecutor(5) as ears:
+                    good = [h for h in ears.map(lambda _: V.gemini_heard(r["wav"]), range(5)) if h and check3(h)[0] != "FIX"]
+                good = good if len(good) >= 4 else []
+            heard3 = good[0] if good else ""
+            text3, issues3 = check3(heard3) if good else ("FIX", [])
+            if text3 != "FIX":
+                w3 = [{"text": t, "start": 0.0, "end": 0.0, "id": f"w{i}"} for i, t in enumerate(heard3.split())]
+                r.update(words=V.retime(w3, r["words"], r["wav"]), heard=heard3, text=text3, text_issues=issues3)
+                memo.write_text(heard3)
+                r["notes"].append("the local transcriber misheard it; passed on Gemini's transcript, at least 4 of 5 listens (script not shown)")
     r["wpm"] = round(len(b["narration"].split()) / r["dur"] * 60)
     r["cues"] = V.cue_misses(cues[scene_of[bid]], bid, r["words"])
 
