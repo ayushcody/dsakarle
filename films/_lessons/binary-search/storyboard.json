@@ -1,0 +1,525 @@
+{
+  "id": "binary-search",
+  "kind": "lesson",
+  "title": "Binary Search",
+  "lesson": "binary-search",
+  "voice": "Charon",
+  "trace": {
+    "find": "data/find/trace.json",
+    "boundary": "data/boundary/trace.json"
+  },
+  "main_track": "find",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "I'm thinking of a number from 1 to 100. You can ask yes or no questions, like: is it more than 50? How few questions do you need to be sure? The slow way is to ask: is it 1? If I picked 100, that takes 100 questions. But ask \"more than 50?\" and hear yes, and one question just crossed out 1 through 50.",
+          "numbers_ok": {
+            "1": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "100": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "50": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            }
+          },
+          "on_screen": "Hero line (Fraunces): 'My number, 1 to 100?' A strip of 1 to 100 drifts in on graph paper; a bracket sweeps over 1 through 50 and the cells fade to discarded as the last sentence lands.",
+          "cues": {
+            "hook": "from 1 to 100",
+            "slow": "that takes 100 questions",
+            "half": "crossed out 1 through 50",
+            "ask": "You can ask yes or no questions"
+          },
+          "page": {
+            "title": "My number, 1 to 100?",
+            "lines": [
+              {
+                "text": "Ask yes or no questions",
+                "cue": "ask"
+              },
+              {
+                "text": "Slow: one by one, 100 questions",
+                "cue": "slow"
+              },
+              {
+                "text": "More than 50? Half is gone",
+                "cue": "half"
+              }
+            ],
+            "hero": true
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Each question halves what is left. 100 becomes 50, then 25, then 13, then 7, then 4, then 2, then 1. So 7 questions are always enough, because that is how many times 100 can be halved. This is log base 2. A million numbers take only 20 questions.",
+          "numbers_ok": {
+            "100": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "50": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "25": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "13": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "7": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "4": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "2": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "1": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            },
+            "20": {
+              "why": "the aha line",
+              "from": "lesson:hook.aha"
+            }
+          },
+          "on_screen": "The halving chain 100, 50, 25, 13, 7, 4, 2, 1 writes across the page, each step a shrinking bracket; 'log base 2' in Caveat; 'a million numbers, 20 questions' as a small note.",
+          "cues": {
+            "chain": "100 becomes 50",
+            "seven": "7 questions are always enough",
+            "million": "A million numbers take only 20 questions"
+          },
+          "page": {
+            "title": "Each question halves it",
+            "lines": [
+              {
+                "text": "100, 50, 25, 13, 7, 4, 2, 1",
+                "cue": "chain"
+              },
+              {
+                "text": "7 questions are always enough",
+                "cue": "seven"
+              },
+              {
+                "text": "a million numbers: 20 questions",
+                "cue": "million",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "This idea shows up in real tools. Git has a command called bisect. You tell it one commit that is good and one that is bad, and it checks out a commit in the middle. You say good or bad, and half of the candidate commits are gone.",
+          "numbers_ok": {
+            "1": {
+              "why": "'one commit' is plain speech; the only 1 sourced here is space O(1)",
+              "from": "lesson:template.space"
+            }
+          },
+          "on_screen": "A column of commit dots, oldest to newest; a bracket picks the middle dot and labels it 'test this one'; after 'bad' the newer half fades.",
+          "cues": {
+            "git": "Git has a command called bisect",
+            "mid": "it checks out a commit in the middle",
+            "gone": "half of the candidate commits are gone"
+          },
+          "page": {
+            "title": "Where you meet it",
+            "lines": [
+              {
+                "text": "git bisect: one good, one bad",
+                "cue": "git"
+              },
+              {
+                "text": "It checks out the middle commit",
+                "cue": "mid"
+              },
+              {
+                "text": "good or bad: half are gone",
+                "cue": "gone",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "To find monkey in a paper dictionary, you don't start at page one. You open it in the middle and land on M. Monkey comes later, so the whole front half of the book is out. Here is the click: look at the middle. Because the list is sorted, that one look tells you which half can't hold your target, so throw that half away.",
+          "numbers_ok": {
+            "1": {
+              "why": "'page one'",
+              "from": "lesson:mentalModel.metaphor.0"
+            }
+          },
+          "on_screen": "Line-art dictionary opened in the middle; the front half greys out; the click sentence lands in Caveat: 'Look at the middle. Throw half away.'",
+          "cues": {
+            "dict": "paper dictionary",
+            "click": "look at the middle",
+            "open": "You open it in the middle",
+            "later": "Monkey comes later"
+          },
+          "page": {
+            "title": "Monkey in a dictionary",
+            "lines": [
+              {
+                "text": "Open it in the middle",
+                "cue": "open"
+              },
+              {
+                "text": "Land on M: the front half is out",
+                "cue": "later"
+              },
+              {
+                "text": "look at the middle, throw half away",
+                "cue": "click",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now lay that on an array. Here are 9 sorted numbers: 2, 5, 8, 12, 16, 23, 38, 56, 72. Lo marks the left edge of where the target could still be. Hi marks the right edge. And mid is the one cell you look at each round. Everything outside lo and hi is already ruled out, and that promise has a name: the invariant.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: cells, then discarded cells at the left, then the window bracket, then lo, hi and mid tags. Callouts write on as named: 'lo', 'check the middle', 'this half is gone'.",
+          "cues": {
+            "lo": "Lo marks the left edge",
+            "cell:6": "mid is the one cell",
+            "cell:2": "already ruled out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's find 23. Lo is at 0 and hi is at 8. Mid is the halfway point, index 4, and it holds 16. Now compare nums of mid with the target. 16 is smaller than 23. Pause and guess: where can 23 still be, left half or right half?",
+          "track": "find",
+          "frames": [
+            0,
+            2
+          ],
+          "predict": {
+            "frame": 2,
+            "tag": "which-half"
+          },
+          "on_screen": "The Stage at 2x: rule rail lights Start, Look at the middle, then Compare; lo on 0, hi on 8, mid on cell 4 with the note '16 < 23'. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "Lo is at 0 and hi is at 8",
+            "f1": "index 4, and it holds 16",
+            "r_check": "compare nums of mid with the target",
+            "f2": "16 is smaller than 23"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "The right half. Drop the left half: lo moves to 5, and the candidates fall from 9 to 4. The middle of 5 to 8 is index 6, and it holds 38. That is bigger than 23, so drop the right half: hi moves to 5. Same rule, mirrored. Too small goes right, too big goes left. Now just 1 candidate is left.",
+          "track": "find",
+          "frames": [
+            3,
+            6
+          ],
+          "on_screen": "lo steps to 5, cells 0 to 4 go discarded, gauge 9 to 4; mid to cell 6 with '38 > 23'; hi steps to 5, cells 6 to 8 go discarded, gauge 1. A small fast-forward mark.",
+          "cues": {
+            "f3": "lo moves to 5",
+            "f4": "index 6, and it holds 38",
+            "f5": "That is bigger than 23",
+            "f6": "hi moves to 5"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Mid lands on 5, and it holds 23. Compare: 23 equals 23, so return 5. That took 3 looks for 9 numbers. The lesson has a second run too, in its own short: it finds the first position at or above a target, which is how you search for a boundary instead of a value.",
+          "track": "find",
+          "frames": [
+            7,
+            9
+          ],
+          "on_screen": "Cell 5 turns found with a check; 'Return mid' lit. Then a track chip slides in under the stage: 'First position >= target'.",
+          "cues": {
+            "f7": "Mid lands on 5",
+            "f8": "23 equals 23",
+            "f9": "return 5",
+            "second": "a second run too"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for binary search? When the data is sorted and you want a value. Or when a problem asks for the smallest or largest answer that works, and the test flips only once, from no to yes. Not this: unsorted data with a single lookup, a test that flips back and forth, or a linked list.",
+          "on_screen": "Problem cards sort into both piles: 'sorted array, find target' and 'smallest speed that finishes in time' go to 'reach for it'; 'unsorted, single lookup' and 'linked list' go to 'not this'.",
+          "cues": {
+            "use": "When do you reach for binary search",
+            "not": "Not this",
+            "small": "the smallest or largest answer that works",
+            "flip": "a test that flips back and forth",
+            "ll": "or a linked list"
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Sorted data, find a value",
+                "cue": "use"
+              },
+              {
+                "text": "Smallest answer that works, flips once",
+                "cue": "small"
+              },
+              {
+                "text": "Not this: unsorted, one lookup",
+                "divider": true,
+                "cue": "not"
+              },
+              {
+                "text": "Not this: test flips back and forth",
+                "cue": "flip"
+              },
+              {
+                "text": "Not this: linked list",
+                "cue": "ll"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Two traps. Start with the middle. Writing lo plus hi, divided by 2, can overflow a 32-bit int in Java and C plus plus when both are large. Write lo plus, hi minus lo, divided by 2 instead. The unsafe form hid in widely used code for years.",
+          "numbers_ok": {
+            "2": {
+              "why": "divided by 2 in the note",
+              "from": "lesson:template.notes.1"
+            },
+            "32": {
+              "why": "32-bit int in the note",
+              "from": "lesson:template.notes.1"
+            }
+          },
+          "on_screen": "Error role: '(lo + hi) / 2' with a number overflowing off the edge of a box, struck through. Found role: 'lo + (hi - lo) / 2' with a check.",
+          "cues": {
+            "mid": "Start with the middle",
+            "over": "can overflow a 32-bit int",
+            "safe": "Write lo plus, hi minus lo"
+          },
+          "page": {
+            "title": "Trap: the middle",
+            "lines": [
+              {
+                "text": "lo + hi can overflow",
+                "cue": "over"
+              },
+              {
+                "text": "lo + (hi - lo) / 2",
+                "cue": "safe",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s05b",
+          "speaker": "narrator",
+          "narration": "Next, off-by-one bugs. With an inclusive range, the loop runs while lo is at most hi, and the moves are mid plus 1 and mid minus 1, because mid has already been checked. For a boundary, use a half-open range instead: loop while lo is less than hi, and set hi to mid when mid might be the answer.",
+          "numbers_ok": {
+            "1": {
+              "why": "mid + 1 and mid − 1 in the note",
+              "from": "lesson:template.notes.2"
+            }
+          },
+          "on_screen": "Error role: 'hi = mid' inside the inclusive loop with an arrow looping forever. Found role: both templates side by side, 'lo <= hi, mid - 1' and 'lo < hi, hi = mid'.",
+          "cues": {
+            "off": "off-by-one bugs",
+            "half": "half-open range",
+            "inc": "the loop runs while lo is at most hi",
+            "moves": "the moves are mid plus 1",
+            "set": "set hi to mid"
+          },
+          "page": {
+            "title": "Trap: off by one",
+            "lines": [
+              {
+                "text": "Inclusive: loop while lo <= hi",
+                "cue": "inc"
+              },
+              {
+                "text": "Moves: mid + 1 and mid - 1",
+                "cue": "moves"
+              },
+              {
+                "text": "Boundary: half-open, lo < hi",
+                "cue": "half"
+              },
+              {
+                "text": "set hi to mid when it might fit",
+                "cue": "set",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Big O of log n time, and big O of 1 extra space. Each round throws away half the range, so 1,000 numbers take 10 looks, and a million take 20. One catch: the array has to be sorted first. Sorting only pays off when you search many times.",
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1)",
+              "from": "lesson:template.space"
+            },
+            "1000": {
+              "why": "1,000 numbers take 10 looks",
+              "from": "lesson:template.notes.0"
+            },
+            "10": {
+              "why": "10 looks",
+              "from": "lesson:template.notes.0"
+            },
+            "20": {
+              "why": "a million take 20",
+              "from": "lesson:template.notes.0"
+            }
+          },
+          "on_screen": "Complexity bar: 'time O(log n)' with a growth strip (n doubles, one more look); 'space O(1)'. A note: 'sort first? only worth it for many searches'.",
+          "cues": {
+            "time": "Big O of log n time",
+            "space": "big O of 1 extra space",
+            "sorted": "the array has to be sorted first",
+            "cost": "What does it cost",
+            "each": "Each round throws away half",
+            "k": "1,000 numbers take 10 looks",
+            "m": "a million take 20"
+          },
+          "page": {
+            "title": "What it costs",
+            "lines": [
+              {
+                "text": "Each round halves the range",
+                "cue": "each"
+              },
+              {
+                "text": "1,000 numbers: 10 looks",
+                "cue": "k"
+              },
+              {
+                "text": "A million: 20 looks",
+                "cue": "m"
+              },
+              {
+                "text": "sort first? only for many searches",
+                "cue": "sorted",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. First, look at the middle. Second, the sorted order tells you which half to throw away. Third, repeat until you find it or the range is empty. Self-test: why keep mid when it is big enough? Your turn: step through it, then try your own numbers.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn",
+            "one": "First, look at the middle",
+            "two": "Second, the sorted order",
+            "three": "Third, repeat until"
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Look at the middle",
+                "cue": "one"
+              },
+              {
+                "text": "Sorted order picks the half to drop",
+                "cue": "two"
+              },
+              {
+                "text": "Repeat until found or empty",
+                "cue": "three"
+              },
+              {
+                "text": "why keep mid when it is big enough?",
+                "cue": "test",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "title": "Prefix Sum",
+  "lesson": "prefix-sum",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "trace": {
+    "range-sum": "../data/range-sum/trace.json",
+    "subarray-sum-k": "../data/subarray-sum-k/trace.json"
+  },
+  "main_track": "range-sum",
+  "story": "Tara walks the road from the hill village down to the market every day, and her little step counter never resets. Each evening she writes the day's steps in her notebook: twenty days, twenty numbers, laid out as paving slabs along the road. Arjun asks how many steps she walked from day 3 to day 20, then asks again for another stretch, and she re-adds the same days. The village bus shows the way out: its odometer never resets, so a trip is the reading at the end minus the reading at the start. Tara's counter works the same way. The road unrolls day by day under a giant odometer, two readings drop onto it, and their difference glows. The slabs become the site's nums and prefix rows, the range-sum trace runs, re-adding races subtracting, the running sum finds stretches that sum to k, three traps fail and get fixed, problems are sorted, and at dusk at the market Tara tries a self-test.",
+  "running_example": "Range sum (data/range-sum/trace.json): nums = [3, -1, 4, 1, 5, 9], prefix = [0, 3, 2, 6, 7, 12, 21], sum(2..4) = 12 - 2 = 10, sum(0..1) = 2 - 0 = 2, sum(3..5) = 21 - 6 = 15. Story numbers from code/examples.json: daily steps in thousands, total through day 2 = 13, through day 20 = 142, days 3-20 = 129; 18 additions per question; bus 48,213 -> 48,240 km. Self-test: prefix [0, 4, 6, 13, 14], sum(1..2) = 13 - 4 = 9.",
+  "signature": "s03: the road unrolls like a carpet, one day's stretch at a time, under a giant rolling-digit odometer. At the end of day 2 a reading card drops from the odometer onto the road; at the end of day 20 another drops. The road before day 3 dims under both cards (it cancels), and the stretch from day 3 to day 20 glows green with 142,000 - 13,000 = 129,000.",
+  "look": "The road from the hill village (TRW's valley) down to the market town: a packed-earth road with stone edging and paving-slab days, roadside milestones, grass verges, the village behind and market awnings ahead, layered hills. Mood: early morning (low warm sun) for the hook -> bright day for the teaching -> golden late afternoon for the traps -> dusk at the market with lanterns for the recap and self-test (dark theme: night with lanterns). Role colours: Tara and l teal, Arjun, i and r indigo, the window and the decision coral, the two prefix cells being read amber (the site's compare role), answers found green, mistakes error red. Odometer: dark drum windows with cream digits (DOM, never blooms).",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Day three to day twenty",
+      "visual": "Morning on the road to the market. Twenty paving slabs line the road, one per day, each with Tara's steps (thousands). Arjun asks. A coral bracket spans days 3-20; the slabs light one by one while an 'additions' counter climbs to 18. The bracket jumps to days 5-12; the same slabs light again with an amber 'again' ring; the counter climbs to 26. Title card: Prefix Sum.",
+      "beats": [
+        {
+          "id": "s01a",
+          "narration": "Early morning, on the road down to the market. Tara wears a little step counter, and every evening she writes the day's steps in her notebook... twenty days so far, twenty numbers in a row. Her brother Arjun has a question.",
+          "delivery": "Warm storybook opening, easy pace; a small thinking pause at the ellipsis, lift on 'twenty numbers in a row', a beat before 'Arjun has a question'."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Arjun",
+          "narration": "How many steps did you walk from day three to day twenty?",
+          "delivery": "Steady and a bit playful, a friendly challenge; stress 'three' and 'twenty'."
+        },
+        {
+          "id": "s01c",
+          "narration": "So Tara adds them up. Day three, plus day four, plus day five... eighteen additions, one for every day. Then Arjun asks again, day five to day twelve, and she adds the same days all over again. A step app gets questions like this thousands of times. Does it really have to re-add, every single time?",
+          "delivery": "Light and rhythmic through the additions, then a touch of weariness on 'all over again'; slow down for the last question and leave it hanging."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "visual": "Callback 1: the first six slabs line up as an array with indexes 0-5 under them; a pill 'day 1 = index 0'; an 'Array' card drops into Tara's satchel. Callback 2: Tara walks along the slabs with her lantern from the rain film; its plate shows the running total 6, 13, 18, 26, 35, 41; a 'Running total' card drops into the satchel.",
+      "beats": [
+        {
+          "id": "s02a",
+          "narration": "Before we answer, you need two tools, and you already own both. The first is the array, from the locker corridor: numbers side by side, each with an index, starting from zero. Tara's notebook is exactly that, so day one sits at index zero.",
+          "delivery": "Friendly and unhurried; brief pause after 'own both', a smile on 'locker corridor', stress 'zero' at the end."
+        },
+        {
+          "id": "s02b",
+          "narration": "The second tool is a running total. Remember the rain village, where Tara's lantern only ever went up? Here it carries a sum instead. Walk along the row, add each number as you pass it, and the total always holds everything so far.",
+          "delivery": "Gently nostalgic on 'Remember the rain village', then steady and clear; stress 'everything so far'."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The odometer",
+      "visual": "The village bus drives to the market with its rolling odometer pinned above it: 48,213 at the start, 48,240 at the end, 48,240 - 48,213 = 27 km. Tara asks. SIGNATURE: the road unrolls like a carpet under a giant odometer, day after day; the day-2 reading card (13,000) and the day-20 reading card (142,000) drop onto the road; the road before day 3 dims, days 3-20 glow green; 142,000 - 13,000 = 129,000. The click sentence docks at the top.",
+      "beats": [
+        {
+          "id": "s03a",
+          "narration": "Here's a better idea, riding past on the village bus. Its odometer counts every kilometre the bus has ever driven, and it never resets. So how long was today's trip? Don't replay it. Read the odometer when the trip ends, read it when it started... and subtract.",
+          "delivery": "Bright and inviting; a beat after 'never resets', curious lift on the question, then land 'and subtract' slowly after the pause."
+        },
+        {
+          "id": "s03b",
+          "speaker": "Tara",
+          "narration": "Wait... my step counter never resets either. Can I read it like an odometer?",
+          "delivery": "Curious and excited, a spark of discovery; pause after 'Wait', rising question at the end."
+        },
+        {
+          "id": "s03c",
+          "narration": "You can. Every evening, write down one reading: all your steps, from day one up to that day. Now watch the road unroll. At the end of day two, a reading drops. At the end of day twenty, another. The first one holds everything before the stretch, exactly the part we don't want. So subtract it, and only days three to twenty are left.",
+          "delivery": "Warm and building, a sense of wonder as the road unrolls; slow down on each 'a reading drops', stress 'subtract it'."
+        },
+        {
+          "id": "s03d",
+          "narration": "That's the whole trick. Total up to the end, minus total up to just before the start, and everything before the stretch cancels. One subtraction, whether the stretch is eighteen days... or eighteen thousand.",
+          "delivery": "Quietly confident, the 'aha' landing; a breath after 'whole trick', stress 'cancels', a playful pause before 'or eighteen thousand'."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it: the prefix array",
+      "visual": "Match-cut: the slabs shrink into the site's nums row (3, -1, 4, 1, 5, 9) with indexes; below it the prefix row of 7 cells, offset half a cell so each cell sits at a boundary, like a reading between days. Labels: 'nums', 'prefix', 'leading zero' on prefix[0], docked 'prefix[i] = sum of the first i numbers'. Then l (teal) and r (indigo) pointers and the coral window over indexes 2-4; 'range query: l..r, both ends included'.",
+      "beats": [
+        {
+          "id": "s04a",
+          "narration": "Now let's use the lesson page's names. Here's a small array, nums: three, minus one, four, one, five, nine. Under it sits a second array, prefix. It's one cell longer, and its first cell is a zero... the total of no numbers at all. Each prefix cell is an odometer reading: prefix of i is the sum of the first i numbers.",
+          "delivery": "Clear, teacherly and calm; read the six numbers slowly, one beat each; pause at the ellipsis before 'the total of no numbers at all'; stress 'first i numbers'."
+        },
+        {
+          "id": "s04b",
+          "narration": "A question about one stretch, from index l to index r, is called a range query. Both ends count, so l two to r four means four, one and five.",
+          "delivery": "Steady; stress 'range query' and 'Both ends count'; read 'four, one and five' slowly."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Watch it run",
+      "visual": "The Stage's range-sum preset, frame by frame (data/range-sum/trace.json): pointer i walks nums; each prefix cell fills from the cell before it plus nums[i] (an arc and a '+'), values 3, 2, 6, 7, 12, 21. Predict pause on frame 6: 'Which two cells for sum(2..4)?' with the trace's three options, held 2.5 s, then prefix[5] - prefix[2] lights green. Queries: amber reads on prefix cells, a green window on nums, the answer plate 'sum(l..r)' 10, 2, 15.",
+      "beats": [
+        {
+          "id": "s05a",
+          "narration": "Let's run it, just like the step-through on the lesson page. Start with the zero, then walk along nums, adding as we go. Zero plus three is three. Add minus one, and the total dips to two, because these numbers can be negative. Two plus four, six. Six plus one, seven. Seven plus five, twelve. Twelve plus nine, twenty-one. One pass, and prefix is full.",
+          "delivery": "Brisk and rhythmic through the additions, one beat per sum; a small surprised dip on 'dips to two'; settle on 'prefix is full'."
+        },
+        {
+          "id": "s05b",
+          "narration": "Now the first question: the sum from index two to index four. Pause here... which two prefix cells would you subtract?",
+          "delivery": "Slow and inviting, a real question; stress 'two' and 'four', a clear pause at the ellipsis."
+        },
+        {
+          "id": "s05c",
+          "gap_before": 2.5,
+          "narration": "Prefix of five, minus prefix of two. Prefix of five holds everything up to index four, and prefix of two holds everything before index two. Twelve minus two is ten, and four plus one plus five is ten too.",
+          "delivery": "Answer with quiet confidence; stress 'five' and 'two'; a satisfied smile on 'ten too'."
+        },
+        {
+          "id": "s05d",
+          "narration": "Next, index zero to index one. Prefix of two minus prefix of zero: two minus zero, two. That leading zero means a stretch from the very start needs no special case. Last, index three to five: twenty-one minus six, fifteen. Three questions, three subtractions.",
+          "delivery": "Steady and brisk; slow slightly on 'no special case'; land 'three subtractions' firmly."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Re-add or subtract?",
+      "visual": "A race on the road: Arjun's tower of addition blocks (re-add every question) beside Tara's short tower (build once, then one subtraction per question). Counters from code: re-adding 18,000; prefix 365 + 1,000 = 1,365. Then a docked card: build O(n), each question O(1), total n + q instead of n x q.",
+      "beats": [
+        {
+          "id": "s06a",
+          "narration": "Picture a whole year of steps, and a thousand questions, each about eighteen days. Re-adding costs eighteen thousand additions in all. The prefix way adds each day just once, three hundred and sixty-five additions, and then every question is a single subtraction.",
+          "delivery": "Storytelling, slightly dramatic on 'eighteen thousand additions'; then lighter and quicker for the prefix way; stress 'just once' and 'single'."
+        },
+        {
+          "id": "s06b",
+          "narration": "That's thirteen hundred and sixty-five steps of work, instead of eighteen thousand. Building costs O of n. Each question costs O of one, however long the stretch. The more questions you ask, the bigger the win.",
+          "delivery": "Calm and clear; a beat after 'eighteen thousand'; stress 'O of one'; warm emphasis on 'bigger the win'."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Stretches that sum to k",
+      "visual": "The second Stage track (data/subarray-sum-k/trace.json): nums 2, -3, 4, 1, -2, 3 with k = 3. Tara walks along with her lantern showing the running sum 2, -1, 3, 4, 2, 5; a 'seen' card lists running sums. At index 2: need 0, seen, the stretch 0..2 glows; then 2..4, 1..5 and 5..5 glow; count 4. 'Subarrays that sum to k has its own step-through.'",
+      "beats": [
+        {
+          "id": "s07a",
+          "narration": "The second track turns the question around. In nums two, minus three, four, one, minus two, three, how many stretches add up to exactly three? Walk along with a running sum, and remember every sum you've seen. A stretch ending here sums to three when an earlier running sum equals this one, minus three.",
+          "delivery": "Intrigued, a fresh puzzle; read the six numbers slowly; stress 'exactly three' and 'minus three'."
+        },
+        {
+          "id": "s07b",
+          "narration": "At index two, the running sum is three, and three minus three is zero, the starting zero! That's the stretch from the very start. Keep walking, and you find four stretches in one pass, negatives and all. This track has its own step-through on the lesson page.",
+          "delivery": "Pleased discovery on 'the starting zero!', then brisk; stress 'four stretches' and 'one pass'."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Three traps",
+      "visual": "Late afternoon. Trap 1: sum(2..4) with prefix[4] - prefix[2] = 7 - 2 = 5 (error red; nums[4] = 5 left out), then prefix[5] - prefix[2] = 10 (found green). Trap 2: Arjun asks; the prefix row without its zero has no cell before index 0 (red '?'); the zero slides back in: 2 - 0 = 2 (green). Trap 3: the odometer rolls past 2,147,483,647 and wraps to a red minus sign; fix: '64-bit: long / long long'.",
+      "beats": [
+        {
+          "id": "s08a",
+          "narration": "Three traps. First, the off-by-one. The range includes index r, so the right-hand cell is prefix of r plus one. Reach for prefix of r instead, and two to four gives seven minus two, five... the five at index four went missing. Prefix of five gets ten again.",
+          "delivery": "Alert and a little wry; stress 'r plus one'; slow, mock-dismayed on 'went missing'; relieved on 'ten again'."
+        },
+        {
+          "id": "s08b",
+          "speaker": "Arjun",
+          "narration": "And if the stretch starts at index zero? There's no cell before it.",
+          "delivery": "Steady, a bit playful, poking a hole in the idea; rising on the question, firm on 'no cell'."
+        },
+        {
+          "id": "s08c",
+          "narration": "That's trap two, and the leading zero is the fix. Without it, a stretch from index zero needs its own special case. With it, every query uses the same formula.",
+          "delivery": "Reassuring and clear; stress 'leading zero'; even pace."
+        },
+        {
+          "id": "s08d",
+          "narration": "Trap three: totals grow fast. A million numbers of up to ten thousand each can add up to ten billion, far past the biggest thirty-two-bit int. So use a sixty-four-bit type, like long in Java, or long long in C plus plus.",
+          "delivery": "Serious but friendly; stress 'ten billion' with a little weight; clear, even pace for the type names."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Spot it",
+      "visual": "Golden late afternoon at the market gate. A DOM board with two columns: 'reach for prefix sums' (Range Sum Query - Immutable, Subarray Sum Equals K, Find Pivot Index) and 'not this' (the array keeps changing, the max of a stretch, one window, once -> sliding window).",
+      "beats": [
+        {
+          "id": "s09a",
+          "narration": "So when do you reach for prefix sums? When many questions ask about stretches of one array that never changes, or when a stretch must add up to k. Range Sum Query, Subarray Sum Equals K and Find Pivot Index all fit.",
+          "delivery": "Brisk and practical; stress 'never changes'; read the three titles like a short list, one beat each."
+        },
+        {
+          "id": "s09b",
+          "narration": "But not when the array keeps changing, since every update makes the readings stale. Not for the biggest number in a stretch, because a maximum can't be subtracted out. And not for one window sliding once; a sliding window does that with no extra array.",
+          "delivery": "Clear contrast, slightly slower; stress 'keeps changing', 'maximum' and 'sliding window'."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Your turn",
+      "visual": "Dusk at the market, lanterns on. Three recap lines dock one by one; the Array and Running total cards rise out of Tara's satchel. Self-test: the prefix row 0, 4, 6, 13, 14 hangs above the road through a held pause (gap 2.2 s); then prefix[3] and prefix[1] glow amber and 13 - 4 = 9 lands green. End card: 'Step through it yourself' with 'Range sum queries'.",
+      "beats": [
+        {
+          "id": "s10a",
+          "narration": "Let's pack up. Write the running totals once, with a zero in front. Any stretch is the total up to its end, minus the total before its start. One pass to build, then one subtraction per question.",
+          "delivery": "Warm, unhurried summing-up at dusk; a beat between each line; stress 'once', 'minus' and 'one subtraction'."
+        },
+        {
+          "id": "s10b",
+          "speaker": "Tara",
+          "narration": "Let me try! Prefix is zero, four, six, thirteen, fourteen. What's the sum from index one to two?",
+          "delivery": "Excited and eager; read the five numbers clearly, one beat each; rising question at the end."
+        },
+        {
+          "id": "s10c",
+          "gap_before": 2.2,
+          "narration": "Prefix of three, minus prefix of one: thirteen minus four, nine. Now step through it yourself, on the range sum track.",
+          "delivery": "Gentle and proud; stress 'nine'; an inviting, encouraging close on 'step through it yourself'."
+        }
+      ]
+    }
+  ]
+}

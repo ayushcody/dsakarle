@@ -1,0 +1,2 @@
+# Research: arrays/insert (short)
+Numbers come from `data/trace.json` (insert 8 at index 2 into [7,3,9,4,1], result [7,3,8,9,4,1], 3 numbers moved). O(n), "nothing has to move at the very end" and shifting last-first come from lesson `template.notes[2]` and `conceptQuiz[3]`. The trace's "7 slots" text is deliberately not repeated (it disagrees with the 6 drawn cells). No outside claims; no web verification needed.

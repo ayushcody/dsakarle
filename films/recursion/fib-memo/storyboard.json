@@ -1,0 +1,144 @@
+{
+  "id": "recursion/fib-memo",
+  "kind": "short",
+  "title": "Memoization: never solve twice",
+  "lesson": "recursion",
+  "cost": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Let's compute fib of 5, where each number is the sum of the numbers just before it. Written plainly, that makes 15 calls, solving the same small problems again and again. The fix is a memo, a notebook shared by every call. Memo hit: return the saved answer. So fib of 5 is called with an empty memo.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Memoization: never solve twice' fades to the stage; call tree shows fib(5); an empty memo array below; call counter 'Calls made 1 (plain recursion: 15)'; THE RULES rail writes in.",
+          "cues": {
+            "f0": "called with an empty memo",
+            "r_hit": "Memo hit: return the saved answer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Fill the memo",
+      "chapter": "Fill the memo",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Fast forward. Empty memos send fib of 5, 4 and 3 down to fib of 2, the fourth call. It asks fib of 1, call 5, a base case that returns 1. Then fib of 0, a base case that returns 0. Now fib of 2 has both answers: 1 plus 0 is 1, and it saves that in the memo.",
+          "frames": [
+            6,
+            12
+          ],
+          "on_screen": "A small fast-forward mark and 'steps 1 to 5 skipped' in the corner; the call chain is already 5 deep; base cases turn found; memo cell 2 fills with 1 and flashes changed.",
+          "cues": {
+            "f6": "the fourth call",
+            "f7": "It asks fib of 1",
+            "f8": "call 5",
+            "f9": "returns 1",
+            "f10": "Then fib of 0",
+            "f11": "returns 0",
+            "f12": "saves that in the memo"
+          },
+          "numbers_ok": {
+            "5": {
+              "why": "the first call",
+              "from": "trace:preset.value.n"
+            },
+            "4": {
+              "why": "skipped step 3",
+              "from": "trace:frames.3.say"
+            },
+            "3": {
+              "why": "skipped step 5",
+              "from": "trace:frames.5.say"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "A hit",
+      "chapter": "A hit",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Back up the stack. Fib of 3 still needs fib of 1, a base case that returns 1. So fib of 3 is 1 plus 1, which is 2, and that goes in the memo. Now fib of 4 asks for fib of 2, call number 8. Is it already in the memo? Pause and guess.",
+          "frames": [
+            13,
+            16
+          ],
+          "predict": {
+            "frame": 16,
+            "tag": "in-memo"
+          },
+          "on_screen": "Calls 7 and 8 appear; memo cell 3 fills with 2; on the last frame the film holds on fib(2) with memo cell 2 showing 1; the site overlays the predict card.",
+          "cues": {
+            "f13": "Fib of 3 still needs fib of 1",
+            "f14": "returns 1",
+            "f15": "fib of 3 is 1 plus 1",
+            "f16": "call number 8"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Yes! Memo of 2 holds 1, so fib of 2 returns it at once, and plain recursion would make 2 more calls here. Then fib of 4 is 2 plus 1, which is 3, saved. Next fib of 5 asks for fib of 3. It's in the memo too, 2, returned at once, saving 4 calls.",
+          "frames": [
+            17,
+            20
+          ],
+          "on_screen": "Hit boxes labelled '(memo)' light found without growing a subtree; memo cells 2, 3 flash as read; cell 4 fills with 3; call counter 8, then 9.",
+          "cues": {
+            "f17": "returns it at once",
+            "f18": "fib of 4 is 2 plus 1",
+            "f19": "fib of 5 asks for fib of 3",
+            "f20": "returned at once, saving 4 calls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Fib of 5 is 3 plus 2, which is 5. That took 9 calls instead of 15. With the memo, each fib of k is solved once, so it takes big O of n time and big O of n space. That's the heart of dynamic programming. Your turn: step through it, then try a bigger n.",
+          "frames": [
+            21,
+            21
+          ],
+          "on_screen": "Root fib(5) marked found '= 5'; memo array filled; counter 'Calls made 9 (plain recursion: 15)'; complexity bar 'time O(n) · space O(n)'; end card 'Your turn.'",
+          "cues": {
+            "f21": "Fib of 5 is 3 plus 2",
+            "cost": "big O of n time",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

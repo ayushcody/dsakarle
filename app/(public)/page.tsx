@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { Continue } from '@/components/home/Continue';
+import { FilmsTeaser } from '@/components/home/FilmsTeaser';
 import { GymTeaser } from '@/components/home/GymTeaser';
 import { Hero } from '@/components/home/Hero';
 import { HowItWorks } from '@/components/home/HowItWorks';
@@ -18,6 +19,7 @@ export default function Home() {
     <>
       <Hero />
       <HowItWorks />
+      <FilmsTeaser />
       <PathCards />
       <Continue />
       <GymTeaser />

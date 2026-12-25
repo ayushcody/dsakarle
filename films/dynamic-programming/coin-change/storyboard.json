@@ -1,0 +1,132 @@
+{
+  "id": "dynamic-programming/coin-change",
+  "kind": "short",
+  "title": "Best of many: coin change",
+  "lesson": "dynamic-programming",
+  "cost": {
+    "time": "O(amount · coins)",
+    "space": "O(amount)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "What's the fewest coins that make 6, using coins 1, 3 and 4? Grab the biggest first and you get 4 plus 1 plus 1: three coins. Can we beat that? Make a table: dp of a, fewest coins for amount a. Every cell starts at infinity. And dp of 0 is 0, because no coins make 0.",
+          "frames": [
+            0,
+            1
+          ],
+          "on_screen": "Title card 'Best of many: coin change' fades to the stage; coins 1, 3, 4 and amount 6 in the margin (Caveat); seven cells 0 to 6 draw in, all showing the infinity sign; on frame 1 cell 0 writes 0 and settles.",
+          "cues": {
+            "f0": "Every cell starts at infinity",
+            "f1": "dp of 0 is 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Try every coin",
+      "chapter": "Try every coin",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Try every coin that fits. Amount 1: coin 1 makes 1 coin, so dp of 1 is 1. Coin 3 is too big. Amount 2: coin 1 makes 2 coins, so dp of 2 is 2, and coin 3 is too big again. Amount 3: coin 1 makes 3 coins, so dp of 3 starts at 3. Then coin 3 makes just 1. Keep the smaller: dp of 3 is 1.",
+          "frames": [
+            2,
+            11
+          ],
+          "on_screen": "For each amount the focus ring sits on the cell being filled; the coin tried is shown in the margin ('coin 1', 'coin 3'); the candidate is written beside it; cells fill 1, 2, 3 and cell 3 flashes again when it drops from 3 to 1; too-big coins fade with a strike.",
+          "cues": {
+            "f2": "Amount 1: coin 1 makes 1 coin",
+            "f3": "so dp of 1 is 1",
+            "f4": "Coin 3 is too big",
+            "f5": "Amount 2: coin 1 makes 2 coins",
+            "f6": "so dp of 2 is 2",
+            "f7": "too big again",
+            "f8": "Amount 3: coin 1 makes 3 coins",
+            "f9": "starts at 3",
+            "f10": "Then coin 3 makes just 1",
+            "f11": "Keep the smaller: dp of 3 is 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Speed up",
+      "chapter": "Keep the smaller",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Now it speeds up. Coin 4 is too big for 3. Amount 4: coin 1 makes 2 coins, so dp of 4 is 2. Coin 3 also makes 2, so dp of 4 stays 2. Then coin 4 makes just 1, and dp of 4 drops to 1. Amount 5: coin 1 makes 2 coins, so dp of 5 is 2. Coin 3 makes 3, worse. Coin 4 makes 2, so it stays 2. Now amount 6. Which coin should be last? Pause and guess.",
+          "frames": [
+            12,
+            24
+          ],
+          "predict": {
+            "frame": 24,
+            "tag": "best-coin"
+          },
+          "on_screen": "A small fast-forward mark in the corner; amounts 4 and 5 fill: 2 then 1, and 2. On the last frame the focus moves to cell 6 and the three coins appear as options. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f12": "Coin 4 is too big for 3",
+            "f13": "Amount 4: coin 1 makes 2 coins",
+            "f14": "so dp of 4 is 2",
+            "f15": "Coin 3 also makes 2",
+            "f16": "so dp of 4 stays 2",
+            "f17": "Then coin 4 makes just 1",
+            "f18": "dp of 4 drops to 1",
+            "f19": "Amount 5: coin 1 makes 2 coins",
+            "f20": "so dp of 5 is 2",
+            "f21": "Coin 3 makes 3",
+            "f22": "worse",
+            "f23": "Coin 4 makes 2",
+            "f24": "so it stays 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The answer",
+      "chapter": "The answer",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Coin 1 makes 3 coins, so dp of 6 starts at 3. But coin 3 reads dp of 3, which is 1, plus 1: 2 coins. Keep the smaller, so dp of 6 is 2. Coin 4 makes 3, worse. Done: the fewest coins for 6 is 2, from 3 plus 3. The time is big O of amount times coins. Your turn: step through it, then try your own coins.",
+          "frames": [
+            25,
+            31
+          ],
+          "on_screen": "Three tries on cell 6, each with its candidate; cell 6 drops from 3 to 2; cell 6 turns found with a check; best 2. Margin: '3 + 3' in Caveat, and a dim '4 + 1 + 1'. Complexity bar 'time O(amount · coins)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f25": "Coin 1 makes 3 coins",
+            "f26": "so dp of 6 starts at 3",
+            "f27": "coin 3 reads dp of 3",
+            "f28": "so dp of 6 is 2",
+            "f29": "Coin 4 makes 3",
+            "f30": "worse",
+            "f31": "the fewest coins for 6 is 2",
+            "cost": "big O of amount times coins",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

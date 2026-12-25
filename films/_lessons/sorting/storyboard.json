@@ -1,0 +1,487 @@
+{
+  "id": "sorting",
+  "kind": "lesson",
+  "title": "Sorting",
+  "lesson": "sorting",
+  "voice": "Charon",
+  "trace": {
+    "insertion": "data/insertion/trace.json",
+    "bubble": "data/bubble/trace.json",
+    "selection": "data/selection/trace.json",
+    "merge": "data/merge/trace.json",
+    "quick": "data/quick/trace.json",
+    "heap": "data/heap/trace.json"
+  },
+  "main_track": "insertion",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "You sort ten playing cards by picking them up and sliding each into place in your hand. Easy. Now try the same method on a million exam scores. It needs about n times n over 4 moves, roughly 250 billion. That is over four minutes, even at a billion moves a second. Why is it hopeless at that size?",
+          "on_screen": "Hero line (Fraunces): 'Why is sliding cards into place hopeless for a million scores?' Ten playing cards in a hand drift in on graph paper (slow push); then a long strip of tiny cells for the million scores; a bar 'n x n / 4' grows.",
+          "cues": {
+            "hook": "sort ten playing cards",
+            "slow": "n times n over 4 moves",
+            "big": "roughly 250 billion",
+            "min": "over four minutes"
+          },
+          "numbers_ok": {
+            "10": {
+              "why": "'ten playing cards', hook question",
+              "from": "lesson:hook.question"
+            },
+            "250": {
+              "why": "'roughly 250 billion', hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            },
+            "4": {
+              "why": "'n x n / 4' and 'four minutes', hook paragraph 2",
+              "from": "lesson:hook.paragraphs.1"
+            }
+          },
+          "page": {
+            "title": "Why is sliding cards hopeless at scale?",
+            "hero": true,
+            "lines": [
+              {
+                "text": "Ten cards: easy",
+                "cue": "hook"
+              },
+              {
+                "text": "A million scores: n × n ÷ 4 moves",
+                "cue": "slow"
+              },
+              {
+                "text": "About 250 billion moves",
+                "cue": "big"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the idea. Don't slide every number into place. Split the pile in half, sort each half on its own, and merge the sorted halves. Merging is cheap, and halving only goes about 20 levels deep. So the job takes about n times log n steps: around 20 million for a million scores. That's the gap between n squared and n log n.",
+          "on_screen": "A pile of papers splits in half again and again (about 20 levels, drawn as a few with a dotted '...'); sorted piles merge into a single pile. Bars: 'n squared' tall, 'n log n' short.",
+          "cues": {
+            "aha": "Split the pile in half",
+            "gap": "the gap between n squared and n log n",
+            "lv": "halving only goes about 20 levels deep"
+          },
+          "numbers_ok": {
+            "20": {
+              "why": "'about 20 levels' and 'around 20 million', the aha",
+              "from": "lesson:hook.aha"
+            }
+          },
+          "page": {
+            "eyebrow": "The idea",
+            "title": "Split, sort each half, merge",
+            "lines": [
+              {
+                "text": "Halving goes about 20 levels deep",
+                "cue": "lv"
+              },
+              {
+                "text": "n² against n log n",
+                "cue": "gap"
+              },
+              {
+                "text": "Split the job.",
+                "cue": "aha",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Sorting shows up whenever order is the point: ranking scores, putting related items side by side, or sorting so binary search can do the rest. In real code, call the language's sort. Writing your own is for learning, and for the ideas inside: quick sort's partition powers k-th largest, and merge sort's merge step powers counting inversions.",
+          "on_screen": "Simple line drawings: a ranked list, overlapping interval bars lined up after sorting, a sorted row with a binary-search bracket. Margin note in Caveat: 'call the built-in sort'. No logos.",
+          "cues": {
+            "uses": "Sorting shows up whenever order is the point",
+            "real": "call the language's sort",
+            "bs": "sorting so binary search can do the rest"
+          },
+          "page": {
+            "eyebrow": "Why it matters",
+            "title": "Where sorting shows up",
+            "lines": [
+              {
+                "text": "Order is the point",
+                "cue": "uses"
+              },
+              {
+                "text": "Sort once, then binary search",
+                "cue": "bs"
+              },
+              {
+                "text": "Real code: call the built-in sort",
+                "cue": "real",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Think of sorting a hand of cards. You pick up one card at a time and slide it left past every bigger card until it fits. That's insertion sort. Now picture two stacks of exam papers, each already sorted. The lower top paper goes onto a new pile. That's merging. Sorting gets cheaper when you split the job.",
+          "on_screen": "Line-art hand of cards, one card slides left into the gap; then two stacks of papers, the lower top paper moves onto a new pile. The click sentence lands on screen: 'Split the job.'",
+          "cues": {
+            "cards": "sorting a hand of cards",
+            "stacks": "two stacks of exam papers",
+            "click": "Sorting gets cheaper when you split the job"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one card at a time', metaphor 1",
+              "from": "lesson:mentalModel.metaphor.0"
+            },
+            "2": {
+              "why": "'two stacks of exam papers', metaphor 2",
+              "from": "lesson:mentalModel.metaphor.1"
+            }
+          },
+          "page": {
+            "title": "Split the job",
+            "lines": [
+              {
+                "text": "Cards: slide each one into place",
+                "cue": "cards"
+              },
+              {
+                "text": "Papers: merge two sorted stacks",
+                "cue": "stacks"
+              },
+              {
+                "text": "Sorting gets cheaper when you split the job.",
+                "cue": "click",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Here's insertion sort in one picture. The bracket holds the sorted hand: 2, 4, 7, 9, and the gap. The key, 5, is held aside. The pointer j is comparing 9 with the key. And the 3 at the end is not placed yet. Next, 9 is bigger than 5, so it slides right.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: cells 2 4 7 9 _ 3, the bracket over the first five, the key tag 'key = 5' above the gap, the pointer j under 9. Callouts write on as named: 'sorted hand', 'key held aside', 'not placed yet'.",
+          "cues": {
+            "window": "The bracket holds the sorted hand",
+            "4": "The key, 5",
+            "5": "not placed yet",
+            "j": "The pointer j"
+          },
+          "page": {
+            "eyebrow": "The picture",
+            "title": "Insertion sort, one picture"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run it on six cards: 5, 2, 4, 6, 1, 3. The first card, 5, is a sorted hand of one. Pick up 2 as the key. Compare the key 2 with the card on its left, which is 5. Does that card shift right, or does the key go in the gap? Pause and guess.",
+          "track": "insertion",
+          "frames": [
+            0,
+            2
+          ],
+          "predict": {
+            "frame": 2,
+            "tag": "shift-or-place"
+          },
+          "on_screen": "The Stage at 2x: cards 5 2 4 6 1 3; the bracket covers the first card; the key 2 lifts out leaving a gap; j at index 0 compares. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "The first card, 5, is a sorted hand of one",
+            "f1": "Pick up 2 as the key",
+            "f2": "Compare the key 2 with the card on its left"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "It shifts. 5 is bigger than 2, so it slides one slot right, and the gap moves left. There is nothing left of it, so 2 goes to index 0. The hand is now 2, 5. The other cards go the same way. We skip ahead to the last card.",
+          "track": "insertion",
+          "frames": [
+            3,
+            4
+          ],
+          "on_screen": "5 steps into index 1 (changed), the key drops into index 0 (found), the bracket grows. A fast-forward mark appears at the end.",
+          "cues": {
+            "f3": "5 is bigger than 2",
+            "f4": "2 goes to index 0"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "The last card, 3, slides past 6, 5 and 4, then meets a 2 that is not bigger, so 3 goes into the gap at index 2. All 6 cards are placed: 1, 2, 3, 4, 5, 6. The whole row is now the sorted hand.",
+          "track": "insertion",
+          "frames": [
+            31,
+            32
+          ],
+          "on_screen": "Fast-forward mark with step counter; key 3 drops into index 2 (found); then every cell turns found with a check.",
+          "cues": {
+            "f31": "so 3 goes into the gap at index 2",
+            "f32": "All 6 cards are placed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The other sorts",
+      "chapter": "Watch it run",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "The lesson also runs bubble sort, selection sort, merge sort, quick sort and heap sort, each in its own short. Bubble sort swaps neighbours. Selection sort picks the smallest of what's left. Merge sort halves, then merges. Quick sort partitions around a pivot. Heap sort builds a max-heap, then pulls the biggest out.",
+          "on_screen": "Small track chips slide in under the stage, each with a tiny still of its first frame: Bubble, Selection, Merge, Quick, Heap.",
+          "cues": {
+            "others": "bubble sort, selection sort, merge sort, quick sort and heap sort",
+            "bub": "Bubble sort swaps neighbours",
+            "sel": "Selection sort picks the smallest",
+            "mer": "Merge sort halves",
+            "qui": "Quick sort partitions",
+            "hea": "Heap sort builds"
+          },
+          "page": {
+            "title": "Five more sorts",
+            "lines": [
+              {
+                "text": "Bubble: swap neighbours",
+                "cue": "bub"
+              },
+              {
+                "text": "Selection: smallest of what is left",
+                "cue": "sel"
+              },
+              {
+                "text": "Merge: halve, then merge",
+                "cue": "mer"
+              },
+              {
+                "text": "Quick: partition around a pivot",
+                "cue": "qui"
+              },
+              {
+                "text": "Heap: build a max-heap, pull the biggest",
+                "cue": "hea"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "When do you reach for sorting? Listen for sorted, order, rank, or smallest first. Reach for it when related items must sit side by side, like overlapping intervals. Not this: if you only need the top k, a heap does less work. And if the values live in a tiny range, like 0, 1 and 2, counting beats a comparison sort.",
+          "on_screen": "Problem cards sort into two piles, 'reach for it' and 'not this': 'merge overlapping intervals' -> sorting; 'k-th largest only' -> heap; 'values only 0, 1, 2' -> counting.",
+          "cues": {
+            "use": "Listen for sorted, order, rank, or smallest first",
+            "not": "Not this",
+            "side": "related items must sit side by side",
+            "topk": "if you only need the top k",
+            "tiny": "if the values live in a tiny range"
+          },
+          "numbers_ok": {
+            "0": {
+              "why": "'like 0, 1 and 2', notWhen",
+              "from": "lesson:recognise.notWhen.1"
+            },
+            "1": {
+              "why": "'like 0, 1 and 2', notWhen",
+              "from": "lesson:recognise.notWhen.1"
+            },
+            "2": {
+              "why": "'like 0, 1 and 2', notWhen",
+              "from": "lesson:recognise.notWhen.1"
+            }
+          },
+          "page": {
+            "title": "Reach for sorting",
+            "lines": [
+              {
+                "text": "Sorted, order, rank, smallest first",
+                "cue": "use"
+              },
+              {
+                "text": "Related items must sit side by side",
+                "cue": "side"
+              },
+              {
+                "text": "Not this",
+                "heading": true,
+                "cue": "not",
+                "hand": true
+              },
+              {
+                "text": "Only the top k: use a heap",
+                "cue": "topk"
+              },
+              {
+                "text": "Tiny range: counting beats it",
+                "cue": "tiny"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "Watch for these traps. Quick sort with a last-number pivot, on an already sorted array: the pivot is always the biggest, so each round peels off just one number, and the time falls to big O of n squared. A random pivot fixes that. And avoid subtracting in a Java comparator: it can overflow.",
+          "on_screen": "First trap: a sorted row, the pivot at the right end, one cell peeled off per round, a staircase (error role). Fixed: a random pivot (found role). Second trap: 'a - b' struck through in the error role, 'Integer.compare' written beside it.",
+          "cues": {
+            "pivot": "Quick sort with a last-number pivot",
+            "overflow": "it can overflow",
+            "fix": "A random pivot fixes that"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'peels off just one number', template note 4",
+              "from": "lesson:template.notes.3"
+            }
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "Sorted input, last-number pivot: O(n²)",
+                "cue": "pivot"
+              },
+              {
+                "text": "A random pivot fixes it",
+                "cue": "fix",
+                "hand": true
+              },
+              {
+                "text": "Java: do not subtract in a comparator",
+                "cue": "overflow"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Insertion sort is big O of n squared on average, but big O of n if the input is already sorted. Merge sort is big O of n log n in every case, and needs big O of n extra space. Quick sort is big O of n log n on average, and big O of n squared in the worst case.",
+          "on_screen": "Rows of complexity bars: insertion (n squared; n if sorted), merge (n log n; space n), quick (n log n average; n squared worst). A thin floor line labelled 'no comparison sort goes below n log n'.",
+          "cues": {
+            "ins": "Insertion sort is big O of n squared",
+            "merge": "Merge sort is big O of n log n in every case",
+            "quick": "Quick sort is big O of n log n on average"
+          },
+          "page": {
+            "title": "What sorting costs",
+            "lines": [
+              {
+                "text": "Insertion: O(n²), O(n) if sorted",
+                "cue": "ins"
+              },
+              {
+                "text": "Merge: O(n log n), O(n) space",
+                "cue": "merge"
+              },
+              {
+                "text": "Quick: O(n log n), worst O(n²)",
+                "cue": "quick"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Recap",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s08a",
+          "speaker": "narrator",
+          "narration": "Let's recap. Sorting gets cheaper when you split the job. Insertion sort slides cards into a sorted hand, merge sort merges sorted halves, quick sort partitions around a pivot. In real code, call the built-in sort. Self-test: why can't a comparison sort beat n log n in the worst case? Your turn: step through each sort.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through each sort, then try your own numbers.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn",
+            "bi": "call the built-in sort"
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Sorting gets cheaper when you split the job",
+                "cue": "recap"
+              },
+              {
+                "text": "Insertion slides, merge merges, quick partitions"
+              },
+              {
+                "text": "Call the built-in sort",
+                "cue": "bi",
+                "hand": true
+              },
+              {
+                "text": "Self-test: why not beat n log n?",
+                "cue": "test"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

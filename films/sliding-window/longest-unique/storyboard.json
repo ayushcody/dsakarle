@@ -1,0 +1,149 @@
+{
+  "id": "sliding-window/longest-unique",
+  "kind": "short",
+  "title": "Longest without repeats",
+  "lesson": "sliding-window",
+  "cost": {
+    "time": "O(n)",
+    "space": "O(min(n, alphabet))"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Which stretch of this word has no repeated letter, and how long can it be? Start with an empty window and an empty set. Is s of right already in the window? Drop s of left from the window. Add s of right to the window. Keep the longest length seen. Return the longest length.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Longest without repeats' fades to the stage; the letters a b c a b c b b rise into cells; an empty 'seen' hash-map panel appears under them; best shows 0. THE RULES rail writes in rule by rule as each is named.",
+          "cues": {
+            "cells": "this word",
+            "f0": "Start with an empty window and an empty set",
+            "r_init": "Start with an empty window and an empty set",
+            "r_check": "Is s of right already in the window?",
+            "r_shrink": "Drop s of left from the window",
+            "r_expand": "Add s of right to the window",
+            "r_record": "Keep the longest length seen",
+            "r_done": "Return the longest length"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Grow while letters are new",
+      "chapter": "Grow while new",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Is a already in the window? No, so add it, and 1 is the best. Then b is new too, so the window is a b, and the best is 2. Then c. The window is a b c, and the best is 3. Now right reaches a again. Is it already in the window? Pause and guess.",
+          "frames": [
+            1,
+            10
+          ],
+          "predict": {
+            "frame": 10,
+            "tag": "expand-or-shrink"
+          },
+          "on_screen": "right steps 0, 1, 2, 3; each letter drops into the seen panel as it joins; window bracket grows to a b c; best 1, 2, 3 with a flash on each new best. On the last frame the focus ring sits on the second a. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Is a already in the window",
+            "f2": "No, so add it",
+            "f3": "1 is the best",
+            "f4": "Then b",
+            "f5": "is new too",
+            "f6": "the best is 2",
+            "f7": "Then c",
+            "f8": "The window is a b c",
+            "f9": "the best is 3",
+            "f10": "reaches a again"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Shrink until it's free",
+      "chapter": "Shrink until free",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Yes, so drop a from the left, and take it out of the set. Check again: a is free now, so add it. The window is b c a, length 3, only a tie, so the best stays. That's the whole trick: drop until the letter is free.",
+          "frames": [
+            11,
+            14
+          ],
+          "on_screen": "left steps to 1; the first a strikes out and leaves the seen panel; the check repeats; the new a joins; window b c a; length 3 ties best 3.",
+          "cues": {
+            "f11": "Yes, so drop a",
+            "f12": "Check again",
+            "f13": "so add it",
+            "f14": "only a tie"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Skip ahead: c and b repeat that same drop, add, tie. Now b arrives, but b is inside. Drop a. Still inside, so drop b. Now it's free, so add it. Length 2 is shorter than the best. Another b: drop c, check again, and drop b. The window is empty.",
+          "frames": [
+            25,
+            35
+          ],
+          "on_screen": "A small fast-forward mark in the corner; right on the b at position 6 then 7; two drops in a row; the window shrinks to c b, then to empty; best stays 3.",
+          "cues": {
+            "f25": "b arrives",
+            "f26": "Drop a",
+            "f27": "Still inside",
+            "f28": "so drop b",
+            "f29": "Now it's free",
+            "f30": "so add it",
+            "f31": "shorter than the best",
+            "f32": "Another b",
+            "f33": "drop c",
+            "f34": "check again",
+            "f35": "The window is empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The longest one",
+      "chapter": "The longest one",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "One last b is free, so it joins, and length 1 is shorter than the best. Done. The longest stretch with no repeats is a b c, 3 letters. Each letter joins once and leaves at most once: big O of n time. The set grows with the window or the alphabet. Your turn: step through it.",
+          "frames": [
+            36,
+            39
+          ],
+          "on_screen": "Check b, add b, window length 1; then the result: the first a b c window highlighted as found; best 3. Complexity bar: 'time O(n)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f36": "One last b is free",
+            "f37": "so it joins",
+            "f38": "shorter than the best",
+            "f39": "The longest stretch with no repeats is a b c",
+            "cost": "big O of n time",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

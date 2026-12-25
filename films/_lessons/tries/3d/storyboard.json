@@ -1,0 +1,317 @@
+{
+ "id": "tries",
+ "kind": "lesson",
+ "title": "Tries",
+ "lesson": "tries",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Tara types C, A, R and her phone suggests cardigan: how does it find every car word without scanning the dictionary, when a hash map files them in unrelated buckets (the lesson hook)? Two tools first (the lantern tree from Trees, the letter tiles and prefixes from Strings). On Arjun's signpost trail in the forest, every fork is a letter, words that begin the same share a road, and a ring on a post marks where a word ends. The trail becomes the lesson's trie picture, the Insert words track builds cat, car, card and dog with a predict pause (reuse the c edge?), and at dusk the hook is answered: typing car lights three forks of a 23-word trail and all seven car words bloom beyond it. A scan-versus-walk race, the Autocomplete track, three traps, spot it, and a night recap with a self-test close the film.",
+ "running_example": "insert: cat, car, card, dog -> 9 nodes; 13 letters, 8 nodes made, 5 on shared edges; predict on frame 11 (reuse c) (data/insert/trace.json). autocomplete car -> car, card: 3 steps, 2 visited. word-or-prefix ca -> false. Hook buckets (toy hash, 8 buckets) car 4, card 7, cardigan 2; signature trail of 23 words, 52 nodes, 7 car words, 15 nodes below car; memory 234 slots, 8 used; self-test cat + car = 5 nodes (code/examples.json).",
+ "signature": "s06: at dusk, a big signpost trail of 23 words with a dark lantern at every fork. As Tara types C, A, R the three forks light one by one; then every road beyond car blooms at once, lanterns rippling out to the seven car words, while the rest of the forest trail stays dark.",
+ "look": "A forest hiking trail beside the hill village: sandy paths across a mossy floor, layered paper trees, wooden signposts with a letter on each road, brass end-of-word rings, and a lantern on every post. Mood arc: morning at the trailhead (s01-s02) -> bright midday on the trail (s03-s05) -> dusk for the signature (s06-s10) -> lantern-lit night (s11). Dark theme: a moonlit blue night, every set lit by moon and lantern light, the ground mid-dark. Role colours: focus coral, Tara and the scan teal, Arjun and the trie indigo, new nodes and lanterns amber, answers found green, mistakes error red.",
+ "main_track": "insert",
+ "trace": {
+  "insert": "../data/insert/trace.json",
+  "autocomplete": "../data/autocomplete/trace.json",
+  "word-or-prefix": "../data/word-or-prefix/trace.json"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Type car, get cardigan",
+   "beat": "cold open",
+   "visual": "Morning at the trailhead on the forest edge. Tara types C, A, R on her phone; the suggestions car, card, cardigan pop up. A long row of dictionary word tiles with a scan light crawling along it; then car, card and cardigan fly into three far-apart buckets (toy hash 4, 7, 2). The question stays open under the title.",
+   "beats": [
+    {
+     "id": "s01a",
+     "speaker": "narrator",
+     "narration": "Morning, at the edge of the forest. Tara is texting her cousin, and she types three letters: C, A, R. Before she can type a fourth, her phone offers car, card... and cardigan.",
+     "delivery": "Warm, story-telling, unhurried; spell the letters 'see, ay, are' with a small beat between them; a little smile of surprise on 'cardigan'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "narration": "How did it guess cardigan? I only typed three letters!",
+     "delivery": "Amazed and delighted, quick; stress 'cardigan', then 'three letters' with real surprise."
+    },
+    {
+     "id": "s01c",
+     "speaker": "narrator",
+     "narration": "Good question. A dictionary can hold hundreds of thousands of words. Checking each one would be a long scan, and it starts over with every letter she types. A hash map doesn't help much either: it files car, card and cardigan in unrelated buckets. So how does the phone find every car word... without scanning them all?",
+     "delivery": "Thoughtful and clear; slow on 'hundreds of thousands'; a light shrug on 'doesn't help much either'; pause at the ellipsis and leave the last line hanging as a real question."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "What you need first",
+   "beat": "prereqs",
+   "visual": "Tool 1: the lantern tree from the Trees film (root at the top, children below, a path walked down from the root). Tool 2: the letter tiles C A R D; the prefixes C, CA, CAR light up one after another. Each tool card drops into Tara's satchel.",
+   "beats": [
+    {
+     "id": "s02a",
+     "speaker": "narrator",
+     "narration": "Two tools first, and Tara already has both. Remember the lantern tree in the forest? A tree starts at one node, the root, and each node can have children below it. You reach any node by walking down from the root.",
+     "delivery": "Friendly and brisk; a warm nod on 'Remember the lantern tree'; stress 'root', then slow and even on 'walking down from the root'."
+    },
+    {
+     "id": "s02b",
+     "speaker": "narrator",
+     "narration": "And remember the letter tiles on the notice board? A word is a row of letters, read from the front. Its first few letters are called a prefix. So the letter C, then C-A, then car itself, are all prefixes of card.",
+     "delivery": "Light and clear; stress 'prefix' as the new word; spell 'see' and 'see, ay' as letters, then say 'car' and 'card' as words, one beat apart."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "The signpost trail",
+   "beat": "idea",
+   "visual": "Arjun's marked hiking trail in the forest: a signpost at every fork, one letter on each road. Tara walks c, a, t; Arjun points down the r road. Cat, car and card share the c and a roads. A brass ring hangs on the car and card posts. The click line lands on screen.",
+   "beats": [
+    {
+     "id": "s03a",
+     "speaker": "narrator",
+     "narration": "Now, a walk. Arjun has marked a hiking trail through the forest, with a signpost at every fork. Each road carries one letter. To reach cat, you take the C road, then the A road, then the T road.",
+     "delivery": "Inviting, outdoorsy, a little slower; spell the letters 'see', 'ay', 'tee' and give each road its own step."
+    },
+    {
+     "id": "s03b",
+     "speaker": "Arjun",
+     "narration": "Car is down here too, Tara. Same first two roads, then turn at the R sign!",
+     "delivery": "Steady, a bit playful, pointing the way; stress 'same first two roads', light lift on 'R sign'."
+    },
+    {
+     "id": "s03c",
+     "speaker": "narrator",
+     "narration": "That's the trick. Words that begin the same way share the road for a while... and only then does it split. Cat, car and card all share the C and A roads. And this small ring on a post? It means a word ends right here.",
+     "delivery": "Warm 'aha' energy; pause at the ellipsis before 'and only then'; stress 'share'; slow and gentle on 'a word ends right here'."
+    },
+    {
+     "id": "s03d",
+     "speaker": "narrator",
+     "narration": "So a trie, said like try, is a tree of letters. Each word is a path from the root, and words that start the same share the same first stretch of path.",
+     "delivery": "The key line: calm and deliberate; say 'trie' as 'try'; stress 'tree of letters', then 'share'; land the sentence softly."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Name it: the trie",
+   "beat": "name it",
+   "visual": "The trail morphs into the lesson's picture: posts sink into node circles, roads become edges with the letters c, a, r, t, d, d, o, g on them. Callouts in the lesson's words: 'root: no letters yet', 'shared by cat, car, card', 'ring: a word ends here'. Double rings on car, card, cat, dog.",
+   "beats": [
+    {
+     "id": "s04a",
+     "speaker": "narrator",
+     "narration": "Here's the same trail, drawn the way the lesson draws it. The trailhead becomes the root, with no letters yet. Each road becomes an edge, and the letter lives on the edge, not inside the node. Follow C, then A, and you reach a node shared by cat, car and card.",
+     "delivery": "Clear teacher voice, steady pace; stress 'root', 'edge', and 'on the edge, not inside the node'; spell C and A as letters."
+    },
+    {
+     "id": "s04b",
+     "speaker": "narrator",
+     "narration": "Every node stands for one prefix, the letters on the path down to it. And the ring becomes a double ring: the end-of-word marker. It says a stored word ends here, not just the start of one. Car, card, cat and dog each carry one.",
+     "delivery": "Even and precise; stress 'one prefix' and 'end-of-word marker'; small pause before 'not just the start of one'; list the four words lightly."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Watch it run: insert four words",
+   "beat": "watch it run",
+   "visual": "The Stage's Insert words track (data/insert/trace.json): cat, car, card, dog into an empty trie. node pointer, word, prefix so far, nodes counter 1 to 9. New nodes in amber, the walked path teal, the predict pause on frame 11 (reuse the c edge?), then the final count: 13 letters, 8 new nodes, 5 letters on shared edges.",
+   "beats": [
+    {
+     "id": "s05a",
+     "speaker": "narrator",
+     "narration": "Let's build that trie on the Stage, from nothing: cat, car, card and dog. We start with one node, the root. First word, cat. Is there an edge for C? No... so we create a node, and step down. The same for A, and for T. Then we mark the last node with a ring. One word in, four nodes.",
+     "delivery": "Methodical and friendly; a small pause after 'No'; quicker through 'the same for A, and for T'; stress 'four nodes' at the end."
+    },
+    {
+     "id": "s05b",
+     "speaker": "narrator",
+     "narration": "Next, car. Back to the root. Your turn: is there already an edge for C? Do we reuse it, or create it? Pause, and pick one.",
+     "delivery": "Inviting, playful challenge; slow down on 'reuse it, or create it'; leave a real pause after 'Pause, and pick one'."
+    },
+    {
+     "id": "s05c",
+     "speaker": "narrator",
+     "narration": "Reuse it. Cat already made that road. So car walks C and A without creating anything, and only R is new. Add the ring, and the trie has five nodes.",
+     "delivery": "Pleased reveal on 'Reuse it'; stress 'without creating anything' and 'only R is new'; warm finish on 'five nodes'.",
+     "gap_before": 2.6
+    },
+    {
+     "id": "s05d",
+     "speaker": "narrator",
+     "narration": "Card reuses C, A and R, and adds one node, for D. Dog shares nothing, so it builds its own path: D, O, G. Thirteen letters typed... but only eight new nodes, because five letters rode on roads that already existed.",
+     "delivery": "Brisk through card and dog; spell 'dee, oh, gee'; slow down for the totals, pause at the ellipsis, stress 'eight' and 'five'."
+    },
+    {
+     "id": "s05e",
+     "speaker": "Tara",
+     "narration": "So the more words share a start, the less there is to build!",
+     "delivery": "Excited realisation, quick; stress 'share' and 'less'."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "The trail lights up",
+   "beat": "signature",
+   "visual": "SIGNATURE: dusk over a big trail of 23 words (52 nodes) with an unlit lantern at every fork. Tara types C: one road lights; A: the next; R: she stands at car after 3 steps. Then every road beyond car blooms at once, lanterns rippling out to the seven words car, card, cardigan, cargo, carpet, carrot, cart, while the dog, bus and star roads stay dark.",
+   "beats": [
+    {
+     "id": "s06a",
+     "speaker": "narrator",
+     "narration": "Dusk on the trail. Now give Tara's phone a bigger word list: twenty-three words, all on one trail. She types C... and one road lights up. A... and the next. R... and she's standing at car, after three steps.",
+     "delivery": "Hushed, cinematic build; let each letter land with a beat of silence after it; stress 'three steps' quietly."
+    },
+    {
+     "id": "s06b",
+     "speaker": "narrator",
+     "narration": "And here's the beautiful part. Every word that starts with car lives beyond this one signpost. Car itself, card, cardigan, cargo, carpet, carrot and cart. Seven words, all in one place... and she never looked at a single dog, bus or star.",
+     "delivery": "Wonder, a smile in the voice; read the seven words like lanterns lighting, one after another; pause at the ellipsis; light and amused on 'dog, bus or star'."
+    },
+    {
+     "id": "s06c",
+     "speaker": "Arjun",
+     "narration": "Three steps to get there, however long the word list grows?",
+     "delivery": "Curious, testing the idea, steady; stress 'however long', rising at the end."
+    },
+    {
+     "id": "s06d",
+     "speaker": "narrator",
+     "narration": "Exactly. Reaching the prefix costs one step per letter, however many words are stored. Listing the matches then visits each node below it.",
+     "delivery": "Warm confirmation on 'Exactly'; stress 'one step per letter'; a little more careful and honest on the second sentence."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Scan or walk",
+   "beat": "slow vs smart",
+   "visual": "Split race on the same 23 words. Left (teal): the scan tests every word for a car start, counter to 23. Right (indigo): the trie walks c, a, r in 3 steps, then visits the 15 nodes below car. Cost card: O(L) to reach a prefix.",
+   "beats": [
+    {
+     "id": "s07a",
+     "speaker": "narrator",
+     "narration": "Let's race. On the left, the scan asks every word: do you start with car? On the right, the trie walks C, A, R, then lists what's below. The scan checks all twenty-three words. The trie takes three steps... then visits the fifteen nodes below car.",
+     "delivery": "Energetic, sporty commentary; stress 'every word'; quick on the trie's letters; pause at the ellipsis; clear on 'twenty-three' and 'fifteen'."
+    },
+    {
+     "id": "s07b",
+     "speaker": "narrator",
+     "narration": "Add more words, and the scan grows with them. The walk to car stays three steps, because it depends only on the letters you type. That's O of L, where L is the length of the word. Insert and search cost the same: one node per letter.",
+     "delivery": "Steady and confident; stress 'grows with them' versus 'stays three steps'; say 'O of L' clearly and slowly."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "The other tracks: autocomplete",
+   "beat": "other tracks",
+   "visual": "The Stage's Autocomplete track on the four-word trie: c, a, r lit one by one (3 steps), then car and card collected (2 nodes visited). A card names the third track, Word or just a prefix, which leads into the first trap.",
+   "beats": [
+    {
+     "id": "s08a",
+     "speaker": "narrator",
+     "narration": "The Stage has two more tracks. Autocomplete follows C, A, R from the root, then walks everything below: car, and then card. Three steps, then two nodes visited. And the third track, Word or just a prefix, leads straight into our first trap.",
+     "delivery": "Brisk and clear; stress 'car, and then card'; a playful lean-in on 'our first trap'."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Three traps",
+   "beat": "traps",
+   "visual": "Trap 1 (word-or-prefix track): search 'ca'; a careless search says true (error red), the fix checks the ring and says false (found green). Trap 2: nine nodes with an array of 26 slots each: 234 slots, 8 used. Trap 3: exact lookups only: a hash set answers in one step.",
+   "beats": [
+    {
+     "id": "s09a",
+     "speaker": "narrator",
+     "narration": "Trap one: forgetting the ring. Search for C-A in our trie. Both roads exist, so a careless search says yes, it's a word. But no word ends at C-A. Search must check the ring. Starts-with only needs the path.",
+     "delivery": "Serious but kind; spell 'see, ay'; a small warning drop on 'careless'; stress 'check the ring' and 'only needs the path'."
+    },
+    {
+     "id": "s09b",
+     "speaker": "narrator",
+     "narration": "Trap two: memory. Every node carries its own children container. With an array of twenty-six slots, our nine nodes hold two hundred and thirty-four slots... and only eight are used. A trie saves space only when words really share their starts.",
+     "delivery": "Clear, a touch of dry humour; slow on 'two hundred and thirty-four slots'; pause at the ellipsis; stress 'only eight'."
+    },
+    {
+     "id": "s09c",
+     "speaker": "narrator",
+     "narration": "Trap three: using a trie when a hash set is enough. If you only ever ask, is this exact word stored?, a hash set answers in one step on average, with far less memory.",
+     "delivery": "Practical and reassuring; read the question in quotes like a question; stress 'exact' and 'far less memory'."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Spot it",
+   "beat": "spot it",
+   "visual": "Cards sorted into two piles. Reach for it: Implement Trie, Design Add and Search Words, Longest Common Prefix, autocomplete. Not this: exact lookups (hash set), a handful of words, words that share almost nothing.",
+   "beats": [
+    {
+     "id": "s10a",
+     "speaker": "narrator",
+     "narration": "So when do you reach for a trie? When the question is, does any word start with this?, or, give me every word that does. Think Implement Trie, Design Add and Search Words, Longest Common Prefix... and any autocomplete box.",
+     "delivery": "Upbeat and confident; read the two questions as questions; give each problem title its own beat."
+    },
+    {
+     "id": "s10b",
+     "speaker": "narrator",
+     "narration": "Not when you only check exact words: that's a hash set's job. Not for a handful of words. And not when the words share almost nothing, and memory is tight.",
+     "delivery": "Calm and decisive; the same rhythm on each 'Not'; slow, gentle finish on 'memory is tight'."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Recap and your turn",
+   "beat": "recap + self-test + end",
+   "visual": "Night on the trail, every lantern warm. Three recap lines and the two tool cards. Tara's self-test (conceptQuiz): insert cat, then car, into an empty trie; how many nodes counting the root? Held pause, then root, c, a, t, r appear one by one: 5. End card: Step through it yourself, Insert words.",
+   "beats": [
+    {
+     "id": "s11a",
+     "speaker": "narrator",
+     "narration": "Night on the trail. Here's what Tara learned. Each word is a path of letters from the root. Words that start the same share the road, and a ring marks where a real word ends. Reaching any prefix costs one step per letter.",
+     "delivery": "Warm wind-down, unhurried; a soft smile on 'Night on the trail'; give each recap line its own breath."
+    },
+    {
+     "id": "s11b",
+     "speaker": "Tara",
+     "narration": "My turn! Insert cat, then car, into an empty trie. How many nodes, counting the root?",
+     "delivery": "Cheeky and excited, quick; stress 'counting the root' with a rising question."
+    },
+    {
+     "id": "s11c",
+     "speaker": "narrator",
+     "narration": "Pause the video, and count them.",
+     "delivery": "Gentle and encouraging, slow; let it breathe."
+    },
+    {
+     "id": "s11d",
+     "speaker": "narrator",
+     "narration": "Five. The root, then C and A, shared by both words, then one node for T and one for R. Now step through it yourself, on the Insert words track.",
+     "delivery": "Pleased reveal on 'Five'; an even counting rhythm through the nodes; warm invitation at the end.",
+     "gap_before": 2.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+  "tracer": "stacks/push-pop",
+  "title": "Push & pop",
+  "label": "Push & pop",
+  "lesson": "stacks",
+  "anchors": {
+    "init": "Start with an empty stack",
+    "push": "push: put the value on top",
+    "pop": "pop: take the top off",
+    "peek": "peek: look at the top, change nothing",
+    "underflow": "Empty stack: nothing to pop or peek",
+    "done": "Return what pop and peek gave back"
+  },
+  "vars": [
+    {
+      "name": "op",
+      "label": "operation",
+      "role": "focus"
+    },
+    {
+      "name": "size",
+      "label": "items",
+      "role": "value"
+    },
+    {
+      "name": "top",
+      "label": "top item",
+      "role": "ptrB"
+    },
+    {
+      "name": "last",
+      "label": "last pop / peek",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Push, pop, peek, then pop too far",
+    "value": {
+      "ops": [
+        {
+          "op": "push",
+          "value": 3
+        },
+        {
+          "op": "push",
+          "value": 7
+        },
+        {
+          "op": "pop"
+        },
+        {
+          "op": "peek"
+        },
+        {
+          "op": "push",
+          "value": 1
+        },
+        {
+          "op": "pop"
+        },
+        {
+          "op": "pop"
+        },
+        {
+          "op": "pop"
+        }
+      ]
+    }
+  },
+  "result": [
+    7,
+    3,
+    1,
+    3,
+    null
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": []
+      },
+      "vars": {
+        "op": "start",
+        "size": 0,
+        "top": null,
+        "last": null
+      },
+      "say": "The stack starts empty. Only the top can be touched, so everything goes in and comes out there.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [],
+        "incoming": {
+          "value": 3,
+          "direction": "push"
+        }
+      },
+      "vars": {
+        "op": "push 3",
+        "size": 0,
+        "top": null,
+        "last": null
+      },
+      "say": "push 3: the stack is empty, so 3 will be both the bottom and the top.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "op": "push 3",
+        "size": 1,
+        "top": 3,
+        "last": null
+      },
+      "say": "3 lands. It is the only item, so it is the top.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3
+        ],
+        "incoming": {
+          "value": 7,
+          "direction": "push"
+        }
+      },
+      "vars": {
+        "op": "push 7",
+        "size": 1,
+        "top": 3,
+        "last": null
+      },
+      "say": "push 7: the new item waits beside the stack, ready to go on top of 3.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3,
+          7
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "op": "push 7",
+        "size": 2,
+        "top": 7,
+        "last": null
+      },
+      "say": "7 lands on top. The top is 7 now.",
+      "at": "push",
+      "predict": {
+        "tag": "what-pops",
+        "kind": "choice",
+        "prompt": "The stack holds 3, 7 (top is last). Next is pop. Which value comes off?",
+        "options": [
+          "7",
+          "3"
+        ],
+        "answer": "7",
+        "why": "pop always takes the top, the item pushed most recently. That is 7; 3 has to wait until everything above it is gone.",
+        "hint": "Only the top is within reach."
+      }
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3
+        ],
+        "incoming": {
+          "value": 7,
+          "direction": "pop"
+        }
+      },
+      "vars": {
+        "op": "pop",
+        "size": 1,
+        "top": 3,
+        "last": 7
+      },
+      "say": "pop: 7 was on top, so 7 comes off. 3 is the top now.",
+      "at": "pop",
+      "predict": {
+        "tag": "peek-removes",
+        "kind": "choice",
+        "prompt": "Next is peek. After it, does the top item leave the stack?",
+        "options": [
+          "Yes, it comes off",
+          "No, it stays"
+        ],
+        "answer": "No, it stays",
+        "why": "peek only looks at the top. Nothing is removed, so the stack looks exactly the same afterwards.",
+        "hint": "peek and pop are different operations."
+      }
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "compare"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "top",
+            "text": "just a look"
+          }
+        ]
+      },
+      "vars": {
+        "op": "peek",
+        "size": 1,
+        "top": 3,
+        "last": 3
+      },
+      "say": "peek: the top is 3. We only look, so nothing is removed.",
+      "at": "peek"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3
+        ],
+        "incoming": {
+          "value": 1,
+          "direction": "push"
+        }
+      },
+      "vars": {
+        "op": "push 1",
+        "size": 1,
+        "top": 3,
+        "last": 3
+      },
+      "say": "push 1: the new item waits beside the stack, ready to go on top of 3.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3,
+          1
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "op": "push 1",
+        "size": 2,
+        "top": 1,
+        "last": 3
+      },
+      "say": "1 lands on top. The top is 1 now.",
+      "at": "push",
+      "predict": {
+        "tag": "what-pops",
+        "kind": "choice",
+        "prompt": "The stack holds 3, 1 (top is last). Next is pop. Which value comes off?",
+        "options": [
+          "3",
+          "1"
+        ],
+        "answer": "1",
+        "why": "pop always takes the top, the item pushed most recently. That is 1; 3 has to wait until everything above it is gone.",
+        "hint": "Only the top is within reach."
+      }
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [
+          3
+        ],
+        "incoming": {
+          "value": 1,
+          "direction": "pop"
+        }
+      },
+      "vars": {
+        "op": "pop",
+        "size": 1,
+        "top": 3,
+        "last": 1
+      },
+      "say": "pop: 1 was on top, so 1 comes off. 3 is the top now.",
+      "at": "pop"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": [],
+        "incoming": {
+          "value": 3,
+          "direction": "pop"
+        }
+      },
+      "vars": {
+        "op": "pop",
+        "size": 0,
+        "top": null,
+        "last": 3
+      },
+      "say": "pop: 3 was on top, so 3 comes off. The stack is empty again.",
+      "at": "pop",
+      "predict": {
+        "tag": "pop-empty",
+        "kind": "choice",
+        "prompt": "The stack is empty and the next operation is pop. What happens?",
+        "options": [
+          "It returns 0",
+          "It reports an underflow"
+        ],
+        "answer": "It reports an underflow",
+        "why": "There is nothing to remove, so pop has no value to give back. That is an underflow, and the stack is left as it was.",
+        "hint": "Is there anything on the stack to take off?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": []
+      },
+      "vars": {
+        "op": "pop",
+        "size": 0,
+        "top": null,
+        "last": null
+      },
+      "say": "pop on an empty stack: nothing to remove. That is an underflow, so we report nothing instead of crashing.",
+      "at": "underflow"
+    },
+    {
+      "scene": {
+        "kind": "stack",
+        "label": "stack",
+        "items": []
+      },
+      "vars": {
+        "op": "done",
+        "size": 0,
+        "top": null,
+        "last": null
+      },
+      "say": "Done. The reads gave 7, 3, 1, 3, nothing. The stack ends empty.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty stack",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "push",
+      "rule": "push: put the value on top",
+      "from": 1,
+      "to": 4
+    },
+    {
+      "at": "pop",
+      "rule": "pop: take the top off",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "peek",
+      "rule": "peek: look at the top, change nothing",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "push",
+      "rule": "push: put the value on top",
+      "from": 7,
+      "to": 8
+    },
+    {
+      "at": "pop",
+      "rule": "pop: take the top off",
+      "from": 9,
+      "to": 10
+    },
+    {
+      "at": "underflow",
+      "rule": "Empty stack: nothing to pop or peek",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "done",
+      "rule": "Return what pop and peek gave back",
+      "from": 12,
+      "to": 12
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 4,
+      "tag": "what-pops",
+      "kind": "choice",
+      "prompt": "The stack holds 3, 7 (top is last). Next is pop. Which value comes off?",
+      "options": [
+        "7",
+        "3"
+      ],
+      "answer": "7",
+      "why": "pop always takes the top, the item pushed most recently. That is 7; 3 has to wait until everything above it is gone.",
+      "hint": "Only the top is within reach."
+    },
+    {
+      "frame": 5,
+      "tag": "peek-removes",
+      "kind": "choice",
+      "prompt": "Next is peek. After it, does the top item leave the stack?",
+      "options": [
+        "Yes, it comes off",
+        "No, it stays"
+      ],
+      "answer": "No, it stays",
+      "why": "peek only looks at the top. Nothing is removed, so the stack looks exactly the same afterwards.",
+      "hint": "peek and pop are different operations."
+    },
+    {
+      "frame": 8,
+      "tag": "what-pops",
+      "kind": "choice",
+      "prompt": "The stack holds 3, 1 (top is last). Next is pop. Which value comes off?",
+      "options": [
+        "3",
+        "1"
+      ],
+      "answer": "1",
+      "why": "pop always takes the top, the item pushed most recently. That is 1; 3 has to wait until everything above it is gone.",
+      "hint": "Only the top is within reach."
+    },
+    {
+      "frame": 10,
+      "tag": "pop-empty",
+      "kind": "choice",
+      "prompt": "The stack is empty and the next operation is pop. What happens?",
+      "options": [
+        "It returns 0",
+        "It reports an underflow"
+      ],
+      "answer": "It reports an underflow",
+      "why": "There is nothing to remove, so pop has no value to give back. That is an underflow, and the stack is left as it was.",
+      "hint": "Is there anything on the stack to take off?"
+    }
+  ]
+}

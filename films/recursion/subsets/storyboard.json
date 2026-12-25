@@ -1,0 +1,152 @@
+{
+  "id": "recursion/subsets",
+  "kind": "short",
+  "title": "Subsets: all of them",
+  "lesson": "recursion",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are three numbers: 1, 2, 3. List every subset, every way to take some and leave the rest. Each number is a choice: take it, or skip it. Choose: add nums of i to the path. Unchoose: remove it again. We start with an empty path and nothing saved, and call explore of 0.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Subsets: all of them' fades to the stage; call tree with the root i=0 and an empty path array below; 'Subsets saved 0 of 8' gauge; THE RULES rail writes in as each rule is named.",
+          "cues": {
+            "f0": "call explore of 0",
+            "r_choose": "Choose: add nums of i to the path",
+            "r_unchoose": "Unchoose: remove it again"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "the three numbers of the preset",
+              "from": "trace:preset.value.nums"
+            },
+            "2": {
+              "why": "the three numbers of the preset",
+              "from": "trace:preset.value.nums"
+            },
+            "3": {
+              "why": "the three numbers of the preset",
+              "from": "trace:preset.value.nums"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Go deep",
+      "chapter": "Go deep",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Choose 1, so the path is 1. Explore of 1 decides about 2. Choose 2. Explore of 2 decides about 3. Choose 3. Explore of 3: all 3 numbers are decided, the base case. Save a copy of 1, 2, 3. Everything under take 3 has returned. What does unchoose do to the path? Pause and guess.",
+          "frames": [
+            1,
+            7
+          ],
+          "predict": {
+            "frame": 7,
+            "tag": "what-unchoose-does"
+          },
+          "on_screen": "Each choose pushes a number into the path array (changed); each explore adds a call box one level down; the leaf box shows a check; saved 1 of 8. On the last frame the film holds; the site overlays the predict card.",
+          "cues": {
+            "f1": "Choose 1",
+            "f2": "Explore of 1",
+            "f3": "Choose 2",
+            "f4": "Explore of 2",
+            "f5": "Choose 3",
+            "f6": "Explore of 3",
+            "f7": "Save a copy of 1, 2, 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Back out and skip",
+      "chapter": "Back out and skip",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "It removes 3, the last choice, so the path is 1, 2 again. Then the skip branch: explore of 3 with nothing left to decide, so save 1, 2. Unchoose 2, and the path is 1. Now skip 2, so 2 stays out of this branch.",
+          "frames": [
+            8,
+            12
+          ],
+          "on_screen": "The 3 pops off the path (faded); a sibling skip box appears; saved 2 of 8; the 2 pops; the path shows 1.",
+          "cues": {
+            "f8": "It removes 3",
+            "f9": "the skip branch",
+            "f10": "save 1, 2",
+            "f11": "Unchoose 2",
+            "f12": "2 stays out of this branch"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Fast forward. Same dance with 3: choose it, so the path is 1, 3. Explore, and save 1, 3. Unchoose 3, skip, and save 1. That's 4 subsets saved, every one that starts with 1. Last, unchoose 1, and the path is empty again.",
+          "frames": [
+            13,
+            19
+          ],
+          "on_screen": "A small fast-forward mark and a step counter that counts up; the left half of the tree fills in with checks; saved 3 then 4 of 8; path empties.",
+          "cues": {
+            "f13": "choose it",
+            "f14": "Explore",
+            "f15": "save 1, 3",
+            "f16": "Unchoose 3",
+            "f17": "skip",
+            "f18": "save 1",
+            "f19": "unchoose 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Every subset",
+      "chapter": "Every subset",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Skipping 1 repeats the dance on 2 and 3, so jump to the end. The last subset is the empty path, 8 saved, and explore of 0 returns. Every subset has a leaf, and 2 to the n leaves cost n each to copy: big O of n times 2 to the n. A size limit prunes whole branches, and that is the other track. Your turn: step through it, then try it.",
+          "frames": [
+            36,
+            37
+          ],
+          "on_screen": "Fast-forward mark and a step counter that jumps ahead; the whole tree shown with 8 checked leaves; root marked found '8 saved'; complexity bar 'time O(n · 2ⁿ) · space O(n) extra'; end card 'Your turn.'",
+          "cues": {
+            "f36": "The last subset is the empty path",
+            "f37": "explore of 0 returns",
+            "cost": "big O of n times 2 to the n",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "2 to the n, from the lesson",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "vectors/push-back",
+  "kind": "short",
+  "title": "Push back (and grow)",
+  "lesson": "vectors",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A vector keeps its numbers in one block. Start with an empty array of the given capacity: capacity 4, size 0. We will push 6 numbers. Room? The value goes straight in. Full: allocate a new array twice as big. Let's watch.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Push back (and grow)' fades to the stage; four empty slots; size pointer at 0; THE RULES rail writes in as each rule is named; 'capacity 4' in the margin.",
+          "cues": {
+            "f0": "Start with an empty array of the given capacity",
+            "r_init": "Start with an empty array of the given capacity",
+            "r_grow": "Full: allocate a new array twice as big"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Room to spare",
+      "chapter": "Free slots",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Push 7. Size 0, capacity 4. Slot 0 is free, so 7 goes straight in, and size is 1. Push 3: slot 1 is free, size 2. Push 5: slot 2 is free, size 3. Each push is one write. Nothing is copied.",
+          "frames": [
+            1,
+            6
+          ],
+          "on_screen": "Each new cell flashes (changed); the size pointer steps 0, 1, 2, 3; gauge 'Slots in use' 0 to 3 of 4; copies stays 0.",
+          "cues": {
+            "f1": "Push 7",
+            "f2": "7 goes straight in",
+            "f3": "Push 3",
+            "f4": "slot 1 is free",
+            "f5": "Push 5",
+            "f6": "slot 2 is free"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Push 8: size 3, capacity 4. Slot 3 is free, so 8 goes straight in. Now size is 4, capacity 4, and every slot is taken. Push 9. Is there a free slot? Does it write straight in, or must the vector grow first? Pause and guess.",
+          "frames": [
+            7,
+            9
+          ],
+          "predict": {
+            "frame": 9,
+            "tag": "room-or-resize"
+          },
+          "on_screen": "8 flashes into slot 3; the gauge fills 4 of 4; size pointer sits just past the last cell. Film holds on frame 9; the site overlays the predict card.",
+          "cues": {
+            "f7": "Push 8",
+            "f8": "8 goes straight in",
+            "f9": "Push 9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Grow",
+      "chapter": "Grow and copy",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "No free slot. Size equals capacity, so index 4 is not in the block, and the block can't stretch. The vector must move. Allocate a new array with capacity 8, twice as big. The old block holds 4 numbers, and each gets carried across.",
+          "frames": [
+            10,
+            10
+          ],
+          "on_screen": "Composite scene: old array capacity 4 above, a new empty array capacity 8 below; answer to the pause: the vector grows.",
+          "cues": {
+            "f10": "No free slot"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Only the stored numbers move. Copy each old element into the new array: 7, then 3, then 5, then 8. That's 4 copies. Switch to the new array, free the old one. Capacity is 8 now, with 4 slots free. Then write 9 at index 4. Size is 5. That one push cost 5 steps.",
+          "frames": [
+            11,
+            16
+          ],
+          "on_screen": "Copy index i steps 0 to 3; each old cell turns visited as its value appears in the new array; copies counter 1 to 4; the old array fades away; capacity 8, spare room labelled; 9 flashes into index 4.",
+          "cues": {
+            "f11": "7",
+            "f12": "then 3",
+            "f13": "then 5",
+            "f14": "then 8",
+            "f15": "Switch to the new array, free the old one",
+            "f16": "write 9 at index 4",
+            "r_copy": "Copy each old element into the new array",
+            "r_swap": "Switch to the new array, free the old one"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The cost",
+      "chapter": "The cost",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Push 2 is easy again: a free slot, one write, size 6. That's 6 pushes with 4 copies in total, under 2 times 6, which is 12. So the average push is big O of 1. Return how many copies the pushes cost. Your turn: step through it.",
+          "frames": [
+            17,
+            19
+          ],
+          "on_screen": "Push 2 flashes in; 'copies 4' stays; final frame: cells visited, gauge 6 of 8, complexity bar 'O(1) amortised per push'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f17": "Push 2",
+            "f18": "one write",
+            "f19": "6 pushes with 4 copies in total",
+            "r_done": "Return how many copies the pushes cost",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "big O of 1, template time",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

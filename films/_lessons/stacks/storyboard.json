@@ -1,0 +1,455 @@
+{
+  "id": "stacks",
+  "kind": "lesson",
+  "title": "Stacks",
+  "lesson": "stacks",
+  "voice": "Charon",
+  "trace": {
+    "push-pop": "data/push-pop/trace.json",
+    "parentheses": "data/parentheses/trace.json",
+    "monotonic": "data/monotonic/trace.json",
+    "largest-rectangle": "data/largest-rectangle/trace.json"
+  },
+  "main_track": "push-pop",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The question",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "You type a word, delete a line, paste a block. Then you press Control Z, and the editor undoes the paste. Press it again and the delete is undone. How does it always know the last thing you did? Searching a long history would get slower as you work, yet undo feels instant.",
+          "on_screen": "Hero line (Fraunces): 'How does undo know?' Edits drift in as small cards (a typed word, a deleted line, a pasted block) on graph paper; a Control Z keycap presses and the paste card lifts away.",
+          "cues": {
+            "hook": "How does it always know the last thing you did",
+            "slow": "get slower as you work",
+            "edits": "You type a word",
+            "instant": "undo feels instant"
+          },
+          "page": {
+            "hero": true,
+            "title": "How does undo know?",
+            "lines": [
+              {
+                "text": "Type, delete, paste, then Control Z",
+                "cue": "edits"
+              },
+              {
+                "text": "Searching history gets slower",
+                "cue": "slow"
+              },
+              {
+                "text": "Yet undo feels instant",
+                "cue": "instant",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Think about what undo needs: the newest action, then the next newest, and so on. Never something from the middle. So keep the actions in a pile where you can only touch the top. Every new action goes on top, and undo takes the top action off. That pile is a stack. Last in, first out.",
+          "on_screen": "The edit cards stack up; only the top card has a hand pointing at it (Caveat 'only the top'). Margin note: 'last in, first out'.",
+          "cues": {
+            "aha": "keep the actions in a pile where you can only touch the top",
+            "lifo": "Last in, first out",
+            "newest": "the newest action"
+          },
+          "page": {
+            "title": "What undo needs",
+            "lines": [
+              {
+                "text": "The newest action, then the next",
+                "cue": "newest"
+              },
+              {
+                "text": "A pile you only touch at the top",
+                "cue": "aha"
+              },
+              {
+                "text": "Last in, first out",
+                "cue": "lifo",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Stacks hide in more places than undo. Editors commonly keep an undo stack and a redo stack, so you can step back and forward. And your program's call stack remembers where each function call should return to, so recursion is a stack at work.",
+          "on_screen": "Simple line drawings side by side: small stacks of edit cards labelled 'undo' and 'redo', and a column of function-call cards (f calls g calls h). No logos.",
+          "cues": {
+            "undo": "an undo stack and a redo stack",
+            "call": "call stack"
+          },
+          "page": {
+            "title": "Where stacks hide",
+            "lines": [
+              {
+                "text": "Undo stack and redo stack",
+                "cue": "undo"
+              },
+              {
+                "text": "The call stack: recursion at work",
+                "cue": "call"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "The picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a pile of clean plates in a canteen. A new plate goes on top, and a plate is taken from the top too. To reach the plate at the bottom, every plate above it has to come off first. So a stack only lets you touch the newest item, and the last thing in is always the first thing out.",
+          "on_screen": "Line-art plates stack up on a canteen counter (ink strokes, a coral accent); a hand takes the top plate; the click sentence lands on screen: 'The last in is the first out.'",
+          "cues": {
+            "plates": "pile of clean plates",
+            "click": "the last thing in is always the first thing out",
+            "top": "A new plate goes on top",
+            "bottom": "To reach the plate at the bottom"
+          },
+          "page": {
+            "title": "Plates in a canteen",
+            "lines": [
+              {
+                "text": "New plates go on top",
+                "cue": "top"
+              },
+              {
+                "text": "The bottom plate waits longest",
+                "cue": "bottom"
+              },
+              {
+                "text": "Last in, first out",
+                "cue": "click",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now lay that over a stack. It holds 4, 9, 2, with 2 on top: the only door. The 4 is the bottom, and it waits longest. A 6 is about to be pushed, and it lands on top of the stack, so afterwards the 6 is the top.",
+          "on_screen": "The lesson's shape scene builds part by part: the items, the focus ring on the top, then the incoming 6 beside the stack. Callouts write on as named: 'top: the only door', 'bottom: waits longest', 'push lands on top'.",
+          "cues": {
+            "top": "the only door",
+            "bottom": "waits longest",
+            "push": "lands on top"
+          },
+          "still": "lesson:shape.scene",
+          "numbers_ok": {
+            "4": {
+              "why": "stack items",
+              "from": "lesson:shape.scene.items"
+            },
+            "9": {
+              "why": "stack items",
+              "from": "lesson:shape.scene.items"
+            },
+            "2": {
+              "why": "stack items",
+              "from": "lesson:shape.scene.items"
+            },
+            "6": {
+              "why": "the incoming push",
+              "from": "lesson:shape.scene.incoming.value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run a stack through a few operations. It starts empty. Push 3, and it lands as both the bottom and the top. Then push 7, which lands on top of 3. Now the top is 7. Pause and guess. The next operation is pop. Does 7 come off, or 3?",
+          "track": "push-pop",
+          "frames": [
+            0,
+            4
+          ],
+          "predict": {
+            "frame": 4,
+            "tag": "what-pops"
+          },
+          "on_screen": "The Stage at 2x: an empty stack well; 3 slides in and settles (changed flash); 7 waits beside the stack, then lands on top; items 1 then 2; top 3 then 7. Film holds here; the site overlays the predict card.",
+          "cues": {
+            "f0": "It starts empty",
+            "f1": "Push 3",
+            "f2": "bottom and the top",
+            "f3": "push 7",
+            "f4": "Now the top is 7"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Pop takes the top, so 7 comes off, and 3 is the top again. Peek only looks: the top is 3, and nothing leaves. Push 1, and it lands on top. Pop takes 1 off. Pop again takes 3, and the stack is empty.",
+          "track": "push-pop",
+          "frames": [
+            5,
+            10
+          ],
+          "on_screen": "7 lifts off; peek rings the top with a dashed outline and a Caveat note 'just a look'; 1 lands, then lifts off; 3 lifts off; the well is empty. 'last pop / peek' shows 7, 3, 1, 3.",
+          "cues": {
+            "f5": "7 comes off",
+            "f6": "Peek only looks",
+            "f7": "Push 1",
+            "f8": "lands on top",
+            "f9": "Pop takes 1 off",
+            "f10": "Pop again takes 3"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "One more pop, on an empty stack. That is an underflow: there is nothing to remove, so we report nothing instead of crashing. Done. The reads gave 7, 3, 1, 3, and nothing. Always check for empty first, before every pop or peek.",
+          "track": "push-pop",
+          "frames": [
+            11,
+            12
+          ],
+          "on_screen": "'Underflow' appears in the error role beside the empty well; then the result row 7 3 1 3 and a dash; 'Return what pop and peek gave back' lit.",
+          "cues": {
+            "f11": "That is an underflow",
+            "f12": "The reads gave 7, 3, 1, 3"
+          }
+        },
+        {
+          "id": "s03d",
+          "speaker": "narrator",
+          "narration": "The lesson has more short films. Matching brackets uses the stack to check that openers and closers nest properly. A monotonic stack finds the next warmer day for every temperature. And the largest rectangle in a histogram keeps bars on the stack in rising height.",
+          "on_screen": "Small track chips slide in under the stage: 'Matching brackets', 'Next greater (monotonic stack)', 'Largest rectangle'.",
+          "cues": {
+            "parentheses": "Matching brackets",
+            "monotonic": "A monotonic stack",
+            "rect": "the largest rectangle in a histogram"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a stack? When the newest unfinished thing has to be dealt with first: the last bracket opened, the last action to undo. When things nest, like brackets, tags or quotes. And when you need the nearest bigger or smaller item on the left or right. Not this: serving in arrival order is a queue, and the smallest at any moment is a heap.",
+          "on_screen": "Problem cards sort into piles, 'reach for it' and 'not this': 'match brackets' -> stack; 'days until a warmer day' -> stack; 'serve customers in arrival order' -> queue.",
+          "cues": {
+            "use": "the newest unfinished thing has to be dealt with first",
+            "not": "Not this",
+            "nest": "When things nest",
+            "near": "the nearest bigger or smaller item",
+            "queue": "serving in arrival order",
+            "heap": "the smallest at any moment"
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Newest unfinished thing comes first",
+                "cue": "use"
+              },
+              {
+                "text": "Things that nest: brackets, tags",
+                "cue": "nest"
+              },
+              {
+                "text": "Nearest bigger item, left or right",
+                "cue": "near"
+              },
+              {
+                "text": "Not this",
+                "heading": true,
+                "cue": "not",
+                "hand": true
+              },
+              {
+                "text": "Arrival order: a queue",
+                "cue": "queue"
+              },
+              {
+                "text": "Smallest at any moment: a heap",
+                "cue": "heap"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for these traps. Popping an empty stack is an underflow: Python and Java throw an error, and in C plus plus it is undefined. So check for empty first. And you can't just count brackets. Round, square, round, square has balanced counts, but the round closer arrives while square is the newest opener. The top of the stack remembers the order.",
+          "on_screen": "First trap: pop on an empty well, error role, then 'if empty' check written in found role. Second trap: brackets ( [ ) ] with a counter showing a balanced tally, struck (error), then the stack showing the ) meeting [ on top.",
+          "cues": {
+            "under": "Popping an empty stack is an underflow",
+            "count": "you can't just count brackets",
+            "check": "So check for empty first",
+            "order": "The top of the stack remembers the order"
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "Pop on empty: underflow",
+                "cue": "under"
+              },
+              {
+                "text": "Check for empty first",
+                "cue": "check",
+                "hand": true
+              },
+              {
+                "text": "Counting brackets fails",
+                "cue": "count"
+              },
+              {
+                "text": "The top remembers the order",
+                "cue": "order",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Push, pop and peek each take big O of 1 time. A bracket pass is big O of n: each character is pushed at most once and popped at most once. A monotonic stack's while loop looks nested, but every item is pushed once and popped once, so it is still big O of n. In the worst case the stack holds n items, so space is big O of n.",
+          "on_screen": "Complexity bar: 'push, pop, peek: O(1)'; 'one pass: O(n)'; 'space O(n)'. Growth strip: every item in once, out at most once.",
+          "cues": {
+            "time": "big O of 1 time",
+            "space": "so space is big O of n",
+            "cost": "What does it cost",
+            "once": "every item is pushed once",
+            "worst": "the stack holds n items"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "push, pop and peek take O(1)",
+              "from": "lesson:mentalModel.definition"
+            }
+          },
+          "page": {
+            "title": "Cost",
+            "lines": [
+              {
+                "text": "Push, pop, peek: O(1)",
+                "cue": "time"
+              },
+              {
+                "text": "Space: O(n)",
+                "cue": "space"
+              },
+              {
+                "text": "Each item pushed once, popped once",
+                "cue": "once"
+              },
+              {
+                "text": "Worst case: the stack holds n items",
+                "cue": "worst"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Your turn",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A stack lets you touch only the top: push adds, pop removes, last in, first out. Reach for it when the newest unfinished thing comes first, when things nest, or when you need a next greater item. Self-test: push 4, push 9, push 2, pop, push 7, pop. What is on top? Your turn: step through it, then try your own pushes.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own pushes.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn",
+            "reach": "Reach for it when"
+          },
+          "numbers_ok": {
+            "4": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.0.question"
+            },
+            "9": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.0.question"
+            },
+            "2": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.0.question"
+            },
+            "7": {
+              "why": "self-test question",
+              "from": "lesson:conceptQuiz.0.question"
+            }
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Touch only the top: last in, first out",
+                "cue": "recap"
+              },
+              {
+                "text": "Newest first, nesting, next greater",
+                "cue": "reach"
+              },
+              {
+                "text": "Self-test: what is on top?",
+                "cue": "test",
+                "hand": true
+              },
+              {
+                "text": "Your turn",
+                "cue": "end",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

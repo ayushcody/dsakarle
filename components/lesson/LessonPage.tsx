@@ -1,7 +1,10 @@
 import { hasTracer, loadTracer } from '@/lib/tracers'
+import { getFilms, getLessonFilm } from '@/lib/films'
 import type { RenderedCodeProp } from '@/components/stage/contracts'
 import type { TracerId } from '@/lib/engine/types'
 import type { CurriculumLesson, LessonV2 } from '@/types/learning'
+
+import { FilmJsonLd } from '@/components/film/FilmJsonLd'
 
 import { AssignmentSection } from './AssignmentSection'
 import { CheckSection } from './CheckSection'
@@ -60,9 +63,13 @@ export async function LessonPage({ lesson, meta, code }: LessonPageProps) {
 
   const outline = presentSections(present).map((section) => ({ id: section.id, label: section.label }))
   const anchorOrder = await loadAnchorOrder(lesson.template.tracer)
+  // Films only where they exist: a missing film shows nothing at all.
+  const lessonFilm = getLessonFilm(meta.slug)
+  const films = getFilms(lesson.stage.tracks.map((t) => t.tracer))
 
   return (
     <LessonShell slug={meta.slug} outline={outline}>
+      <FilmJsonLd films={[lessonFilm, ...Object.values(films)]} />
       <LessonHeader meta={meta} />
       <ResumeBar />
 
@@ -71,11 +78,11 @@ export async function LessonPage({ lesson, meta, code }: LessonPageProps) {
       </div>
 
       <div className="mt-10 flex flex-col gap-14">
-        <HookSection hook={lesson.hook} />
+        <HookSection hook={lesson.hook} film={lessonFilm} title={meta.title} />
         {hasOverview ? <OverviewSection items={lesson.overview!} /> : null}
-        <PictureSection shape={lesson.shape} />
+        <PictureSection shape={lesson.shape} film={lessonFilm} />
         <MentalModelSection model={lesson.mentalModel} />
-        <WatchSection stage={lesson.stage} code={code} />
+        <WatchSection stage={lesson.stage} code={code} films={films} />
         <RecognitionSection slug={meta.slug} recognise={lesson.recognise} />
         <CodeSection template={lesson.template} title={meta.title} code={code} anchorOrder={anchorOrder} />
         {present.has('examples') ? <ExamplesSection examples={lesson.examples} code={code} /> : null}

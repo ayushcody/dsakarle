@@ -1,0 +1,274 @@
+{
+ "id": "bfs-dfs",
+ "kind": "lesson",
+ "title": "BFS & DFS",
+ "lesson": "bfs-dfs",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "trace": {
+  "bfs-grid": "../data/bfs-grid/trace.json",
+  "dfs-graph": "../data/dfs-graph/trace.json",
+  "islands": "../data/islands/trace.json"
+ },
+ "main_track": "bfs-grid",
+ "story": "The Rumour and the Maze. Morning in the valley village: one student whispers a rumour, and every hour everyone who knows it tells all their friends; Tara heard it in hour two and wonders whether everyone's hour can be worked out. After three tools (the graph from The Course Map, the queue from the ticket counter, the stack from the canteen plates), the afternoon brings the signature: water let into a rice field floods paddy by paddy, ring by ring (BFS), while next door Arjun unspools a ball of string through a hedge maze of the same shape, diving into a dead end and winding back (DFS). The field becomes the lesson page's grid and queue, the Stage's BFS track runs with a predict pause (which cell leaves the queue next?), the DFS track runs at dusk with the call stack as a pile of plates, a race shows over a million routes against thirty-six cells, the islands track gets one shot, three traps fail red then green, the fair's gate sorts examples, and back in the evening village Tara sets the self-test.",
+ "running_example": "Stage track bfs-grid (data/bfs-grid/trace.json): S..# / .#.. / ...E, pops 0,0 0,1 1,0 0,2 2,0 1,2 2,1 1,3 2,2 2,3; E = 5; predict on frame 23 (queue 2,1 1,3 2,2 -> 2,1). dfs-graph: diamond with a fork, order 0 1 3 2 4 5 (BFS 0 1 2 3 4 5). Islands: 4. Rumour hours [0], [1 2 3], [4 5 6 7], [8 9]; Tara hour 2. Field: E at ring 10, DFS walk 21 cells with 5 backtrack steps. Routes on open 6x6: 1,262,816 vs 36 cells. Traps: 61 vs 36 queue joins; 10 km vs 6 km; recursion limit 1000, corridor 5000. All in code/examples.json.",
+ "signature": "The ripple and the string: a rice field floods ring by ring from the sluice gate, each paddy lighting its ring number, beside a hedge maze of the same shape where Arjun's string unspools into a dead end, winds back to the fork and dives again.",
+ "look": "The valley village through one day: a bright morning of lanes and paper houses (s01-s02), a golden afternoon at the rice terraces with silver water and green hedges (s03-s05), dusk at the fair with lanterns (s06-s10), evening back in the village with warm windows (s11). Role colours: coral = popped / current, indigo = frontier in the queue, teal = Tara and the queue's front, amber = the string and new stamps, found green = answers and the shortest path, error red = traps. Dark theme: a lit dusk set with a mid-dark ground and warm key lights, never mostly black.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Who hears it first?",
+   "visual": "Morning in the valley village. Ten students stand by their houses, linked by friendship threads (code: rumour). The starter (coral) whispers; the rumour travels thread by thread, house by house, and each student gets an hour badge (0, 1, 2, 3) on the word that names the hour. Tara (hour 2) hops. The question card 'Who hears it in hour 1, 2, 3?' stays open. On 'hedge maze' a glimpse of the fair's maze on the hill; title 'BFS & DFS'.",
+   "beats": [
+    {
+     "id": "s01a",
+     "narration": "Morning, in the valley village. One student whispers a rumour: the fair is coming early. Every hour, everyone who knows it tells all of their friends. So who hears it in hour one... in hour two... in hour three?",
+     "delivery": "Warm storyteller, unhurried; a hush on 'whispers a rumour'; a thinking pause at each ellipsis, and let 'hour three' rise as an open question."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "narration": "I heard it in hour two! Can we work out everyone's hour, without waiting all day?",
+     "delivery": "Tara, curious and excited; real delight on 'hour two'; quicker, eager question, stress 'everyone's'."
+    },
+    {
+     "id": "s01c",
+     "narration": "We can. And the same idea gets Arjun out of the hedge maze, this evening. There are two ways to explore anything connected: one spreads out, and one dives in. They're called BFS, and DFS.",
+     "delivery": "Warm and encouraging; a small smile on 'We can'; stress 'spreads out' and 'dives in' as a pair; land the title slowly, letter by letter: B, F, S... and D, F, S."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "What you need first",
+   "visual": "Tool 1: the course map from the Graphs film: the village houses become round nodes, the threads become links; pills 'thing' and 'link'. Card 'Graph: things plus links' drops into Tara's satchel. Tool 2: the ticket counter from the Queues film: three tokens in a line, the front one leaves first (teal 'front', indigo 'back'). Tool 3: the canteen plates from the Stacks film: a pile of plates, the top one lifts off. Cards 'Queue: first in, first out' and 'Stack: last in, first out' drop into the satchel.",
+   "beats": [
+    {
+     "id": "s02a",
+     "narration": "You'll need three tools. Remember the course map, with villages joined by roads? Things joined by links make a graph. Here, the students are the things, and each friendship is a link.",
+     "delivery": "Friendly recap pace; a lift on 'Remember the course map'; stress 'things' and 'links'; easy and clear."
+    },
+    {
+     "id": "s02b",
+     "narration": "Then, the ticket counter: a queue, where whoever joined first leaves first. And the canteen plates: a stack, where the newest plate comes off first. Keep both in mind... they're about to matter.",
+     "delivery": "Same easy pace; stress 'first' twice in the queue line and 'newest' for the stack; a thinking pause at the ellipsis, then a hint of promise on 'matter a lot'."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "The ripple and the string",
+   "visual": "SIGNATURE. Afternoon, two plots side by side with the same layout (code: field). Left: a flooded rice field. Tara lifts the sluice gate at S; water spreads paddy by paddy, ring by ring, each paddy showing its ring number as it fills, with a ripple ring on the water surface. Earth dykes are the walls. Right: a hedge maze of the same shape. Arjun walks in with a ball of string; the string unspools corridor by corridor into a dead end (top right), winds back to the fork, and dives again to the far corner. On the click sentence both plots hold: 'oldest = rings', 'newest = dive'.",
+   "beats": [
+    {
+     "id": "s03a",
+     "narration": "Afternoon, at the rice fields. Tara lifts the gate, and water rushes in. It reaches every paddy one step from the gate, then every paddy two steps away, then three... one full ring at a time. That's BFS: a ripple.",
+     "delivery": "Calm and vivid, like describing something lovely; slow, even rhythm on 'one step... two steps... three'; a small pause at the ellipsis; land 'a ripple' softly."
+    },
+    {
+     "id": "s03b",
+     "speaker": "Arjun",
+     "narration": "My turn, next door. I've got a ball of string, and a hedge maze!",
+     "delivery": "Arjun, steady and a bit playful; a grin in the voice; stress 'ball of string'."
+    },
+    {
+     "id": "s03c",
+     "narration": "Arjun follows one corridor as far as it goes. At a dead end, he winds the string back to the last fork that still has a path he hasn't tried, and dives again. That's DFS: go deep, then back up.",
+     "delivery": "Warm narration with a sense of adventure; slow down on 'winds the string back'; stress 'last fork'; crisp on 'go deep, then back up'."
+    },
+    {
+     "id": "s03d",
+     "narration": "The water and the string both reach the far corner, in a completely different order. Here's the click: both take the next place off a to-do pile, and never visit a place twice. Take the oldest, and you spread in rings. Take the newest, and you dive.",
+     "delivery": "Thoughtful, then a gentle reveal on 'Here's the click'; slow and clear on the rule; stress 'oldest' and 'newest' as a pair, with a breath between the last two sentences."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Name it: grid and queue",
+   "visual": "The field shrinks and morphs into the Stage's grid (data/bfs-grid preset: S . . # / . # . . / . . . E), labelled as on the lesson page: 'S', 'E', walls (dark, 'walls are never entered'), and the queue row under it ('Queue (front is next out)', front and back pointers). Using the lesson's shape frame: distances S 1 2 / 1 / 2, popped cell (1,0) coral 'popped: being expanded now', frontier cells (0,2) and (2,0) indigo 'frontier: waiting in queue', queue cells 0,2 and 2,0. Then 'dist table = visited set' docked bottom.",
+   "beats": [
+    {
+     "id": "s04a",
+     "narration": "Now let's name the pieces, on the Stage's grid. S is the start, E is the end, and the dark squares are walls, never entered. As the search spreads, each cell gets its distance from S, written inside it.",
+     "delivery": "Clear naming tone, unhurried; a small pause before each name: 'S', 'E', 'walls'; stress 'never entered' and 'distance'."
+    },
+    {
+     "id": "s04b",
+     "narration": "Cells we've found, but not explored yet, are the frontier. They wait in a queue, and the front comes out next. The cell being expanded now is the popped cell. And the distance table doubles as the visited set: a blank cell is unseen.",
+     "delivery": "Steady teacher pace; stress 'frontier', 'front' and 'popped cell' as new words; a small turn of voice on 'doubles as'."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Watch it run: BFS",
+   "visual": "The Stage's bfs-grid track, all 37 frames (data/bfs-grid/trace.json via data.js bfs.frames). Grid of paper tiles on the field; distances stamp into cells; the popped cell coral with a 'cur' pin; frontier cells indigo; walls dark; a look arrow sweeps up, right, down, left. The queue row below slides: new cells join at the back, the front leaves. Counter 'cells reached' (trace gauge). Predict pause on frame 23 (queue 2,1 · 1,3 · 2,2): 'Pause. Which cell comes out next?', held 2.5 s; then 2,1 leaves (found). Done: E = 5, the shortest path lights green (frame 36).",
+   "beats": [
+    {
+     "id": "s05a",
+     "narration": "Let's run it. Stamp S with distance zero, and put it in the queue. Now pop it, and look up, right, down, and left. The cell to its right is new, so it gets a one, and joins the back of the queue. So does the cell below.",
+     "delivery": "Calm, even demo pace; a little lift on 'Let's run it'; say 'up, right, down, and left' slowly, like pointing; stress 'one' and 'back of the queue'."
+    },
+    {
+     "id": "s05b",
+     "narration": "Next out is the oldest: the one on the right. Its neighbour gets a two. Below it is a wall, so skip it, and S is already stamped. Then the cell below S pops, and stamps a two under itself.",
+     "delivery": "Same steady rhythm; stress 'oldest'; brisk and light on the skips; clear on 'a two'."
+    },
+    {
+     "id": "s05c",
+     "narration": "The ripple keeps going. The two in the top row stamps a three below it. The two in the bottom row stamps a three beside it. Then the three in the middle pops, and stamps two fours.",
+     "delivery": "Building momentum; even beats, one number per sentence; stress 'three' and 'two fours'."
+    },
+    {
+     "id": "s05d",
+     "narration": "Pause here... three cells are waiting in the queue. Which one comes out next?",
+     "delivery": "Drop almost to a hush on 'Pause here'; a thinking pause at the ellipsis; let the question hang."
+    },
+    {
+     "id": "s05e",
+     "narration": "The three in the bottom row, because it joined first. A queue is first in, first out, so every three leaves before any four. Then the fours pop, and E gets a five.",
+     "delivery": "Answer with quiet confidence; stress 'joined first'; slower on 'every three leaves before any four'; land 'a five' with a smile.",
+     "gap_before": 2.5
+    },
+    {
+     "id": "s05f",
+     "speaker": "Tara",
+     "narration": "Five steps! And it never even tried the long way round?",
+     "delivery": "Tara, excited and amazed; real surprise on 'Five steps'; a curious rise at the end."
+    },
+    {
+     "id": "s05g",
+     "narration": "Never. When E comes out of the queue, its distance, five, is the shortest path, and the route lights up. BFS never compared paths. It reached every cell by its fewest steps first.",
+     "delivery": "Warm and certain; a small pause after 'Never'; stress 'shortest path'; slow and clear on 'fewest steps first'."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Now dive: DFS",
+   "visual": "The Stage's dfs-graph track, all 26 frames (data/dfs-graph/trace.json): six nodes (diamond with a fork: 0-1, 0-2, 1-3, 2-3, 3-4, 3-5) as round stones on the field at dusk, edges as hedge paths. A string (amber) unspools along each dive; discovery badges #1-#6 under nodes; the call stack as a pile of plates on the right (dfs(0), dfs(1)...), pushed on each dive, popped on each backtrack, with the string winding in. Arjun stands by the graph. End: order 0 1 3 2 4 5 docked; BFS order 0 1 2 3 4 5 beside it (code).",
+   "beats": [
+    {
+     "id": "s06a",
+     "narration": "Now swap the queue for a stack, and run the DFS track on a small graph. From zero, dive into its first new neighbour, one. Then on to three, then down to two. Each dive pushes a call onto the stack, like string paid out.",
+     "delivery": "Adventurous but calm; stress 'stack'; a step-by-step rhythm on 'one... three... two'; a smile on 'like string paid out'."
+    },
+    {
+     "id": "s06b",
+     "speaker": "Arjun",
+     "narration": "Two's neighbours are all visited. Dead end! Do I wind the string back?",
+     "delivery": "Arjun, steady and a bit playful; mock-dramatic on 'Dead end'; an easy, knowing question at the end."
+    },
+    {
+     "id": "s06c",
+     "narration": "Yes. Pop back to three, and try its next way: dive to four, back up, then dive to five. Then everything unwinds to zero. The visit order is zero, one, three, two, four, five. BFS on the same graph goes zero, one, two, three, four, five: nearest first.",
+     "delivery": "Encouraging; brisk through the dives; read both orders slowly and evenly, one number per beat; stress 'three, two' in the first and 'nearest first' at the end."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Every route, or one ripple",
+   "visual": "Two halves of the field. Left: 'try every route': on the Stage grid the 4 routes S to E draw one after another; then an open 6 x 6 field where routes scribble on and a counter races to 1,262,816 (code: race.routes 6x6). Right: 'BFS': one ripple fills the same 6 x 6 field ring by ring, counter 'cells visited' to 36. Then 'O(R·C)' and 'O(V + E)' land docked bottom; 'double the field, about double the work'.",
+   "beats": [
+    {
+     "id": "s07a",
+     "narration": "Why not just try every route, and keep the shortest? On the Stage's grid there are only four routes. But on an open field, six cells by six, there are more than a million.",
+     "delivery": "Curious, a little playful; stress 'every route'; relaxed on 'only four'; real weight and a slight pause before 'more than a million'."
+    },
+    {
+     "id": "s07b",
+     "narration": "BFS doesn't care. It visits each of the thirty-six cells once, checking just its four neighbours. That's order R times C on a grid, or order V plus E on any graph. Double the field, and the work about doubles. DFS costs the same.",
+     "delivery": "Calm and certain; stress 'once'; say 'order R times C' and 'order V plus E' slowly and clearly; light and easy on the last two sentences."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "One more track: islands",
+   "visual": "The Stage's islands track (data/islands/trace.json) as a map of paddies and land on the field: a 4 x 5 grid of 1s and 0s; the scan pointer walks row by row; each new island floods with a letter (A, B, C, D) in its own colour wash; counter 'islands' climbs 1, 2, 3, 4 (trace). Ends on all four labelled.",
+   "beats": [
+    {
+     "id": "s08a",
+     "narration": "The Stage has one more track: number of islands. Scan the map row by row. Step on land with no label yet? Count a new island, and flood all of it with a search, so it's never counted twice. This map has four.",
+     "delivery": "Brisk tour-guide energy; a curious rise on 'no label yet?'; stress 'never counted twice'; land 'four' with a small pause before it."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Three traps",
+   "visual": "Three vignettes, each failing in error red, then fixed in found green. (1) An open 6 x 6 field: stamping on pop, cells are queued again and again, a queue counter climbs to 61 (red); stamping on queue: 36 (green). (2) A road map: Village to Fort, one road of 10 km (BFS: 1 road, 10 km, red) vs Village, Mill, Well, Fort at 2 km each (6 km, green, 'Dijkstra: a heap'). (3) A long thin corridor: a recursive DFS string runs on, the call-stack plates tower and topple at about 1,000 ('RecursionError', red); with its own stack the string reaches all 5,000 (green).",
+   "beats": [
+    {
+     "id": "s09a",
+     "narration": "Now, three traps to watch for. The first: stamp a cell when you queue it, not when you pop it. Stamp late, and neighbours keep queueing the same cell. On an open six by six field, that's sixty-one joins to the queue, instead of thirty-six.",
+     "delivery": "Friendly warning tone; stress 'queue it' versus 'pop it'; a beat before 'sixty-one'; firm and simple on 'instead of thirty-six'."
+    },
+    {
+     "id": "s09b",
+     "narration": "There's a second trap: BFS counts steps, not kilometres. From the village to the fort, it picks the one long road, ten kilometres. But three short roads make only six. When roads have lengths, use Dijkstra, which swaps the queue for a heap.",
+     "delivery": "Clear and patient; stress 'steps' versus 'kilometres'; a small pause before 'But three short roads'; say 'Dijkstra' carefully: DIKE-stra."
+    },
+    {
+     "id": "s09c",
+     "narration": "And a third, for DFS. Recursion can run out of stack on a long, thin corridor. Python stops near a thousand calls deep, so five thousand cells in a row raise an error. Keep your own stack, and it reaches all five thousand.",
+     "delivery": "Knowing and calm; stress 'run out of stack'; a slight pause before 'raise an error'; warm and reassuring on the fix."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Spot it",
+   "visual": "Two signboards at the fair's gate: 'reach for it' (found green) takes the lesson's three examples (Flood Fill, Number of Islands, Rotting Oranges) plus 'fewest steps, equal costs'; 'not this' (error red) takes recognise.notWhen: 'roads with lengths: Dijkstra', 'overlapping pieces: dynamic programming', 'every subset: backtracking'.",
+   "beats": [
+    {
+     "id": "s10a",
+     "narration": "So, when do you reach for it? Fewest steps, when every step costs the same. Everything reachable from a start, like Flood Fill, or Number of Islands. Something spreading minute by minute, like Rotting Oranges. But roads with lengths need Dijkstra, overlapping pieces need dynamic programming, and every subset is backtracking.",
+     "delivery": "Brisk and practical; say the problem names clearly, like titles; a small turn of voice on 'But'; even rhythm through the three 'not this' cases."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Back in the village",
+   "visual": "Evening in the village, lanterns lit, the friendship threads glowing softly. Three recap lines and the three tool cards from the satchel. Tara's self-test: the Stage grid with (1,2) = 3 in coral and its new neighbour (2,2) blank; 'pause and work it out'; after the held pause, (2,2) stamps 4 (found green), '3 + 1 = 4'. End card: 'Step through it yourself', Stage track 'BFS on a grid'.",
+   "beats": [
+    {
+     "id": "s11a",
+     "narration": "Evening falls on the village. Keep three things. Both searches take the next place off a to-do pile, and never visit a place twice. A queue spreads in rings, and finds the fewest steps. A stack dives deep, then backs up.",
+     "delivery": "Gentle, winding down; a breath between the three lessons; stress 'never twice', 'fewest steps' and 'dives deep'."
+    },
+    {
+     "id": "s11b",
+     "speaker": "Tara",
+     "narration": "My turn! A popped cell has distance three. What does its new neighbour get?",
+     "delivery": "Tara, excited and quick; real lift on 'My turn'; a curious rise on the question."
+    },
+    {
+     "id": "s11c",
+     "narration": "Four. A neighbour is always one step further: three plus one. Now open the Stage, and step through BFS on a grid yourself.",
+     "delivery": "Bright reveal on 'Four'; calm on 'three plus one'; a warm, encouraging close on 'yourself'.",
+     "gap_before": 2.0
+    }
+   ]
+  }
+ ]
+}

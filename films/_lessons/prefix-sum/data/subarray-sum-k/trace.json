@@ -1,0 +1,2226 @@
+{
+  "tracer": "prefix-sum/subarray-sum-k",
+  "title": "Subarrays that sum to k",
+  "label": "Subarrays that sum to k",
+  "lesson": "prefix-sum",
+  "anchors": {
+    "init": "Start with running = 0, and 0 seen once",
+    "add": "Add nums[i] to the running sum",
+    "check": "Look up running − k: each match is one stretch",
+    "store": "Remember this running sum in the map",
+    "done": "Return the count"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "running",
+      "label": "running sum",
+      "role": "value"
+    },
+    {
+      "name": "need",
+      "label": "need = running − k",
+      "role": "focus"
+    },
+    {
+      "name": "count",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "With negatives: four stretches",
+    "value": {
+      "nums": [
+        2,
+        -3,
+        4,
+        1,
+        -2,
+        3
+      ],
+      "k": 3
+    }
+  },
+  "result": 4,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": -1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null,
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": -1,
+        "running": 0,
+        "need": null,
+        "count": 0
+      },
+      "say": "Before any number the running sum is 0. Put 0 in the map once, so a stretch that starts at index 0 can be found.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "sum 2"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "running": 2,
+        "need": -1,
+        "count": 0
+      },
+      "say": "Add nums[0] = 2. The running sum is now 2.",
+      "at": "add",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Running sum 2, k = 3: is -1 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "No earlier running sum equals -1, so no stretch ending here adds up to 3.",
+        "hint": "A stretch sums to k when two running sums differ by k. Look for 2 − 3."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "sum 2"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": -1,
+                "hash": -1,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "role": "discarded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "running": 2,
+        "need": -1,
+        "count": 0
+      },
+      "say": "Need -1 (2 − 3). Negative, so bucket = ((-1 % 5) + 5) % 5 = 4. Bucket 4 has no -1, so no stretch ends here.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": 2,
+                "hash": 2,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "running": 2,
+        "need": -1,
+        "count": 0
+      },
+      "say": "Store 2 in bucket 2: seen once.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1",
+                  "text": "sum -1"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "running": -1,
+        "need": -4,
+        "count": 0
+      },
+      "say": "Add nums[1] = -3. The running sum is now -1.",
+      "at": "add",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Running sum -1, k = 3: is -4 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "No earlier running sum equals -4, so no stretch ending here adds up to 3.",
+        "hint": "A stretch sums to k when two running sums differ by k. Look for -1 − 3."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:1",
+                  "text": "sum -1"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": -4,
+                "hash": -4,
+                "bucket": 1
+              },
+              "marks": [
+                {
+                  "bucket": 1,
+                  "role": "discarded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "running": -1,
+        "need": -4,
+        "count": 0
+      },
+      "say": "Need -4 (-1 − 3). Bucket 1 has no -4, so no stretch ends here.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": -1,
+                "hash": -1,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "running": -1,
+        "need": -4,
+        "count": 0
+      },
+      "say": "Store -1 in bucket 4: seen once.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "sum 3"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "running": 3,
+        "need": 0,
+        "count": 0
+      },
+      "say": "Add nums[2] = 4. The running sum is now 3.",
+      "at": "add",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Running sum 3, k = 3: is 0 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "0 was a running sum earlier, so the stretch since then adds up to 3 − 0 = 3.",
+        "hint": "A stretch sums to k when two running sums differ by k. Look for 3 − 3."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "sum 3"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 0,
+                "hash": 0,
+                "bucket": 0
+              },
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "running": 3,
+        "need": 0,
+        "count": 1
+      },
+      "say": "Need 0 (3 − 3). Seen 1 time, so +1. Count is 1.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 3,
+                "hash": 3,
+                "bucket": 3
+              },
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "running": 3,
+        "need": 0,
+        "count": 1
+      },
+      "say": "Store 3 in bucket 3: seen once.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:3",
+                  "text": "sum 4"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "running": 4,
+        "need": 1,
+        "count": 1
+      },
+      "say": "Add nums[3] = 1. The running sum is now 4.",
+      "at": "add",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Running sum 4, k = 3: is 1 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "No earlier running sum equals 1, so no stretch ending here adds up to 3.",
+        "hint": "A stretch sums to k when two running sums differ by k. Look for 4 − 3."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:3",
+                  "text": "sum 4"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 1,
+                "hash": 1,
+                "bucket": 1
+              },
+              "marks": [
+                {
+                  "bucket": 1,
+                  "role": "discarded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "running": 4,
+        "need": 1,
+        "count": 1
+      },
+      "say": "Need 1 (4 − 3). Bucket 1 has no 1, so no stretch ends here.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 4,
+                "hash": 4,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "running": 4,
+        "need": 1,
+        "count": 1
+      },
+      "say": "Store 4 in bucket 4: seen once.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:4",
+                  "text": "sum 2"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "running": 2,
+        "need": -1,
+        "count": 1
+      },
+      "say": "Add nums[4] = -2. The running sum is now 2.",
+      "at": "add",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Running sum 2, k = 3: is -1 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "-1 was a running sum earlier, so the stretch since then adds up to 2 − -1 = 3.",
+        "hint": "A stretch sums to k when two running sums differ by k. Look for 2 − 3."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:4",
+                  "text": "sum 2"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": -1,
+                "hash": -1,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "running": 2,
+        "need": -1,
+        "count": 2
+      },
+      "say": "Need -1 (2 − 3). Seen 1 time, so +1. Count is 2.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 2,
+                "hash": 2,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "running": 2,
+        "need": -1,
+        "count": 2
+      },
+      "say": "Store 2 in bucket 2: seen 2 times now.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:5",
+                  "text": "sum 5"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "running": 5,
+        "need": 2,
+        "count": 2
+      },
+      "say": "Add nums[5] = 3. The running sum is now 5.",
+      "at": "add",
+      "predict": {
+        "tag": "seen-it",
+        "kind": "choice",
+        "prompt": "Running sum 5, k = 3: is 2 in the map?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "2 was a running sum earlier, so the stretch since then adds up to 5 − 2 = 3.",
+        "hint": "A stretch sums to k when two running sums differ by k. Look for 5 − 3."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:5",
+                  "text": "sum 5"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 2,
+                "hash": 2,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "running": 5,
+        "need": 2,
+        "count": 4
+      },
+      "say": "Need 2 (5 − 3). Seen 2 times, so +2. Count is 4.",
+      "at": "check"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  },
+                  {
+                    "key": 5,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": 5,
+                "hash": 5,
+                "bucket": 0
+              },
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "running": 5,
+        "need": 2,
+        "count": 4
+      },
+      "say": "Store 5 in bucket 0: seen once.",
+      "at": "store"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                -3,
+                4,
+                1,
+                -2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "seen: running sum → times",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": 0,
+                    "value": 1
+                  },
+                  {
+                    "key": 5,
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": 2,
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": 3,
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": -1,
+                    "value": 1
+                  },
+                  {
+                    "key": 4,
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "running": 5,
+        "need": null,
+        "count": 4
+      },
+      "say": "Done: 4 stretches of nums add up to 3.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with running = 0, and 0 seen once",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "add",
+      "rule": "Add nums[i] to the running sum",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "check",
+      "rule": "Look up running − k: each match is one stretch",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "store",
+      "rule": "Remember this running sum in the map",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "add",
+      "rule": "Add nums[i] to the running sum",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Look up running − k: each match is one stretch",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "store",
+      "rule": "Remember this running sum in the map",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "add",
+      "rule": "Add nums[i] to the running sum",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "check",
+      "rule": "Look up running − k: each match is one stretch",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "store",
+      "rule": "Remember this running sum in the map",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "add",
+      "rule": "Add nums[i] to the running sum",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "check",
+      "rule": "Look up running − k: each match is one stretch",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "store",
+      "rule": "Remember this running sum in the map",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "add",
+      "rule": "Add nums[i] to the running sum",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "check",
+      "rule": "Look up running − k: each match is one stretch",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "store",
+      "rule": "Remember this running sum in the map",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "add",
+      "rule": "Add nums[i] to the running sum",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "check",
+      "rule": "Look up running − k: each match is one stretch",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "store",
+      "rule": "Remember this running sum in the map",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "done",
+      "rule": "Return the count",
+      "from": 19,
+      "to": 19
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Running sum 2, k = 3: is -1 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "No earlier running sum equals -1, so no stretch ending here adds up to 3.",
+      "hint": "A stretch sums to k when two running sums differ by k. Look for 2 − 3."
+    },
+    {
+      "frame": 4,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Running sum -1, k = 3: is -4 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "No earlier running sum equals -4, so no stretch ending here adds up to 3.",
+      "hint": "A stretch sums to k when two running sums differ by k. Look for -1 − 3."
+    },
+    {
+      "frame": 7,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Running sum 3, k = 3: is 0 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "0 was a running sum earlier, so the stretch since then adds up to 3 − 0 = 3.",
+      "hint": "A stretch sums to k when two running sums differ by k. Look for 3 − 3."
+    },
+    {
+      "frame": 10,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Running sum 4, k = 3: is 1 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "No earlier running sum equals 1, so no stretch ending here adds up to 3.",
+      "hint": "A stretch sums to k when two running sums differ by k. Look for 4 − 3."
+    },
+    {
+      "frame": 13,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Running sum 2, k = 3: is -1 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "-1 was a running sum earlier, so the stretch since then adds up to 2 − -1 = 3.",
+      "hint": "A stretch sums to k when two running sums differ by k. Look for 2 − 3."
+    },
+    {
+      "frame": 16,
+      "tag": "seen-it",
+      "kind": "choice",
+      "prompt": "Running sum 5, k = 3: is 2 in the map?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "2 was a running sum earlier, so the stretch since then adds up to 5 − 2 = 3.",
+      "hint": "A stretch sums to k when two running sums differ by k. Look for 5 − 3."
+    }
+  ]
+}

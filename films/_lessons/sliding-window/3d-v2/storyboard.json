@@ -1,0 +1,229 @@
+{
+  "title": "Sliding Window",
+  "lesson": "sliding-window",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "trace": {
+    "fixed": "../data/fixed/trace.json",
+    "variable": "../data/variable/trace.json",
+    "no-repeats": "../data/no-repeats/trace.json"
+  },
+  "main_track": "fixed",
+  "story": "The Train Window. At dawn Tara and Arjun take the train from the valley to the city. Auntie runs a tiffin kitchen, and Tara has her phone: yesterday's delivery orders, hour by hour, 24 numbers. Auntie wants the busiest three hours in a row, so she knows when to cook extra. Tara could add up all 22 stretches (66 additions), but neighbouring stretches share two hours. Two tools from earlier films (the array of the locker corridor, and the two pointers of the market stall, now walking the same way) drop into her satchel. Then she looks out of the window: one new tree enters at the front edge, one old tree slips off the back. The trees carry the hour numbers, and the running total changes by plus the new and minus the old. The carriage dissolves into the lesson page's picture (nums, the window, left and right), the Stage's fixed track runs with a predict pause, both ways race on Auntie's day (66 vs 45; with a 12-hour stretch, 156 vs 36), the other two tracks get one shot, three traps fail red and are fixed green, examples are sorted, and as the train pulls into the city at dusk Tara sets the self-test on Auntie's first seven hours.",
+  "running_example": "Stage track fixed (data/fixed/trace.json): nums [2, 1, 5, 1, 3, 2], k = 3, best 9 ([5, 1, 3]); predict pause on frame 4. Story numbers in code/examples.json: 24 hours (0-6 from hook.paragraphs, 7-23 illustrative), best 3-hour stretch 57 at hours 15-17, slow 66 vs window 45; k = 12: 156 vs 36. Signature trees: hours 8-14 = 10 14 11 9 7 8 13, sums 35 34 27 24. Self-test: 4 7 3 9 12 8 5 -> 29 (hours 3-5).",
+  "signature": "The window frame is the actual train window: from inside a cut-away carriage we watch numbered trees glide past; each time one enters at the front edge a +number pops on Arjun's side and when one slips off the back a -number pops on Tara's side, and the running total above the window ticks without ever re-adding the middle.",
+  "look": "Morning train through the hill valley (dawn gold to bright day), the run in clear midday light, afternoon for the race and traps, dusk with lit windows at the city station for the recap. The carriage is cream paper with a teal stripe; the window rails are coral (the window role). Tara and the left edge teal, Arjun and the right edge indigo, best amber, answers found green, mistakes error red.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The busiest three hours",
+      "visual": "Wide: the train crosses the valley at dawn (<4 s). Push into the window: Tara with Auntie's phone; 24 hourly numbers as a HUD strip; question card. Brackets sweep stretches, counter 22 / 66; hours 3-5 and 4-6 overlap, the shared two tint. Title.",
+      "beats": [
+        {
+          "id": "s01a",
+          "narration": "Early one morning, a train rolls out of the valley, towards the city. Tara has the window seat, and her aunt's phone. Auntie runs a tiffin kitchen, and her delivery app shows yesterday's orders, hour by hour... twenty-four numbers in a row.",
+          "delivery": "Warm storyteller, easing in; a small smile on 'tiffin kitchen'; let the ellipsis breathe before 'twenty-four numbers'."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Tara",
+          "narration": "Auntie wants her busiest three hours in a row. Do I really add up every stretch?",
+          "delivery": "Curious and a little daunted; stress 'every', rise at the end of the question."
+        },
+        {
+          "id": "s01c",
+          "narration": "She could. Hours zero to two, then one to three, then two to four... that's twenty-two stretches, three numbers each, sixty-six additions. But look at hours three to five, and hours four to six. They share two of their three hours. So why add those two again? That question is today's lesson: the sliding window.",
+          "delivery": "Gently counting on fingers through the stretches, then slow down and lean on 'share two'; warm lift on 'the sliding window'."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "visual": "The 24 hours as locker tiles with indexes 0..11 on the platform grass (ghost '... 23'); left (teal) and right (indigo) pins both step right; tool cards 'Array' and 'Two pointers' drop into Tara's satchel.",
+      "beats": [
+        {
+          "id": "s02a",
+          "narration": "Two tools from earlier films will help. First, the array, from the locker corridor: boxes side by side, each with an index, counting from zero. Auntie's day is just an array, from hour zero to hour twenty-three. Second, two pointers, from the market stall: two markers on the same array. At the stall, they walked towards each other. Today, both of them walk the same way, left to right, and neither one ever steps back.",
+          "delivery": "Friendly recap pace; brighten on each callback ('locker corridor', 'market stall'); stress 'same way' and 'never'."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The train window",
+      "visual": "SIGNATURE. Cut-away carriage: Tara at the back edge of the window, Arjun at the front. Numbered trees (hours 8-14: 10 14 11 9 7 8 13) glide past outside. The coral window rails hold three trees; '+9' pops on Arjun's side, '-10' on Tara's side; the total plate ticks 35 -> 34 -> 27 -> 24. The click sentence docks at the bottom.",
+      "beats": [
+        {
+          "id": "s03a",
+          "narration": "Now Tara looks out of the window. She only sees a slice of the valley at a time. As the train rolls on, one new tree appears at the front edge... and one old tree slips away at the back. The trees in the middle? She has already seen them.",
+          "delivery": "Slower, dreamy, like looking out of a window; soft pause at the ellipsis; light question on 'in the middle?'."
+        },
+        {
+          "id": "s03b",
+          "speaker": "Arjun",
+          "narration": "So I watch the front, and you watch the back. Nothing else changes!",
+          "delivery": "Steady and playful, a grin in the voice; stress 'front' and 'back'."
+        },
+        {
+          "id": "s03c",
+          "narration": "Exactly. Give each tree its hour's orders, and the window holds a total... thirty-five. When the train moves on, add the number that came in, and subtract the number that left. Thirty-four. Again... twenty-seven. And again... twenty-four. Never recompute the window.",
+          "delivery": "Clear and confident; let each new total land after a small breath, like counting trees going by; firm and slow on 'Never recompute the window'."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it",
+      "visual": "Morph: the carriage walls fade, the trees sink and tiles rise in their place: nums = 2 1 5 1 3 2 with indexes. The coral window rails settle around indexes 1-3; pointers left (teal) and right (indigo) stand at its edges; callouts 'the window', 'add on the right', 'drop on the left'.",
+      "beats": [
+        {
+          "id": "s04a",
+          "narration": "Let's draw it the way the lesson page does, with six numbers. The trees become boxes in a row, an array called nums: two, one, five, one, three, two. The train window becomes the window, a frame around neighbours that sit side by side. Its back edge is a pointer called left, and its front edge is a pointer called right. We add on the right, and drop on the left.",
+          "delivery": "Calm teacher, unhurried; read the six numbers evenly; stress 'left' and 'right', and land 'drop on the left' softly."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Watch it run",
+      "visual": "The Stage's fixed track, frames 0-14 from data/fixed/trace.json: window sum and best plates; predict card on frame 4 (held 2.5 s); answer: expand then shrink; new best 9; done on 5 1 3.",
+      "beats": [
+        {
+          "id": "s05a",
+          "narration": "Here's the Stage's first track. The window must hold exactly three numbers, so k is three. It starts empty. Right adds two. Then one, and the sum is three. Then five, and the sum is eight. The window is full, so eight is our first best.",
+          "delivery": "Even demo pace, a short beat after each number; warm emphasis on 'first best'."
+        },
+        {
+          "id": "s05b",
+          "narration": "Now right moves on to the next number. Pause here... what does the window do?",
+          "delivery": "Slow down; drop almost to a hush on 'Pause here', and let the question hang."
+        },
+        {
+          "id": "s05c",
+          "gap_before": 2.5,
+          "narration": "It grows, then it shrinks. Right adds one, and now there are four numbers, one too many. So left drops the two, and the sum is seven. Seven doesn't beat eight. Right adds three, left drops one, and the sum is nine. Nine beats eight, so nine is the new best.",
+          "delivery": "Answer with quiet satisfaction; brisk rhythm on 'adds... drops'; a happy lift on 'nine is the new best'."
+        },
+        {
+          "id": "s05d",
+          "narration": "One more slide. Right adds two, left drops five, and the sum falls to six. Right has reached the end, so we're done. The best window is five, one and three, with a sum of nine.",
+          "delivery": "Relaxed, wrapping up; slight dip on 'falls to six'; slow and clear on the final answer."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Slow vs smart",
+      "visual": "Back on the train table: Auntie's 24 hours as a HUD strip; two towers of work bricks race: 're-add every stretch' 66, 'add one, drop one' 45; answer hours 15-17 = 57 glows. Then the bracket widens to 12 hours: 156 vs 36; 'about n × k' vs 'about 2n'; O(n).",
+      "beats": [
+        {
+          "id": "s06a",
+          "narration": "Back to Auntie's day. The slow way adds up every stretch from scratch... sixty-six additions. The window way adds the first three hours, then does one add and one drop per slide... forty-five steps. Both find the same answer: hours fifteen to seventeen, with fifty-seven orders.",
+          "delivery": "Matter-of-fact race commentary; pause before each total; warm reveal on 'fifty-seven orders'."
+        },
+        {
+          "id": "s06b",
+          "speaker": "Tara",
+          "narration": "Sixty-six against forty-five? That's not a big difference.",
+          "delivery": "Honest and a bit unimpressed; stress 'not', slight shrug in the voice."
+        },
+        {
+          "id": "s06c",
+          "narration": "Not yet. Now make the stretch twelve hours long. The slow way needs a hundred and fifty-six additions, but the window still needs only thirty-six steps. The slow way does about n times k work. The window does two small steps per slide, whether the stretch is three hours long or three thousand. That's O of n.",
+          "delivery": "Playful 'Not yet', then build; stress 'twelve' and 'still'; slow and proud on 'three thousand'; plain on 'O of n'."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Windows that stretch",
+      "visual": "Variable track (data/variable): 2 3 1 2 4 3, target 7; the window stretches and squeezes, best length 4 -> 3 -> 2, ends on 4 3 = 7. Then no-repeats (data/no-repeats): a b c a b c b b, the window slides, 'abc' = 3.",
+      "beats": [
+        {
+          "id": "s07a",
+          "narration": "The Stage has two more tracks. In the second one, the window can stretch and shrink. We want the shortest stretch that adds up to seven or more. Right stretches the window until the sum is big enough, then left squeezes it as short as it can go. The answer is four and three, just two numbers. In the third track, the window holds letters, and we want the longest stretch with no letter repeated. Here, that's A, B, C... three letters long.",
+          "delivery": "Lively tour-guide pace; stretch the word 'stretch' a little and clip 'squeezes'; clear separate letters A, B, C."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Three traps",
+      "visual": "Three vignettes, each red then green: (1) shrink when size >= k: the window never holds 3, best stays empty; fix: shrink when size > k, best 9. (2) 'if' instead of 'while': answer 4 (red); 'while': 2 (green). (3) -1 4 3, target 7: the window never shrinks, answer 0 (red); 4 + 3 = 7 was there; use prefix sums.",
+      "beats": [
+        {
+          "id": "s08a",
+          "narration": "Watch out for three traps. The first is an off-by-one at the edge. If left drops a number as soon as the window holds three, instead of more than three, the window never holds three at all, and there's never a best. Shrink only when the window holds more than k.",
+          "delivery": "Alert but kind, like a friendly warning; stress 'more than' both times."
+        },
+        {
+          "id": "s08b",
+          "narration": "The second trap is for windows that stretch. Shrink with an if, and left takes only one step, even when the sum is still big enough. On the Stage's numbers, that gives four instead of two. Use a while loop, and keep shrinking until the rule breaks.",
+          "delivery": "Steady explanation; lean on 'if' and 'while' as code words; slight sigh on 'four instead of two'."
+        },
+        {
+          "id": "s08c",
+          "narration": "The third trap is negative numbers. Take minus one, four and three, and look for a sum of at least seven. The window only reaches six, so it never shrinks... yet dropping the minus one gives exactly seven. With negatives, shrinking can raise the sum, so reach for prefix sums instead.",
+          "delivery": "Slower, a little puzzle-like; pause at the ellipsis; stress 'raise' and 'prefix sums'."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Spot it",
+      "visual": "Two trays at a station bench: 'reach for it' and 'not this'. Example cards fly in and sort: Maximum Average Subarray I, Minimum Size Subarray Sum, Longest Substring Without Repeating Characters -> reach for it; 'two numbers anywhere, sorted' -> two pointers, 'subarray sums with negatives' -> prefix sums -> not this.",
+      "beats": [
+        {
+          "id": "s09a",
+          "narration": "So when do you reach for a window? When a problem says contiguous, subarray or substring, gives a size like k in a row, or asks for the longest or shortest stretch that follows a rule. Maximum Average Subarray, Minimum Size Subarray Sum, and Longest Substring Without Repeating Characters are all windows. But two numbers anywhere in a sorted list? That's two pointers. And subarray sums with negative numbers? That's prefix sums.",
+          "delivery": "Brisk checklist rhythm; slight pause after each title; playful contrast on the two 'But...' questions."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Into the city",
+      "visual": "Dusk: the train pulls into the city station, lit windows. Three recap lines with the two tool cards. Self-test: 4 7 3 9 12 8 5 as tiles, the window held; pause card. Answer: the window slides 14 19 24 29 25 and 9 12 8 = 29 glows green. End card: 'Your turn. Step through it yourself' with the Stage track 'Fixed size (k)'.",
+      "beats": [
+        {
+          "id": "s10a",
+          "narration": "The train pulls into the city as the lights come on. Here's what Tara learned. A window is a stretch of neighbours, from left to right. When it slides, add what enters and drop what leaves, and never re-add the middle. Each number enters once, and leaves at most once, so the whole pass is O of n.",
+          "delivery": "Warm and settled, end-of-journey calm; one breath per idea; gentle stress on 'never re-add'."
+        },
+        {
+          "id": "s10b",
+          "speaker": "Tara",
+          "narration": "Auntie's first seven hours: four, seven, three, nine, twelve, eight, five. Which three are busiest?",
+          "delivery": "Excited, setting a challenge; read the numbers crisply with tiny gaps; bright rise on the question."
+        },
+        {
+          "id": "s10c",
+          "narration": "Pause the video here, and work it out.",
+          "delivery": "Soft and inviting; slow; a smile on 'work it out'."
+        },
+        {
+          "id": "s10d",
+          "gap_before": 2.2,
+          "narration": "The answer is twenty-nine: nine, twelve and eight, from hour three to hour five. The window slides through fourteen, nineteen, twenty-four, twenty-nine, and twenty-five, one add and one drop each time. Now it's your turn. Open the Stage, and step through it yourself.",
+          "delivery": "Pleased reveal on 'twenty-nine'; even rhythm through the five totals; warm, encouraging send-off on 'your turn'."
+        }
+      ]
+    }
+  ]
+}

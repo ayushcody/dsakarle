@@ -1,0 +1,170 @@
+{
+ "title": "0/1 knapsack",
+ "lesson": "dynamic-programming",
+ "short": "dynamic-programming/knapsack",
+ "track": "knapsack",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "In the hill fort's store room (the DP lesson film's world), Tara's satchel carries weight 5 and three treasures wait: w2 v3, w3 v4, w4 v5. Arjun says take the heaviest (only 5). The store room's shelf becomes the Stage's 4 x 6 table dp[i][w]: row 0 and column 0 are 0; one cell, dp[1][2], at full pace (skip reads the cell above, take reads the cell up and back by the item's weight, plus its value); the rest fast-forwarded; a predict pause on the last cell (skip 7 or take 5?); the answer 7; then the trail back through the table packs items one and two into the satchel.",
+ "running_example": "The Stage's knapsack preset '3 items, capacity 5' (data/trace.json, 27 frames) -> dp[3][5] = 7; 'cells filled' 0..24 is the trace's gauge. Heaviest-first (value 5) and the trail back (items 1 and 2, weight 5) are computed in make_data.py from the trace and asserted.",
+ "signature": "s05: from the answer cell the trail climbs back through the shelf (row 3 skipped: straight up; rows 2 and 1 taken: up and back by the item's weight), each cell on it turning found-green, and as each 'take' lights, that item's crate lifts off the floor and drops into Tara's satchel; the satchel reads 'weight 5 / 5 · value 7' beside Arjun's lone heavy crate (value 5).",
+ "look": "The fort store room in the warm afternoon: an upright sandstone shelf of 4 x 6 cubbies (rows: no items, w2 v3, w3 v4, w4 v5; columns: capacity 0-5), three wooden crates with weight and value; the cell being decided coral, the two cells it reads amber with arcs (skip from above, take from up-and-back), a new value flashes, the answer and the trail found-green; Tara teal, Arjun indigo.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Take it or leave it",
+   "chapter": "The problem",
+   "visual": "The store room: three crates (w2 v3, w3 v4, w4 v5) and Tara's satchel, 'satchel holds weight 5'; on Arjun's line the heavy crate lifts toward the satchel: 'heaviest first: value 5'.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Tara's satchel carries weight five. Three treasures are waiting: weight two worth rupees three, weight three worth rupees four, and weight four worth rupees five. Take each one, or leave it.",
+     "delivery": "Warm, inviting; a little weight on 'or leave it'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Arjun",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Take the heaviest. That one has the highest value!",
+     "delivery": "Confident, quick."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "A table of bags",
+   "visual": "The shelf of 4 x 6 cubbies lights up (frame 0, empty); row labels (the items) and column labels (capacity); the Stage's rules land as named; row 0 and column 0 fill with 0, found-green (frame 1).",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      1
+     ],
+     "narration": "Heaviest first gets only five. Make a table: dp of i, w is the best value from the first i items in a bag that holds w. Row zero and column zero are zero.",
+     "delivery": "Clear, steady; slight doubt on 'only five'."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Skip or take",
+   "chapter": "Watch it run",
+   "visual": "Close on rows 0-1: dp[1][1] too heavy, copies the cell above (frame 2); dp[1][2] coral, the cell above (skip: 0) and the cell up and back by weight 2 (take: 0 + 3) amber with arcs (frame 3); 3 wins (frame 4). Rule card in the Stage's words; 'cells filled' counter.",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      2,
+      4
+     ],
+     "narration": "Item one weighs two. In a bag of one, it's too heavy: copy the cell above. In a bag of two, compare. Skip it: the cell above, zero. Take it: three, plus the best for the room left, zero. Three wins.",
+     "delivery": "Unhurried, one move per sentence; stress 'Skip' and 'Take'."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Row by row",
+   "chapter": "Fast-forward",
+   "visual": "The whole shelf; step counter; rows fill: 3s, then 4, 4, 7, then copies and 5. Predict card on frame 24 (skip 7 or take 5?), held 2.5 s; then skipping wins: 7.",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      5,
+      23
+     ],
+     "narration": "Item one fills its row with threes. Item two adds fours, and a bag of five fits both: seven. Item three copies, then adds a five.",
+     "delivery": "Brisk, rhythmic, a smile."
+    },
+    {
+     "id": "s04b",
+     "frames": [
+      24,
+      24
+     ],
+     "narration": "The last cell. Skip item three and keep seven, or take it and get five. Which wins?",
+     "delivery": "Slow down; real question at the end."
+    },
+    {
+     "id": "s04c",
+     "frames": [
+      25,
+      25
+     ],
+     "gap_before": 2.5,
+     "narration": "Skip it. Seven beats five.",
+     "delivery": "Pleased, plain."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Seven",
+   "chapter": "The answer",
+   "visual": "SIGNATURE: the trail climbs back from dp[3][5] (skip: up; take: up and back), cells found-green; the crates for items one and two drop into Tara's satchel: 'weight 5 / 5 · value 7'; cost card O(n · W) time and space.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      26,
+      26
+     ],
+     "narration": "The best value is seven: items one and two, weight five exactly. Each of the twenty-four cells was filled once: O of n times W, for time and space.",
+     "delivery": "Satisfied, calm."
+    },
+    {
+     "id": "s05b",
+     "speaker": "Arjun",
+     "frames": [
+      26,
+      26
+     ],
+     "narration": "So the heaviest wasn't the best. Noted!",
+     "delivery": "Sheepish, then cheerful."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the store room at dusk: 'Step through it yourself', Stage · 0/1 knapsack: take it or leave it.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      26,
+      26
+     ],
+     "narration": "Your turn. Open the Stage, pick zero one knapsack: take it or leave it, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

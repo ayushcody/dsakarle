@@ -1,0 +1,132 @@
+{
+  "id": "queues/enqueue-dequeue",
+  "kind": "short",
+  "title": "Circular queue",
+  "lesson": "queues",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here is a line of people and a row of 6 slots to hold them. Nobody shuffles along. A pair of markers do the work. front points at who is served next. back points at the last arrival. Start with 6 empty slots. Next is enqueue 4, and back is at slot 5. Which slot gets 4? Pause and guess.",
+          "frames": [
+            0,
+            0
+          ],
+          "predict": {
+            "frame": 0,
+            "tag": "where-back-goes"
+          },
+          "on_screen": "Title card 'Circular queue' fades to the stage; six empty slots in a ring-like row, front on slot 0 (ptrA), back on slot 5 (ptrB); size 0; gauge 'Slots in use' 0 of 6. Film holds; the site overlays the predict card.",
+          "cues": {
+            "cells": "a row of 6 slots",
+            "f0": "Start with 6 empty slots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Wrap and serve",
+      "chapter": "Wrap and serve",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Back becomes 5 plus 1, mod 6, which is 0. The row wraps round, so 4 lands in slot 0. Now dequeue. Front is at slot 0, so 4 is served, and front moves to slot 1. Dequeue again, with an empty line? Empty? Refuse, there is nobody to serve. Size is 0, so nothing changes.",
+          "frames": [
+            1,
+            3
+          ],
+          "on_screen": "back steps from 5 round to 0; 4 flashes in (changed); front steps to 1; slot 0 fades (discarded) '4 leaves'; size 1, 0; then pointer front gets the note 'nobody here' (empty rule lit).",
+          "cues": {
+            "f1": "4 lands in slot 0",
+            "f2": "4 is served",
+            "f3": "Dequeue again, with an empty line",
+            "r_empty": "Empty? Refuse, there is nobody to serve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Fill the line",
+      "chapter": "Fill the line",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Now a quick run. Enqueue 7 goes in slot 1, because 0 plus 1 is 1. Then 2 in slot 2, 9 in slot 3, and 5 in slot 4. Each time, only back steps right. Then 8 fills slot 5. The line holds 5 of 6, and front never moved.",
+          "frames": [
+            4,
+            8
+          ],
+          "on_screen": "Faster pace with a small fast-forward mark; each new value flashes in as back steps 1, 2, 3, 4, 5; front stays on slot 1; gauge 1 to 5 of 6.",
+          "cues": {
+            "f4": "Enqueue 7 goes in slot 1",
+            "f5": "Then 2 in slot 2",
+            "f6": "9 in slot 3",
+            "f7": "and 5 in slot 4",
+            "f8": "Then 8 fills slot 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Full line",
+      "chapter": "Full line",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Now the wrap. Back is at slot 5, so 5 plus 1, mod 6, is 0. Slot 0 was freed earlier, so 3 goes there. The line holds 6 of 6 slots. The next arrival is 6. Is it accepted, or refused? Pause and guess.",
+          "frames": [
+            9,
+            9
+          ],
+          "predict": {
+            "frame": 9,
+            "tag": "refused-or-ok"
+          },
+          "on_screen": "back jumps from slot 5 round to slot 0; 3 flashes in; gauge 6 of 6 full. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f9": "3 goes there"
+          }
+        },
+        {
+          "id": "s04b",
+          "speaker": "narrator",
+          "narration": "Refused. Full? Refuse the newcomer. The next slot is 1, which is front's own, and size is 6, so writing there would erase someone still waiting. The line now holds 7, 2, 9, 5, 8, 3. Enqueue and dequeue never loop, so each costs big O of 1. A buffer of k slots costs big O of k space. Your turn.",
+          "frames": [
+            10,
+            10
+          ],
+          "on_screen": "Slot 1 turns error with 'still in use'; r_full lit; the final line reads 7 2 9 5 8 3 from front. Cost bar: 'time O(1) per op \u00b7 space O(k)'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f10": "Refused",
+            "r_full": "Full? Refuse the newcomer",
+            "cost": "big O of 1",
+            "end": "Your turn"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1) from the lesson template",
+              "from": "lesson:template.time"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

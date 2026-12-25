@@ -4,6 +4,7 @@
  */
 import type { Callout, StageTrack } from '@/types/learning';
 import type { Lang, Scene, TracerId } from '@/lib/engine/types';
+import type { Film } from '@/lib/content-schema';
 
 /** A place in a scene the learner can click when answering a `cell` predict. */
 export type PickTarget = string | number
@@ -43,6 +44,10 @@ export interface StageProps {
   variant?: 'lesson' | 'hero'
   /** Optional code for the active track's tracer, shown in a collapsible "Show code" drawer under the stage. */
   code?: Partial<Record<TracerId, RenderedCodeProp>>
+  /** Algorithm shorts by tracer id. A track with a film gets the "Film · m:ss" tab; without one, nothing changes. */
+  films?: Partial<Record<TracerId, Film>>
+  /** Follow STAGE_GOTO_EVENT (lib/film-events) from the lesson film and the explorable picture. */
+  listen?: boolean
   /** Called once the guided run of any track reaches its last frame (for lesson progress). */
   onGuidedFinish?: () => void
   className?: string

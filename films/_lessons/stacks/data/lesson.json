@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "slug": "stacks",
+    "title": "Stacks",
+    "path": "",
+    "status": "live"
+  },
+  "slug": "stacks",
+  "hook": {
+    "question": "You type a word, delete a line, paste a block. Then you press Ctrl+Z, and the editor undoes the paste. Press it again and the delete is undone. How does it always know the last thing you did?",
+    "paragraphs": [
+      "The editor could keep a long history and search it for the newest action every time. But that would get slower as you work, and undo feels instant even after an hour of typing.",
+      "Think about what undo actually needs: the most recent action, then the one before it, then the one before that. Never one from the middle. What would you keep your actions in so the newest is always right there?"
+    ],
+    "aha": "Keep the actions in a pile where you can only touch the top. Every new action goes on top, and undo takes the top one off. The newest is always on top, so there is nothing to search. That pile is a stack, and its rule is that the last item in is the first item out."
+  },
+  "shape": {
+    "scene": {
+      "kind": "stack",
+      "label": "stack",
+      "items": [
+        4,
+        9,
+        2
+      ],
+      "capacity": 6,
+      "marks": [
+        {
+          "index": 2,
+          "role": "focus"
+        }
+      ],
+      "incoming": {
+        "value": 6,
+        "direction": "push"
+      }
+    },
+    "callouts": [
+      {
+        "target": "top",
+        "text": "top: the only door"
+      },
+      {
+        "target": "item:0",
+        "text": "bottom: waits longest"
+      },
+      {
+        "target": "incoming",
+        "text": "push lands on top"
+      }
+    ]
+  },
+  "mentalModel": {
+    "metaphor": [
+      "Picture a pile of clean plates in a canteen. A new plate goes on top of the pile, and a plate is taken from the top too. To reach the plate at the bottom, every plate above it has to come off first."
+    ],
+    "click": "A stack only lets you touch the newest item, so the last thing in is always the first thing out.",
+    "glossary": [
+      {
+        "term": "push",
+        "definition": "Put a new item on top of the stack."
+      },
+      {
+        "term": "pop",
+        "definition": "Remove the top item and hand it back to you."
+      },
+      {
+        "term": "peek / top",
+        "definition": "Look at the top item without removing it. The stack stays exactly as it was."
+      },
+      {
+        "term": "LIFO",
+        "definition": "Last in, first out: the item pushed most recently is the first one popped."
+      },
+      {
+        "term": "underflow",
+        "definition": "Trying to pop or peek an empty stack. There is nothing to give back, so check for empty first."
+      },
+      {
+        "term": "call stack",
+        "definition": "The stack your program uses to remember where each function call should return to. Recursion is a stack at work."
+      },
+      {
+        "term": "monotonic stack",
+        "definition": "A stack kept in order (never rising, say) by popping every item that can no longer matter before pushing the next one."
+      }
+    ],
+    "definition": "A stack is a collection with two main operations: push adds an item to one end, called the top, and pop removes the item most recently added. Only the top is reachable, so items leave in the reverse of the order they arrived. Push, pop and peek each take O(1) time, but finding an item deeper in the stack means popping everything above it."
+  },
+  "stage": {
+    "tracks": [
+      {
+        "id": "push-pop",
+        "label": "Push & pop",
+        "tracer": "stacks/push-pop",
+        "predict": {
+          "tags": [
+            "what-pops",
+            "peek-removes",
+            "pop-empty"
+          ],
+          "max": 3
+        }
+      },
+      {
+        "id": "parentheses",
+        "label": "Matching brackets",
+        "tracer": "stacks/valid-parentheses",
+        "predict": {
+          "tags": [
+            "push-or-pop",
+            "match"
+          ],
+          "max": 3
+        }
+      },
+      {
+        "id": "monotonic",
+        "label": "Next greater (monotonic stack)",
+        "tracer": "stacks/next-greater",
+        "predict": {
+          "tags": [
+            "pop-or-stay"
+          ],
+          "max": 3
+        }
+      },
+      {
+        "id": "largest-rectangle",
+        "label": "Largest rectangle",
+        "tracer": "stacks/largest-rectangle",
+        "predict": {
+          "tags": [
+            "push-or-pop",
+            "rect-width"
+          ],
+          "max": 4
+        }
+      }
+    ],
+    "playground": true
+  },
+  "recognise": {
+    "useWhen": [
+      "The newest unfinished thing has to be dealt with first: the last bracket opened, the last action to undo.",
+      "You match things that nest: brackets, tags, quotes, or a path with \"..\" in it.",
+      "For every item you need the nearest bigger or smaller item to its left or right.",
+      "You keep the previous state and go back to it later: undo, back button, backtracking."
+    ],
+    "notWhen": [
+      "Items must be served in the order they arrived (first in, first out): that is a queue.",
+      "You need the smallest or largest item at any moment, not the newest: that is a heap.",
+      "You need an item by position or by value, not just the top: an array or a hash map reaches it directly."
+    ],
+    "quiz": [
+      {
+        "problem": "Given a string of ( ) [ ] { } characters, decide whether every opening bracket is closed by the right kind, in the right order.",
+        "answer": "stacks",
+        "options": [
+          "hash-maps",
+          "stacks",
+          "two-pointers",
+          "recursion"
+        ],
+        "explanation": "The bracket you must close next is always the one opened most recently. Last in, first out is a stack."
+      },
+      {
+        "problem": "Customers join a line at a ticket desk. Serve them in the order they arrived.",
+        "answer": "queues",
+        "options": [
+          "stacks",
+          "heaps",
+          "arrays",
+          "queues"
+        ],
+        "explanation": "First come, first served is first in, first out. A stack would serve the newest customer first, which is the wrong rule."
+      },
+      {
+        "problem": "For each day's temperature, find how many days you must wait until a warmer day.",
+        "answer": "stacks",
+        "options": [
+          "sliding-window",
+          "prefix-sum",
+          "binary-search",
+          "stacks"
+        ],
+        "explanation": "Keep the days still waiting on a stack. A warmer day pops every cooler day on top of it, and each pop is an answer."
+      },
+      {
+        "problem": "List every subset of the numbers [1, 2, 3].",
+        "answer": "recursion",
+        "options": [
+          "stacks",
+          "recursion",
+          "greedy",
+          "heaps"
+        ],
+        "explanation": "Choose to take or skip each number, and undo the choice when you come back. The call stack does that undoing for you, but the pattern to learn is recursion and backtracking."
+      },
+      {
+        "problem": "Return the first character in a string that appears only once.",
+        "answer": "hash-maps",
+        "options": [
+          "hash-maps",
+          "stacks",
+          "queues",
+          "strings"
+        ],
+        "explanation": "Count each letter in a map, then scan the string again for the first count of 1. Nothing here needs newest-first order."
+      }
+    ]
+  },
+  "template": {
+    "pseudocode": [
+      {
+        "text": "stack = empty",
+        "anchor": "init"
+      },
+      {
+        "text": "for each character ch in s:"
+      },
+      {
+        "text": "if ch is an opener:",
+        "indent": 1
+      },
+      {
+        "text": "push ch",
+        "anchor": "push",
+        "indent": 2
+      },
+      {
+        "text": "else (ch is a closer):",
+        "indent": 1
+      },
+      {
+        "text": "if stack is empty or top is not ch's partner: return false",
+        "anchor": "check",
+        "indent": 2
+      },
+      {
+        "text": "pop the top (that pair is matched)",
+        "anchor": "pop",
+        "indent": 2
+      },
+      {
+        "text": "return stack is empty",
+        "anchor": "done"
+      }
+    ],
+    "tracer": "stacks/valid-parentheses",
+    "time": "O(n)",
+    "space": "O(n)",
+    "notes": [
+      "Each character is pushed at most once and popped at most once, so one pass takes O(n) time. In the worst case (all openers) the stack holds n items, so space is O(n).",
+      "Check for empty before you pop or peek. Popping an empty stack is an underflow: Python and Java throw an error, and in C++ it is undefined behaviour.",
+      "In Java, use ArrayDeque, not java.util.Stack. Stack is an old class built on Vector, which locks on every call, and the Java docs themselves recommend Deque instead. ArrayDeque's push, pop and peek work on the top like a stack should.",
+      "In C++, std::stack::pop() returns nothing. Read top() first if you need the value, as the Daily Temperatures code does.",
+      "A monotonic stack keeps its items in order by popping whatever can no longer matter. The while loop looks nested, but every item is pushed once and popped once, so the whole pass is still O(n).",
+      "Push indices instead of values when you need distances or positions: temps[index] gives the value back, and i - j gives the gap."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Valid Parentheses",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "problem": "Given a string s containing just the characters ( ) { } [ ], determine whether it is valid: every open bracket is closed by the same type, and in the correct order.",
+      "input": "s = \"()[]{}\"",
+      "output": "true",
+      "approach": [
+        "Read left to right. An opener has not found its closer yet, so push it.",
+        "A closer must match the opener on top of the stack, because that is the one opened most recently. If the stack is empty or the top is a different kind, return false.",
+        "If it matches, pop the opener: that pair is done.",
+        "At the end the stack must be empty. Any opener left on it was never closed."
+      ],
+      "code": "stacks/valid-parentheses",
+      "tracer": "stacks/valid-parentheses",
+      "time": "O(n)",
+      "space": "O(n)"
+    },
+    {
+      "title": "Min Stack",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/min-stack/",
+      "problem": "Design a stack that supports push, pop, top, and retrieving the minimum element, each in constant time.",
+      "input": "[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"], [[],[-2],[0],[-3],[],[],[],[]]",
+      "output": "[null,null,null,null,-3,null,0,-2]",
+      "approach": [
+        "Searching the whole stack for the smallest value would take O(n), too slow.",
+        "Store a pair with every item: the value, and the smallest value at or below it.",
+        "On push, the new pair's smallest is min(val, the smallest stored on the old top), or val itself if the stack is empty.",
+        "getMin just reads the smallest from the top pair. Popping a pair throws away that item's minimum too, so the older minimum is automatically back."
+      ],
+      "code": "stacks/min-stack",
+      "time": "O(1) per operation",
+      "space": "O(n)"
+    },
+    {
+      "title": "Daily Temperatures",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/daily-temperatures/",
+      "problem": "Given an array temperatures, return an array answer where answer[i] is the number of days after day i until a warmer temperature. If there is no such day, answer[i] is 0.",
+      "input": "temperatures = [73,74,75,71,69,72,76,73]",
+      "output": "[1,1,4,2,1,1,0,0]",
+      "approach": [
+        "Keep a stack of day indices that are still waiting for a warmer day. Their temperatures never rise from bottom to top.",
+        "For each new day i, compare it with the day j on top. If day i is warmer, day j's wait is i - j: record it and pop.",
+        "Keep popping while the new day beats the top. When it does not, everything underneath is at least as warm, so stop.",
+        "Push day i so it can wait too. Days still on the stack at the end never see a warmer day, so they keep 0."
+      ],
+      "code": "stacks/next-greater",
+      "tracer": "stacks/next-greater",
+      "time": "O(n)",
+      "space": "O(n)"
+    }
+  ],
+  "conceptQuiz": [
+    {
+      "question": "Start with an empty stack. Push 4, push 9, push 2, pop, push 7, pop. Which value is on top now?",
+      "options": [
+        "4",
+        "7",
+        "9",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "After the three pushes the stack is 4, 9, 2. pop removes 2, push 7 gives 4, 9, 7, and the last pop removes 7. That leaves 4, 9 with 9 on top."
+    },
+    {
+      "question": "Why can't Valid Parentheses just count the openers and closers?",
+      "options": [
+        "Counting loses the order. In ([)] the counts balance, but the ) arrives while [ is the most recent unclosed opener.",
+        "Counting is slower than using a stack.",
+        "A counter can only hold positive numbers.",
+        "Counting works, but only for one kind of bracket at a time, so it needs three counters."
+      ],
+      "answer": 0,
+      "explanation": "Counts say how many brackets are open, not which one is open most recently. The stack's top is always that most recent one, and that is the bracket a closer has to match."
+    },
+    {
+      "question": "What happens if you pop an empty stack?",
+      "options": [
+        "It returns 0.",
+        "It returns the item that was popped last.",
+        "It quietly does nothing, in every language.",
+        "It is an underflow: there is nothing to remove. Python and Java throw an error and C++ is undefined, so check for empty first."
+      ],
+      "answer": 3,
+      "explanation": "An empty stack has no top to give back. What goes wrong depends on the language, so the safe habit is to test for empty before every pop or peek."
+    },
+    {
+      "question": "In Daily Temperatures, why does the stack hold indices rather than temperatures?",
+      "options": [
+        "Indices are smaller numbers, so the stack uses less memory.",
+        "An index gives you both the day and, through temps[j], its temperature. The answer needs the day gap i - j.",
+        "A stack of temperatures cannot hold repeated values.",
+        "The problem statement requires it."
+      ],
+      "answer": 1,
+      "explanation": "If you stored only temperatures you would know that a warmer day came, but not how many days ago the waiting day was. The index carries the position, and the temperature is one lookup away."
+    },
+    {
+      "question": "The monotonic stack code has a while loop inside a for loop. Why is it still O(n) overall?",
+      "options": [
+        "The while loop never runs more than twice per day.",
+        "Popping is free, so it does not count.",
+        "Every index is pushed once and popped at most once, so all the while-loop pops across the whole run add up to at most n.",
+        "The array is sorted, so the while loop exits at once."
+      ],
+      "answer": 2,
+      "explanation": "One day may pop many items, but each item can only be popped once in its life. Counting pops across the whole run gives at most n, so the total work is O(n), not O(n squared)."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Implement Queue using Stacks",
+      "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+      "difficulty": "easy",
+      "insight": "Pouring one stack into another reverses the order. What does reversing twice give you?"
+    },
+    {
+      "title": "Remove All Adjacent Duplicates In String",
+      "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/",
+      "difficulty": "easy",
+      "insight": "The top of the stack is the last letter you kept. Compare each new letter with it before deciding."
+    },
+    {
+      "title": "Next Greater Element I",
+      "url": "https://leetcode.com/problems/next-greater-element-i/",
+      "difficulty": "easy",
+      "insight": "It is the same pop-when-bigger pass as Daily Temperatures, but you record the value instead of the gap, and look answers up by number."
+    },
+    {
+      "title": "Evaluate Reverse Polish Notation",
+      "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+      "difficulty": "medium",
+      "insight": "Numbers wait on the stack, and an operator uses the two most recent ones. Mind the order for subtraction and division."
+    },
+    {
+      "title": "Removing Stars From a String",
+      "url": "https://leetcode.com/problems/removing-stars-from-a-string/",
+      "difficulty": "medium",
+      "insight": "A star deletes the character kept just before it, and the stack top is exactly that character."
+    },
+    {
+      "title": "Simplify Path",
+      "url": "https://leetcode.com/problems/simplify-path/",
+      "difficulty": "medium",
+      "insight": "Split the path on slashes: a folder name goes on the stack, and a double dot undoes the most recent one."
+    },
+    {
+      "title": "Car Fleet",
+      "url": "https://leetcode.com/problems/car-fleet/",
+      "difficulty": "medium",
+      "insight": "Sort cars by position, then compare arrival times starting from the car nearest the target. A slower car ahead holds up whoever catches it."
+    },
+    {
+      "title": "Largest Rectangle in Histogram",
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "difficulty": "hard",
+      "insight": "Keep bars on a stack in rising height. When a shorter bar arrives, each taller bar it pops has just found its right edge."
+    }
+  ]
+}

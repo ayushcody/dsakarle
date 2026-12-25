@@ -1,0 +1,180 @@
+{
+ "title": "Edit distance: insert, delete or replace",
+ "lesson": "dynamic-programming",
+ "short": "dynamic-programming/edit-distance",
+ "track": "edit-distance",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Afternoon at the hill fort (the Dynamic Programming film's world). The stone sign at the fort is five sandstone letter blocks that spell horse, but it should spell ros; Tara may insert, delete or replace a letter, and Arjun dares her to do it in the fewest edits. The letters fly onto the slate board in front of the wall and become the Stage's edit-distance table: horse down the side, ros across the top. One cell (dp[1][1]) at full pace, reading its three neighbours; the rest fast-forwards with a predict on the free match at dp[2][2]; the corner says 3, and the cheapest path back re-carves the sign: horse, rorse, rose, ros.",
+ "running_example": "The Stage's edit-distance preset 'horse to ros' (data/trace.json, 33 frames): 24 cells, corner 3. The path back and the edits on it (replace h with r, delete r, delete e) come from code/examples.py, each edit asserted equal to the one the trace's own say names for that cell.",
+ "signature": "s05: the sign is re-carved. The camera descends from the finished board to the five letter blocks in front of it while the cheapest path lights found-green on the board behind; on each edit its cell flashes coral and the sign changes: block h turns over to r, block r sinks into the ground, block e sinks; the three left slide together and glow found-green: ros.",
+ "look": "The hill fort in the afternoon: sandstone wall, the gate tower and its coral pennant, the valley below. The sign: five sandstone blocks with carved teal letters on the ground in front of the wall; the target ros as three pale ghost blocks with indigo letters. A slate board in a sandstone frame stands behind them: pale stone tiles, big mono numbers. Tara teal (horse, the rows), Arjun indigo (ros, the columns); the cell being filled coral with '?', the cells it reads amber with an amber arrow from the cheapest, free matches and the answer found-green, a deleted block error-red.",
+ "cost_source": "Time O(m · n) and space O(m · n) are the lesson template's (content/topics/dynamic-programming.json template.time/space). The template runs unique-paths, not edit distance, but its note gives the rule (time = states x work per state) and this table has the same m x n cells at O(1) each; 15 letter pairs (5 x 3) from code/examples.json, asserted equal to the trace's 15 'check' frames.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "The wrong sign",
+   "chapter": "The problem",
+   "visual": "Afternoon at the fort: the sign, five sandstone blocks h o r s e, on the ground in front of the wall; beside it the target, three ghost blocks r o s. Three tool chips appear as named: insert, delete, replace. Arjun's dare.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "The stone sign at the fort spells horse, but it should spell ros. Tara may insert a letter, delete one, or replace one.",
+     "delivery": "Warm, a touch amused at 'horse'; even and clear on the three tools."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Arjun",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Fewest edits wins, Tara. How few can you manage?",
+     "delivery": "A friendly dare, a little smug."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "The table",
+   "visual": "The letters fly from the blocks onto the slate board: horse down its side, ros across its top. Row 0 and column 0 count up: 0 1 2 3 and 0 1 2 3 4 5. The Stage's three rules appear as named: base, match, edit.",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      1
+     ],
+     "narration": "Put horse down the side, ros across the top. Each cell holds the fewest edits so far. Row zero and column zero count up: inserts or deletes only. Same letter: copy the diagonal, free. Different: one, plus the smallest neighbour.",
+     "delivery": "Clear and steady; a small beat before each rule."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "One cell",
+   "chapter": "One cell",
+   "visual": "Close on the top-left corner: dp[1][1] coral with '?', h against r; its three neighbours glow amber (diagonal 0, up 1, left 1); an arrow from the diagonal and 1 + 0 = 1 is written: a replace. Then faster, to dp[2][2]: o against o. Predict card on frame 10.",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      2,
+      3
+     ],
+     "narration": "Row one, column one: h against r. Different, so it reads three cells: diagonal zero, up one, left one. One plus the smallest: one edit, a replace.",
+     "delivery": "Unhurried, pointing with the voice at each cell."
+    },
+    {
+     "id": "s03b",
+     "frames": [
+      4,
+      10
+     ],
+     "narration": "Now faster. h against o needs two, h against s three. Row two: o against r, two. Then o meets o. Copy the diagonal, or add one?",
+     "delivery": "Brisk and rhythmic; slow down for a real question at the end."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Fast-forward",
+   "chapter": "Fast-forward",
+   "visual": "The answer: copy the diagonal, 1, in found-green. Then the rest fast-forwards with the step counter, r meets r and s meets s for free, until the corner lands on 3.",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      11,
+      11
+     ],
+     "gap_before": 2.5,
+     "narration": "Copy the diagonal: one. Matching letters cost nothing.",
+     "delivery": "The answer, pleased and plain."
+    },
+    {
+     "id": "s04b",
+     "frames": [
+      12,
+      31
+     ],
+     "narration": "Then row by row, the same two rules: r meets r, s meets s, both free; every other cell pays one, plus its cheapest neighbour.",
+     "delivery": "Brisk and rhythmic, a smile."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Three edits",
+   "chapter": "Three edits",
+   "visual": "SIGNATURE: the corner 3 turns found-green; the cheapest path back lights on the board; the camera descends to the sign: h turns over to r, block r sinks, block e sinks, and the three left slide together: ros, found-green. Tara's line. Cost card: 15 letter pairs, one cell each; O(m · n) time and space.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      32,
+      32
+     ],
+     "narration": "The corner says three. Follow the cheapest path back, and the sign changes: replace h with r, delete r, delete e.",
+     "delivery": "Calm, a little wonder; one beat per edit."
+    },
+    {
+     "id": "s05b",
+     "speaker": "Tara",
+     "frames": [
+      32,
+      32
+     ],
+     "narration": "Three changes, and the sign says ros!",
+     "delivery": "Delighted, reading the sign."
+    },
+    {
+     "id": "s05c",
+     "frames": [
+      32,
+      32
+     ],
+     "narration": "One cell per pair of letters, each filled once: O of m times n time and space.",
+     "delivery": "Calm, plain; a small pause at the colon."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the fort at dusk, the sign reading ros and the board behind: 'Step through it yourself' with the Stage track name 'Edit distance: insert, delete or replace'.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      32,
+      32
+     ],
+     "narration": "Your turn. Open the Stage, pick Edit distance, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

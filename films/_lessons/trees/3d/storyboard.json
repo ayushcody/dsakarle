@@ -1,0 +1,323 @@
+{
+ "id": "trees",
+ "kind": "lesson",
+ "title": "Binary Trees",
+ "lesson": "trees",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "On lantern-festival night in the forest, Tara must call the festival crew up for the photo row by row, but each person knows only their own (at most two) helpers and she knows only the head (the lesson hook). Two tools come first (recursion from the nesting dolls, the queue from the ticket counter). A family tree drawn upside down gives the idea and the click line, then the lanterns become the site's picture (root, children, leaf, null, subtree). The Depth-first track runs pre-order on 7, 2, 9, 5, 1, null, 4 with a predict pause. Then the hook is answered: with a queue, the tree's lanterns light level by level (3; 9 and 20; 15 and 7). Cost, the Maximum depth track, three traps, spot it, and a recap with a self-test close the night.",
+ "running_example": "dfs (main): values [7,2,9,5,1,null,4], pre-order -> [7,2,5,1,9,4], stack peaks at 3, predict on trace frame 8 (output [7,2,5], answer 1). level: [3,9,20,null,null,15,7] -> [[3],[9,20],[15,7]], sizes 1,2,2. depth: 3. Orders of the shape tree, the crash, the recursion limit, the cost figures and the self-test: code/examples.json.",
+ "signature": "s06: night falls over the forest clearing and the crew tree's paper lanterns light level by level, ring by ring, as Tara's waiting line serves each row: 3, then 9 and 20 together, then 15 and 7.",
+ "look": "A forest clearing beside the hill village: tall paper trees in layers, a giant old festival tree with ropes and paper lanterns, a wooden bench and a photo frame stand, fireflies at night. Mood arc: golden dusk (s01-s05) -> blue evening as the lanterns light (s06) -> lantern-lit night (s07-s11). Dark theme: a blue moonlit night with every set lit by lanterns, the ground mid-dark. Role colours: focus coral, Tara teal, Arjun indigo, lit lanterns amber, answers found green, mistakes error red.",
+ "main_track": "dfs",
+ "trace": {
+  "dfs": "../data/dfs/trace.json",
+  "level": "../data/level/trace.json",
+  "depth": "../data/depth/trace.json"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Call them row by row",
+   "beat": "cold open",
+   "visual": "Dusk in the forest clearing on lantern-festival night. The crew stands in a loose crowd under the giant old tree; Tara holds a clipboard and can see only the festival head. Unlit paper lanterns hang in the branches. The question stays open under the title.",
+   "beats": [
+    {
+     "id": "s01a",
+     "speaker": "narrator",
+     "narration": "Tonight is the lantern festival in the forest, and Tara must call the crew up for the photo, row by row: the festival head, then her helpers, then theirs. But nobody holds the whole chart. Each person knows only who reports to them... at most two people.",
+     "delivery": "Warm storyteller, unhurried; a little lift on 'row by row', slow down on 'nobody holds the whole chart', a short pause before 'at most two people'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "narration": "I only know the head! How do I reach everyone, one row at a time?",
+     "delivery": "Curious and a bit worried, quick; stress 'only' and 'one row', rising at the end."
+    },
+    {
+     "id": "s01c",
+     "speaker": "narrator",
+     "narration": "Hold on to that question. By the time the lanterns are lit, you'll know exactly how she does it.",
+     "delivery": "Warm and encouraging, a gentle promise; small pause after 'question', smile on 'lanterns are lit'."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "What you need first",
+   "beat": "prereqs",
+   "visual": "Tool 1: the nesting dolls (callback to Recursion): each doll opens to a smaller one, the smallest says 1 and the answers flow back up. Tool 2: the ticket counter line (callback to Queues): join at the back, leave from the front. Each tool card drops into Tara's satchel.",
+   "beats": [
+    {
+     "id": "s02a",
+     "speaker": "narrator",
+     "narration": "Before the festival, two tools. First, recursion. Remember the nesting dolls? Each doll asks the same question of the smaller doll inside. The smallest answers straight away... and the answers flow back up.",
+     "delivery": "Friendly teacher; light on 'two tools', stress 'same question', a thinking pause before 'and the answers flow back up'."
+    },
+    {
+     "id": "s02b",
+     "speaker": "narrator",
+     "narration": "Second, a queue. Remember the ticket counter? You join at the back, and you're served from the front. Whoever has waited longest goes next: first in, first out.",
+     "delivery": "Brisk and clear; stress 'back' and 'front', slow and even on 'first in, first out'."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "A tree, upside down",
+   "beat": "idea",
+   "visual": "The giant tree's crew becomes a family tree hung upside down on ropes: Grandma's lantern at the top, two below, theirs below. Arjun flips a small paper tree over in his hands. Then Tara holds only the top rope; she walks down left or right one step at a time. The click line lands; each branch's top glows as the root of its own smaller tree.",
+   "beats": [
+    {
+     "id": "s03a",
+     "speaker": "narrator",
+     "narration": "Picture a family tree, drawn upside down: Grandma at the top, her children under her, and their children under them. Computer scientists draw every tree this way, with the root at the top... and the leaves at the bottom.",
+     "delivery": "Calm, painting a picture; a small pause after 'upside down', amused on 'the root at the top', a beat before 'and the leaves'."
+    },
+    {
+     "id": "s03b",
+     "speaker": "Arjun",
+     "narration": "So it's a real tree, flipped over. The root's up in the sky now!",
+     "delivery": "Playful, steady, pleased with the joke; stress 'flipped', grin on 'up in the sky'."
+    },
+    {
+     "id": "s03c",
+     "speaker": "narrator",
+     "narration": "Exactly. And you hold only the root. To reach anyone else, you walk down from it, left or right, one step at a time. Now, here's the key... every node is the root of its own smaller tree. So a question about the whole tree is the same question, asked of its left child and its right child.",
+     "delivery": "Warm, then slower and weightier from 'here's the key'; pause at the ellipsis, stress 'every node' and 'same question'."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Name it: a binary tree",
+   "beat": "name it",
+   "visual": "The lanterns morph into the site's picture: nodes 3, 9, 20, 15, 7 with links; pills for root, left and right child, 'parent of 15 and 7', leaf, null children shown as small grey stubs; the subtree under 20 gets a coral outline.",
+   "beats": [
+    {
+     "id": "s04a",
+     "speaker": "narrator",
+     "narration": "This picture is called a binary tree. Each circle is a node, holding a value. Three is the root: it has no parent. Every node has a left child and a right child... at most two. Twenty is the parent of fifteen and seven.",
+     "delivery": "Clear and steady, naming things one by one; stress 'binary', 'root', 'at most two'; small pause before 'at most two'."
+    },
+    {
+     "id": "s04b",
+     "speaker": "narrator",
+     "narration": "A node with no children, like fifteen, is a leaf. Both its left and its right are null: empty. And twenty, with everything below it, is a subtree, a whole tree of its own.",
+     "delivery": "Gentle and precise; stress 'leaf' and 'null', a light turn on 'a whole tree of its own'."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Watch it run: depth first",
+   "beat": "watch it run",
+   "visual": "The Stage's depth-first track, pre-order preset 7, 2, 9, 5, 1, null, 4 (data/dfs/trace.json). Coral focus ring on the current node, a call-stack column of sticky notes on the right, the output row of six cells at the bottom. Predict pause on trace frame 8 (output 7, 2, 5). The right side fast-forwards; the answer row lights green.",
+   "beats": [
+    {
+     "id": "s05a",
+     "speaker": "narrator",
+     "narration": "Let's walk a tree, depth first. Its root is seven. The rule is pre-order: write a node down the moment you arrive, then go left, then go right. So we call the function on seven, and write seven. The call stack is one deep.",
+     "delivery": "Steady, walking through it; stress 'pre-order' and 'the moment you arrive', even pace on 'then go left, then go right'."
+    },
+    {
+     "id": "s05b",
+     "speaker": "narrator",
+     "narration": "Go left, to two, and write it. Left again, to five, and write it. The stack is three deep now. Five's left child is null, so that call returns at once. Its right is null too. Five is finished, so we pop back up to two.",
+     "delivery": "Brisk, rhythmic, like footsteps; stress 'null', and a small drop on 'pop back up to two'."
+    },
+    {
+     "id": "s05c",
+     "speaker": "narrator",
+     "narration": "Now you try. The output so far is seven, two, five. Which node gets written next? Pause, and pick one.",
+     "delivery": "Playful challenge; slow and clear on 'seven, two, five', inviting pause before 'Pause, and pick one'."
+    },
+    {
+     "id": "s05d",
+     "speaker": "narrator",
+     "narration": "One. Two's left side is done, so it goes right, to one, and writes it. One has two null children, so it returns, and two is finished as well. Back at seven, the stack is one deep again.",
+     "delivery": "Pleased reveal on 'One', then calm and clear; stress 'right', a settling tone on 'one deep again'.",
+     "gap_before": 2.5
+    },
+    {
+     "id": "s05e",
+     "speaker": "narrator",
+     "narration": "The right side works the same way: nine, then its only child, four. The output is seven, two, five, one, nine, four... and the stack is empty.",
+     "delivery": "Lighter and quicker, wrapping up; read the six numbers evenly, a satisfied pause before 'and the stack is empty'."
+    },
+    {
+     "id": "s05f",
+     "speaker": "Tara",
+     "narration": "It went all the way down the left before it ever touched nine!",
+     "delivery": "Excited realisation, genuinely surprised; stress 'all the way down', rising on 'nine'."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Lanterns, level by level",
+   "beat": "signature (the hook answered)",
+   "visual": "SIGNATURE: night falls. The crew tree is the level preset 3, 9, 20, null, null, 15, 7 (data/level/trace.json), hung with paper lanterns. Tara keeps a waiting line of lantern tags on a bench (the queue, front and back). Each level's lanterns light together in a ring of warm light as it is served: 3; then 9 and 20; then 15 and 7. Rows read out as three lit rings.",
+   "beats": [
+    {
+     "id": "s06a",
+     "speaker": "narrator",
+     "narration": "Now, back to Tara's question. Depth first dives down one branch, so it can't give her rows. For rows, she needs a waiting line... a queue. She puts the festival head, three, into the line.",
+     "delivery": "Warm, returning to the story; stress 'can't', a small pause before 'a queue', gentle on 'three'."
+    },
+    {
+     "id": "s06b",
+     "speaker": "narrator",
+     "narration": "Each round, she counts who's waiting: that's the whole row. Size is one. She takes three off the front, lights its lantern, and puts its children, nine and twenty, at the back.",
+     "delivery": "Clear and steady; stress 'counts' and 'whole row', even rhythm through 'takes, lights, puts'."
+    },
+    {
+     "id": "s06c",
+     "speaker": "narrator",
+     "narration": "Now size is two. Nine comes off: a leaf, so nobody new joins. Twenty comes off, and fifteen and seven join the back. Two lanterns glow together... and the second row is lit.",
+     "delivery": "Building wonder; quick on the moves, then slow and soft on 'Two lanterns glow together', pause at the ellipsis."
+    },
+    {
+     "id": "s06d",
+     "speaker": "narrator",
+     "narration": "Size is two again: fifteen, then seven. The line is empty, and the whole tree is lit, row by row. Three. Nine and twenty. Fifteen and seven.",
+     "delivery": "Quiet triumph; slow down for the three rows, with a clear pause after each one."
+    },
+    {
+     "id": "s06e",
+     "speaker": "Arjun",
+     "narration": "And nobody from the third row sneaked in early. Neat!",
+     "delivery": "Playful and impressed, steady; grin on 'sneaked in early', bright on 'Neat'."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "What it costs",
+   "beat": "slow vs smart",
+   "visual": "Two trees side by side: a bushy balanced one and a single long chain. Visit counter (every node once). Then the call stack grows as a column of sticky notes: 10 notes for the balanced tree of 1,023 nodes, a tower that runs off the top for the chain of 1,023. O(n) time, O(h) space; the queue holds one row (O(width)).",
+   "beats": [
+    {
+     "id": "s07a",
+     "speaker": "narrator",
+     "narration": "How much work was that? Every node is entered once and written once. Six nodes, six visits. A thousand nodes, a thousand visits. That's linear time: O of n.",
+     "delivery": "Matter-of-fact and friendly; stress 'once', even on the pairs, a short pause before 'O of n'."
+    },
+    {
+     "id": "s07b",
+     "speaker": "narrator",
+     "narration": "The memory is the call stack, and it's only as deep as the tree is tall. A balanced tree of one thousand and twenty-three nodes is just ten levels tall. In one long chain, the same nodes are one thousand and twenty-three tall. That's O of h space. Level order's queue holds one row instead.",
+     "delivery": "Thoughtful, with contrast; stress 'ten', a pause at the ellipsis, then weight on 'one thousand and twenty-three tall'; lighter on the last sentence."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "The other track: maximum depth",
+   "beat": "other tracks",
+   "visual": "The Stage's Maximum depth track on 3, 9, 20, 15, 7 (data/depth/trace.json): each leaf shows 0 and 0 coming up from its null stubs and returns 1; 20 returns 2; the root returns 3. Formula docked at the bottom: 1 + max(left, right).",
+   "beats": [
+    {
+     "id": "s08a",
+     "speaker": "narrator",
+     "narration": "The Stage has one more track: maximum depth. Each node asks its two children how deep they go, takes the deeper answer, and adds one. A leaf hears zero and zero, so it says one. Twenty hears one and one, and says two. And the root says three.",
+     "delivery": "Clear and a little playful, like a call and response; stress 'deeper' and 'adds one', even pace on the three answers."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Three traps",
+   "beat": "traps",
+   "visual": "Trap 1: no null check: the walk writes 3 and 9, then steps into 9's empty left and crashes (error red); fixed by the null check line first (found green). Trap 2: the write line in the wrong place gives 9, 3, 15, 20, 7 instead of pre-order 3, 9, 20, 15, 7. Trap 3: a chain of 5,000 nodes passes Python's limit of 1,000 calls: RecursionError; fixed with your own stack.",
+   "beats": [
+    {
+     "id": "s09a",
+     "speaker": "narrator",
+     "narration": "Now, three traps. First, forgetting the null check. This walk writes three, then nine... then steps into nine's empty left child, and asks it for a value. There's nothing there, so it crashes. Start every tree function with: if the node is null, return.",
+     "delivery": "Serious but warm; a little dread at the ellipsis, stress 'crashes', then confident and clear on the fix."
+    },
+    {
+     "id": "s09b",
+     "speaker": "narrator",
+     "narration": "Second, mixing up the orders. Pre-order writes a node before its children: three, nine, twenty, fifteen, seven. Move that one write line between the two calls, and you get in-order: nine, three, fifteen, twenty, seven. Same tree, a different list.",
+     "delivery": "Careful, comparing; read each list evenly, stress 'one write line', a turn on 'a different list'."
+    },
+    {
+     "id": "s09c",
+     "speaker": "narrator",
+     "narration": "Third, a very tall tree. Python stops at about a thousand nested calls, so a chain of five thousand nodes raises a RecursionError. For trees that tall, keep your own stack and use a loop instead.",
+     "delivery": "Calm and practical; stress 'a thousand' and 'five thousand', clear and reassuring on the fix."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Spot it",
+   "beat": "spot it",
+   "visual": "Problem cards sort into 'reach for it' (Maximum Depth of Binary Tree, Binary Tree Level Order Traversal, Invert Binary Tree) and 'not this' (kept sorted for fast lookup: a search tree; always the smallest next: a heap; things that loop back: a graph with a visited set).",
+   "beats": [
+    {
+     "id": "s10a",
+     "speaker": "narrator",
+     "narration": "So when do you reach for this? When you're handed the root of a tree, or a hierarchy, like folders. When a node's answer comes from its two children, like Maximum Depth, or Invert Binary Tree. Or when it says level by level.",
+     "delivery": "Confident, listing; a light stress on each problem name, a breath at each comma."
+    },
+    {
+     "id": "s10b",
+     "speaker": "narrator",
+     "narration": "Not when values must stay sorted for fast lookups: that's a binary search tree. Not when you always need the smallest next: that's a heap. And not when things loop back, like a grid... that's a graph.",
+     "delivery": "Steady contrast; stress each 'not', a pause before 'that's a graph'."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Recap and your turn",
+   "beat": "recap + self-test + end",
+   "visual": "Night; every lantern in the tree is lit. Three recap lines with the two tool cards (Recursion, Queue). Tara's self-test: a chain of five nodes, each with only a left child; held pause; the stack of five sticky notes builds. End card 'Your turn' with the Depth-first track named.",
+   "beats": [
+    {
+     "id": "s11a",
+     "speaker": "narrator",
+     "narration": "The photo's done, and here's what Tara learned. You hold only the root, and every node is the root of a smaller tree. Depth first dives down one branch, using recursion. And level by level uses a queue, one row at a time.",
+     "delivery": "Warm and satisfied, summing up; a small pause after 'learned', even weight on each of the three lines."
+    },
+    {
+     "id": "s11b",
+     "speaker": "Tara",
+     "narration": "My turn! Five nodes in a chain, each with only a left child. How deep does the stack get?",
+     "delivery": "Excited, teasing; stress 'My turn', slow on 'only a left child', rising question."
+    },
+    {
+     "id": "s11c",
+     "speaker": "narrator",
+     "narration": "Pause the video, and work it out.",
+     "delivery": "Gentle and inviting; slow, with a pause after 'video'."
+    },
+    {
+     "id": "s11d",
+     "speaker": "narrator",
+     "narration": "Five. Each call waits for the one below it, so all five are on the stack at once. For a chain, the stack is as deep as the tree has nodes. Now step through it yourself, on the depth-first track.",
+     "delivery": "Clear reveal on 'Five', then calm explanation; warm and encouraging on the last sentence.",
+     "gap_before": 2.0
+    }
+   ]
+  }
+ ]
+}

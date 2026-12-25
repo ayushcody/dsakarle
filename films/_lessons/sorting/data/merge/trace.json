@@ -1,0 +1,5613 @@
+{
+  "tracer": "sorting/merge-sort",
+  "title": "Merge sort",
+  "label": "Merge sort",
+  "lesson": "sorting",
+  "anchors": {
+    "init": "Make an empty buffer, then sort the whole row",
+    "base": "One number is already sorted: stop",
+    "split": "Split the range in half and sort each half",
+    "merge": "Start merging: i, j on the fronts, k on the buffer",
+    "take": "Take the smaller front number (ties go left)",
+    "drain": "One half is used up: copy the rest of the other",
+    "copy": "Copy the merged run back into nums",
+    "done": "Return the sorted numbers"
+  },
+  "vars": [
+    {
+      "name": "lo",
+      "role": "ptrA"
+    },
+    {
+      "name": "mid",
+      "role": "focus"
+    },
+    {
+      "name": "hi",
+      "role": "ptrB"
+    },
+    {
+      "name": "i",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "role": "ptrB"
+    },
+    {
+      "name": "k",
+      "role": "focus"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Eight numbers",
+    "value": {
+      "nums": [
+        5,
+        2,
+        4,
+        7,
+        1,
+        3,
+        2,
+        6
+      ]
+    }
+  },
+  "result": [
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": null
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": null,
+        "hi": null,
+        "mid": null,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Sort all 8 numbers (indexes 0 to 7). The merged buffer starts empty and is as long as nums.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "lo",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "mid",
+                  "index": 3,
+                  "role": "focus"
+                },
+                {
+                  "name": "hi",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "ptr:mid",
+                  "text": "left ends here"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Split indexes 0 to 7 at mid = 3: left half 0 to 3, right half 4 to 7.",
+      "at": "split"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "lo",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "mid",
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "name": "hi",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "ptr:mid",
+                  "text": "left ends here"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "mid": 1,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Split indexes 0 to 3 at mid = 1: left half 0 to 1, right half 2 to 3.",
+      "at": "split"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "lo",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "mid",
+                  "index": 0,
+                  "role": "focus"
+                },
+                {
+                  "name": "hi",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "ptr:mid",
+                  "text": "left ends here"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "mid": 0,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Split indexes 0 to 1 at mid = 0: left half 0 to 0, right half 1 to 1. Each half is one number.",
+      "at": "split"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 0,
+        "mid": null,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Index 0 is a range of one number, 5. One number is already sorted, so this stops here. So does every one-number range.",
+      "at": "base"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "left half"
+                },
+                {
+                  "target": "cell:1",
+                  "text": "right half"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "mid": 0,
+        "i": 0,
+        "j": 1,
+        "k": 0
+      },
+      "say": "Both halves are sorted. Merge them: i leads the left half, j the right, k is the next free slot in the buffer.",
+      "at": "merge",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 5, right has 2. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Right",
+        "why": "2 is smaller than 5. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "mid": 0,
+        "i": 0,
+        "j": 2,
+        "k": 1
+      },
+      "say": "Left 5 vs right 2: 2 is smaller, so 2 goes into buffer slot 0.",
+      "at": "take"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                5,
+                2,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "mid": 0,
+        "i": 1,
+        "j": 2,
+        "k": 2
+      },
+      "say": "Left still has 5. The other half is used up and these are already in order, so copy them straight in.",
+      "at": "drain"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 1,
+        "mid": 0,
+        "i": null,
+        "j": null,
+        "k": 2
+      },
+      "say": "Copy the buffer back into nums. Indexes 0 to 1 are now sorted: [2, 5].",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "lo",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "mid",
+                  "index": 2,
+                  "role": "focus"
+                },
+                {
+                  "name": "hi",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "ptr:mid",
+                  "text": "left ends here"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 2,
+        "hi": 3,
+        "mid": 2,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Split indexes 2 to 3 at mid = 2: left half 2 to 2, right half 3 to 3. Each half is one number.",
+      "at": "split"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:2",
+                  "text": "left half"
+                },
+                {
+                  "target": "cell:3",
+                  "text": "right half"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 2,
+        "hi": 3,
+        "mid": 2,
+        "i": 2,
+        "j": 3,
+        "k": 2
+      },
+      "say": "Both halves are sorted. Merge them: i leads the left half, j the right, k is the next free slot in the buffer.",
+      "at": "merge",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 4, right has 7. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "4 is smaller than 7. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                4,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 2,
+        "hi": 3,
+        "mid": 2,
+        "i": 3,
+        "j": 3,
+        "k": 3
+      },
+      "say": "Left 4 vs right 7: 4 is smaller, so 4 goes into buffer slot 2.",
+      "at": "take"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                4,
+                7,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 2,
+        "hi": 3,
+        "mid": 2,
+        "i": 3,
+        "j": 4,
+        "k": 4
+      },
+      "say": "Right still has 7. The other half is used up and these are already in order, so copy them straight in.",
+      "at": "drain"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                4,
+                7,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 2,
+        "hi": 3,
+        "mid": 2,
+        "i": null,
+        "j": null,
+        "k": 4
+      },
+      "say": "Copy the buffer back into nums. Indexes 2 to 3 are now sorted: [4, 7].",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "left half"
+                },
+                {
+                  "target": "cell:2",
+                  "text": "right half"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "mid": 1,
+        "i": 0,
+        "j": 2,
+        "k": 0
+      },
+      "say": "Both halves are sorted. Merge them: i leads the left half, j the right, k is the next free slot in the buffer.",
+      "at": "merge",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 2, right has 4. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "2 is smaller than 4. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "mid": 1,
+        "i": 1,
+        "j": 2,
+        "k": 1
+      },
+      "say": "Left 2 vs right 4: 2 is smaller, so 2 goes into buffer slot 0.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 5, right has 4. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Right",
+        "why": "4 is smaller than 5. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                4,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "mid": 1,
+        "i": 1,
+        "j": 3,
+        "k": 2
+      },
+      "say": "Left 5 vs right 4: 4 is smaller, so 4 goes into buffer slot 1.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 5, right has 7. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "5 is smaller than 7. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                4,
+                5,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "mid": 1,
+        "i": 2,
+        "j": 3,
+        "k": 3
+      },
+      "say": "Left 5 vs right 7: 5 is smaller, so 5 goes into buffer slot 2.",
+      "at": "take"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                5,
+                4,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "mid": 1,
+        "i": 2,
+        "j": 4,
+        "k": 4
+      },
+      "say": "Right still has 7. The other half is used up and these are already in order, so copy them straight in.",
+      "at": "drain"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 3
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 3,
+        "mid": 1,
+        "i": null,
+        "j": null,
+        "k": 4
+      },
+      "say": "Copy the buffer back into nums. Indexes 0 to 3 are now sorted: [2, 4, 5, 7].",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "lo",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "mid",
+                  "index": 5,
+                  "role": "focus"
+                },
+                {
+                  "name": "hi",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "ptr:mid",
+                  "text": "left ends here"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Split indexes 4 to 7 at mid = 5: left half 4 to 5, right half 6 to 7.",
+      "at": "split"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "lo",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "mid",
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "name": "hi",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "ptr:mid",
+                  "text": "left ends here"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 4,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Split indexes 4 to 5 at mid = 4: left half 4 to 4, right half 5 to 5. Each half is one number.",
+      "at": "split"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:4",
+                  "text": "left half"
+                },
+                {
+                  "target": "cell:5",
+                  "text": "right half"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 4,
+        "i": 4,
+        "j": 5,
+        "k": 4
+      },
+      "say": "Both halves are sorted. Merge them: i leads the left half, j the right, k is the next free slot in the buffer.",
+      "at": "merge",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 1, right has 3. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "1 is smaller than 3. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 5,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 4,
+        "i": 5,
+        "j": 5,
+        "k": 5
+      },
+      "say": "Left 1 vs right 3: 1 is smaller, so 1 goes into buffer slot 4.",
+      "at": "take"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                3,
+                null,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 4,
+        "i": 5,
+        "j": 6,
+        "k": 6
+      },
+      "say": "Right still has 3. The other half is used up and these are already in order, so copy them straight in.",
+      "at": "drain"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                3,
+                null,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 5
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 5,
+        "mid": 4,
+        "i": null,
+        "j": null,
+        "k": 6
+      },
+      "say": "Copy the buffer back into nums. Indexes 4 to 5 are now sorted: [1, 3].",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "lo",
+                  "index": 6,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "mid",
+                  "index": 6,
+                  "role": "focus"
+                },
+                {
+                  "name": "hi",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "ptr:mid",
+                  "text": "left ends here"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 6,
+        "hi": 7,
+        "mid": 6,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Split indexes 6 to 7 at mid = 6: left half 6 to 6, right half 7 to 7. Each half is one number.",
+      "at": "split"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:6",
+                  "text": "left half"
+                },
+                {
+                  "target": "cell:7",
+                  "text": "right half"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 6,
+        "hi": 7,
+        "mid": 6,
+        "i": 6,
+        "j": 7,
+        "k": 6
+      },
+      "say": "Both halves are sorted. Merge them: i leads the left half, j the right, k is the next free slot in the buffer.",
+      "at": "merge",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 2, right has 6. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "2 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                2,
+                null
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 7,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 6,
+        "hi": 7,
+        "mid": 6,
+        "i": 7,
+        "j": 7,
+        "k": 7
+      },
+      "say": "Left 2 vs right 6: 2 is smaller, so 2 goes into buffer slot 6.",
+      "at": "take"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                2,
+                6
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 6,
+        "hi": 7,
+        "mid": 6,
+        "i": 7,
+        "j": 8,
+        "k": 8
+      },
+      "say": "Right still has 6. The other half is used up and these are already in order, so copy them straight in.",
+      "at": "drain"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "changed"
+                },
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                2,
+                6
+              ],
+              "window": {
+                "start": 6,
+                "end": 7
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 6,
+        "hi": 7,
+        "mid": 6,
+        "i": null,
+        "j": null,
+        "k": 8
+      },
+      "say": "Copy the buffer back into nums. Indexes 6 to 7 are now sorted: [2, 6].",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:4",
+                  "text": "left half"
+                },
+                {
+                  "target": "cell:6",
+                  "text": "right half"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "i": 4,
+        "j": 6,
+        "k": 4
+      },
+      "say": "Both halves are sorted. Merge them: i leads the left half, j the right, k is the next free slot in the buffer.",
+      "at": "merge",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 1, right has 2. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "1 is smaller than 2. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 5,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "i": 5,
+        "j": 6,
+        "k": 5
+      },
+      "say": "Left 1 vs right 2: 1 is smaller, so 1 goes into buffer slot 4.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 3, right has 2. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Right",
+        "why": "2 is smaller than 3. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                2,
+                null,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 6,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "i": 5,
+        "j": 7,
+        "k": 6
+      },
+      "say": "Left 3 vs right 2: 2 is smaller, so 2 goes into buffer slot 5.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 3, right has 6. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "3 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                2,
+                3,
+                null
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 7,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "i": 6,
+        "j": 7,
+        "k": 7
+      },
+      "say": "Left 3 vs right 6: 3 is smaller, so 3 goes into buffer slot 6.",
+      "at": "take"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                3,
+                2,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "i": 6,
+        "j": 8,
+        "k": 8
+      },
+      "say": "Right still has 6. The other half is used up and these are already in order, so copy them straight in.",
+      "at": "drain"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                },
+                {
+                  "index": 6,
+                  "role": "changed"
+                },
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 4,
+                "end": 7
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 4,
+        "hi": 7,
+        "mid": 5,
+        "i": null,
+        "j": null,
+        "k": 8
+      },
+      "say": "Copy the buffer back into nums. Indexes 4 to 7 are now sorted: [1, 2, 3, 6].",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "cell:0",
+                  "text": "left half"
+                },
+                {
+                  "target": "cell:4",
+                  "text": "right half"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 0,
+        "j": 4,
+        "k": 0
+      },
+      "say": "Both halves are sorted. Merge them: i leads the left half, j the right, k is the next free slot in the buffer.",
+      "at": "merge",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 2, right has 1. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Right",
+        "why": "1 is smaller than 2. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 0,
+        "j": 5,
+        "k": 1
+      },
+      "say": "Left 2 vs right 1: 1 is smaller, so 1 goes into buffer slot 0.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 2, right has 2. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "They tie, and the left one wins. Taking left first keeps equal numbers in their original order, which is what makes merge sort stable.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 2,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 1,
+        "j": 5,
+        "k": 2
+      },
+      "say": "Left 2 and right 2 tie, so the left one goes first. That keeps equal numbers in order.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 4, right has 2. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Right",
+        "why": "2 is smaller than 4. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 6,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                2,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 3,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 1,
+        "j": 6,
+        "k": 3
+      },
+      "say": "Left 4 vs right 2: 2 is smaller, so 2 goes into buffer slot 2.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 4, right has 3. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Right",
+        "why": "3 is smaller than 4. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                null,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 1,
+        "j": 7,
+        "k": 4
+      },
+      "say": "Left 4 vs right 3: 3 is smaller, so 3 goes into buffer slot 3.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 4, right has 6. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "4 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                null,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 5,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 2,
+        "j": 7,
+        "k": 5
+      },
+      "say": "Left 4 vs right 6: 4 is smaller, so 4 goes into buffer slot 4.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 5, right has 6. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Left",
+        "why": "5 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "j",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 7,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                5,
+                null,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 6,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 3,
+        "j": 7,
+        "k": 6
+      },
+      "say": "Left 5 vs right 6: 5 is smaller, so 5 goes into buffer slot 5.",
+      "at": "take",
+      "predict": {
+        "tag": "which-goes-first",
+        "kind": "choice",
+        "prompt": "Left has 7, right has 6. Which goes into the buffer next?",
+        "options": [
+          "Left",
+          "Right"
+        ],
+        "answer": "Right",
+        "why": "6 is smaller than 7. Both halves are sorted, so the smaller front number is the smallest one left.",
+        "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrA"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                5,
+                6,
+                null
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "k",
+                  "index": 7,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 6,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 3,
+        "j": 8,
+        "k": 7
+      },
+      "say": "Left 7 vs right 6: 6 is smaller, so 6 goes into buffer slot 6.",
+      "at": "take"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                2,
+                4,
+                5,
+                7,
+                1,
+                2,
+                3,
+                6
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                },
+                {
+                  "index": 7,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": 4,
+        "j": 8,
+        "k": 8
+      },
+      "say": "Left still has 7. The other half is used up and these are already in order, so copy them straight in.",
+      "at": "drain"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              },
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                },
+                {
+                  "index": 6,
+                  "role": "changed"
+                },
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 7
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": 0,
+        "hi": 7,
+        "mid": 3,
+        "i": null,
+        "j": null,
+        "k": 8
+      },
+      "say": "Copy the buffer back into nums. Indexes 0 to 7 are now sorted: [1, 2, 2, 3, 4, 5, 6, 7].",
+      "at": "copy"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "nums",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                2,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "window": null,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                },
+                {
+                  "index": 7,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "merged buffer",
+            "scene": {
+              "kind": "array",
+              "label": "merged",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "lo": null,
+        "hi": null,
+        "mid": null,
+        "i": null,
+        "j": null,
+        "k": null
+      },
+      "say": "Every merge is finished. The whole row is sorted: [1, 2, 2, 3, 4, 5, 6, 7].",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Make an empty buffer, then sort the whole row",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "split",
+      "rule": "Split the range in half and sort each half",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "at": "base",
+      "rule": "One number is already sorted: stop",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "merge",
+      "rule": "Start merging: i, j on the fronts, k on the buffer",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "take",
+      "rule": "Take the smaller front number (ties go left)",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "drain",
+      "rule": "One half is used up: copy the rest of the other",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the merged run back into nums",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "split",
+      "rule": "Split the range in half and sort each half",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "merge",
+      "rule": "Start merging: i, j on the fronts, k on the buffer",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "take",
+      "rule": "Take the smaller front number (ties go left)",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "drain",
+      "rule": "One half is used up: copy the rest of the other",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the merged run back into nums",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "merge",
+      "rule": "Start merging: i, j on the fronts, k on the buffer",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "take",
+      "rule": "Take the smaller front number (ties go left)",
+      "from": 15,
+      "to": 17
+    },
+    {
+      "at": "drain",
+      "rule": "One half is used up: copy the rest of the other",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the merged run back into nums",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "split",
+      "rule": "Split the range in half and sort each half",
+      "from": 20,
+      "to": 21
+    },
+    {
+      "at": "merge",
+      "rule": "Start merging: i, j on the fronts, k on the buffer",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "take",
+      "rule": "Take the smaller front number (ties go left)",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "drain",
+      "rule": "One half is used up: copy the rest of the other",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the merged run back into nums",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "split",
+      "rule": "Split the range in half and sort each half",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "merge",
+      "rule": "Start merging: i, j on the fronts, k on the buffer",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "take",
+      "rule": "Take the smaller front number (ties go left)",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "drain",
+      "rule": "One half is used up: copy the rest of the other",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the merged run back into nums",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "merge",
+      "rule": "Start merging: i, j on the fronts, k on the buffer",
+      "from": 31,
+      "to": 31
+    },
+    {
+      "at": "take",
+      "rule": "Take the smaller front number (ties go left)",
+      "from": 32,
+      "to": 34
+    },
+    {
+      "at": "drain",
+      "rule": "One half is used up: copy the rest of the other",
+      "from": 35,
+      "to": 35
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the merged run back into nums",
+      "from": 36,
+      "to": 36
+    },
+    {
+      "at": "merge",
+      "rule": "Start merging: i, j on the fronts, k on the buffer",
+      "from": 37,
+      "to": 37
+    },
+    {
+      "at": "take",
+      "rule": "Take the smaller front number (ties go left)",
+      "from": 38,
+      "to": 44
+    },
+    {
+      "at": "drain",
+      "rule": "One half is used up: copy the rest of the other",
+      "from": 45,
+      "to": 45
+    },
+    {
+      "at": "copy",
+      "rule": "Copy the merged run back into nums",
+      "from": 46,
+      "to": 46
+    },
+    {
+      "at": "done",
+      "rule": "Return the sorted numbers",
+      "from": 47,
+      "to": 47
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 5,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 5, right has 2. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Right",
+      "why": "2 is smaller than 5. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 10,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 4, right has 7. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "4 is smaller than 7. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 14,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 2, right has 4. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "2 is smaller than 4. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 15,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 5, right has 4. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Right",
+      "why": "4 is smaller than 5. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 16,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 5, right has 7. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "5 is smaller than 7. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 22,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 1, right has 3. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "1 is smaller than 3. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 27,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 2, right has 6. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "2 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 31,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 1, right has 2. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "1 is smaller than 2. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 32,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 3, right has 2. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Right",
+      "why": "2 is smaller than 3. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 33,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 3, right has 6. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "3 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 37,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 2, right has 1. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Right",
+      "why": "1 is smaller than 2. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 38,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 2, right has 2. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "They tie, and the left one wins. Taking left first keeps equal numbers in their original order, which is what makes merge sort stable.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 39,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 4, right has 2. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Right",
+      "why": "2 is smaller than 4. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 40,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 4, right has 3. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Right",
+      "why": "3 is smaller than 4. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 41,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 4, right has 6. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "4 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 42,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 5, right has 6. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Left",
+      "why": "5 is smaller than 6. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    },
+    {
+      "frame": 43,
+      "tag": "which-goes-first",
+      "kind": "choice",
+      "prompt": "Left has 7, right has 6. Which goes into the buffer next?",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "answer": "Right",
+      "why": "6 is smaller than 7. Both halves are sorted, so the smaller front number is the smallest one left.",
+      "hint": "Each half is sorted, so only the front numbers can be next. Which front is smaller?"
+    }
+  ]
+}

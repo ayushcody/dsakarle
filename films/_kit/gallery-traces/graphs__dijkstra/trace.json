@@ -1,0 +1,5856 @@
+{
+  "tracer": "graphs/dijkstra",
+  "title": "Dijkstra: cheapest routes",
+  "label": "Dijkstra: cheapest route first",
+  "lesson": "graphs",
+  "anchors": {
+    "init": "The source costs 0; every other node starts at ∞",
+    "pick": "Take the unsettled node with the smallest distance",
+    "settle": "Settle it: its distance is now final",
+    "relax": "Try each road out of it: is going through it cheaper?",
+    "update": "If cheaper, lower the neighbour’s distance",
+    "finish": "No reachable node is left: dist holds the answers"
+  },
+  "vars": [
+    {
+      "name": "u",
+      "label": "node settled",
+      "role": "focus"
+    },
+    {
+      "name": "v",
+      "label": "neighbour",
+      "role": "ptrB"
+    },
+    {
+      "name": "dist",
+      "role": "value"
+    },
+    {
+      "name": "settled",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "A detour beats a short hop",
+    "value": {
+      "n": 6,
+      "edges": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "src": 0
+    }
+  },
+  "result": {
+    "dist": [
+      0,
+      3,
+      1,
+      8,
+      9,
+      14
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "∞"
+                },
+                {
+                  "id": "n2",
+                  "text": "∞"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                "∞",
+                "∞",
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": null,
+        "v": null,
+        "dist": [
+          0,
+          "∞",
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": []
+      },
+      "say": "Start at node 0: it costs 0 to get here. Every other node is ∞, not reached yet.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "∞"
+                },
+                {
+                  "id": "n2",
+                  "text": "∞"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                "∞",
+                "∞",
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": null,
+        "dist": [
+          0,
+          "∞",
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": []
+      },
+      "say": "Node 0 has the smallest distance among unsettled nodes (0), so it goes next.",
+      "at": "pick",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "∞"
+                },
+                {
+                  "id": "n2",
+                  "text": "∞"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                "∞",
+                "∞",
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": null,
+        "dist": [
+          0,
+          "∞",
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0
+        ]
+      },
+      "say": "Settle node 0 at cost 0. With no negative roads, no shorter route can show up later.",
+      "at": "settle",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "improves",
+        "kind": "choice",
+        "prompt": "Next, road 0-1 (length 4). Going through 0 costs 0 + 4. Node 1 is at ∞ now. Is the road cheaper?",
+        "options": [
+          "No, keep the old one",
+          "Yes, it is cheaper"
+        ],
+        "answer": "Yes, it is cheaper",
+        "why": "0 + 4 = 4 is less than ∞, so node 1 gets a cheaper route.",
+        "hint": "Add the road length to the settled node’s distance and compare."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "focus"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "∞"
+                },
+                {
+                  "id": "n2",
+                  "text": "∞"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                "∞",
+                "∞",
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 1,
+        "dist": [
+          0,
+          "∞",
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0
+        ]
+      },
+      "say": "Road 0-1: 0 + 4 = 4 beats ∞.",
+      "at": "relax",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4,
+                  "role": "changed"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "4"
+                },
+                {
+                  "id": "n2",
+                  "text": "∞"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                4,
+                "∞",
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 1,
+        "dist": [
+          0,
+          4,
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0
+        ]
+      },
+      "say": "Node 1 was unreachable; now it costs 4 through node 0.",
+      "at": "update",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "improves",
+        "kind": "choice",
+        "prompt": "Next, road 0-2 (length 1). Going through 0 costs 0 + 1. Node 2 is at ∞ now. Is the road cheaper?",
+        "options": [
+          "Yes, it is cheaper",
+          "No, keep the old one"
+        ],
+        "answer": "Yes, it is cheaper",
+        "why": "0 + 1 = 1 is less than ∞, so node 2 gets a cheaper route.",
+        "hint": "Add the road length to the settled node’s distance and compare."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "4"
+                },
+                {
+                  "id": "n2",
+                  "text": "∞"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                4,
+                "∞",
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 2,
+        "dist": [
+          0,
+          4,
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0
+        ]
+      },
+      "say": "Road 0-2: 0 + 1 = 1 beats ∞.",
+      "at": "relax",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "changed"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "4"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                4,
+                1,
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 2,
+        "dist": [
+          0,
+          4,
+          1,
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0
+        ]
+      },
+      "say": "Node 2 was unreachable; now it costs 1 through node 0.",
+      "at": "update",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "next-settled",
+        "kind": "cell",
+        "prompt": "Nodes 1 (4), 2 (1) are reached but not settled. Which one is settled next?",
+        "answer": "n2",
+        "why": "Node 2 has the smallest distance, 1. No other route can reach it more cheaply, so its cost is final.",
+        "hint": "Pick the unsettled node with the smallest badge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "4"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                4,
+                1,
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": null,
+        "dist": [
+          0,
+          4,
+          1,
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0
+        ]
+      },
+      "say": "Node 2 has the smallest distance among unsettled nodes (1), so it goes next.",
+      "at": "pick",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "4"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                4,
+                1,
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": null,
+        "dist": [
+          0,
+          4,
+          1,
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0,
+          2
+        ]
+      },
+      "say": "Settle node 2 at cost 1. With no negative roads, no shorter route can show up later.",
+      "at": "settle",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "improves",
+        "kind": "choice",
+        "prompt": "Next, road 2-1 (length 2). Going through 2 costs 1 + 2. Node 1 is at 4 now. Is the road cheaper?",
+        "options": [
+          "No, keep the old one",
+          "Yes, it is cheaper"
+        ],
+        "answer": "Yes, it is cheaper",
+        "why": "1 + 2 = 3 is less than 4, so node 1 gets a cheaper route.",
+        "hint": "Add the road length to the settled node’s distance and compare."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "focus"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "compare"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "4"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                4,
+                1,
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": 1,
+        "dist": [
+          0,
+          4,
+          1,
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0,
+          2
+        ]
+      },
+      "say": "Road 2-1: 1 + 2 = 3 beats 4.",
+      "at": "relax",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "changed"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "changed"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": 1,
+        "dist": [
+          0,
+          3,
+          1,
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0,
+          2
+        ]
+      },
+      "say": "Node 1 drops from 4 to 3 through node 2.",
+      "at": "update",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "improves",
+        "kind": "choice",
+        "prompt": "Next, road 2-4 (length 8). Going through 2 costs 1 + 8. Node 4 is at ∞ now. Is the road cheaper?",
+        "options": [
+          "Yes, it is cheaper",
+          "No, keep the old one"
+        ],
+        "answer": "Yes, it is cheaper",
+        "why": "1 + 8 = 9 is less than ∞, so node 4 gets a cheaper route.",
+        "hint": "Add the road length to the settled node’s distance and compare."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8,
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "∞"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                "∞",
+                "∞",
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": 4,
+        "dist": [
+          0,
+          3,
+          1,
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "settled": [
+          0,
+          2
+        ]
+      },
+      "say": "Road 2-4: 1 + 8 = 9 beats ∞.",
+      "at": "relax",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8,
+                  "role": "changed"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                "∞",
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": 4,
+        "dist": [
+          0,
+          3,
+          1,
+          "∞",
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2
+        ]
+      },
+      "say": "Node 4 was unreachable; now it costs 9 through node 2.",
+      "at": "update",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "next-settled",
+        "kind": "cell",
+        "prompt": "Nodes 1 (3), 4 (9) are reached but not settled. Which one is settled next?",
+        "answer": "n1",
+        "why": "Node 1 has the smallest distance, 3. No other route can reach it more cheaply, so its cost is final.",
+        "hint": "Pick the unsettled node with the smallest badge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                "∞",
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          "∞",
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2
+        ]
+      },
+      "say": "Node 1 has the smallest distance among unsettled nodes (3), so it goes next.",
+      "at": "pick",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                "∞",
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          "∞",
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2,
+          1
+        ]
+      },
+      "say": "Settle node 1 at cost 3. With no negative roads, no shorter route can show up later.",
+      "at": "settle",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "improves",
+        "kind": "choice",
+        "prompt": "Next, road 1-3 (length 5). Going through 1 costs 3 + 5. Node 3 is at ∞ now. Is the road cheaper?",
+        "options": [
+          "Yes, it is cheaper",
+          "No, keep the old one"
+        ],
+        "answer": "Yes, it is cheaper",
+        "why": "3 + 5 = 8 is less than ∞, so node 3 gets a cheaper route.",
+        "hint": "Add the road length to the settled node’s distance and compare."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "focus"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "∞"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                "∞",
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": 3,
+        "dist": [
+          0,
+          3,
+          1,
+          "∞",
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2,
+          1
+        ]
+      },
+      "say": "Road 1-3: 3 + 5 = 8 beats ∞.",
+      "at": "relax",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "changed"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": 3,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2,
+          1
+        ]
+      },
+      "say": "Node 3 was unreachable; now it costs 8 through node 1.",
+      "at": "update",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "next-settled",
+        "kind": "cell",
+        "prompt": "Nodes 3 (8), 4 (9) are reached but not settled. Which one is settled next?",
+        "answer": "n3",
+        "why": "Node 3 has the smallest distance, 8. No other route can reach it more cheaply, so its cost is final.",
+        "hint": "Pick the unsettled node with the smallest badge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 3,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2,
+          1
+        ]
+      },
+      "say": "Node 3 has the smallest distance among unsettled nodes (8), so it goes next.",
+      "at": "pick",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 3,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "say": "Settle node 3 at cost 8. With no negative roads, no shorter route can show up later.",
+      "at": "settle",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "improves",
+        "kind": "choice",
+        "prompt": "Next, road 3-4 (length 3). Going through 3 costs 8 + 3. Node 4 is at 9 now. Is the road cheaper?",
+        "options": [
+          "No, keep the old one",
+          "Yes, it is cheaper"
+        ],
+        "answer": "No, keep the old one",
+        "why": "8 + 3 = 11 is not less than 9, so the old route to node 4 stays.",
+        "hint": "Add the road length to the settled node’s distance and compare."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3,
+                  "role": "focus"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 3,
+        "v": 4,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "say": "Road 3-4: 8 + 3 = 11 is no better than 9. Keep it.",
+      "at": "relax",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "improves",
+        "kind": "choice",
+        "prompt": "Next, road 3-5 (length 6). Going through 3 costs 8 + 6. Node 5 is at ∞ now. Is the road cheaper?",
+        "options": [
+          "Yes, it is cheaper",
+          "No, keep the old one"
+        ],
+        "answer": "Yes, it is cheaper",
+        "why": "8 + 6 = 14 is less than ∞, so node 5 gets a cheaper route.",
+        "hint": "Add the road length to the settled node’s distance and compare."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6,
+                  "role": "focus"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "∞"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                "∞"
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 3,
+        "v": 5,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          "∞"
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "say": "Road 3-5: 8 + 6 = 14 beats ∞.",
+      "at": "relax",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6,
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                14
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 3,
+        "v": 5,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          14
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "say": "Node 5 was unreachable; now it costs 14 through node 3.",
+      "at": "update",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes settled"
+      },
+      "predict": {
+        "tag": "next-settled",
+        "kind": "cell",
+        "prompt": "Nodes 4 (9), 5 (14) are reached but not settled. Which one is settled next?",
+        "answer": "n4",
+        "why": "Node 4 has the smallest distance, 9. No other route can reach it more cheaply, so its cost is final.",
+        "hint": "Pick the unsettled node with the smallest badge."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                14
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 4,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          14
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "say": "Node 4 has the smallest distance among unsettled nodes (9), so it goes next.",
+      "at": "pick",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8,
+                  "role": "visited"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                14
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 4,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          14
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3,
+          4
+        ]
+      },
+      "say": "Settle node 4 at cost 9. With no negative roads, no shorter route can show up later.",
+      "at": "settle",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8,
+                  "role": "visited"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                14
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 5,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          14
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3,
+          4
+        ]
+      },
+      "say": "Node 5 has the smallest distance among unsettled nodes (14), so it goes next.",
+      "at": "pick",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "visited"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "visited"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8,
+                  "role": "visited"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6,
+                  "role": "visited"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "visited"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                14
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 5,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          14
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "say": "Settle node 5 at cost 14. With no negative roads, no shorter route can show up later.",
+      "at": "settle",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Roads (numbers are lengths). Badge = cheapest cost found so far",
+            "scene": {
+              "kind": "graph",
+              "directed": false,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "weight": 4
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "weight": 1,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n2",
+                  "weight": 2,
+                  "role": "found"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "weight": 5,
+                  "role": "found"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "weight": 8,
+                  "role": "found"
+                },
+                {
+                  "from": "n3",
+                  "to": "n4",
+                  "weight": 3
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "weight": 6,
+                  "role": "found"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n1",
+                  "role": "found"
+                },
+                {
+                  "id": "n2",
+                  "role": "found"
+                },
+                {
+                  "id": "n3",
+                  "role": "found"
+                },
+                {
+                  "id": "n4",
+                  "role": "found"
+                },
+                {
+                  "id": "n5",
+                  "role": "found"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "0"
+                },
+                {
+                  "id": "n1",
+                  "text": "3"
+                },
+                {
+                  "id": "n2",
+                  "text": "1"
+                },
+                {
+                  "id": "n3",
+                  "text": "8"
+                },
+                {
+                  "id": "n4",
+                  "text": "9"
+                },
+                {
+                  "id": "n5",
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "dist",
+              "cells": [
+                0,
+                3,
+                1,
+                8,
+                9,
+                14
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": null,
+        "v": null,
+        "dist": [
+          0,
+          3,
+          1,
+          8,
+          9,
+          14
+        ],
+        "settled": [
+          0,
+          2,
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "say": "Done. Shortest distances from 0: 0, 3, 1, 8, 9, 14. The highlighted roads form the cheapest routes.",
+      "at": "finish",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes settled"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "The source costs 0; every other node starts at ∞",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "pick",
+      "rule": "Take the unsettled node with the smallest distance",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "settle",
+      "rule": "Settle it: its distance is now final",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "relax",
+      "rule": "Try each road out of it: is going through it cheaper?",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "update",
+      "rule": "If cheaper, lower the neighbour’s distance",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "relax",
+      "rule": "Try each road out of it: is going through it cheaper?",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "update",
+      "rule": "If cheaper, lower the neighbour’s distance",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "pick",
+      "rule": "Take the unsettled node with the smallest distance",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "settle",
+      "rule": "Settle it: its distance is now final",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "relax",
+      "rule": "Try each road out of it: is going through it cheaper?",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "update",
+      "rule": "If cheaper, lower the neighbour’s distance",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "relax",
+      "rule": "Try each road out of it: is going through it cheaper?",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "update",
+      "rule": "If cheaper, lower the neighbour’s distance",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "pick",
+      "rule": "Take the unsettled node with the smallest distance",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "settle",
+      "rule": "Settle it: its distance is now final",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "relax",
+      "rule": "Try each road out of it: is going through it cheaper?",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "update",
+      "rule": "If cheaper, lower the neighbour’s distance",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "pick",
+      "rule": "Take the unsettled node with the smallest distance",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "settle",
+      "rule": "Settle it: its distance is now final",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "relax",
+      "rule": "Try each road out of it: is going through it cheaper?",
+      "from": 19,
+      "to": 20
+    },
+    {
+      "at": "update",
+      "rule": "If cheaper, lower the neighbour’s distance",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "pick",
+      "rule": "Take the unsettled node with the smallest distance",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "settle",
+      "rule": "Settle it: its distance is now final",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "pick",
+      "rule": "Take the unsettled node with the smallest distance",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "settle",
+      "rule": "Settle it: its distance is now final",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "finish",
+      "rule": "No reachable node is left: dist holds the answers",
+      "from": 26,
+      "to": 26
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "improves",
+      "kind": "choice",
+      "prompt": "Next, road 0-1 (length 4). Going through 0 costs 0 + 4. Node 1 is at ∞ now. Is the road cheaper?",
+      "options": [
+        "No, keep the old one",
+        "Yes, it is cheaper"
+      ],
+      "answer": "Yes, it is cheaper",
+      "why": "0 + 4 = 4 is less than ∞, so node 1 gets a cheaper route.",
+      "hint": "Add the road length to the settled node’s distance and compare."
+    },
+    {
+      "frame": 4,
+      "tag": "improves",
+      "kind": "choice",
+      "prompt": "Next, road 0-2 (length 1). Going through 0 costs 0 + 1. Node 2 is at ∞ now. Is the road cheaper?",
+      "options": [
+        "Yes, it is cheaper",
+        "No, keep the old one"
+      ],
+      "answer": "Yes, it is cheaper",
+      "why": "0 + 1 = 1 is less than ∞, so node 2 gets a cheaper route.",
+      "hint": "Add the road length to the settled node’s distance and compare."
+    },
+    {
+      "frame": 6,
+      "tag": "next-settled",
+      "kind": "cell",
+      "prompt": "Nodes 1 (4), 2 (1) are reached but not settled. Which one is settled next?",
+      "answer": "n2",
+      "why": "Node 2 has the smallest distance, 1. No other route can reach it more cheaply, so its cost is final.",
+      "hint": "Pick the unsettled node with the smallest badge."
+    },
+    {
+      "frame": 8,
+      "tag": "improves",
+      "kind": "choice",
+      "prompt": "Next, road 2-1 (length 2). Going through 2 costs 1 + 2. Node 1 is at 4 now. Is the road cheaper?",
+      "options": [
+        "No, keep the old one",
+        "Yes, it is cheaper"
+      ],
+      "answer": "Yes, it is cheaper",
+      "why": "1 + 2 = 3 is less than 4, so node 1 gets a cheaper route.",
+      "hint": "Add the road length to the settled node’s distance and compare."
+    },
+    {
+      "frame": 10,
+      "tag": "improves",
+      "kind": "choice",
+      "prompt": "Next, road 2-4 (length 8). Going through 2 costs 1 + 8. Node 4 is at ∞ now. Is the road cheaper?",
+      "options": [
+        "Yes, it is cheaper",
+        "No, keep the old one"
+      ],
+      "answer": "Yes, it is cheaper",
+      "why": "1 + 8 = 9 is less than ∞, so node 4 gets a cheaper route.",
+      "hint": "Add the road length to the settled node’s distance and compare."
+    },
+    {
+      "frame": 12,
+      "tag": "next-settled",
+      "kind": "cell",
+      "prompt": "Nodes 1 (3), 4 (9) are reached but not settled. Which one is settled next?",
+      "answer": "n1",
+      "why": "Node 1 has the smallest distance, 3. No other route can reach it more cheaply, so its cost is final.",
+      "hint": "Pick the unsettled node with the smallest badge."
+    },
+    {
+      "frame": 14,
+      "tag": "improves",
+      "kind": "choice",
+      "prompt": "Next, road 1-3 (length 5). Going through 1 costs 3 + 5. Node 3 is at ∞ now. Is the road cheaper?",
+      "options": [
+        "Yes, it is cheaper",
+        "No, keep the old one"
+      ],
+      "answer": "Yes, it is cheaper",
+      "why": "3 + 5 = 8 is less than ∞, so node 3 gets a cheaper route.",
+      "hint": "Add the road length to the settled node’s distance and compare."
+    },
+    {
+      "frame": 16,
+      "tag": "next-settled",
+      "kind": "cell",
+      "prompt": "Nodes 3 (8), 4 (9) are reached but not settled. Which one is settled next?",
+      "answer": "n3",
+      "why": "Node 3 has the smallest distance, 8. No other route can reach it more cheaply, so its cost is final.",
+      "hint": "Pick the unsettled node with the smallest badge."
+    },
+    {
+      "frame": 18,
+      "tag": "improves",
+      "kind": "choice",
+      "prompt": "Next, road 3-4 (length 3). Going through 3 costs 8 + 3. Node 4 is at 9 now. Is the road cheaper?",
+      "options": [
+        "No, keep the old one",
+        "Yes, it is cheaper"
+      ],
+      "answer": "No, keep the old one",
+      "why": "8 + 3 = 11 is not less than 9, so the old route to node 4 stays.",
+      "hint": "Add the road length to the settled node’s distance and compare."
+    },
+    {
+      "frame": 19,
+      "tag": "improves",
+      "kind": "choice",
+      "prompt": "Next, road 3-5 (length 6). Going through 3 costs 8 + 6. Node 5 is at ∞ now. Is the road cheaper?",
+      "options": [
+        "Yes, it is cheaper",
+        "No, keep the old one"
+      ],
+      "answer": "Yes, it is cheaper",
+      "why": "8 + 6 = 14 is less than ∞, so node 5 gets a cheaper route.",
+      "hint": "Add the road length to the settled node’s distance and compare."
+    },
+    {
+      "frame": 21,
+      "tag": "next-settled",
+      "kind": "cell",
+      "prompt": "Nodes 4 (9), 5 (14) are reached but not settled. Which one is settled next?",
+      "answer": "n4",
+      "why": "Node 4 has the smallest distance, 9. No other route can reach it more cheaply, so its cost is final.",
+      "hint": "Pick the unsettled node with the smallest badge."
+    }
+  ]
+}

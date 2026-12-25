@@ -1,0 +1,329 @@
+{
+ "id": "bst",
+ "kind": "lesson",
+ "title": "Binary Search Trees",
+ "lesson": "bst",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "The village post office's phone book keeps changing: a sorted list makes every new name slide the rest down, and a chain of cards makes every lookup a flip from the first card (the lesson hook). Two tools come first (the lantern tree from Trees, halving from Binary Search). In the forest, Arjun's garden of higher-or-lower doors shows the idea: every door Tara passes shuts a whole side. The doors become the site's picture (root, left and right subtree, the BST invariant, in-order is sorted), the Search track finds 6 with a predict pause, and at dusk the hook is answered at scale: 1,023 doors, ten rows deep, where each answer puts out a whole branch of lanterns until door 701, and a new entry hangs one new door. A race of the three layouts, the Insert and Delete tracks, three traps, spot it, and a night-time recap with a self-test close the film.",
+ "running_example": "search: 8 3 10 1 6 14 4 7 13, key 6 -> path 8, 3, 6; possible 9 -> 5 -> 3 -> 1 (data/search/trace.json; predict on frame 1). insert 7 into 8 3 10 1 6 14 -> right child of 6. delete 3 from 8 3 10 1 6 4 7 14 13 -> successor 4. Doors: 1..15 find 11 (8, 12, 10, 11); 1..1023 find 701 in 10. Race, traps and self-test (find 13: 8, 10, 14, 13) from code/examples.json.",
+ "signature": "s06: at dusk, a garden of 1,023 doors ten rows deep, seen from high above with every lantern lit. On each answer the losing side's lanterns go out branch by branch, rippling down the rows, and the camera pushes in on what is left, until one door, 701, glows green after ten doors.",
+ "look": "A forest clearing beside the hill village: layered paper trees, a mossy lawn, and Arjun's garden of free-standing wooden doors laid out as a tree on the ground, each with a brass number plate and a lantern on its lintel, joined by stone paths. Mood arc: morning at the post office (s01-s02) -> golden afternoon in the garden (s03-s05) -> dusk for the signature (s06-s10) -> lantern-lit night (s11). Dark theme: a moonlit blue night with every set lit by lanterns, the ground mid-dark. Role colours: compare/focus coral, Tara and left teal, Arjun and right indigo, lanterns amber, found green, mistakes error red, ruled-out grey.",
+ "main_track": "search",
+ "trace": {
+  "search": "../data/search/trace.json",
+  "insert": "../data/insert/trace.json",
+  "delete": "../data/delete/trace.json"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "A book that never sits still",
+   "beat": "cold open",
+   "visual": "Morning at the post office on the forest edge. Eight name tiles in a sorted row on the counter; Divya wedges in and four names slide (counter 4). The row becomes a chain of cards; Tara flips from Anil to Hari (8 flips). The question, unanswered, under the title.",
+   "beats": [
+    {
+     "id": "s01a",
+     "speaker": "narrator",
+     "narration": "Morning at the village post office, and the phone book is a mess again. People move in, numbers change, and every name must stay in order. In a sorted list, finding a name is quick... but when Divya moves in, every name after her spot has to slide down. Four names, for one new neighbour.",
+     "delivery": "Warm, story-telling, a little amused at 'a mess again'; brisk through the list of chores; slow down and stress 'every name' and 'four names'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "narration": "And if I keep them on a chain of cards instead, I have to flip through every single one!",
+     "delivery": "Exasperated but playful, quick; stress 'every single one', rising at the end."
+    },
+    {
+     "id": "s01c",
+     "speaker": "narrator",
+     "narration": "She's right. On a chain, adding is a link or two, but finding Hari, at the end, means flipping all nine cards. So here's the question... is there a layout that's quick at both jobs?",
+     "delivery": "Agreeing, then thoughtful; stress 'all nine', pause at the ellipsis, leave 'both jobs' hanging as a real question."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "What you need first",
+   "beat": "prereqs",
+   "visual": "Tool 1: the lantern tree from the Trees film: root, left and right children, a subtree outlined. Tool 2: Arjun's number game from the Binary Search film: 16 cards halve to 8, 4, 2, 1. Each tool card drops into Tara's satchel.",
+   "beats": [
+    {
+     "id": "s02a",
+     "speaker": "narrator",
+     "narration": "Two tools first. Remember the lantern tree in the forest? A tree starts at one node, the root, and every node points to at most two children, a left and a right. A node with everything below it is a subtree.",
+     "delivery": "Friendly and unhurried; a smile on 'Remember the lantern tree'; stress 'root', 'two children' and 'subtree'."
+    },
+    {
+     "id": "s02b",
+     "speaker": "narrator",
+     "narration": "And remember Arjun's number game? Binary search looks at the middle of a sorted list, and drops the half that can't hold the answer. Sixteen, eight, four, two, one. Today, that halving gets built right into the tree.",
+     "delivery": "Nostalgic callback, then rhythmic on the countdown 'sixteen, eight, four, two, one'; lift with excitement on 'right into the tree'."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Higher or lower doors",
+   "beat": "idea",
+   "visual": "Afternoon in the forest: Arjun's garden of 15 doors laid out as a tree on the forest floor, lanterns on every lintel. Tara walks from door 8: right (the 7 doors on the left swing shut, lanterns out), left at 12 (3 close), right at 10, door 11 found. Doors still possible 15, 7, 3, 1. The click line lands.",
+   "beats": [
+    {
+     "id": "s03a",
+     "speaker": "narrator",
+     "narration": "Deep in the forest, Arjun has built a garden of doors. Every door has a number, and behind it stand two more: smaller numbers to the left, bigger to the right. Fifteen doors in all... and somewhere in here is door eleven.",
+     "delivery": "Hushed wonder, like opening a storybook; stress 'smaller' and 'bigger'; a short pause before 'door eleven'."
+    },
+    {
+     "id": "s03b",
+     "speaker": "Arjun",
+     "narration": "Higher or lower, Tara. Pick a door, and don't open them all!",
+     "delivery": "Teasing, steady, a playful challenge; stress 'don't'."
+    },
+    {
+     "id": "s03c",
+     "speaker": "narrator",
+     "narration": "Tara starts at door eight. Eleven is bigger, so she goes right... and the whole left side swings shut. Seven doors, gone with one answer. At twelve, she goes left, and three more close. At ten, she goes right... and there's eleven. Four doors, out of fifteen.",
+     "delivery": "Narrating the adventure step by step; let each door land; surprise on 'swings shut', stress 'Seven doors', warm satisfaction on 'Four doors, out of fifteen'."
+    },
+    {
+     "id": "s03d",
+     "speaker": "narrator",
+     "narration": "That's the whole idea. Every node asks: smaller, or bigger? And the answer rules out an entire subtree.",
+     "delivery": "Slow and clear, the key sentence; pause after 'asks', stress 'entire subtree'."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Name it: binary search tree",
+   "beat": "name it",
+   "visual": "The doors morph into the lesson page's picture: nodes 8; 3, 10; 1, 6, 14 joined by edges. Callouts: root; left subtree, all below 8 (teal); right subtree, all above 8 (indigo); the BST invariant; then an in-order sweep reads 1 3 6 8 10 14.",
+   "beats": [
+    {
+     "id": "s04a",
+     "speaker": "narrator",
+     "narration": "This is a binary search tree. Each door becomes a node holding a value. At the top is the root, eight. Its left subtree holds only values below eight, and its right subtree, only values above eight.",
+     "delivery": "Clear teacher voice, naming things; stress 'binary search tree', 'root', 'below' and 'above'."
+    },
+    {
+     "id": "s04b",
+     "speaker": "narrator",
+     "narration": "And that rule holds at every node, for its whole subtree, not just its two children. It's called the BST invariant. Here's a bonus... read the nodes from left to right, and you get one, three, six, eight, ten, fourteen. Sorted, for free.",
+     "delivery": "Firm on 'whole subtree, not just its two children'; say 'B S T' as letters; a playful pause before the bonus; delighted on 'Sorted, for free'."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Watch it run: find 6",
+   "beat": "watch it run",
+   "visual": "The Stage's Search track (data/search/trace.json): values 8 3 10 1 6 14 4 7 13, key 6. curr at 8 (9 possible); predict pause on frame 1 (6 < 8: left or right?); left to 3, 10 14 13 ruled out (5); right to 6, 1 ruled out (3); 6 = 6 found in 3 compares.",
+   "beats": [
+    {
+     "id": "s05a",
+     "speaker": "narrator",
+     "narration": "Let's run the Stage's search. Nine values, and we're looking for six. Curr starts at the root, eight, and all nine nodes are still possible. First compare: six, against eight.",
+     "delivery": "Steady, walking through it; say 'curr' like 'current' cut short; stress 'nine' and the compare 'six, against eight'."
+    },
+    {
+     "id": "s05b",
+     "speaker": "narrator",
+     "narration": "Your turn. Six is smaller than eight... so do we go left, or right? Pause, and pick one.",
+     "delivery": "Playful challenge; pause after 'eight', slow and inviting on 'Pause, and pick one'."
+    },
+    {
+     "id": "s05c",
+     "speaker": "narrator",
+     "narration": "Left. Everything right of eight is bigger, so ten, fourteen and thirteen are ruled out together. Curr moves to three, and nine possible nodes become five. Six is bigger than three, so this time, go right... and one, on the left, is ruled out. Three are still possible.",
+     "delivery": "Pleased reveal on 'Left', then brisk and clear; stress 'together'; a turn on 'this time'; calm on the last line.",
+     "gap_before": 2.5
+    },
+    {
+     "id": "s05d",
+     "speaker": "narrator",
+     "narration": "Compare six with six. They're equal... found it, in three compares.",
+     "delivery": "Building to a quiet win; slow on 'They're equal', warm and bright on 'found it'."
+    },
+    {
+     "id": "s05e",
+     "speaker": "Tara",
+     "narration": "Three compares, and I never even looked at most of the tree!",
+     "delivery": "Excited, genuinely surprised; stress 'never' and 'most'."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "A thousand doors",
+   "beat": "signature (the hook answered)",
+   "visual": "SIGNATURE: dusk. A garden of 1,023 doors, ten rows deep, every lantern lit, seen from high above. Looking for 701: at each door the losing side's lanterns go out branch by branch, rippling down the rows; the camera pushes in on what is left. 1023, 511, 255 ... 1: ten doors. Then a new entry walks the right edge and hangs one new door, 1,024, at the bottom.",
+   "beats": [
+    {
+     "id": "s06a",
+     "speaker": "narrator",
+     "narration": "Now, the real phone book. Picture one thousand and twenty-three doors, ten rows deep, every lantern lit. We're looking for entry seven hundred and one.",
+     "delivery": "Awe, slow and wide, like a big reveal; stress 'one thousand and twenty-three'; clear on 'seven hundred and one'."
+    },
+    {
+     "id": "s06b",
+     "speaker": "narrator",
+     "narration": "Door five hundred and twelve. Bigger, so go right... and half the garden goes dark. Door seven hundred and sixty-eight. Smaller, so go left, and half of what's left goes dark too. Every answer puts out a whole branch.",
+     "delivery": "Measured, almost a whisper at 'goes dark'; even rhythm for each door; stress 'whole branch'."
+    },
+    {
+     "id": "s06c",
+     "speaker": "narrator",
+     "narration": "Five hundred and eleven doors still possible, then two hundred and fifty-five, a hundred and twenty-seven... all the way down to one. Door seven hundred and one, after only ten doors.",
+     "delivery": "Accelerating countdown, then slow down on 'down to one'; triumphant and warm on 'only ten doors'."
+    },
+    {
+     "id": "s06d",
+     "speaker": "Arjun",
+     "narration": "Ten doors out of a thousand? And adding someone is just one new door!",
+     "delivery": "Impressed, a little playful, steady; stress 'Ten' and 'one new door'."
+    },
+    {
+     "id": "s06e",
+     "speaker": "narrator",
+     "narration": "Exactly. A new entry also walks about ten doors, then hangs one new door at the bottom. Nothing else moves. Quick to find, and quick to add.",
+     "delivery": "Warm confirmation; stress 'Nothing else moves'; land the answer slowly, a beat between 'find' and 'add'."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Three layouts, one race",
+   "beat": "slow vs smart",
+   "visual": "Three lanes on the lawn: a sorted shelf of cards, a chain of cards, a small door tree. Counters for 1,023 entries: list find 10, add 1,023 slides; chain add 1 link, find 1,023 flips; tree find 10, add 10 plus one link. Then O(h): log n balanced; space O(1).",
+   "beats": [
+    {
+     "id": "s07a",
+     "speaker": "narrator",
+     "narration": "Let's race the three layouts, with one thousand and twenty-three entries. The sorted list finds in ten looks, but adding at the front slides all one thousand and twenty-three names. The chain adds with one link, but finding can take one thousand and twenty-three flips.",
+     "delivery": "Sporty and brisk, like a race commentator; stress 'ten looks', then the big numbers with a slight groan."
+    },
+    {
+     "id": "s07b",
+     "speaker": "narrator",
+     "narration": "The tree does both in about ten steps. Search, insert and delete each walk one path from the root, so the cost is the tree's height: O of h. While the tree stays balanced, that's about log n, with O of one extra space.",
+     "delivery": "Confident and calm; stress 'both'; say 'O of h' and 'O of one' clearly as letters and words; a small pause before 'about log n'."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "The other tracks: insert and delete",
+   "beat": "other tracks",
+   "visual": "Insert track (data/insert/trace.json): 7 into 8 3 10 1 6 14: left at 8, right at 3, right at 6, no right child: 7 hangs as a new leaf; one link changes. Delete track (data/delete/trace.json): delete 3 (two children, 1 and 6): successor: right to 6, left to 4; 4 is copied up; the old 4 is cut away; in-order 1 4 6 7 8 10 13 14.",
+   "beats": [
+    {
+     "id": "s08a",
+     "speaker": "narrator",
+     "narration": "The Stage has two more tracks. Insert walks just like search. Seven is smaller than eight, bigger than three, and bigger than six... and six has no right child. So seven hangs right there, as a new leaf. That's the only link that changes.",
+     "delivery": "Easy, confident pace; a rhythmic list 'smaller, bigger, bigger'; pause before 'and six has no right child'; stress 'only link'."
+    },
+    {
+     "id": "s08b",
+     "speaker": "narrator",
+     "narration": "Delete is trickier. Three has two children, one and six, and one parent link can't hold both. So three borrows its in-order successor, the next bigger value: right once, then left as far as you can... that's four. Four moves up into three's place, and the old four is cut away.",
+     "delivery": "A touch more serious on 'trickier'; stress 'two children' and 'can't hold both'; slow and clear on the route 'right once, then left as far as you can'; satisfied ending."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Three traps",
+   "beat": "traps",
+   "visual": "Trap 1: tree 5; 4, 6; 3, 7: every parent check passes, but 3 sits right of 5: the range (5, 6) fails in red, fixed in green by carrying (lo, hi) down. Trap 2: insert 1 2 3 4 5 in order: a chain, 5 levels, finding 5 checks all 5 (red); balanced, 3 levels (green). Trap 3: cutting out 3 drops a whole side (red); the successor 4 fills the seat (green).",
+   "beats": [
+    {
+     "id": "s09a",
+     "speaker": "narrator",
+     "narration": "Now, three traps. First, checking only the parent. Here, every child looks fine next to its parent. But three sits in the right subtree of five, so it must be bigger than five. Carry the allowed range down, here five to six... and three fails.",
+     "delivery": "Cautionary, like pointing at a crack; stress 'only the parent'; slow down on 'bigger than five'; firm on 'three fails'."
+    },
+    {
+     "id": "s09b",
+     "speaker": "narrator",
+     "narration": "Second, sorted input. Insert one, two, three, four, five, in order, and every value goes right. The tree becomes a chain, five levels deep, and finding five checks every node. Self-balancing trees, such as AVL and red-black trees, prevent this.",
+     "delivery": "Steady and a little rueful; counting rhythm on 'one, two, three, four, five'; stress 'chain'; say 'A V L' as letters."
+    },
+    {
+     "id": "s09c",
+     "speaker": "narrator",
+     "narration": "Third, deleting a node with two children by simply cutting it out. One parent link can't hold both children, so a whole side falls off. Use the in-order successor instead.",
+     "delivery": "Brisk warning; stress 'simply cutting it out' and 'falls off'; encouraging on 'instead'."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Spot it",
+   "beat": "spot it",
+   "visual": "Problem cards sort into 'reach for it' (Search in a BST, Delete Node in a BST, Validate BST, the next bigger value) and 'not this' (never changes: sorted array; only 'is it in there?': hash map; only the smallest: heap).",
+   "beats": [
+    {
+     "id": "s10a",
+     "speaker": "narrator",
+     "narration": "When do you reach for a binary search tree? When values keep arriving and leaving, and you still need them in order: Search in a BST, Delete Node in a BST, Validate Binary Search Tree, or the next bigger value.",
+     "delivery": "Bright and practical; stress 'arriving and leaving' and 'in order'; a light beat between the problem names."
+    },
+    {
+     "id": "s10b",
+     "speaker": "narrator",
+     "narration": "Not when the data never changes... a sorted array is simpler. Not when you only ask, is it in there? A hash map does that. And not when you only want the smallest. That's a heap's job.",
+     "delivery": "Relaxed contrast, a gentle shake of the head; little pauses before each answer; playful on 'That's a heap's job'."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Recap and your turn",
+   "beat": "recap + self-test + end",
+   "visual": "Night in the door garden, lanterns warm. Three recap lines and the two tool cards. Tara's self-test on the Stage's tree: how many compares to find 13? Held pause, then 8 -> 10 -> 14 -> 13 lights up: 4 compares. End card: 'Step through it yourself', Search.",
+   "beats": [
+    {
+     "id": "s11a",
+     "speaker": "narrator",
+     "narration": "Night falls in the garden. Here's what Tara learned. Every node splits its values: smaller to the left, bigger to the right. Each compare closes a whole subtree. And search, insert and delete all walk one path, so a balanced tree stays quick.",
+     "delivery": "Warm wind-down, unhurried; a soft smile on 'Night falls'; give each recap line its own breath."
+    },
+    {
+     "id": "s11b",
+     "speaker": "Tara",
+     "narration": "My turn to test you! In the Stage's tree, how many compares to find thirteen?",
+     "delivery": "Cheeky, excited, quick; stress 'thirteen' with a rising question."
+    },
+    {
+     "id": "s11c",
+     "speaker": "narrator",
+     "narration": "Pause the video, and work it out.",
+     "delivery": "Gentle and encouraging, slow; let it breathe."
+    },
+    {
+     "id": "s11d",
+     "speaker": "narrator",
+     "narration": "Four. Eight, then right to ten, right to fourteen, and left to thirteen. Now step through it yourself, on the Search track.",
+     "delivery": "Pleased reveal on 'Four'; clear stepping rhythm through the path; warm invitation at the end.",
+     "gap_before": 2.2
+    }
+   ]
+  }
+ ]
+}

@@ -7,6 +7,7 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Paths', href: '/paths' },
   { label: 'Visualize', href: '/visualize' },
+  { label: 'Films', href: '/films' },
   { label: 'Gym', href: '/gym' },
   { label: 'Practice', href: '/practice' },
   { label: 'Map', href: '/map' },

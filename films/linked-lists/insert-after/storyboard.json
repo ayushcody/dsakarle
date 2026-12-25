@@ -1,0 +1,141 @@
+{
+  "id": "linked-lists/insert-after",
+  "kind": "short",
+  "title": "Insert after",
+  "lesson": "linked-lists",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here is a list: 10, 20, 30, 40. We want to slide a new value, 25, in after position 1, which holds 20. The new node should land between 20 and 30. First rule: Start curr at the head. It needs 1 hop to get to position 1.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card, then nodes 10, 20, 30, 40 on graph paper with head and curr on 10; margin note 'insert 25 after position 1'; gauge 'Hops to position 1: 0 of 1'.",
+          "cues": {
+            "f0": "Start curr at the head",
+            "r_init": "Start curr at the head"
+          },
+          "numbers_ok": {
+            "10": {
+              "why": "list values",
+              "from": "trace:preset.value.values"
+            },
+            "30": {
+              "why": "list values",
+              "from": "trace:preset.value.values"
+            },
+            "40": {
+              "why": "list values",
+              "from": "trace:preset.value.values"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Walk",
+      "chapter": "Walk to the spot",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "So we walk. Curr follows one link, and lands on position 1, which holds 20. The gauge reads 1 hop out of 1. That is the spot, so we stop walking. Remember this part, because it is the only slow one. Everything after it is just a few link writes.",
+          "frames": [
+            1,
+            1
+          ],
+          "on_screen": "curr hops from 10 to 20; gauge fills 1 of 1; node 20 gets the active outline.",
+          "cues": {
+            "f1": "lands on position 1, which holds 20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Make the node",
+      "chapter": "Make the node",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Now make a new node holding 25. It floats free for now: nothing points at it, and it points at nothing. Two links will join it to the list. Here is your question. Which one do we set first: node dot next equals curr dot next, or curr dot next equals node? Pause and guess.",
+          "frames": [
+            2,
+            2
+          ],
+          "predict": {
+            "frame": 2,
+            "tag": "link-order"
+          },
+          "on_screen": "A new node 25 appears below the list, no arrows. Film holds on this frame; the site overlays the predict card with the two choices.",
+          "cues": {
+            "f2": "make a new node holding 25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Two links",
+      "chapter": "Two links",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "The new node's link first. It points at 30, so the rest of the list is safe. Only now do we change curr, so that 20 points at the new node, which carries on to 30. If we had done it the other way round, nothing would point at 30 any more, and the rest of the list would be lost.",
+          "frames": [
+            3,
+            4
+          ],
+          "on_screen": "Arrow from 25 to 30 draws (link-new rule lit); then the arrow from 20 re-aims at 25 (link-curr rule lit); the old 20 to 30 arrow fades.",
+          "cues": {
+            "f3": "The new node's link first",
+            "f4": "Only now do we change curr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Result and cost",
+      "chapter": "The result",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Done. 25 now sits after position 1, and the list reads 10, 20, 25, 30, 40. Nothing else moved, and that is the point. Once you stand on the spot, an insert is just a couple of link writes, big O of 1. Finding the spot is the big O of n part. Your turn: step through it, then try your own insert.",
+          "frames": [
+            5,
+            5
+          ],
+          "on_screen": "List 10, 20, 25, 30, 40 with 25 marked found; bar: 'insert at the spot O(1)' vs 'finding the spot O(n)'; end card 'Your turn'.",
+          "cues": {
+            "f5": "the list reads 10, 20, 25, 30, 40"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1), template note 1 (two link writes at the spot)",
+              "from": "lesson:template.space"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

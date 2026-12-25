@@ -1,0 +1,2777 @@
+{
+  "tracer": "stacks/largest-rectangle",
+  "title": "Largest rectangle",
+  "label": "Largest rectangle",
+  "lesson": "stacks",
+  "anchors": {
+    "init": "Start with best = 0 and an empty stack of bar indices",
+    "compare": "Is the current bar shorter than the bar on top?",
+    "pop": "Yes: pop that bar. Its rectangle is final",
+    "measure": "Width × height; keep the best area",
+    "push": "Push the current bar: it is still open",
+    "flush": "After the last bar, a height-0 sentinel closes what is left",
+    "done": "Return the best area"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "label": "current bar (i)",
+      "role": "ptrB"
+    },
+    {
+      "name": "top",
+      "label": "bar on top",
+      "role": "ptrA"
+    },
+    {
+      "name": "area",
+      "label": "area measured",
+      "role": "value"
+    },
+    {
+      "name": "best",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "LeetCode example",
+    "value": {
+      "heights": [
+        2,
+        1,
+        5,
+        6,
+        2,
+        3
+      ]
+    }
+  },
+  "result": 10,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "top": null,
+        "area": null,
+        "best": 0
+      },
+      "say": "best starts at 0. The stack will hold the bars whose rectangle can still stretch to the right.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 0 · 2"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "top": 0,
+        "area": null,
+        "best": 0
+      },
+      "say": "The stack is empty, so push bar 0 (2).",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                },
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 0 · 2"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "top": 0,
+        "area": null,
+        "best": 0
+      },
+      "say": "Bar 1 is 1. Is it shorter than bar 0, the top of the stack (2)?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "Bar 1 is 1 tall. The top of the stack, bar 0, is 2 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Push",
+          "Pop"
+        ],
+        "answer": "Pop",
+        "why": "1 is shorter than 2, so bar 0 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [],
+              "incoming": {
+                "value": "bar 0 · 2",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "top": null,
+        "area": null,
+        "best": 0
+      },
+      "say": "1 is shorter than 2: pop bar 0. Nothing is left on the stack, so it reaches the left edge.",
+      "at": "pop",
+      "predict": {
+        "tag": "rect-width",
+        "kind": "choice",
+        "prompt": "Bar 0 (height 2) just popped. How wide is the tallest rectangle that uses its full height?",
+        "options": [
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": "1",
+        "why": "It runs from just after the left edge of the histogram (bar 0) to bar 0, just before the shorter bar 1. That is 1 bar wide.",
+        "hint": "Count bars from bar 0 up to the bar just left of i."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              }
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "top": null,
+        "area": 2,
+        "best": 2
+      },
+      "say": "Width 1 (bars 0 to 0) × height 2 = 2. That beats the old best, so best = 2.",
+      "at": "measure"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "top": 1,
+        "area": null,
+        "best": 2
+      },
+      "say": "The stack is empty, so push bar 1 (1).",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "top": 1,
+        "area": null,
+        "best": 2
+      },
+      "say": "Bar 2 is 5. Is it shorter than bar 1, the top of the stack (1)?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "Bar 2 is 5 tall. The top of the stack, bar 1, is 1 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Push",
+        "why": "5 is not shorter than 1, so bar 1 can still stretch right. Nothing pops: the new bar is pushed on top.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 2 · 5"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "top": 2,
+        "area": null,
+        "best": 2
+      },
+      "say": "5 is not shorter than 1, so bar 1 stays open. Push bar 2.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 2 · 5"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "top": 2,
+        "area": null,
+        "best": 2
+      },
+      "say": "Bar 3 is 6. Is it shorter than bar 2, the top of the stack (5)?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "Bar 3 is 6 tall. The top of the stack, bar 2, is 5 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Push",
+        "why": "6 is not shorter than 5, so bar 2 can still stretch right. Nothing pops: the new bar is pushed on top.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 2 · 5",
+                "bar 3 · 6"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "top": 3,
+        "area": null,
+        "best": 2
+      },
+      "say": "6 is not shorter than 5, so bar 2 stays open. Push bar 3.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 2 · 5",
+                "bar 3 · 6"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 3,
+        "area": null,
+        "best": 2
+      },
+      "say": "Bar 4 is 2. Is it shorter than bar 3, the top of the stack (6)?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "Bar 4 is 2 tall. The top of the stack, bar 3, is 6 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Pop",
+        "why": "2 is shorter than 6, so bar 3 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 2 · 5"
+              ],
+              "incoming": {
+                "value": "bar 3 · 6",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 2,
+        "area": null,
+        "best": 2
+      },
+      "say": "2 is shorter than 6: pop bar 3. Bar 2 is now on top, so it reaches back to bar 3.",
+      "at": "pop",
+      "predict": {
+        "tag": "rect-width",
+        "kind": "choice",
+        "prompt": "Bar 3 (height 6) just popped. How wide is the tallest rectangle that uses its full height?",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": "1",
+        "why": "It runs from just after bar 2, the new top (bar 3) to bar 3, just before the shorter bar 4. That is 1 bar wide.",
+        "hint": "Count bars from the bar after the new top up to the bar just left of i."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "window": {
+                "start": 3,
+                "end": 3
+              }
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 2 · 5"
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 2,
+        "area": 6,
+        "best": 6
+      },
+      "say": "Width 1 (bars 3 to 3) × height 6 = 6. That beats the old best, so best = 6.",
+      "at": "measure"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 2 · 5"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 2,
+        "area": 6,
+        "best": 6
+      },
+      "say": "Bar 4 is 2. Is it shorter than bar 2, the top of the stack (5)?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "Bar 4 is 2 tall. The top of the stack, bar 2, is 5 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Push",
+          "Pop"
+        ],
+        "answer": "Pop",
+        "why": "2 is shorter than 5, so bar 2 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ],
+              "incoming": {
+                "value": "bar 2 · 5",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 1,
+        "area": 6,
+        "best": 6
+      },
+      "say": "2 is shorter than 5: pop bar 2. Bar 1 is now on top, so it reaches back to bar 2.",
+      "at": "pop",
+      "predict": {
+        "tag": "rect-width",
+        "kind": "choice",
+        "prompt": "Bar 2 (height 5) just popped. How wide is the tallest rectangle that uses its full height?",
+        "options": [
+          "3",
+          "1",
+          "2"
+        ],
+        "answer": "2",
+        "why": "It runs from just after bar 1, the new top (bar 2) to bar 3, just before the shorter bar 4. That is 2 bars wide.",
+        "hint": "Count bars from the bar after the new top up to the bar just left of i."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              }
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 1,
+        "area": 10,
+        "best": 10
+      },
+      "say": "Width 2 (bars 2 to 3) × height 5 = 10. That beats the old best, so best = 10.",
+      "at": "measure"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 1,
+        "area": 10,
+        "best": 10
+      },
+      "say": "Bar 4 is 2. Is it shorter than bar 1, the top of the stack (1)?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "Bar 4 is 2 tall. The top of the stack, bar 1, is 1 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Push",
+        "why": "2 is not shorter than 1, so bar 1 can still stretch right. Nothing pops: the new bar is pushed on top.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "top": 4,
+        "area": null,
+        "best": 10
+      },
+      "say": "2 is not shorter than 1, so bar 1 stays open. Push bar 4.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 4,
+        "area": null,
+        "best": 10
+      },
+      "say": "Bar 5 is 3. Is it shorter than bar 4, the top of the stack (2)?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "Bar 5 is 3 tall. The top of the stack, bar 4, is 2 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Push",
+        "why": "3 is not shorter than 2, so bar 4 can still stretch right. Nothing pops: the new bar is pushed on top.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2",
+                "bar 5 · 3"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "top": 5,
+        "area": null,
+        "best": 10
+      },
+      "say": "3 is not shorter than 2, so bar 4 stays open. Push bar 5.",
+      "at": "push"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2",
+                "bar 5 · 3"
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 5,
+        "area": null,
+        "best": 10
+      },
+      "say": "All bars seen. Add a sentinel of height 0 at index 6: it is shorter than every bar, so it closes all that are still open.",
+      "at": "flush"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2",
+                "bar 5 · 3"
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 5,
+        "area": null,
+        "best": 10
+      },
+      "say": "Sentinel (0) against bar 5, the top of the stack (3). Is the sentinel shorter?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The sentinel is 0 tall. The top of the stack, bar 5, is 3 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Pop",
+        "why": "0 is shorter than 3, so bar 5 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2"
+              ],
+              "incoming": {
+                "value": "bar 5 · 3",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 4,
+        "area": null,
+        "best": 10
+      },
+      "say": "0 is shorter than 3: pop bar 5. Bar 4 is now on top, so it reaches back to bar 5.",
+      "at": "pop",
+      "predict": {
+        "tag": "rect-width",
+        "kind": "choice",
+        "prompt": "Bar 5 (height 3) just popped. How wide is the tallest rectangle that uses its full height?",
+        "options": [
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": "1",
+        "why": "It runs from just after bar 4, the new top (bar 5) to bar 5, just before the shorter bar 6. That is 1 bar wide.",
+        "hint": "Count bars from the bar after the new top up to the bar just left of i."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "compare"
+                }
+              ],
+              "window": {
+                "start": 5,
+                "end": 5
+              }
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2"
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 4,
+        "area": 3,
+        "best": 10
+      },
+      "say": "Width 1 (bars 5 to 5) × height 3 = 3. Best stays 10.",
+      "at": "measure"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1",
+                "bar 4 · 2"
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 4,
+        "area": 3,
+        "best": 10
+      },
+      "say": "Sentinel (0) against bar 4, the top of the stack (2). Is the sentinel shorter?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The sentinel is 0 tall. The top of the stack, bar 4, is 2 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Push",
+          "Pop"
+        ],
+        "answer": "Pop",
+        "why": "0 is shorter than 2, so bar 4 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ],
+              "incoming": {
+                "value": "bar 4 · 2",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 1,
+        "area": 3,
+        "best": 10
+      },
+      "say": "0 is shorter than 2: pop bar 4. Bar 1 is now on top, so it reaches back to bar 2.",
+      "at": "pop",
+      "predict": {
+        "tag": "rect-width",
+        "kind": "choice",
+        "prompt": "Bar 4 (height 2) just popped. How wide is the tallest rectangle that uses its full height?",
+        "options": [
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "4",
+        "why": "It runs from just after bar 1, the new top (bar 2) to bar 5, just before the shorter bar 6. That is 4 bars wide.",
+        "hint": "Count bars from the bar after the new top up to the bar just left of i."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "compare"
+                }
+              ],
+              "window": {
+                "start": 2,
+                "end": 5
+              }
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 1,
+        "area": 8,
+        "best": 10
+      },
+      "say": "Width 4 (bars 2 to 5) × height 2 = 8. Best stays 10.",
+      "at": "measure"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [
+                "bar 1 · 1"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": 1,
+        "area": 8,
+        "best": 10
+      },
+      "say": "Sentinel (0) against bar 1, the top of the stack (1). Is the sentinel shorter?",
+      "at": "compare",
+      "predict": {
+        "tag": "push-or-pop",
+        "kind": "choice",
+        "prompt": "The sentinel is 0 tall. The top of the stack, bar 1, is 1 tall. Does the stack pop it, or push first?",
+        "options": [
+          "Pop",
+          "Push"
+        ],
+        "answer": "Pop",
+        "why": "0 is shorter than 1, so bar 1 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+        "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": [],
+              "incoming": {
+                "value": "bar 1 · 1",
+                "direction": "pop"
+              }
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": null,
+        "area": 8,
+        "best": 10
+      },
+      "say": "0 is shorter than 1: pop bar 1. Nothing is left on the stack, so it reaches the left edge.",
+      "at": "pop",
+      "predict": {
+        "tag": "rect-width",
+        "kind": "choice",
+        "prompt": "Bar 1 (height 1) just popped. How wide is the tallest rectangle that uses its full height?",
+        "options": [
+          "7",
+          "5",
+          "6"
+        ],
+        "answer": "6",
+        "why": "It runs from just after the left edge of the histogram (bar 0) to bar 5, just before the shorter bar 6. That is 6 bars wide.",
+        "hint": "Count bars from bar 0 up to the bar just left of i."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "compare"
+                }
+              ],
+              "window": {
+                "start": 0,
+                "end": 5
+              }
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "top": null,
+        "area": 6,
+        "best": 10
+      },
+      "say": "Width 6 (bars 0 to 5) × height 1 = 6. Best stays 10.",
+      "at": "measure"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "histogram: bar heights",
+            "scene": {
+              "kind": "array",
+              "label": "heights",
+              "cells": [
+                2,
+                1,
+                5,
+                6,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                }
+              ],
+              "window": {
+                "start": 2,
+                "end": 3
+              }
+            }
+          },
+          {
+            "title": "stack of open bars",
+            "scene": {
+              "kind": "stack",
+              "label": "stack",
+              "items": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "top": null,
+        "area": null,
+        "best": 10
+      },
+      "say": "Done. The largest rectangle covers bars 2 to 3: area 10.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with best = 0 and an empty stack of bar indices",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "push",
+      "rule": "Push the current bar: it is still open",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: pop that bar. Its rectangle is final",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "measure",
+      "rule": "Width × height; keep the best area",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "push",
+      "rule": "Push the current bar: it is still open",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "push",
+      "rule": "Push the current bar: it is still open",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "push",
+      "rule": "Push the current bar: it is still open",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: pop that bar. Its rectangle is final",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "measure",
+      "rule": "Width × height; keep the best area",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: pop that bar. Its rectangle is final",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "measure",
+      "rule": "Width × height; keep the best area",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "push",
+      "rule": "Push the current bar: it is still open",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "push",
+      "rule": "Push the current bar: it is still open",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "flush",
+      "rule": "After the last bar, a height-0 sentinel closes what is left",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: pop that bar. Its rectangle is final",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "measure",
+      "rule": "Width × height; keep the best area",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: pop that bar. Its rectangle is final",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "measure",
+      "rule": "Width × height; keep the best area",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "compare",
+      "rule": "Is the current bar shorter than the bar on top?",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "pop",
+      "rule": "Yes: pop that bar. Its rectangle is final",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "measure",
+      "rule": "Width × height; keep the best area",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "done",
+      "rule": "Return the best area",
+      "from": 30,
+      "to": 30
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "Bar 1 is 1 tall. The top of the stack, bar 0, is 2 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Push",
+        "Pop"
+      ],
+      "answer": "Pop",
+      "why": "1 is shorter than 2, so bar 0 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 3,
+      "tag": "rect-width",
+      "kind": "choice",
+      "prompt": "Bar 0 (height 2) just popped. How wide is the tallest rectangle that uses its full height?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": "1",
+      "why": "It runs from just after the left edge of the histogram (bar 0) to bar 0, just before the shorter bar 1. That is 1 bar wide.",
+      "hint": "Count bars from bar 0 up to the bar just left of i."
+    },
+    {
+      "frame": 6,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "Bar 2 is 5 tall. The top of the stack, bar 1, is 1 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Push",
+      "why": "5 is not shorter than 1, so bar 1 can still stretch right. Nothing pops: the new bar is pushed on top.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 8,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "Bar 3 is 6 tall. The top of the stack, bar 2, is 5 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Push",
+      "why": "6 is not shorter than 5, so bar 2 can still stretch right. Nothing pops: the new bar is pushed on top.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 10,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "Bar 4 is 2 tall. The top of the stack, bar 3, is 6 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Pop",
+      "why": "2 is shorter than 6, so bar 3 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 11,
+      "tag": "rect-width",
+      "kind": "choice",
+      "prompt": "Bar 3 (height 6) just popped. How wide is the tallest rectangle that uses its full height?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "1",
+      "why": "It runs from just after bar 2, the new top (bar 3) to bar 3, just before the shorter bar 4. That is 1 bar wide.",
+      "hint": "Count bars from the bar after the new top up to the bar just left of i."
+    },
+    {
+      "frame": 13,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "Bar 4 is 2 tall. The top of the stack, bar 2, is 5 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Push",
+        "Pop"
+      ],
+      "answer": "Pop",
+      "why": "2 is shorter than 5, so bar 2 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 14,
+      "tag": "rect-width",
+      "kind": "choice",
+      "prompt": "Bar 2 (height 5) just popped. How wide is the tallest rectangle that uses its full height?",
+      "options": [
+        "3",
+        "1",
+        "2"
+      ],
+      "answer": "2",
+      "why": "It runs from just after bar 1, the new top (bar 2) to bar 3, just before the shorter bar 4. That is 2 bars wide.",
+      "hint": "Count bars from the bar after the new top up to the bar just left of i."
+    },
+    {
+      "frame": 16,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "Bar 4 is 2 tall. The top of the stack, bar 1, is 1 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Push",
+      "why": "2 is not shorter than 1, so bar 1 can still stretch right. Nothing pops: the new bar is pushed on top.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 18,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "Bar 5 is 3 tall. The top of the stack, bar 4, is 2 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Push",
+      "why": "3 is not shorter than 2, so bar 4 can still stretch right. Nothing pops: the new bar is pushed on top.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 21,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The sentinel is 0 tall. The top of the stack, bar 5, is 3 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Pop",
+      "why": "0 is shorter than 3, so bar 5 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 22,
+      "tag": "rect-width",
+      "kind": "choice",
+      "prompt": "Bar 5 (height 3) just popped. How wide is the tallest rectangle that uses its full height?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": "1",
+      "why": "It runs from just after bar 4, the new top (bar 5) to bar 5, just before the shorter bar 6. That is 1 bar wide.",
+      "hint": "Count bars from the bar after the new top up to the bar just left of i."
+    },
+    {
+      "frame": 24,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The sentinel is 0 tall. The top of the stack, bar 4, is 2 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Push",
+        "Pop"
+      ],
+      "answer": "Pop",
+      "why": "0 is shorter than 2, so bar 4 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 25,
+      "tag": "rect-width",
+      "kind": "choice",
+      "prompt": "Bar 4 (height 2) just popped. How wide is the tallest rectangle that uses its full height?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "4",
+      "why": "It runs from just after bar 1, the new top (bar 2) to bar 5, just before the shorter bar 6. That is 4 bars wide.",
+      "hint": "Count bars from the bar after the new top up to the bar just left of i."
+    },
+    {
+      "frame": 27,
+      "tag": "push-or-pop",
+      "kind": "choice",
+      "prompt": "The sentinel is 0 tall. The top of the stack, bar 1, is 1 tall. Does the stack pop it, or push first?",
+      "options": [
+        "Pop",
+        "Push"
+      ],
+      "answer": "Pop",
+      "why": "0 is shorter than 1, so bar 1 cannot stretch any further right. Its rectangle is final and it leaves the stack.",
+      "hint": "Pop only when the current bar is strictly shorter than the bar on top."
+    },
+    {
+      "frame": 28,
+      "tag": "rect-width",
+      "kind": "choice",
+      "prompt": "Bar 1 (height 1) just popped. How wide is the tallest rectangle that uses its full height?",
+      "options": [
+        "7",
+        "5",
+        "6"
+      ],
+      "answer": "6",
+      "why": "It runs from just after the left edge of the histogram (bar 0) to bar 5, just before the shorter bar 6. That is 6 bars wide.",
+      "hint": "Count bars from bar 0 up to the bar just left of i."
+    }
+  ]
+}

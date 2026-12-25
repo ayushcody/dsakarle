@@ -1,0 +1,460 @@
+{
+  "id": "queues",
+  "kind": "lesson",
+  "title": "Queues",
+  "lesson": "queues",
+  "voice": "Charon",
+  "trace": {
+    "circular": "data/circular/trace.json",
+    "window-max": "data/window-max/trace.json"
+  },
+  "main_track": "circular",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "A printer has 20 jobs waiting. When the first job finishes, who prints next? Jobs must print in the order they arrived. Store them in a row of boxes and the first job sits in box 0. The obvious fix is to slide jobs 2 to 20 to the left. That is 19 moves for every page that prints. A lot of shuffling, just to forget a job.",
+          "on_screen": "Hero line (Fraunces): 'Who prints next?' A row of 20 numbered job boxes drifts in on graph paper; when the first job leaves, 19 small arrows slide the rest left (error role, wasteful).",
+          "cues": {
+            "hook": "who prints next",
+            "box0": "the first job sits in box 0",
+            "slide": "slide jobs 2 to 20 to the left",
+            "moves": "19 moves"
+          },
+          "numbers_ok": {
+            "20": {
+              "why": "hook question",
+              "from": "lesson:hook.question"
+            },
+            "0": {
+              "why": "'box 0'",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "2": {
+              "why": "'jobs 2 to 20'",
+              "from": "lesson:hook.paragraphs.0"
+            },
+            "19": {
+              "why": "'19 moves'",
+              "from": "lesson:hook.paragraphs.0"
+            }
+          },
+          "page": {
+            "title": "Who prints next?",
+            "hero": true,
+            "lines": [
+              {
+                "text": "First job sits in box 0",
+                "cue": "box0"
+              },
+              {
+                "text": "Slide jobs 2 to 20 left",
+                "cue": "slide"
+              },
+              {
+                "text": "19 moves per page printed",
+                "cue": "moves"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the idea. Move the markers, not the jobs. Front remembers which box holds the next job to print. Back remembers where the next newcomer goes. Both only move forward, and after the last box they wrap round to box 0. Each step is a small change, however long the line is.",
+          "on_screen": "The jobs stay put; a pair of markers, 'front' and 'back' (ptrA, ptrB), hop along the boxes; at the last box back hops round to box 0 (a curved arrow).",
+          "cues": {
+            "aha": "Move the markers, not the jobs",
+            "front": "Front remembers",
+            "back": "Back remembers",
+            "wrap": "wrap round to box 0"
+          },
+          "numbers_ok": {
+            "0": {
+              "why": "'box 0'",
+              "from": "lesson:hook.aha"
+            }
+          },
+          "page": {
+            "title": "Move the markers",
+            "lines": [
+              {
+                "text": "front: next job to print",
+                "cue": "front"
+              },
+              {
+                "text": "back: where the newcomer goes",
+                "cue": "back"
+              },
+              {
+                "text": "wrap round to box 0",
+                "cue": "wrap",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Circular buffers like this show up inside real systems. Audio, serial and network drivers use a fixed ring of slots, with a writer at the tail and a reader at the head. Many everyday libraries do the same thing with a queue. Same picture, different jobs.",
+          "on_screen": "Small line-art cards: 'audio', 'serial port', 'network card', each a ring of slots with a writer and a reader arrow.",
+          "cues": {
+            "ring": "Circular buffers like this",
+            "drivers": "Audio, serial and network drivers",
+            "writer": "with a writer at the tail"
+          },
+          "page": {
+            "title": "Rings inside real systems",
+            "lines": [
+              {
+                "text": "Circular buffers, fixed ring of slots",
+                "cue": "ring"
+              },
+              {
+                "text": "Audio, serial, network drivers",
+                "cue": "drivers"
+              },
+              {
+                "text": "Writer at tail, reader at head",
+                "cue": "writer",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a ticket counter. Newcomers go to the back, the front is served next, and nobody walks forward when someone leaves. Now picture a sushi belt with 6 spots that loops back on itself. After spot 5 comes spot 0 again, so a spot you just emptied is the next spot a new plate can use. Nobody moves. Only a pair of markers do.",
+          "on_screen": "A ticket counter drawn in line art with Caveat notes 'back' and 'front'; then a looping belt with 6 spots; the click sentence lands: 'Nobody in the line moves, only the markers do.'",
+          "cues": {
+            "counter": "Picture a ticket counter",
+            "belt": "a sushi belt",
+            "click": "Nobody moves. Only a pair of markers do"
+          },
+          "numbers_ok": {
+            "6": {
+              "why": "'6 spots'",
+              "from": "lesson:mentalModel.metaphor.1"
+            },
+            "5": {
+              "why": "'spot 5'",
+              "from": "lesson:mentalModel.metaphor.1"
+            },
+            "0": {
+              "why": "'spot 0'",
+              "from": "lesson:mentalModel.metaphor.1"
+            }
+          },
+          "page": {
+            "title": "Counter and belt",
+            "lines": [
+              {
+                "text": "Ticket counter: join at the back",
+                "cue": "counter"
+              },
+              {
+                "text": "Belt of 6 spots loops back",
+                "cue": "belt"
+              },
+              {
+                "text": "Nobody moves, only the markers",
+                "cue": "click",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now lay the belt over an array of 6 slots, holding 8, 3, nothing, 2, 7, 5. Front sits on slot 3, so that job leaves first. The job in slot 0 wrapped past the end. Back sits on slot 1, so the next arrival lands in the empty slot 2.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds part by part: six cells, pointers front (slot 3) and back (slot 1); callouts write on as named: 'leaves first', 'wrapped past the end', 'next arrival lands here'.",
+          "cues": {
+            "array": "an array of 6 slots",
+            "front": "Front sits on slot 3",
+            "wrap": "wrapped past the end",
+            "next": "the next arrival lands in the empty slot 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run it. Here are six empty slots. Front is at 0, and back is at 5, so the line is empty. Jobs will join at the back and be served from the front. Next is enqueue 4, and back is at slot 5. Which slot gets 4? Pause and guess.",
+          "track": "circular",
+          "frames": [
+            0,
+            0
+          ],
+          "predict": {
+            "frame": 0,
+            "tag": "where-back-goes"
+          },
+          "on_screen": "The Stage at 2x: six empty slots, front 0, back 5, size 0; the rule rail lists the five rules. Film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "Here are six empty slots"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Back becomes 5 plus 1, mod 6, which is 0. The row wraps, so 4 lands in slot 0. Dequeue serves 4, and front moves to slot 1. Dequeue on an empty line is refused. Then 7, 2, 9, 5, 8 fill slots 1 to 5, and only back moves.",
+          "track": "circular",
+          "frames": [
+            1,
+            8
+          ],
+          "on_screen": "back wraps 5 to 0, 4 flashes in; front steps to 1; 4 leaves; 'nobody here' on front; a quick run with a fast-forward mark: 7, 2, 9, 5, 8 fill slots 1 to 5; gauge 5 of 6.",
+          "cues": {
+            "f1": "4 lands in slot 0",
+            "f2": "Dequeue serves 4",
+            "f3": "refused",
+            "f4": "Then 7",
+            "f5": "7, 2",
+            "f6": "2, 9",
+            "f7": "9, 5",
+            "f8": "8 fill slots 1 to 5"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Enqueue 3 wraps to slot 0, which the dequeue freed. Now all 6 slots are in use. The next arrival, 6, would land on front's own slot, so Full? Refuse the newcomer. The window maximum is in its own short: a deque of indexes finds the biggest number of every window.",
+          "track": "circular",
+          "frames": [
+            9,
+            10
+          ],
+          "on_screen": "back wraps to 0 and 3 flashes in; gauge 6 of 6; slot 1 turns error 'still in use'; then a track chip slides in under the stage: 'Window maximum (deque)'.",
+          "cues": {
+            "f9": "Enqueue 3 wraps to slot 0",
+            "f10": "would land on front's own slot",
+            "r_full": "Full? Refuse the newcomer",
+            "deque": "The window maximum is in its own short"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a queue? When things must be handled in the order they arrived, like tickets or messages. When you explore level by level, as in breadth-first search. Or when old items expire from the front. Not this: when the newest must come out first, that's a stack. And the most urgent first is a heap.",
+          "on_screen": "Problem cards sort into 'reach for it' and 'not this': 'recent requests' -> queue; 'tree level by level' -> BFS; 'matching brackets' -> stack; 'emergency room' -> heap.",
+          "cues": {
+            "use": "When do you reach for a queue",
+            "level": "level by level",
+            "expire": "old items expire from the front",
+            "not": "Not this",
+            "stack": "that's a stack",
+            "heap": "is a heap"
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Handle things in arrival order",
+                "cue": "use"
+              },
+              {
+                "text": "Explore level by level: BFS",
+                "cue": "level"
+              },
+              {
+                "text": "Old items expire from the front",
+                "cue": "expire"
+              },
+              {
+                "text": "Not this:",
+                "heading": true,
+                "cue": "not"
+              },
+              {
+                "text": "Newest first: a stack",
+                "cue": "stack"
+              },
+              {
+                "text": "Most urgent first: a heap",
+                "cue": "heap"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Watch for traps. First: when front equals back plus 1, mod 6, the line could be full or empty. The markers can't tell you, so keep a size counter. Second: never empty a queue by sliding everything forward. In Python, list dot pop of 0 shifts every item, so use collections dot deque.",
+          "on_screen": "First trap: rings, one full, one empty, with identical markers (error role '?'); fixed by a 'size' counter chip (found role). Second trap: 'list.pop(0)' with every item sliding left (error), replaced by 'deque.popleft()' (found).",
+          "cues": {
+            "full": "the line could be full or empty",
+            "size": "keep a size counter",
+            "slide": "never empty a queue by sliding everything forward",
+            "deque": "use collections dot deque"
+          },
+          "numbers_ok": {
+            "6": {
+              "why": "'6 slots'",
+              "from": "lesson:conceptQuiz.2.question"
+            },
+            "1": {
+              "why": "'(back + 1) % 6'",
+              "from": "lesson:conceptQuiz.2.question"
+            },
+            "0": {
+              "why": "'list.pop(0)'",
+              "from": "lesson:template.notes.3"
+            }
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "Full or empty? Markers cannot tell.",
+                "cue": "full"
+              },
+              {
+                "text": "Keep a size counter",
+                "cue": "size",
+                "hand": true
+              },
+              {
+                "text": "Never shift everything forward",
+                "cue": "slide"
+              },
+              {
+                "text": "collections.deque, not list.pop(0)",
+                "cue": "deque",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Enqueue and dequeue never loop, so each is big O of 1, however long the line is. A buffer of k slots takes big O of k space. And the window maximum is big O of n, because each index is pushed once and popped at most once.",
+          "on_screen": "Complexity bars: 'time O(1) per enqueue or dequeue', 'space O(k) for a buffer of k slots'; a second bar for the deque: 'O(n)'.",
+          "cues": {
+            "cost": "What does it cost",
+            "loop": "never loop",
+            "time": "big O of 1",
+            "space": "big O of k space",
+            "deque": "the window maximum is big O of n",
+            "once": "pushed once"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "O(1)",
+              "from": "lesson:template.time"
+            }
+          },
+          "page": {
+            "title": "Cost",
+            "lines": [
+              {
+                "text": "Enqueue, dequeue: no loops",
+                "cue": "loop"
+              },
+              {
+                "text": "Each index pushed once, popped once",
+                "cue": "once"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Your turn",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A queue serves items in the order they arrived. Enqueue adds at the back, dequeue removes from the front. Only the markers move, and they wrap round. Self-test: why does a circular queue not need to shift anyone after a dequeue? Your turn: step through it, then try your own input.",
+          "on_screen": "The recap lines write on (Caveat bullets). Self-test question in a card. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "recap": "Let's recap",
+            "ops": "Enqueue adds at the back",
+            "markers": "Only the markers move",
+            "test": "Self-test",
+            "end": "Your turn"
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Items leave in arrival order",
+                "cue": "recap"
+              },
+              {
+                "text": "Enqueue at back, dequeue from front",
+                "cue": "ops"
+              },
+              {
+                "text": "Only the markers move, and wrap",
+                "cue": "markers",
+                "hand": true
+              },
+              {
+                "text": "Self-test: why no shifting after dequeue?",
+                "cue": "test"
+              },
+              {
+                "text": "Your turn: step through it",
+                "cue": "end"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

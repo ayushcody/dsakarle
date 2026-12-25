@@ -1,0 +1,327 @@
+{
+ "id": "dynamic-programming",
+ "kind": "lesson",
+ "title": "Dynamic Programming",
+ "lesson": "dynamic-programming",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "trace": {
+  "stairs": "../data/stairs/trace.json",
+  "paths": "../data/paths/trace.json",
+  "coins": "../data/coins/trace.json",
+  "knapsack": "../data/knapsack/trace.json",
+  "lcs": "../data/lcs/trace.json",
+  "edit-distance": "../data/edit-distance/trace.json",
+  "lis": "../data/lis/trace.json"
+ },
+ "main_track": "stairs",
+ "story": "The series finale, on the hill fort above the valley. Ten stone stairs climb to the fort gate and Tara wants to know how many different ways she can climb them, one or two stairs at a time (the hook: 89). Recursion (the dolls) is the tool she brings. Looking only at the last move turns the question into ways(9) + ways(8), but the recursion tree explodes with repeats (177 calls). Carving each answer into its stair collapses the tree into one row of glowing numbers: dynamic programming. The stairs flatten into the site's dp row, the Stage's stairs preset runs with a predict pause, the courtyard becomes the grid-paths table, the counters race, the other tracks hang as banners, the traps fail red, and Tara reaches the top at dusk, looking back over the valley where every earlier film happened.",
+ "running_example": "Stairs n = 10 from data/stairs/trace.json: dp = 1 1 2 3 5 8 13 21 34 55 89, predict on frame 2 (dp[2], answer 2). Grid paths 3 x 4 from data/paths/trace.json: 10 (4 + 6). Code (code/examples.json): 89 routes listed by brute force (55 end with a 1-step, 34 with a 2-step); 45 stairs: 1,836,311,903; plain recursion tree for 10: 177 calls, ways(2) asked 34 times; memo 19 calls; table 11 cells; 40 stairs: 331,160,281 plain calls vs 79 memo vs 41 cells; wrong base case gives 55; wrong order gives 0; self-test 11 stairs: 144.",
+ "signature": "s04: the exploding recursion tree in the sky collapses: each of its 177 calls flies down and folds into the stone of the stair it asked about, and the stairs light up one by one until a single row of eleven glowing numbers, 1 to 89, climbs to the fort gate.",
+ "look": "The hill fort above the valley: warm sandstone stairs and crenellated walls, a coral pennant over the gate, torches on the wall, the valley's village, trees and hills below. Mood: golden afternoon (s01-s05) -> late afternoon (s06-s09) -> sunset for the traps (s10-s11) -> dusk with torches and the valley lights for the finale (s12). Dark theme: a moonlit fort lit by torches, blue-night sky, mid-dark ground, warm fill so no frame reads black. Role colours: Tara teal, Arjun indigo, focus coral, compare amber, pointer i indigo, base cases and answers found green, mistakes error red.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Ten stairs to the fort",
+   "visual": "Golden afternoon on the hill fort. Ten stone stairs climb the side of the fort wall to the gate; Tara at the bottom, Arjun at the gate. Three example routes hop up the stairs (ten small steps, five big steps, a mix) with step-size pips. Big question card. The route count runs off into the distance: 89 for ten stairs, more than 1.8 billion for 45. Title card: Dynamic Programming.",
+   "beats": [
+    {
+     "id": "s01a",
+     "narration": "High above the village stands the old hill fort, and ten stone stairs climb up to its gate. Tara has one rule: every move, she climbs one stair, or two. Ten small steps is one way up. Five big steps is another. And if she mixes them... there are many more.",
+     "delivery": "Warm storyteller opening, unhurried; a small lift on 'one stair, or two', and let 'many more' trail off with a smile.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "narration": "So how many different ways can I climb all ten?",
+     "delivery": "Tara, curious and excited, looking up the stairs; stress 'different', rising on the question.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s01c",
+     "speaker": "Arjun",
+     "narration": "Count them all, Tara. I'll be waiting at the top!",
+     "delivery": "Arjun, steady and playful, a friendly dare called down from the gate; a grin on 'at the top'.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s01d",
+     "narration": "Listing them by hand is hopeless. Every extra stair makes the list about one point six times longer, and for forty-five stairs, there are more than one point eight billion ways. There's a smarter way to count... and it's called dynamic programming.",
+     "delivery": "Warm and a little amused at 'hopeless'; slow down on the big numbers; a thinking pause at the ellipsis, then say 'dynamic programming' clearly, like a title.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "What you need first",
+   "visual": "Callback to the Recursion film: three painted dolls on the fort ledge open one inside the other; the tiniest answers 'just me'. The dolls become call boxes: ways(10) asks ways(9). The Recursion tool card drops into Tara's satchel.",
+   "beats": [
+    {
+     "id": "s02a",
+     "narration": "First, one tool you already have. Remember the Russian dolls? Each doll asked the smaller doll inside the same question, until the tiniest one answered on its own. That's recursion: solving a problem by asking a smaller copy of it, with a base case that makes it stop. Keep it handy. Today, it will turn out to be slow... and we'll fix it.",
+     "delivery": "Friendly reminder, a little nostalgic on 'Russian dolls'; a beat after 'makes it stop'; a playful pause at the ellipsis before 'and we'll fix it'.",
+     "gap_before": -0.35
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Look at the last move",
+   "visual": "Tara stands on stair 10. Two ghost Taras: on stair 9 (a teal 1-step arc) and stair 8 (a 2-step arc). HUD: ways(10) = ways(9) + ways(8). Then the call tree grows in the sky above the stairs, splitting and splitting, 177 calls; repeated questions turn red.",
+   "beats": [
+    {
+     "id": "s03a",
+     "narration": "Here's the trick. Forget the whole climb, and look only at the last move. To stand on stair ten, Tara stepped up from stair nine, with one stair... or from stair eight, with two. Every route ends one of those two ways. So, the ways to reach stair ten are the ways to reach stair nine, plus the ways to reach stair eight.",
+     "delivery": "Leaning in, sharing a secret; slow on 'the last move'; a short pause at the ellipsis; land the final sentence clearly, stressing 'plus'.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s03b",
+     "narration": "That's a recursion, just like the dolls. Stair nine asks stair eight and stair seven. Stair eight asks seven and six... and the questions keep splitting, all the way down.",
+     "delivery": "Building momentum, a little faster with each split; let 'all the way down' drop lower.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s03c",
+     "speaker": "Tara",
+     "narration": "Wait... stair eight got asked twice. And stair seven, three times!",
+     "delivery": "Tara, noticing something, curious then excited; a thinking pause at the ellipsis, real surprise on 'three times'.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s03d",
+     "narration": "She's right. For ten stairs, this tree makes one hundred and seventy-seven calls, and stair two alone is asked thirty-four times. Every repeat redoes work that was already done.",
+     "delivery": "Calm and serious, a gentle 'she's right'; stress the numbers slowly; firm on 'already done'.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Write it on the stair",
+   "visual": "SIGNATURE: the exploding recursion tree collapses: every call that asked about stair k flies down and folds into stair k's stone, which lights with its number. In a few seconds 177 calls become one row of eleven glowing stair numbers: 1 1 2 3 5 8 13 21 34 55 89. Then the click line, over a spreadsheet-like row.",
+   "beats": [
+    {
+     "id": "s04a",
+     "narration": "So let's never answer the same question twice. When a stair's answer is found, carve it into that stair. Now watch the tree... every call that asked about the same stair folds into that one stone.",
+     "delivery": "Hushed and deliberate, a promise; a pause at the ellipsis as the tree starts to fall; wonder on 'that one stone'.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s04b",
+     "narration": "One hundred and seventy-seven calls become eleven numbers, one for each stair. And stair ten simply reads the two stairs below it: fifty-five, plus thirty-four... eighty-nine ways.",
+     "delivery": "Quiet delight; slow on the numbers; a small pause before 'eighty-nine ways', landed warmly.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s04c",
+     "narration": "It works like a spreadsheet. Each cell reads a couple of cells that are already filled, and every cell is worked out exactly once. That's dynamic programming: solve each small version of the problem once, write the answer in a table, and build every bigger answer by reading from it.",
+     "delivery": "Clear and deliberate, the key idea; a short pause after 'exactly once'; stress 'once', 'table' and 'reading'.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Name it",
+   "visual": "The stairs flatten into the site's picture: a row of eleven cells labelled dp, indexes 0 to 10. dp[i] = ways to reach stair i. dp[0] and dp[1] turn found green (base case). The focus cell (coral) reads two compare cells (amber) with arrows; the formula docks at the bottom: dp[i] = dp[i − 1] + dp[i − 2].",
+   "beats": [
+    {
+     "id": "s05a",
+     "narration": "Let's give the pieces their real names. The stairs flatten into a row of cells, called dp. Cell i holds the number of ways to reach stair i: a subproblem, a smaller version of the same question. The first two cells are the base cases. Both hold one: standing still is one way, and so is a single step.",
+     "delivery": "Clear teacher voice, unhurried; stress each new term, 'subproblem' and 'base cases', with a tiny pause before each.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s05b",
+     "narration": "Every other cell uses the same formula, called the transition. dp of i equals dp of i minus one, plus dp of i minus two. On the lesson page, it's the cell in focus, reading the two cells behind it.",
+     "delivery": "Steady and precise on the formula, a breath at each comma; warmer on the last sentence.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Watch it run",
+   "visual": "The Stage's stairs preset (n = 10) from trace.json: an empty row of 11 cells; base cases 1, 1; the indigo i pointer on stair 2 with two amber compare cells. Predict pause: 'What goes in dp[2]?' with options 3 / 2 / 1, held. Answer 2, then the fill runs faster: 3, 5, 8, 13, 21, 34, 55, 89, each cell written once. A 'cells filled' gauge in the right column counts to 11.",
+   "beats": [
+    {
+     "id": "s06a",
+     "narration": "Now let's run the Stage's own example: ten stairs. First, a table with one cell for every stair, from zero to ten. Then the base cases: dp of zero is one, and dp of one is one. Now stair two reads the two cells it can come from: dp of one, and dp of zero.",
+     "delivery": "Brisk and friendly, like starting a demo; a small pause before each 'Now'; point with the voice at each cell.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s06b",
+     "narration": "Pause. Both cells hold one. What goes in dp of two?",
+     "delivery": "Slow, playful challenge; a full stop after 'Pause', then let the question hang.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s06c",
+     "narration": "Two... one plus one. It's written once, and never worked out again. Stair three reads two and one, and writes three. Stair four reads three and two, and writes five. Then eight, thirteen, twenty-one.",
+     "delivery": "Pleased reveal on 'Two'; then a steady rhythm, each stair a little quicker; light and quick on the last three numbers.",
+     "gap_before": 2.5
+    },
+    {
+     "id": "s06d",
+     "narration": "Thirty-four, fifty-five... and at last, stair ten reads fifty-five and thirty-four, and writes eighty-nine. The answer is the last cell we filled: eighty-nine ways, and every cell was filled just once.",
+     "delivery": "Keep the momentum, then slow down at 'and at last'; real satisfaction on 'eighty-nine', calm on the final clause.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Rows and columns",
+   "visual": "Inside the fort: a courtyard paved in a 3 x 4 grid of flagstones, the gate at the top-left and a well at the bottom-right. Arjun can only walk right or down. The top row and left column fill with 1s; then row by row, each stone = the stone above + the stone to its left: 2, 3, 4, then 3, 6, and the last stone reads 4 and 6: 10 (paths trace).",
+   "beats": [
+    {
+     "id": "s07a",
+     "speaker": "Arjun",
+     "narration": "Inside the fort, I can only walk right, or down. How many routes reach the well?",
+     "delivery": "Arjun, steady and a bit playful, setting a puzzle; a small pause after 'right', stress 'well'.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s07b",
+     "narration": "The same idea works in two dimensions. The courtyard is a grid, three rows by four columns. Every stone in the top row and the left column gets a one: the only way there is straight along the edge. Every other stone is the stone above it, plus the stone to its left. Row by row: two, three, four... then three, and six.",
+     "delivery": "Calm and visual, like pointing at the ground; stress 'above' and 'left'; an easy rhythm through the numbers.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s07c",
+     "narration": "The last stone reads four above it, and six to its left. So it holds ten. Ten routes to the well, and every stone was filled once.",
+     "delivery": "Slower, a small pause after 'six to its left'; a satisfied 'ten', then relaxed.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Slow vs smart",
+   "visual": "Three counters race side by side on the rampart: plain recursion (error red), with a memo (a notebook), and the table (found green). Ten stairs: 177 calls, 19 calls, 11 cells. Then forty stairs: 331,160,281 calls vs 79 vs 41 cells. A curve that explodes beside a straight line; big O in plain words.",
+   "beats": [
+    {
+     "id": "s08a",
+     "narration": "How much work did the table save? For ten stairs, plain recursion makes one hundred and seventy-seven calls. With a memo, a notebook that remembers each answer, it makes nineteen. And the table fills just eleven cells, from the bottom up.",
+     "delivery": "Curious, weighing it up; stress the big number; lighter and quicker on 'nineteen' and 'eleven cells'.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s08b",
+     "narration": "Now try forty stairs. Plain recursion makes over three hundred and thirty million calls. The memo makes seventy-nine, and the table fills forty-one cells. Plain recursion explodes. The table grows in a straight line: big O of n time, and one cell per stair.",
+     "delivery": "Raise the stakes on 'forty stairs'; slow and amazed on 'three hundred and thirty million'; then calm and clear on 'a straight line'.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "More tables to fill",
+   "visual": "The fort's banner wall: five banners, one per other Stage track, each with its preset and answer from trace.json: Coin change (coins 1, 3, 4, make 6: 2 coins, 3 + 3), Knapsack (capacity 5: best value 7), LCS (ABCB, BCAB: 3), Edit distance (horse to ros: 3 edits), LIS (10 9 2 5 3 7: 3). The camera glides along them.",
+   "beats": [
+    {
+     "id": "s09a",
+     "narration": "The Stage has more tables to fill. Coin change finds the fewest coins: six is three plus three, so two coins. Knapsack decides, item by item, take it or leave it. Then two tables that compare words: the longest common subsequence, and edit distance. And the longest increasing subsequence finds the longest climb.",
+     "delivery": "Light and brisk, a quick tour; a tiny pause between each banner; warm on 'the longest climb'.",
+     "gap_before": -0.35
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Three traps",
+   "visual": "Sunset on the stair row. Trap 1 (wrong base case): dp[0] = 0 and the whole row shifts to 0 1 1 2 3 5 8 13 21 34 55: stair 10 says 55 (error red), fixed back to 89 (found green). Trap 2 (wrong order): filling from stair 10 down, it reads two empty cells and writes 0 (red); arrow flips to left-to-right. Trap 3 (no memo): a small tree of repeats sprouts in red; a notebook fixes it.",
+   "beats": [
+    {
+     "id": "s10a",
+     "speaker": "Tara",
+     "narration": "What if standing still counts as zero ways? I didn't even move!",
+     "delivery": "Tara, curious and a bit cheeky, a genuine question; stress 'zero', excited on the second line.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s10b",
+     "narration": "Tempting... but watch. With dp of zero set to zero, every cell shifts, and stair ten says fifty-five, not eighty-nine. A wrong base case spoils every cell built on it. Standing still counts as one way: the empty route.",
+     "delivery": "Gentle, a smile at 'Tempting'; a pause before 'but watch'; firm on 'fifty-five, not eighty-nine'; kind on the fix.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s10c",
+     "narration": "The second trap is the wrong order. Fill from the top stair down, and stair ten reads two cells that are still empty. It writes zero. That isn't slow... it's wrong. Every cell's inputs must be filled first.",
+     "delivery": "Clear warning tone; a thinking pause at the ellipsis; stress 'wrong', then calm on the rule.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s10d",
+     "narration": "And the third trap: plain recursion with no memo. It finds the right answer, but it asks the same questions again and again, and the calls explode. Write each answer down.",
+     "delivery": "Steady, a little weary on 'again and again'; firm and simple on 'Write each answer down'.",
+     "gap_before": -0.25
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Spot it",
+   "visual": "Six cards on the courtyard, sorted into two piles: reach for a table (Climbing Stairs, Unique Paths, Coin Change) and not this (Most meetings, no overlaps -> greedy; List every subset -> recursion; Fewest steps through a maze -> BFS).",
+   "beats": [
+    {
+     "id": "s11a",
+     "narration": "So when should you reach for a table? When a problem asks how many ways, or for the fewest or the most, and the same smaller questions keep coming back, like Climbing Stairs, Unique Paths and Coin Change. But not this: if one local choice is provably safe, like taking the meeting that ends first, that's greedy. To list every subset, use recursion. And for the fewest steps through a maze, a breadth-first search.",
+     "delivery": "Practical and brisk, sorting cards; a beat before 'But not this'; quick and clear through the three 'not' cases.",
+     "gap_before": -0.35
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "The top of the fort",
+   "visual": "Dusk. Tara reaches the top of the fort and looks back over the valley where every earlier film happened: the village, the market, the station, the forest, lights coming on. Three recap lines and the Recursion tool card. Self-test held pause: 'And eleven stairs?' Answer 144 = 89 + 55 grows on a new stair. End card: Step through it yourself, Stage track One dimension: stairs.",
+   "beats": [
+    {
+     "id": "s12a",
+     "narration": "Tara reaches the top just as the sun goes down, and looks back over the whole valley. Here's what she learned. Find the smaller version of the question. Solve each one once, and write it in a table. Then build every bigger answer, in an order where its inputs are already filled.",
+     "delivery": "Warm and reflective, a little proud, golden-hour pace; a pause after 'whole valley'; three clear steps with a breath between them.",
+     "gap_before": -0.35
+    },
+    {
+     "id": "s12b",
+     "speaker": "Tara",
+     "narration": "And if the fort had eleven stairs?",
+     "delivery": "Tara, excited and curious, already counting; rising on 'eleven'.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s12c",
+     "narration": "Pause the video, and work it out.",
+     "delivery": "Gentle invitation, slow, a smile in the voice.",
+     "gap_before": -0.25
+    },
+    {
+     "id": "s12d",
+     "narration": "One hundred and forty-four. Eighty-nine plus fifty-five, the two cells below it. Now step through it yourself, on the Stage's stairs track.",
+     "delivery": "Pleased reveal on the number, then a warm send-off; stress 'yourself'.",
+     "gap_before": 2.2
+    }
+   ]
+  }
+ ]
+}

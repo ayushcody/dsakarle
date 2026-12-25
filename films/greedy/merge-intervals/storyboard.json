@@ -1,0 +1,118 @@
+{
+  "id": "greedy/merge-intervals",
+  "kind": "short",
+  "title": "Merge intervals: sort, then sweep",
+  "lesson": "greedy",
+  "cost": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Sort by start",
+      "chapter": "Sort by start",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Here are five time ranges: 8 to 10, 1 to 3, 2 to 6, 17 to 20, and 15 to 18. Sort the intervals by start time. Take the first interval as the first merged one. Does it start at or before the last merged end? Yes: overlap, so stretch the last end to the larger end. No: a gap, so start a new merged interval. Return the merged list. Sorted by start, the order is 1 to 3, 2 to 6, 8 to 10, 15 to 18, 17 to 20.",
+          "frames": [
+            0,
+            1
+          ],
+          "on_screen": "Title card fades to the stage; five interval cells appear as given. THE RULES rail writes in rule by rule as each is named. On frame 1 the cells re-order by start; anything that overlaps now sits next to its neighbour.",
+          "cues": {
+            "f0": "Sort the intervals by start time",
+            "f1": "the order is 1 to 3, 2 to 6, 8 to 10, 15 to 18, 17 to 20",
+            "r_sort": "Sort the intervals by start time",
+            "r_start": "Take the first interval as the first merged one",
+            "r_check": "Does it start at or before the last merged end?",
+            "r_extend": "Yes: overlap, so stretch the last end to the larger end",
+            "r_push": "No: a gap, so start a new merged interval",
+            "r_done": "Return the merged list"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Merge or new",
+      "chapter": "Merge or new",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Take 1 to 3 as the first merged interval. Look at 2 to 6. It starts at 2, and the last merged interval ends at 3. Overlap, so stretch the end from 3 to 6: merged is now 1 to 6. Next, look at 8 to 10. It starts at 8, and the last merged interval ends at 6. Merge it, or start a new one? Pause and guess.",
+          "frames": [
+            2,
+            5
+          ],
+          "on_screen": "The first merged interval 1 to 3 appears in a second row labelled merged; the compare mark lands on 2 to 6; the merged end stretches from 3 to 6 ('end = max(3, 6) = 6'); then compare on 8 to 10. Film holds on the last frame; the site overlays the predict card.",
+          "cues": {
+            "f2": "Take 1 to 3 as the first merged interval",
+            "f3": "Look at 2 to 6",
+            "f4": "stretch the end from 3 to 6",
+            "f5": "Next, look at 8 to 10"
+          },
+          "predict": {
+            "frame": 5,
+            "tag": "merge-or-new"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Gaps and overlaps",
+      "chapter": "Gaps and overlaps",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "A new one. 8 to 10 starts at 8, after 6. That's a gap. Same with 15 to 18: it starts at 15, after 10, so it opens another new interval. Then look at 17 to 20. It starts at 17, and the last merged interval ends at 18. That's an overlap, so stretch the end from 18 to 20. Merged is now 15 to 20.",
+          "frames": [
+            6,
+            10
+          ],
+          "on_screen": "Faster pace with a fast-forward mark; merged row gains 8 to 10, then 15 to 18; compare on 17 to 20; the last merged end stretches 18 to 20 and the interval reads 15 to 20.",
+          "cues": {
+            "f6": "A new one",
+            "f7": "Same with 15 to 18",
+            "f8": "opens another new interval",
+            "f9": "Then look at 17 to 20",
+            "f10": "stretch the end from 18 to 20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The result",
+      "chapter": "The result",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done. 5 intervals merged into 3: 1 to 6, 8 to 10, and 15 to 20. Sorting by start put every overlap next to its neighbour, so one sweep was enough. Sorting costs big O of n log n, and the sweep is a single pass, so the sort dominates. Your turn: step through it, then try your own ranges.",
+          "frames": [
+            11,
+            11
+          ],
+          "on_screen": "The merged row shows 1 to 6, 8 to 10, 15 to 20; 'Return the merged list' lit. Complexity bar: 'sort O(n log n) + one sweep'. End card: 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f11": "5 intervals merged into 3",
+            "cost": "big O of n log n",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

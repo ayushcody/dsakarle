@@ -20,6 +20,7 @@ export default function Footer() {
         { label: 'Algorithm visualizer', href: '/visualize' },
         { label: 'Practice problems', href: '/practice' },
         { label: 'Pattern gym', href: '/gym' },
+        { label: 'Films', href: '/films' },
         { label: 'Pattern map', href: '/map' },
       ],
     },

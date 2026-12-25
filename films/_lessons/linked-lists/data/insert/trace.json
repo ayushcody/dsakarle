@@ -1,0 +1,642 @@
+{
+  "tracer": "linked-lists/insert-after",
+  "title": "Insert",
+  "label": "Insert",
+  "lesson": "linked-lists",
+  "anchors": {
+    "init": "Start curr at the head",
+    "walk": "Walk curr forward to the insert position",
+    "create": "Make the new node",
+    "link-new": "Point the new node at curr.next",
+    "link-curr": "Point curr at the new node",
+    "done": "Return the head"
+  },
+  "vars": [
+    {
+      "name": "curr",
+      "label": "curr value",
+      "role": "ptrB"
+    },
+    {
+      "name": "node",
+      "label": "new node",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: insert in the middle",
+    "value": {
+      "values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "pos": 1,
+      "value": 25
+    }
+  },
+  "result": [
+    10,
+    20,
+    25,
+    30,
+    40
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "curr": 10,
+        "node": null
+      },
+      "say": "Insert 25 after position 1. curr starts at the head and needs 1 hop to get there.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 1,
+        "label": "Hops to position 1"
+      },
+      "predict": {
+        "tag": "walk-or-stop",
+        "kind": "choice",
+        "prompt": "curr is at position 0. We want to insert after position 1. Walk on, or stop here?",
+        "options": [
+          "Walk on",
+          "Stop here"
+        ],
+        "answer": "Walk on",
+        "why": "We're at position 0 and need position 1, so curr has to hop 1 more time.",
+        "hint": "Compare the position curr is on with the position we want."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "node": null
+      },
+      "say": "curr = curr.next: hop to position 1, which holds 20.",
+      "at": "walk",
+      "gauge": {
+        "value": 1,
+        "max": 1,
+        "label": "Hops to position 1"
+      },
+      "predict": {
+        "tag": "walk-or-stop",
+        "kind": "choice",
+        "prompt": "curr is at position 1. We want to insert after position 1. Walk on, or stop here?",
+        "options": [
+          "Walk on",
+          "Stop here"
+        ],
+        "answer": "Stop here",
+        "why": "Position 1 is the node we insert after, so curr is exactly where it should be.",
+        "hint": "Compare the position curr is on with the position we want."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n4",
+            "value": 25
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "floating": [
+          "n4"
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "focus"
+          },
+          {
+            "id": "n4",
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:n4",
+            "text": "not linked in yet"
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "node": 25
+      },
+      "say": "Make a new node holding 25. It floats free for now: nothing points at it, and it points at nothing.",
+      "at": "create",
+      "gauge": {
+        "value": 1,
+        "max": 1,
+        "label": "Hops to position 1"
+      },
+      "predict": {
+        "tag": "link-order",
+        "kind": "choice",
+        "prompt": "The new node is ready but not linked in. Which link do we set first?",
+        "options": [
+          "node.next = curr.next",
+          "curr.next = node"
+        ],
+        "answer": "node.next = curr.next",
+        "why": "curr.next is the only thing pointing at the rest of the list. Overwrite it first and the rest is lost, so hook the new node onto it first.",
+        "hint": "Which link holds the only way to the rest of the list?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n4",
+            "value": 25
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "role": "changed"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "floating": [
+          "n4"
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "focus"
+          },
+          {
+            "id": "n4",
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "node": 25
+      },
+      "say": "node.next = curr.next: the new node points at 30 too, so the rest of the list is safe.",
+      "at": "link-new",
+      "gauge": {
+        "value": 1,
+        "max": 1,
+        "label": "Hops to position 1"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n4",
+            "value": 25
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "role": "changed"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          },
+          {
+            "from": "n4",
+            "to": "n2"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "floating": [
+          "n4"
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "focus"
+          },
+          {
+            "id": "n4",
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "node": 25
+      },
+      "say": "curr.next = node: curr now points at the new node, which carries on to 30.",
+      "at": "link-curr",
+      "gauge": {
+        "value": 1,
+        "max": 1,
+        "label": "Hops to position 1"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n4",
+            "value": 25
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n0",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n4",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "curr": 20,
+        "node": 25
+      },
+      "say": "Done: 25 now sits after position 1. The list reads 10 → 20 → 25 → 30 → 40.",
+      "at": "done",
+      "gauge": {
+        "value": 1,
+        "max": 1,
+        "label": "Hops to position 1"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start curr at the head",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "walk",
+      "rule": "Walk curr forward to the insert position",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "create",
+      "rule": "Make the new node",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "link-new",
+      "rule": "Point the new node at curr.next",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "link-curr",
+      "rule": "Point curr at the new node",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "done",
+      "rule": "Return the head",
+      "from": 5,
+      "to": 5
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "walk-or-stop",
+      "kind": "choice",
+      "prompt": "curr is at position 0. We want to insert after position 1. Walk on, or stop here?",
+      "options": [
+        "Walk on",
+        "Stop here"
+      ],
+      "answer": "Walk on",
+      "why": "We're at position 0 and need position 1, so curr has to hop 1 more time.",
+      "hint": "Compare the position curr is on with the position we want."
+    },
+    {
+      "frame": 1,
+      "tag": "walk-or-stop",
+      "kind": "choice",
+      "prompt": "curr is at position 1. We want to insert after position 1. Walk on, or stop here?",
+      "options": [
+        "Walk on",
+        "Stop here"
+      ],
+      "answer": "Stop here",
+      "why": "Position 1 is the node we insert after, so curr is exactly where it should be.",
+      "hint": "Compare the position curr is on with the position we want."
+    },
+    {
+      "frame": 2,
+      "tag": "link-order",
+      "kind": "choice",
+      "prompt": "The new node is ready but not linked in. Which link do we set first?",
+      "options": [
+        "node.next = curr.next",
+        "curr.next = node"
+      ],
+      "answer": "node.next = curr.next",
+      "why": "curr.next is the only thing pointing at the rest of the list. Overwrite it first and the rest is lost, so hook the new node onto it first.",
+      "hint": "Which link holds the only way to the rest of the list?"
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "tracer": "fast-and-slow-pointers/middle",
+  "title": "Find the middle",
+  "label": "Find the middle",
+  "lesson": "fast-and-slow-pointers",
+  "anchors": {
+    "init": "Start slow and fast on the head",
+    "check": "Keep going while fast and fast.next exist",
+    "move": "slow takes 1 step, fast takes 2",
+    "done": "Return slow: the middle (the second one if two)"
+  },
+  "vars": [
+    {
+      "name": "slow",
+      "label": "slow value",
+      "role": "ptrA"
+    },
+    {
+      "name": "fast",
+      "label": "fast value",
+      "role": "ptrB"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Odd length: 1 to 5",
+    "value": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "result": 2,
+  "frames": [
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n4",
+            "value": 5
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [],
+        "annotations": [
+          {
+            "target": "ptr:slow",
+            "text": "1 step a lap"
+          },
+          {
+            "target": "ptr:fast",
+            "text": "2 steps a lap"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 1
+      },
+      "say": "slow and fast both start on the head, 1. fast will take two steps for each step slow takes.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Nodes fast has passed"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n4",
+            "value": 5
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 1,
+        "fast": 1
+      },
+      "say": "fast is on 1 and has a node after it, so fast can take two steps. Start a lap.",
+      "at": "check",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Nodes fast has passed"
+      },
+      "predict": {
+        "tag": "where-slow-ends",
+        "kind": "cell",
+        "prompt": "slow is on 1 and fast is on 1. Both take their steps. Click the node slow ends this lap on.",
+        "answer": "n1",
+        "why": "slow takes exactly one step, from 1 to 2, however far fast goes.",
+        "hint": "slow moves one node per lap."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n4",
+            "value": 5
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [],
+        "annotations": [
+          {
+            "target": "ptr:slow",
+            "text": "one step"
+          },
+          {
+            "target": "ptr:fast",
+            "text": "two steps"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 3
+      },
+      "say": "slow takes 1 step to 2. fast takes 2 steps to 3.",
+      "at": "move",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Nodes fast has passed"
+      },
+      "predict": {
+        "tag": "keep-going",
+        "kind": "choice",
+        "prompt": "fast is on 3. Can fast take two more steps, so the loop runs another lap?",
+        "options": [
+          "Yes, another lap",
+          "No, stop"
+        ],
+        "answer": "Yes, another lap",
+        "why": "fast is on a real node with a node after it, so there is room for another lap.",
+        "hint": "The loop runs while fast and fast.next both exist."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n4",
+            "value": 5
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 2,
+        "fast": 3
+      },
+      "say": "fast is on 3 and has a node after it, so fast can take two steps. Start a lap.",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Nodes fast has passed"
+      },
+      "predict": {
+        "tag": "where-slow-ends",
+        "kind": "cell",
+        "prompt": "slow is on 2 and fast is on 3. Both take their steps. Click the node slow ends this lap on.",
+        "answer": "n2",
+        "why": "slow takes exactly one step, from 2 to 3, however far fast goes.",
+        "hint": "slow moves one node per lap."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n4",
+            "value": 5
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n4",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [],
+        "annotations": [
+          {
+            "target": "ptr:slow",
+            "text": "one step"
+          },
+          {
+            "target": "ptr:fast",
+            "text": "two steps"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 5
+      },
+      "say": "slow takes 1 step to 3. fast takes 2 steps to 5.",
+      "at": "move",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Nodes fast has passed"
+      },
+      "predict": {
+        "tag": "keep-going",
+        "kind": "choice",
+        "prompt": "fast is on 5. Can fast take two more steps, so the loop runs another lap?",
+        "options": [
+          "Yes, another lap",
+          "No, stop"
+        ],
+        "answer": "No, stop",
+        "why": "fast is on the last node, 5, with nothing after it. The loop is over.",
+        "hint": "The loop runs while fast and fast.next both exist."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n4",
+            "value": 5
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n4",
+            "role": "ptrB"
+          }
+        ],
+        "marks": []
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 5
+      },
+      "say": "fast is on 5, the last node. It has no next, so the loop stops.",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Nodes fast has passed"
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "n0",
+            "value": 1
+          },
+          {
+            "id": "n1",
+            "value": 2
+          },
+          {
+            "id": "n2",
+            "value": 3
+          },
+          {
+            "id": "n3",
+            "value": 4
+          },
+          {
+            "id": "n4",
+            "value": 5
+          }
+        ],
+        "links": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": "n4"
+          },
+          {
+            "from": "n4",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "slow",
+            "target": "n2",
+            "role": "ptrA"
+          },
+          {
+            "name": "fast",
+            "target": "n4",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n2",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "slow": 3,
+        "fast": 5
+      },
+      "say": "fast stopped on the last node, so slow is on the exact middle, 3. Return it.",
+      "at": "done",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Nodes fast has passed"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start slow and fast on the head",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Keep going while fast and fast.next exist",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "move",
+      "rule": "slow takes 1 step, fast takes 2",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "check",
+      "rule": "Keep going while fast and fast.next exist",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "move",
+      "rule": "slow takes 1 step, fast takes 2",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Keep going while fast and fast.next exist",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "done",
+      "rule": "Return slow: the middle (the second one if two)",
+      "from": 6,
+      "to": 6
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "where-slow-ends",
+      "kind": "cell",
+      "prompt": "slow is on 1 and fast is on 1. Both take their steps. Click the node slow ends this lap on.",
+      "answer": "n1",
+      "why": "slow takes exactly one step, from 1 to 2, however far fast goes.",
+      "hint": "slow moves one node per lap."
+    },
+    {
+      "frame": 2,
+      "tag": "keep-going",
+      "kind": "choice",
+      "prompt": "fast is on 3. Can fast take two more steps, so the loop runs another lap?",
+      "options": [
+        "Yes, another lap",
+        "No, stop"
+      ],
+      "answer": "Yes, another lap",
+      "why": "fast is on a real node with a node after it, so there is room for another lap.",
+      "hint": "The loop runs while fast and fast.next both exist."
+    },
+    {
+      "frame": 3,
+      "tag": "where-slow-ends",
+      "kind": "cell",
+      "prompt": "slow is on 2 and fast is on 3. Both take their steps. Click the node slow ends this lap on.",
+      "answer": "n2",
+      "why": "slow takes exactly one step, from 2 to 3, however far fast goes.",
+      "hint": "slow moves one node per lap."
+    },
+    {
+      "frame": 4,
+      "tag": "keep-going",
+      "kind": "choice",
+      "prompt": "fast is on 5. Can fast take two more steps, so the loop runs another lap?",
+      "options": [
+        "Yes, another lap",
+        "No, stop"
+      ],
+      "answer": "No, stop",
+      "why": "fast is on the last node, 5, with nothing after it. The loop is over.",
+      "hint": "The loop runs while fast and fast.next both exist."
+    }
+  ]
+}

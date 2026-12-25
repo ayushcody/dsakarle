@@ -1,0 +1,158 @@
+{
+  "id": "recursion/n-queens",
+  "kind": "short",
+  "title": "N-Queens: place, check, backtrack",
+  "lesson": "recursion",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Place 4 queens on a 4 by 4 board so that none attacks another. Each row gets a queen, so we only choose its column. Conflict: an earlier queen attacks the square, skip it. Backtrack: the rows below failed, remove the queen. Start: place of 0 fills row 0.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'N-Queens: place, check, backtrack' fades to the stage; an empty 4 by 4 grid with row and column labels 0 to 3, and an empty cols array; 'Queens placed 0 of 4' gauge; THE RULES rail writes in.",
+          "cues": {
+            "f0": "place of 0 fills row 0",
+            "r_conflict": "Conflict: an earlier queen attacks the square, skip it",
+            "r_unplace": "Backtrack: the rows below failed, remove the queen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Place and check",
+      "chapter": "Place and check",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Row 0, try column 0. It's safe, so a queen goes there. Recurse to row 1. Try column 0 again: attacked, same column. Try column 1: attacked, on the diagonal. Try column 2: safe, and the second queen goes down.",
+          "frames": [
+            1,
+            9
+          ],
+          "on_screen": "The square under test is outlined; a queen glyph drops on (0,0); attacked squares flash with an error-role cross; cols fills 0 then 0, 2; gauge 1 then 2 of 4.",
+          "cues": {
+            "f1": "try column 0",
+            "f2": "a queen goes there",
+            "f3": "Recurse to row 1",
+            "f4": "Try column 0 again",
+            "f5": "same column",
+            "f6": "Try column 1",
+            "f7": "on the diagonal",
+            "f8": "Try column 2",
+            "f9": "the second queen goes down"
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Fast forward to row 2. Columns 0 and 1 are attacked too. Try column 2: diagonal from row 0. Try column 3: diagonal from row 1. Row 2 has no columns left to try. What happens next? Pause and guess.",
+          "frames": [
+            15,
+            18
+          ],
+          "predict": {
+            "frame": 18,
+            "tag": "backtrack-or-continue"
+          },
+          "on_screen": "A fast-forward mark; row 2 shows columns 0 and 1 already crossed; columns 2 and 3 are tested and crossed out. On the last frame the film holds with all of row 2 crossed; the site overlays the predict card.",
+          "cues": {
+            "f15": "Try column 2",
+            "f16": "diagonal from row 0",
+            "f17": "Try column 3",
+            "f18": "diagonal from row 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Backtrack",
+      "chapter": "Backtrack",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Backtrack. Row 2 has no safe square, so the queen at row 1, column 2 comes off, and row 1 tries its next column, 3. It's safe, and the queen goes down. Recurse to row 2. Undo the last choice, then try the next option.",
+          "frames": [
+            19,
+            22
+          ],
+          "on_screen": "The queen on (1,2) lifts off; cols shrinks to 0; a queen lands on (1,3); cols 0, 3; gauge 1 then 2.",
+          "cues": {
+            "f19": "the queen at row 1, column 2 comes off",
+            "f20": "tries its next column, 3",
+            "f21": "the queen goes down",
+            "f22": "Recurse to row 2"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Fast forward. Rows 3 and 2 run out of squares, so queens come off one by one. Row 1 has no columns left, so its queen comes off, and row 0's queen comes off too. Row 0 moves on to column 1, and a queen goes there.",
+          "frames": [
+            41,
+            44
+          ],
+          "on_screen": "A fast-forward mark and a step counter that jumps ahead; the board clears queen by queen; then a queen lands on (0,1); cols 1.",
+          "cues": {
+            "f41": "its queen comes off",
+            "f42": "row 0's queen comes off too",
+            "f43": "Row 0 moves on to column 1",
+            "f44": "a queen goes there"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "row 2 in a skipped frame",
+              "from": "trace:frames.36.say"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The solution",
+      "chapter": "The solution",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Fast forward. Row 1 takes column 3, row 2 takes column 0, and 3 queens are down. Recurse to row 3. Try column 0: same column. Try column 1: also the same column. Try column 2: safe! The fourth queen goes down. Row 4 of 4 has a queen, the base case. The answer is 1, 3, 0, 2. Your turn.",
+          "frames": [
+            57,
+            65
+          ],
+          "on_screen": "Row 3 scanned quickly; the fourth queen lands on (3,2); all four queens and the cols array turn found; end card 'Your turn.' / 'Step through it, then try your own input.'",
+          "cues": {
+            "f57": "Recurse to row 3",
+            "f58": "Try column 0",
+            "f59": "same column",
+            "f60": "Try column 1",
+            "f61": "also the same column",
+            "f62": "Try column 2",
+            "f63": "The fourth queen goes down",
+            "f64": "Row 4 of 4 has a queen",
+            "f65": "1, 3, 0, 2",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

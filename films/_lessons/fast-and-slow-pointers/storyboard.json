@@ -1,0 +1,507 @@
+{
+  "id": "fast-and-slow-pointers",
+  "kind": "lesson",
+  "title": "Fast & Slow Pointers",
+  "lesson": "fast-and-slow-pointers",
+  "voice": "Charon",
+  "trace": {
+    "cycle": "data/cycle/trace.json",
+    "middle": "data/middle/trace.json",
+    "cycle-start": "data/cycle-start/trace.json"
+  },
+  "main_track": "cycle",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The question",
+      "chapter": "The question",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Two runners start together on a track you can't see. One runs twice as fast as the other. If you only watch whether the fast one ever catches the slow one, can you tell the track is a loop? On a straight road, the fast runner pulls away for good. Bend the road into a circle, and it keeps coming up behind the slow runner. What does that meeting prove?",
+          "on_screen": "Graph paper; a straight line with two dots, one racing ahead; then the line bends into a circle and the fast dot comes up behind the slow one. Caveat note: 'does meeting prove a loop?'",
+          "cues": {
+            "hook": "Two runners start together",
+            "straight": "On a straight road",
+            "meet": "What does that meeting prove",
+            "circle": "Bend the road into a circle"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'Two runners', the hook question",
+              "from": "lesson:hook.question"
+            },
+            "1": {
+              "why": "'One runs', the hook question",
+              "from": "lesson:hook.question"
+            }
+          },
+          "page": {
+            "hero": true,
+            "title": "Is the track a loop?",
+            "lines": [
+              {
+                "text": "Straight road: fast pulls away",
+                "cue": "straight"
+              },
+              {
+                "text": "Bend it into a circle",
+                "cue": "circle"
+              },
+              {
+                "text": "What does that meeting prove?",
+                "cue": "meet",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "Here's the idea. If the faster runner ever catches the slower one, the track must loop. On a loop, fast gains exactly one step per lap, so it can't jump over slow. If fast reaches the end instead, there is no loop. You learn the shape of the track with two pointers and no extra memory.",
+          "on_screen": "Two dots on a circle, the gap closing by one step per lap; then a straight line where the fast dot runs off the end. Caveat note: 'two pointers, no memory'.",
+          "cues": {
+            "aha": "the track must loop",
+            "gain": "gains exactly one step per lap",
+            "end": "reaches the end instead",
+            "nomem": "two pointers and no extra memory"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'exactly one step', the aha",
+              "from": "lesson:hook.aha"
+            },
+            "2": {
+              "why": "'two pointers', the aha",
+              "from": "lesson:hook.aha"
+            }
+          },
+          "page": {
+            "title": "The idea",
+            "lines": [
+              {
+                "text": "Fast catches slow: the track loops",
+                "cue": "aha"
+              },
+              {
+                "text": "On a loop, fast gains a step a lap",
+                "cue": "gain"
+              },
+              {
+                "text": "Fast reaches the end: no loop",
+                "cue": "end"
+              },
+              {
+                "text": "two pointers, no memory",
+                "cue": "nomem",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "This idea shows up for real. Cycle detection is used to find infinite loops in programs, and to test pseudorandom number generators. A close cousin, Pollard's rho, uses it to factor large numbers. And finding the middle of a list is how merge sort splits a linked list in half. Same pointers, different jobs.",
+          "on_screen": "Small cards write on in turn: 'infinite loops', 'random number tests', 'merge sort on a linked list'.",
+          "cues": {
+            "loops": "find infinite loops in programs",
+            "rho": "Pollard's rho",
+            "merge": "merge sort splits a linked list"
+          },
+          "page": {
+            "title": "Where it shows up",
+            "lines": [
+              {
+                "text": "Finding infinite loops in programs",
+                "cue": "loops"
+              },
+              {
+                "text": "Pollard's rho factoring",
+                "cue": "rho"
+              },
+              {
+                "text": "Merge sort on a linked list",
+                "cue": "merge"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "The picture",
+      "chapter": "The picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a tortoise and a hare starting together. The hare takes two steps for each of the tortoise's one. On a straight road, the hare reaches the end first and the race is over. On a loop, it comes round behind the tortoise and catches it. You never need a map of the track. Two pointers at different speeds can only meet again on a loop.",
+          "on_screen": "Line-art tortoise and hare in the lower corner on a straight path, then on a ring; the click sentence lands in Caveat.",
+          "cues": {
+            "tortoise": "a tortoise and a hare",
+            "click": "can only meet again on a loop",
+            "straight": "On a straight road"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'two steps', the metaphor",
+              "from": "lesson:mentalModel.metaphor.0"
+            },
+            "1": {
+              "why": "'one', the metaphor",
+              "from": "lesson:mentalModel.metaphor.0"
+            }
+          },
+          "page": {
+            "title": "Tortoise and hare",
+            "lines": [
+              {
+                "text": "Hare: two steps. Tortoise: one.",
+                "cue": "tortoise"
+              },
+              {
+                "text": "Straight road: the race ends",
+                "cue": "straight"
+              },
+              {
+                "text": "Different speeds meet only on a loop",
+                "cue": "click",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now the picture on a list. Five nodes: 3, 2, 0, minus 4, 7. Each node links to the next. The tail, 7, links back to 0, and that is the loop. slow takes one step a lap, and fast takes two.",
+          "still": "lesson:shape.scene",
+          "on_screen": "The lesson's shape scene builds node by node; callouts write on as named: 'slow: one step a lap', 'fast: two steps a lap', 'tail links back'.",
+          "cues": {
+            "nodes": "Five nodes",
+            "tail": "The tail, 7, links back to 0",
+            "speeds": "slow takes one step a lap"
+          },
+          "numbers_ok": {
+            "5": {
+              "why": "node values and count of the shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "3": {
+              "why": "node values and count of the shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "2": {
+              "why": "node values and count of the shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "0": {
+              "why": "node values and count of the shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "7": {
+              "why": "node values and count of the shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "4": {
+              "why": "node values and count of the shape scene",
+              "from": "lesson:shape.scene.nodes"
+            },
+            "1": {
+              "why": "'one step a lap', callout",
+              "from": "lesson:shape.callouts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run it on a smaller loop: 3, 2, 0, minus 4, where the tail links back to 2. slow and fast both start on the head, 3. fast has a node after it, so a lap starts. slow takes 1 step to 2. fast takes 2 steps to 0. Different nodes, so they haven't met. At the next loop test, does fast still have two nodes ahead? Pause and guess.",
+          "track": "cycle",
+          "frames": [
+            0,
+            3
+          ],
+          "predict": {
+            "frame": 3,
+            "tag": "meet-or-null"
+          },
+          "on_screen": "Stage swaps to the cycle track; four nodes, tail bending back to the second; slow and fast on the head, then slow to 2, fast to 0. Film holds on frame 3; the site overlays the predict card.",
+          "cues": {
+            "f0": "slow and fast both start on the head, 3",
+            "f1": "fast has a node after it",
+            "f2": "slow takes 1 step to 2",
+            "f3": "Different nodes"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Still racing: on a loop, every node has a next. slow steps to 0, and fast goes 0, minus 4, then round to 2. Not the same node. Next lap: slow steps to minus 4, and fast goes 2, 0, minus 4. See how fast gains exactly one node on slow each lap.",
+          "track": "cycle",
+          "frames": [
+            4,
+            8
+          ],
+          "on_screen": "A quicker pace with a fast-forward mark; fast crosses the tail and loops back; next lap both pointers land on the last node.",
+          "cues": {
+            "f4": "every node has a next",
+            "f5": "slow steps to 0, and fast goes 0, minus 4, then round to 2",
+            "f6": "Not the same node",
+            "f7": "Next lap",
+            "f8": "slow steps to minus 4, and fast goes 2, 0, minus 4"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Both on minus 4: fast has caught up with slow. So return true: the list has a cycle. The lesson has more runs, each in its own short. Find the middle: when fast runs off the end, slow is halfway. And find the cycle start: after they meet, put slow back on the head and walk both at the same speed.",
+          "track": "cycle",
+          "frames": [
+            9,
+            10
+          ],
+          "on_screen": "Last node turns found with a check; 'Return true' lit. Small tabs slide in: 'Find the middle', 'Find the cycle start'.",
+          "cues": {
+            "f9": "fast has caught up with slow",
+            "f10": "return true: the list has a cycle",
+            "middle": "Find the middle",
+            "start": "find the cycle start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for these pointers? Listen for a linked list that might loop, or the middle of a list in one pass, or a sequence where each value tells you where to go next. Not this: an array's middle. Just read index n divided by 2. Or a value you saw before, when memory is fine. Use a hash set.",
+          "on_screen": "Problem cards sort into two piles: 'reach for it' and 'not this'.",
+          "cues": {
+            "use": "Listen for a linked list that might loop",
+            "not": "Not this",
+            "mid": "the middle of a list in one pass",
+            "seq": "a sequence where each value tells you where to go next",
+            "arr": "an array's middle",
+            "hash": "Use a hash set"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "'one pass', useWhen",
+              "from": "lesson:recognise.useWhen.1"
+            },
+            "2": {
+              "why": "'n // 2', notWhen",
+              "from": "lesson:recognise.notWhen.0"
+            }
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "A list that might loop",
+                "cue": "use"
+              },
+              {
+                "text": "The middle, in one pass",
+                "cue": "mid"
+              },
+              {
+                "text": "Each value says where next",
+                "cue": "seq"
+              },
+              {
+                "text": "Not this",
+                "heading": true,
+                "cue": "not",
+                "hand": true
+              },
+              {
+                "text": "An array's middle: read the index",
+                "cue": "arr"
+              },
+              {
+                "text": "A seen value: use a hash set",
+                "cue": "hash"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Two traps. First, test fast before fast next. If fast is null, asking for its next would crash, so the loop checks both. Second, with an even number of nodes there are two middles, and this version returns the second. For the first, loop while fast next and fast next next exist.",
+          "on_screen": "A crash note in the error role under 'fast.next' on a null; then a fix in the found role. An even-length list with both middles highlighted.",
+          "cues": {
+            "null": "test fast before fast next",
+            "even": "there are two middles",
+            "check": "so the loop checks both",
+            "second": "this version returns the second"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'Two traps' and 'two middles', template note",
+              "from": "lesson:template.notes.3"
+            }
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "Test fast before fast next",
+                "cue": "null"
+              },
+              {
+                "text": "Fix: check both in the loop",
+                "cue": "check",
+                "hand": true
+              },
+              {
+                "text": "Even length: two middles",
+                "cue": "even"
+              },
+              {
+                "text": "This version returns the second",
+                "cue": "second",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? slow takes at most n steps before the pointers meet or fast runs out, so the loop is big O of n time. Only two pointers are stored, so space is big O of 1. A hash set gives the same answer, but it remembers every node, so it needs big O of n space. Double the list, and the work about doubles.",
+          "on_screen": "Bars grow as n doubles; 'time O(n)', 'space O(1)'; a ghost bar for the hash set's O(n) space.",
+          "cues": {
+            "time": "big O of n time",
+            "space": "big O of 1",
+            "hash": "A hash set gives the same answer",
+            "cost": "What does it cost",
+            "double": "Double the list"
+          },
+          "numbers_ok": {
+            "1": {
+              "why": "space O(1)",
+              "from": "lesson:template.space"
+            },
+            "2": {
+              "why": "'Only two pointers', template note",
+              "from": "lesson:template.notes.0"
+            }
+          },
+          "page": {
+            "title": "Cost",
+            "lines": [
+              {
+                "text": "Time: O(n)",
+                "cue": "time"
+              },
+              {
+                "text": "Space: O(1)",
+                "cue": "space"
+              },
+              {
+                "text": "Double the list, double the work",
+                "cue": "double"
+              },
+              {
+                "text": "A hash set remembers every node",
+                "cue": "hash"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Your turn",
+      "chapter": "Your turn",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. Two pointers walk the same sequence at different speeds. If they meet, there's a loop. If fast runs off the end, there is none, and slow is halfway. Floyd's second phase finds where the loop starts. Self-test: why can fast never jump over slow on a loop without landing on it? Your turn: step through it, then try your own list.",
+          "on_screen": "Recap lines write in; the self-test in Caveat; end card 'Your turn.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn",
+            "out": "If fast runs off the end",
+            "phase": "Floyd's second phase"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'two steps', definition",
+              "from": "lesson:mentalModel.definition"
+            }
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Different speeds: meeting means a loop",
+                "cue": "recap"
+              },
+              {
+                "text": "Fast runs off the end: no loop",
+                "cue": "out"
+              },
+              {
+                "text": "Floyd's second phase finds the start",
+                "cue": "phase"
+              },
+              {
+                "text": "Self-test: why can't fast jump over slow?",
+                "cue": "test",
+                "hand": true
+              },
+              {
+                "text": "Your turn",
+                "cue": "end",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

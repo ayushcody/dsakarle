@@ -7,6 +7,8 @@ export default defineConfig({
   },
   test: {
     include: ['tests/**/*.test.ts'],
+    // Playwright specs live in tests/e2e and run with `npm run test:e2e`.
+    exclude: ['tests/e2e/**', 'node_modules/**'],
     environment: 'node',
   },
 });

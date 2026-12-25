@@ -1,0 +1,129 @@
+{
+  "id": "bst/delete",
+  "kind": "short",
+  "title": "Delete",
+  "lesson": "bst",
+  "cost": {
+    "time": "O(h)",
+    "space": "O(1)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "To delete 3, find it, remove it, keep the order. Start at the root: parent starts as null, and curr starts at the root. Stop when curr holds the key, or is null. Step toward the key: parent becomes curr, and curr goes left or right. Count curr’s children: leaf, one child, or two. Two children: find the successor, the leftmost node on the right. Copy the successor’s value into curr; the successor is the node to remove. Point parent’s link at curr’s only child, or null. Return the root.",
+          "frames": [
+            0,
+            0
+          ],
+          "on_screen": "Title card 'Delete' fades to the stage; the nine-node tree draws in; 'delete 3' in the margin; curr on the root. THE RULES rail writes in rule by rule as each is named.",
+          "cues": {
+            "f0": "parent starts as null, and curr starts at the root",
+            "r_init": "parent starts as null, and curr starts at the root",
+            "r_search": "Stop when curr holds the key, or is null",
+            "r_walk": "parent becomes curr, and curr goes left or right",
+            "r_case": "Count curr’s children: leaf, one child, or two",
+            "r_successor": "Two children: find the successor, the leftmost node on the right",
+            "r_copy": "Copy the successor’s value into curr; the successor is the node to remove",
+            "r_relink": "Point parent’s link at curr’s only child, or null",
+            "r_done": "Return the root"
+          },
+          "numbers_ok": {
+            "2": {
+              "why": "'or two' is the rule text of the case anchor",
+              "from": "trace:anchors.case"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Find it, count children",
+      "chapter": "Find it",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Search first. curr is 8, not 3, and 3 is smaller, so it can only be on the left. parent steps onto 8, and curr moves to 3. That's the node to delete. Count its children: 1 and 6, so two. Cutting 3 out would orphan one side, so we borrow its in-order successor, the next bigger value. Which node holds it? Click it.",
+          "frames": [
+            1,
+            4
+          ],
+          "predict": {
+            "frame": 4,
+            "tag": "successor"
+          },
+          "on_screen": "curr and parent tags step down to 3 and 8; the right side fades (discarded); 3 turns found; two arrows leave it, marked 'two children'. Film holds on frame 4; the site overlays the click-a-node predict card.",
+          "cues": {
+            "f1": "curr is 8, not 3",
+            "f2": "curr moves to 3",
+            "f3": "That's the node to delete",
+            "f4": "Count its children"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Swap and remove",
+      "chapter": "Swap and remove",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Go right to 6, then left as far as possible, to 4. 4 has no left child, so it is the successor. Copy 4 up into the node that held 3. Now the 4 below is a duplicate, and it is the one to remove. 6's left link now points at null. The successor is the smallest value on the right, so the order holds.",
+          "frames": [
+            5,
+            7
+          ],
+          "on_screen": "succ tag lands on 4 with the note 'smallest on the right'; 4 copies up (node changed); the lower 4 lifts out and fades; 6's left link goes to null.",
+          "cues": {
+            "f5": "4 has no left child",
+            "f6": "Copy 4 up",
+            "f7": "6's left link now points at null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The result",
+      "chapter": "The result",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Done: 3 is gone. Read left to right, the tree is 1, 4, 6, 7, 8, 10, 13, 14, still sorted. A leaf is just cut off, and a node with one child is replaced by that child. Only a pair of children needs a successor. Delete follows a single path, so it costs big O of h. Your turn: step through it, then delete another node.",
+          "frames": [
+            8,
+            8
+          ],
+          "on_screen": "The in-order reading '1 4 6 7 8 10 13 14' writes along the bottom; complexity bar 'time O(h) · space O(1)'. End card: 'Your turn.'",
+          "cues": {
+            "f8": "3 is gone",
+            "cost": "big O of h",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ],
+  "rule_spoken": {
+    "init": "Start at the root: parent starts as null, and curr starts at the root",
+    "search": "Stop when curr holds the key, or is null",
+    "walk": "Step toward the key: parent becomes curr, and curr goes left or right",
+    "relink": "Point parent’s link at curr’s only child, or null"
+  }
+}

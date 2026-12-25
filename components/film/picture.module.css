@@ -1,0 +1,148 @@
+/* Explorable picture: markers, the hover dim, the popover and the bottom sheet. */
+
+.box {
+  position: relative;
+}
+
+.dim {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  z-index: 1;
+}
+.dim[data-on='true'] {
+  opacity: 1;
+}
+/* 30% paper over everything but the target: the rest reads at 70%. */
+.dimFill {
+  fill: var(--paper-raised);
+  fill-opacity: 0.3;
+}
+.dimRing {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 1.5;
+}
+
+.noteArea {
+  position: absolute;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* A 40 px hit area (44 px on touch) around an 18 px numbered ring. */
+.marker {
+  position: absolute;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  background: transparent;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .marker {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+  }
+}
+
+.dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--coral);
+  background: var(--paper-raised);
+  color: var(--coral-ink);
+  font: 600 11px/1 var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: transform 160ms ease-out, background-color 160ms ease-out;
+}
+.dot[data-active='true'] {
+  background: var(--coral-wash);
+  transform: translateY(-2px);
+}
+
+/* On first view, each marker pulses once, in order. Never with reduced motion. */
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--coral);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seen .dot::after {
+    animation: markerPulse 600ms ease-out 1 both;
+    animation-delay: calc(var(--i, 0) * 180ms + 200ms);
+  }
+}
+@keyframes markerPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+.popover {
+  position: absolute;
+  z-index: 20;
+  max-width: 340px;
+  border-radius: var(--r-card);
+}
+
+/* Under 640 px: a bottom sheet with a drag handle. */
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  max-height: 78vh;
+  overflow-y: auto;
+  padding-top: 4px !important;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  border-bottom: 0 !important;
+  touch-action: pan-y;
+}
+
+.handle {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 28px;
+  border-radius: var(--r-control);
+}
+.handle span {
+  width: 36px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--rule-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dim,
+  .dot {
+    transition: none;
+  }
+}

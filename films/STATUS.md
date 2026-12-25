@@ -1,0 +1,107 @@
+# Films status
+
+One row per film. Regenerate with `node films/_kit/scripts/status.mjs` (keeps the hand-filled columns).
+Gates: storyboard (Gate 1) → voice → keyframes (Gate 2) → render → published. "est." lengths are 155 wpm estimates until voiced.
+
+| Film | Kind | Exported | Storyboard (checker) | Length | Gate 1 approved | Voice | Keyframes (Gate 2) | Rendered / published |
+|---|---|---|---|---|---|---|---|---|
+| `_lessons/arrays` | lesson | ✔ | ✔ | 4:50 (est.) | — | — | — | — |
+| `_lessons/bfs-dfs` | lesson | ✔ | ✔ | 4:58 (est.) | — | — | — | — |
+| `_lessons/binary-search` | lesson | ✔ | ✔ | 4:53 (est.) | — | — | — | — |
+| `_lessons/bst` | lesson | ✔ | ✔ | 4:56 (est.) | — | — | — | — |
+| `_lessons/dynamic-programming` | lesson | ✔ | ✔ | 4:47 (est.) | — | — | — | — |
+| `_lessons/fast-and-slow-pointers` | lesson | ✔ | ✔ | 4:49 (est.) | — | — | — | — |
+| `_lessons/graphs` | lesson | ✔ | ✔ | 4:57 (est.) | — | — | — | — |
+| `_lessons/greedy` | lesson | ✔ | ✔ | 4:51 (est.) | — | — | — | — |
+| `_lessons/hash-maps` | lesson | ✔ | ✔ | 4:31 (est.) | — | — | — | — |
+| `_lessons/heaps` | lesson | ✔ | ✔ | 4:45 (est.) | — | — | — | — |
+| `_lessons/linked-lists` | lesson | ✔ | ✔ | 4:52 (est.) | — | — | — | — |
+| `_lessons/prefix-sum` | lesson | ✔ | ✔ | 4:57 (est.) | — | — | — | — |
+| `_lessons/queues` | lesson | ✔ | ✔ | 4:23 (est.) | — | — | — | — |
+| `_lessons/recursion` | lesson | ✔ | ✔ | 4:42 (est.) | — | — | — | — |
+| `_lessons/searching` | lesson | ✔ | ✔ | 4:48 (est.) | — | — | — | — |
+| `_lessons/sliding-window` | lesson | ✔ | ✔ | 4:29 (est.) | — | — | — | — |
+| `_lessons/sorting` | lesson | ✔ | ✔ | 4:56 (est.) | — | — | — | — |
+| `_lessons/stacks` | lesson | ✔ | ✔ | 4:48 (est.) | — | — | — | — |
+| `_lessons/strings` | lesson | ✔ | ✔ | 4:58 (est.) | — | — | — | — |
+| `_lessons/trees` | lesson | ✔ | ✔ | 4:52 (est.) | — | — | — | — |
+| `_lessons/tries` | lesson | ✔ | ✔ | 4:02 (est.) | — | — | — | — |
+| `_lessons/two-pointers` | lesson | ✔ | ✔ | 4:56 (est.) | — | — | — | — |
+| `_lessons/vectors` | lesson | ✔ | ✔ | 4:48 (est.) | — | — | — | — |
+| `arrays/access` | short | ✔ | ✔ | 1:35 (est.) | — | — | — | — |
+| `arrays/delete` | short | ✔ | ✔ | 1:27 (est.) | — | — | — | — |
+| `arrays/insert` | short | ✔ | ✔ | 1:25 (est.) | — | — | — | — |
+| `arrays/linear-search` | short | ✔ | ✔ | 1:33 (est.) | — | — | — | — |
+| `bfs-dfs/bfs-grid` | short | ✔ | ✔ | 2:19 (est.) | — | — | — | — |
+| `bfs-dfs/dfs-graph` | short | ✔ | ✔ | 1:50 (est.) | — | — | — | — |
+| `bfs-dfs/islands` | short | ✔ | ✔ | 2:18 (est.) | — | — | — | — |
+| `binary-search/classic` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `binary-search/first-true` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `bst/delete` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `bst/insert` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `bst/search` | short | ✔ | ✔ | 1:47 (est.) | — | — | — | — |
+| `dynamic-programming/climb-stairs` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `dynamic-programming/coin-change` | short | ✔ | ✔ | 1:57 (est.) | — | — | — | — |
+| `dynamic-programming/edit-distance` | short | ✔ | ✔ | 1:37 (est.) | — | — | — | — |
+| `dynamic-programming/knapsack` | short | ✔ | ✔ | 1:44 (est.) | — | — | — | — |
+| `dynamic-programming/lcs` | short | ✔ | ✔ | 1:42 (est.) | — | — | — | — |
+| `dynamic-programming/lis` | short | ✔ | ✔ | 1:44 (est.) | — | — | — | — |
+| `dynamic-programming/unique-paths` | short | ✔ | ✔ | 1:53 (est.) | — | — | — | — |
+| `fast-and-slow-pointers/cycle` | short | ✔ | ✔ | 1:50 (est.) | — | — | — | — |
+| `fast-and-slow-pointers/cycle-start` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `fast-and-slow-pointers/middle` | short | ✔ | ✔ | 1:36 (est.) | — | — | — | — |
+| `graphs/build-adjacency` | short | ✔ | ✔ | 1:48 (est.) | — | — | — | — |
+| `graphs/dijkstra` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `graphs/kruskal` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `graphs/topo-sort` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `graphs/union-find` | short | ✔ | ✔ | 1:53 (est.) | — | — | — | — |
+| `greedy/interval-scheduling` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `greedy/jump-game` | short | ✔ | ✔ | 1:49 (est.) | — | — | — | — |
+| `greedy/merge-intervals` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `hash-maps/put-get` | short | ✔ | ✔ | 1:48 (est.) | — | — | — | — |
+| `hash-maps/two-sum` | short | ✔ | ✔ | 1:40 (est.) | — | — | — | — |
+| `heaps/kth-largest` | short | ✔ | ✔ | 1:57 (est.) | — | — | — | — |
+| `heaps/pop` | short | ✔ | ✔ | 1:46 (est.) | — | — | — | — |
+| `heaps/push` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `linked-lists/delete` | short | ✔ | ✔ | 1:33 (est.) | — | — | — | — |
+| `linked-lists/insert-after` | short | ✔ | ✔ | 1:55 (est.) | — | — | — | — |
+| `linked-lists/merge-sorted` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `linked-lists/reverse` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `linked-lists/traverse` | short | ✔ | ✔ | 1:60 (est.) | — | — | — | — |
+| `prefix-sum/range-sum` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `prefix-sum/subarray-sum-k` | short | ✔ | ✔ | 1:57 (est.) | — | — | — | — |
+| `queues/enqueue-dequeue` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `queues/window-max` | short | ✔ | ✔ | 1:57 (est.) | — | — | — | — |
+| `recursion/factorial` | short | ✔ | ✔ | 1:56 (est.) | — | — | — | — |
+| `recursion/fib-memo` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `recursion/n-queens` | short | ✔ | ✔ | 1:57 (est.) | — | — | — | — |
+| `recursion/subsets` | short | ✔ | ✔ | 1:54 (est.) | — | — | — | — |
+| `searching/rotated-min` | short | ✔ | ✔ | 1:57 (est.) | — | — | — | — |
+| `searching/rotated-search` | short | ✔ | ✔ | 1:57 (est.) | — | — | — | — |
+| `sliding-window/longest-unique` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `sliding-window/max-sum-k` | short | ✔ | ✔ | 1:56 (est.) | — | — | — | — |
+| `sliding-window/min-len-target` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `sorting/bubble-sort` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `sorting/heap-sort` | short | ✔ | ✔ | 1:45 (est.) | — | — | — | — |
+| `sorting/insertion-sort` | short | ✔ | ✔ | 1:46 (est.) | — | — | — | — |
+| `sorting/merge-sort` | short | ✔ | ✔ | 1:56 (est.) | — | — | — | — |
+| `sorting/quick-sort` | short | ✔ | ✔ | 1:38 (est.) | — | — | — | — |
+| `sorting/selection-sort` | short | ✔ | ✔ | 1:55 (est.) | — | — | — | — |
+| `stacks/largest-rectangle` | short | ✔ | ✔ | 1:59 (est.) | — | — | — | — |
+| `stacks/next-greater` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `stacks/push-pop` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `stacks/valid-parentheses` | short | ✔ | ✔ | 1:44 (est.) | — | — | — | — |
+| `strings/char-frequency` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `strings/palindrome` | short | ✔ | ✔ | 1:53 (est.) | — | — | — | — |
+| `trees/dfs-order` | short | ✔ | ✔ | 1:55 (est.) | — | — | — | — |
+| `trees/level-order` | short | ✔ | ✔ | 1:50 (est.) | — | — | — | — |
+| `trees/max-depth` | short | ✔ | ✔ | 1:49 (est.) | — | — | — | — |
+| `tries/insert` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `tries/prefix-search` | short | ✔ | ✔ | 1:15 (est.) | — | — | — | — |
+| `two-pointers/container-water` | short | ✔ | ✔ | 1:52 (est.) | — | — | — | — |
+| `two-pointers/dedupe` | short | ✔ | ✔ | 1:56 (est.) | — | — | — | — |
+| `two-pointers/pair-sum` | short | ✔ | ✔ | 1:40 (est.) | — | — | — | — |
+| `vectors/pop-back` | short | ✔ | ✔ | 1:58 (est.) | — | — | — | — |
+| `vectors/push-back` | short | ✔ | ✔ | 1:56 (est.) | — | — | — | — |
+
+98 films.

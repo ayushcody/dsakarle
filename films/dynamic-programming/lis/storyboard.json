@@ -1,0 +1,156 @@
+{
+  "id": "dynamic-programming/lis",
+  "kind": "short",
+  "title": "LIS: the longest climb",
+  "lesson": "dynamic-programming",
+  "cost": {
+    "time": "O(n²)"
+  },
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The problem",
+      "chapter": "The problem",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "Six numbers: 10, 9, 2, 5, 3, 7. Find the longest run that climbs, left to right, skipping allowed. Every number alone is a run of length 1, so dp starts as all ones. Each number looks back at earlier ones. Compare 10 with 9. Not smaller, so 9 can't extend that run. Skip it.",
+          "frames": [
+            0,
+            2
+          ],
+          "on_screen": "Title card fades to the stage; the six cells; a dp row of 1s under them; a pointer on index 0 compares with index 1; the skip note.",
+          "cues": {
+            "f0": "Every number alone is a run of length 1",
+            "f1": "Compare 10 with 9",
+            "f2": "Not smaller, so 9 can't extend that run"
+          },
+          "numbers_ok": {
+            "6": {
+              "why": "six cells",
+              "from": "trace:preset.value.a.length"
+            },
+            "5": {
+              "why": "in the input",
+              "from": "trace:preset.value.a"
+            },
+            "7": {
+              "why": "in the input",
+              "from": "trace:preset.value.a"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Can it extend?",
+      "chapter": "Can it extend?",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Fast-forward: 10 and 9 are never smaller than 2, or than 5, so those all skip. Now 5 looks back at 2. Is 2 smaller than 5? If it is, the run ending at 2 can grow by 1. Pause and guess.",
+          "frames": [
+            11,
+            11
+          ],
+          "on_screen": "Pointers on index 2 and index 3; the compare lit; film holds; the site overlays the predict card.",
+          "cues": {
+            "f11": "Now 5 looks back at 2"
+          },
+          "numbers_ok": {
+            "10": {
+              "why": "in the input",
+              "from": "trace:preset.value.a"
+            },
+            "9": {
+              "why": "in the input",
+              "from": "trace:preset.value.a"
+            }
+          },
+          "predict": {
+            "frame": 11,
+            "tag": "can-extend"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Extend a run",
+      "chapter": "Extend a run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Yes. 2 is smaller than 5, so 5 can extend the run that ends at 2. dp of 3 is the larger of 1 and 1 plus 1, which is 2. That's the whole idea: a number extends the best run behind it, whenever that earlier number is smaller.",
+          "frames": [
+            12,
+            12
+          ],
+          "on_screen": "dp at index 3 changes from 1 to 2 and flashes; an arrow from index 2 to index 3.",
+          "cues": {
+            "f12": "dp of 3 is the larger of 1 and 1 plus 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The last number",
+      "chapter": "The last number",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "Fast-forward to the last number, 7. It looks back at 5. Smaller, and 5 ends a run of 2, so dp of 5 becomes 3. Then it looks at 3. Smaller too, but 3 only offers 3, which doesn't beat 3. So dp of 5 stays 3.",
+          "frames": [
+            27,
+            30
+          ],
+          "on_screen": "Pointer on index 5 compares with index 3, dp at index 5 becomes 3; then compares with index 4, a note 'doesn't beat 3', dp stays 3.",
+          "cues": {
+            "f27": "It looks back at 5",
+            "f28": "so dp of 5 becomes 3",
+            "f29": "Then it looks at 3",
+            "f30": "So dp of 5 stays 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Read it out",
+      "chapter": "Read it out",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "The largest dp value is 3, at index 5. Walk back from there. 3 is smaller and ends a run of 2, so it comes before 7. Then 2 comes before 3. The longest climbing run is 2, 3, 7, length 3. Each number checks every earlier one, so that's big O of n squared. Your turn.",
+          "frames": [
+            31,
+            34
+          ],
+          "on_screen": "The largest dp lit; arrows walk back from index 5 to index 4 to index 2; found cells 2, 3, 7; length 3. Complexity bar: 'time O(n squared)'. End card: 'Your turn.'",
+          "cues": {
+            "f31": "The largest dp value is 3, at index 5",
+            "f32": "3 is smaller and ends a run of 2",
+            "f33": "Then 2 comes before 3",
+            "f34": "The longest climbing run is 2, 3, 7",
+            "cost": "big O of n squared",
+            "end": "Your turn"
+          }
+        }
+      ]
+    }
+  ]
+}

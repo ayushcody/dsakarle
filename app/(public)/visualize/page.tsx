@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { VisualGallery } from '@/components/visualize/VisualGallery'
 import type { GalleryGroup } from '@/components/visualize/VisualGallery'
+import { getFilm } from '@/lib/films'
 import { visualEntries, visualGroups } from '@/lib/visualize'
 
 export const metadata: Metadata = {
@@ -21,7 +22,15 @@ export default function VisualizePage() {
       slug: l.slug,
       title: l.title,
       glyph: l.glyph,
-      entries: l.entries.map((e) => ({ href: `/visualize/${e.topic}/${e.algo}`, label: e.label, lessonTitle: e.lessonTitle })),
+      entries: l.entries.map((e) => {
+        const film = getFilm(e.tracer)
+        return {
+          href: `/visualize/${e.topic}/${e.algo}`,
+          label: e.label,
+          lessonTitle: e.lessonTitle,
+          ...(film ? { film: { duration: film.duration, ...(film.loops?.gallery ? { loop: film.loops.gallery } : {}) } } : {}),
+        }
+      }),
     })),
   }))
   const lessonCount = groups.reduce((n, g) => n + g.lessons.length, 0)

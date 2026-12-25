@@ -1,0 +1,3241 @@
+{
+  "tracer": "queues/window-max",
+  "title": "Sliding window maximum",
+  "label": "Window maximum (deque)",
+  "lesson": "queues",
+  "anchors": {
+    "init": "Start with an empty deque of indexes",
+    "expire": "Front index left the window? Pop it from the front",
+    "pop-back": "Pop from the back while it is smaller than nums[i]",
+    "push": "Push index i at the back",
+    "record": "Window is full: the front index holds the max",
+    "done": "Return every window maximum"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "deque",
+      "label": "deque (indexes)",
+      "role": "value"
+    },
+    {
+      "name": "out",
+      "label": "maxima so far",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "LeetCode 239 example",
+    "value": {
+      "nums": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "k": 3
+    }
+  },
+  "result": [
+    3,
+    3,
+    5,
+    5,
+    6,
+    7
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": null
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": -1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "deque": [],
+        "out": []
+      },
+      "say": "Slide a window of 3 over the numbers. The deque will hold indexes of candidates, the biggest value at the front.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 0
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                0,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "deque": [
+          0
+        ],
+        "out": []
+      },
+      "say": "Push index 0 (1). The deque holds just index 0, so it is the front.",
+      "at": "push",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "3 arrives. The back of the deque is index 0, which holds 1. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Pop it: it is smaller",
+        "why": "1 is smaller than 3 and older, so it leaves the window first. It can never be the maximum again.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": -1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "deque": [],
+        "out": []
+      },
+      "say": "1 (index 0) is smaller than 3 and older, so it can never be a max. Pop it from the back.",
+      "at": "pop-back",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 1
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                1,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "deque": [
+          1
+        ],
+        "out": []
+      },
+      "say": "Push index 1 (3). The deque holds just index 1, so it is the front.",
+      "at": "push",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "-1 arrives. The back of the deque is index 1, which holds 3. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Keep it: it is not smaller",
+        "why": "3 is not smaller than -1. It leaves first, so -1 stays behind it as the next candidate.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                1,
+                2,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "deque": [
+          1,
+          2
+        ],
+        "out": []
+      },
+      "say": "Push index 2 (-1) at the back. Values along the deque never go up: 3, -1.",
+      "at": "push",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 0,
+                "end": 2
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                1,
+                2,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "deque": [
+          1,
+          2
+        ],
+        "out": [
+          3
+        ]
+      },
+      "say": "The window, indexes 0 to 2, is full. The front is index 1, so its max is 3.",
+      "at": "record",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "front-expired",
+        "kind": "choice",
+        "prompt": "The window slides to indexes 1 to 3. The front of the deque is index 1. Does it leave?",
+        "options": [
+          "Yes: it slid out",
+          "No: still inside"
+        ],
+        "answer": "No: still inside",
+        "why": "Index 1 is still between 1 and 3, so it stays at the front.",
+        "hint": "Is the front index at least the window start?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 1,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                1,
+                2,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "deque": [
+          1,
+          2
+        ],
+        "out": [
+          3
+        ]
+      },
+      "say": "Window is now indexes 1 to 3. Front index 1 is still inside, so it stays.",
+      "at": "expire",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "-3 arrives. The back of the deque is index 2, which holds -1. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Keep it: it is not smaller",
+        "why": "-1 is not smaller than -3. It leaves first, so -3 stays behind it as the next candidate.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 1,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                1,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "deque": [
+          1,
+          2,
+          3
+        ],
+        "out": [
+          3
+        ]
+      },
+      "say": "Push index 3 (-3) at the back. Values along the deque never go up: 3, -1, -3.",
+      "at": "push",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 1,
+                "end": 3
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                1,
+                2,
+                3
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "deque": [
+          1,
+          2,
+          3
+        ],
+        "out": [
+          3,
+          3
+        ]
+      },
+      "say": "The window, indexes 1 to 3, is full. The front is index 1, so its max is 3.",
+      "at": "record",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "front-expired",
+        "kind": "choice",
+        "prompt": "The window slides to indexes 2 to 4. The front of the deque is index 1. Does it leave?",
+        "options": [
+          "Yes: it slid out",
+          "No: still inside"
+        ],
+        "answer": "Yes: it slid out",
+        "why": "Index 1 is before 2, the start of the window, so it has to be popped from the front.",
+        "hint": "Is the front index at least the window start?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                2,
+                3,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "deque": [
+          2,
+          3
+        ],
+        "out": [
+          3,
+          3
+        ]
+      },
+      "say": "Window is now indexes 2 to 4. Front index 1 slid out, so pop it from the front.",
+      "at": "expire",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "5 arrives. The back of the deque is index 3, which holds -3. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Pop it: it is smaller",
+        "why": "-3 is smaller than 5 and older, so it leaves the window first. It can never be the maximum again.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                2,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "deque": [
+          2
+        ],
+        "out": [
+          3,
+          3
+        ]
+      },
+      "say": "-3 (index 3) is smaller than 5 and older, so it can never be a max. Pop it from the back.",
+      "at": "pop-back",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "5 arrives. The back of the deque is index 2, which holds -1. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Pop it: it is smaller",
+        "why": "-1 is smaller than 5 and older, so it leaves the window first. It can never be the maximum again.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": -1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "deque": [],
+        "out": [
+          3,
+          3
+        ]
+      },
+      "say": "-1 (index 2) is smaller than 5 and older, so it can never be a max. Pop it from the back.",
+      "at": "pop-back",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                4,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "deque": [
+          4
+        ],
+        "out": [
+          3,
+          3
+        ]
+      },
+      "say": "Push index 4 (5). The deque holds just index 4, so it is the front.",
+      "at": "push",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 2,
+                "end": 4
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                4,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "deque": [
+          4
+        ],
+        "out": [
+          3,
+          3,
+          5
+        ]
+      },
+      "say": "The window, indexes 2 to 4, is full. The front is index 4, so its max is 5.",
+      "at": "record",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "front-expired",
+        "kind": "choice",
+        "prompt": "The window slides to indexes 3 to 5. The front of the deque is index 4. Does it leave?",
+        "options": [
+          "Yes: it slid out",
+          "No: still inside"
+        ],
+        "answer": "No: still inside",
+        "why": "Index 4 is still between 3 and 5, so it stays at the front.",
+        "hint": "Is the front index at least the window start?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                4,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "deque": [
+          4
+        ],
+        "out": [
+          3,
+          3,
+          5
+        ]
+      },
+      "say": "Window is now indexes 3 to 5. Front index 4 is still inside, so it stays.",
+      "at": "expire",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "3 arrives. The back of the deque is index 4, which holds 5. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Keep it: it is not smaller",
+        "why": "5 is not smaller than 3. It leaves first, so 3 stays behind it as the next candidate.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                4,
+                5,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "deque": [
+          4,
+          5
+        ],
+        "out": [
+          3,
+          3,
+          5
+        ]
+      },
+      "say": "Push index 5 (3) at the back. Values along the deque never go up: 5, 3.",
+      "at": "push",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 3,
+                "end": 5
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                4,
+                5,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "deque": [
+          4,
+          5
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5
+        ]
+      },
+      "say": "The window, indexes 3 to 5, is full. The front is index 4, so its max is 5.",
+      "at": "record",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "front-expired",
+        "kind": "choice",
+        "prompt": "The window slides to indexes 4 to 6. The front of the deque is index 4. Does it leave?",
+        "options": [
+          "Yes: it slid out",
+          "No: still inside"
+        ],
+        "answer": "No: still inside",
+        "why": "Index 4 is still between 4 and 6, so it stays at the front.",
+        "hint": "Is the front index at least the window start?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 4,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                4,
+                5,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "deque": [
+          4,
+          5
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5
+        ]
+      },
+      "say": "Window is now indexes 4 to 6. Front index 4 is still inside, so it stays.",
+      "at": "expire",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "6 arrives. The back of the deque is index 5, which holds 3. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Pop it: it is smaller",
+        "why": "3 is smaller than 6 and older, so it leaves the window first. It can never be the maximum again.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 4,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                4,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "deque": [
+          4
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5
+        ]
+      },
+      "say": "3 (index 5) is smaller than 6 and older, so it can never be a max. Pop it from the back.",
+      "at": "pop-back",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "6 arrives. The back of the deque is index 4, which holds 5. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Pop it: it is smaller",
+        "why": "5 is smaller than 6 and older, so it leaves the window first. It can never be the maximum again.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 4,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": -1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "deque": [],
+        "out": [
+          3,
+          3,
+          5,
+          5
+        ]
+      },
+      "say": "5 (index 4) is smaller than 6 and older, so it can never be a max. Pop it from the back.",
+      "at": "pop-back",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 4,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                6,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "deque": [
+          6
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5
+        ]
+      },
+      "say": "Push index 6 (6). The deque holds just index 6, so it is the front.",
+      "at": "push",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 4,
+                "end": 6
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                6,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "deque": [
+          6
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5,
+          6
+        ]
+      },
+      "say": "The window, indexes 4 to 6, is full. The front is index 6, so its max is 6.",
+      "at": "record",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "front-expired",
+        "kind": "choice",
+        "prompt": "The window slides to indexes 5 to 7. The front of the deque is index 6. Does it leave?",
+        "options": [
+          "Yes: it slid out",
+          "No: still inside"
+        ],
+        "answer": "No: still inside",
+        "why": "Index 6 is still between 5 and 7, so it stays at the front.",
+        "hint": "Is the front index at least the window start?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 5,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                6,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "deque": [
+          6
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5,
+          6
+        ]
+      },
+      "say": "Window is now indexes 5 to 7. Front index 6 is still inside, so it stays.",
+      "at": "expire",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      },
+      "predict": {
+        "tag": "pop-back-or-keep",
+        "kind": "choice",
+        "prompt": "7 arrives. The back of the deque is index 6, which holds 6. Pop it or keep it?",
+        "options": [
+          "Pop it: it is smaller",
+          "Keep it: it is not smaller"
+        ],
+        "answer": "Pop it: it is smaller",
+        "why": "6 is smaller than 7 and older, so it leaves the window first. It can never be the maximum again.",
+        "hint": "Compare the back with the new number. An older, smaller number is useless."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 5,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                null,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": -1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "deque": [],
+        "out": [
+          3,
+          3,
+          5,
+          5,
+          6
+        ]
+      },
+      "say": "6 (index 6) is smaller than 7 and older, so it can never be a max. Pop it from the back.",
+      "at": "pop-back",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 5,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                7,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "deque": [
+          7
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5,
+          6
+        ]
+      },
+      "say": "Push index 7 (7). The deque holds just index 7, so it is the front.",
+      "at": "push",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "window": {
+                "start": 5,
+                "end": 7
+              },
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 7,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "discarded"
+                },
+                {
+                  "index": 6,
+                  "role": "discarded"
+                },
+                {
+                  "index": 7,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                7,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 7,
+        "deque": [
+          7
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5,
+          6,
+          7
+        ]
+      },
+      "say": "The window, indexes 5 to 7, is full. The front is index 7, so its max is 7.",
+      "at": "record",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Numbers",
+            "scene": {
+              "kind": "array",
+              "label": "nums",
+              "cells": [
+                1,
+                3,
+                -1,
+                -3,
+                5,
+                3,
+                6,
+                7
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                },
+                {
+                  "index": 7,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Deque of indexes, biggest value at the front",
+            "scene": {
+              "kind": "array",
+              "label": "deque (indexes)",
+              "cells": [
+                7,
+                null,
+                null
+              ],
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "deque": [
+          7
+        ],
+        "out": [
+          3,
+          3,
+          5,
+          5,
+          6,
+          7
+        ]
+      },
+      "say": "Done. The maximum of each window of 3 is [3, 3, 5, 5, 6, 7].",
+      "at": "done",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Deque size"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty deque of indexes",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "push",
+      "rule": "Push index i at the back",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "pop-back",
+      "rule": "Pop from the back while it is smaller than nums[i]",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "push",
+      "rule": "Push index i at the back",
+      "from": 3,
+      "to": 4
+    },
+    {
+      "at": "record",
+      "rule": "Window is full: the front index holds the max",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "expire",
+      "rule": "Front index left the window? Pop it from the front",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "push",
+      "rule": "Push index i at the back",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "record",
+      "rule": "Window is full: the front index holds the max",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "expire",
+      "rule": "Front index left the window? Pop it from the front",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "pop-back",
+      "rule": "Pop from the back while it is smaller than nums[i]",
+      "from": 10,
+      "to": 11
+    },
+    {
+      "at": "push",
+      "rule": "Push index i at the back",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "record",
+      "rule": "Window is full: the front index holds the max",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "expire",
+      "rule": "Front index left the window? Pop it from the front",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "push",
+      "rule": "Push index i at the back",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "record",
+      "rule": "Window is full: the front index holds the max",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "expire",
+      "rule": "Front index left the window? Pop it from the front",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "pop-back",
+      "rule": "Pop from the back while it is smaller than nums[i]",
+      "from": 18,
+      "to": 19
+    },
+    {
+      "at": "push",
+      "rule": "Push index i at the back",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "record",
+      "rule": "Window is full: the front index holds the max",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "expire",
+      "rule": "Front index left the window? Pop it from the front",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "pop-back",
+      "rule": "Pop from the back while it is smaller than nums[i]",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "push",
+      "rule": "Push index i at the back",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "record",
+      "rule": "Window is full: the front index holds the max",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "done",
+      "rule": "Return every window maximum",
+      "from": 26,
+      "to": 26
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "3 arrives. The back of the deque is index 0, which holds 1. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Pop it: it is smaller",
+      "why": "1 is smaller than 3 and older, so it leaves the window first. It can never be the maximum again.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 3,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "-1 arrives. The back of the deque is index 1, which holds 3. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Keep it: it is not smaller",
+      "why": "3 is not smaller than -1. It leaves first, so -1 stays behind it as the next candidate.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 5,
+      "tag": "front-expired",
+      "kind": "choice",
+      "prompt": "The window slides to indexes 1 to 3. The front of the deque is index 1. Does it leave?",
+      "options": [
+        "Yes: it slid out",
+        "No: still inside"
+      ],
+      "answer": "No: still inside",
+      "why": "Index 1 is still between 1 and 3, so it stays at the front.",
+      "hint": "Is the front index at least the window start?"
+    },
+    {
+      "frame": 6,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "-3 arrives. The back of the deque is index 2, which holds -1. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Keep it: it is not smaller",
+      "why": "-1 is not smaller than -3. It leaves first, so -3 stays behind it as the next candidate.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 8,
+      "tag": "front-expired",
+      "kind": "choice",
+      "prompt": "The window slides to indexes 2 to 4. The front of the deque is index 1. Does it leave?",
+      "options": [
+        "Yes: it slid out",
+        "No: still inside"
+      ],
+      "answer": "Yes: it slid out",
+      "why": "Index 1 is before 2, the start of the window, so it has to be popped from the front.",
+      "hint": "Is the front index at least the window start?"
+    },
+    {
+      "frame": 9,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "5 arrives. The back of the deque is index 3, which holds -3. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Pop it: it is smaller",
+      "why": "-3 is smaller than 5 and older, so it leaves the window first. It can never be the maximum again.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 10,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "5 arrives. The back of the deque is index 2, which holds -1. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Pop it: it is smaller",
+      "why": "-1 is smaller than 5 and older, so it leaves the window first. It can never be the maximum again.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 13,
+      "tag": "front-expired",
+      "kind": "choice",
+      "prompt": "The window slides to indexes 3 to 5. The front of the deque is index 4. Does it leave?",
+      "options": [
+        "Yes: it slid out",
+        "No: still inside"
+      ],
+      "answer": "No: still inside",
+      "why": "Index 4 is still between 3 and 5, so it stays at the front.",
+      "hint": "Is the front index at least the window start?"
+    },
+    {
+      "frame": 14,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "3 arrives. The back of the deque is index 4, which holds 5. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Keep it: it is not smaller",
+      "why": "5 is not smaller than 3. It leaves first, so 3 stays behind it as the next candidate.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 16,
+      "tag": "front-expired",
+      "kind": "choice",
+      "prompt": "The window slides to indexes 4 to 6. The front of the deque is index 4. Does it leave?",
+      "options": [
+        "Yes: it slid out",
+        "No: still inside"
+      ],
+      "answer": "No: still inside",
+      "why": "Index 4 is still between 4 and 6, so it stays at the front.",
+      "hint": "Is the front index at least the window start?"
+    },
+    {
+      "frame": 17,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "6 arrives. The back of the deque is index 5, which holds 3. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Pop it: it is smaller",
+      "why": "3 is smaller than 6 and older, so it leaves the window first. It can never be the maximum again.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 18,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "6 arrives. The back of the deque is index 4, which holds 5. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Pop it: it is smaller",
+      "why": "5 is smaller than 6 and older, so it leaves the window first. It can never be the maximum again.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    },
+    {
+      "frame": 21,
+      "tag": "front-expired",
+      "kind": "choice",
+      "prompt": "The window slides to indexes 5 to 7. The front of the deque is index 6. Does it leave?",
+      "options": [
+        "Yes: it slid out",
+        "No: still inside"
+      ],
+      "answer": "No: still inside",
+      "why": "Index 6 is still between 5 and 7, so it stays at the front.",
+      "hint": "Is the front index at least the window start?"
+    },
+    {
+      "frame": 22,
+      "tag": "pop-back-or-keep",
+      "kind": "choice",
+      "prompt": "7 arrives. The back of the deque is index 6, which holds 6. Pop it or keep it?",
+      "options": [
+        "Pop it: it is smaller",
+        "Keep it: it is not smaller"
+      ],
+      "answer": "Pop it: it is smaller",
+      "why": "6 is smaller than 7 and older, so it leaves the window first. It can never be the maximum again.",
+      "hint": "Compare the back with the new number. An older, smaller number is useless."
+    }
+  ]
+}

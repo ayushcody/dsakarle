@@ -1,0 +1,417 @@
+{
+  "tracer": "arrays/delete",
+  "title": "Delete at an index",
+  "label": "Delete",
+  "lesson": "arrays",
+  "anchors": {
+    "init": "Find the last index",
+    "shift": "Slide nums[j + 1] one slot left, first number first",
+    "clear": "Clear the last slot",
+    "done": "The size shrinks by one"
+  },
+  "vars": [
+    {
+      "name": "size",
+      "role": "value"
+    },
+    {
+      "name": "i",
+      "label": "delete at i",
+      "role": "ptrA"
+    },
+    {
+      "name": "j",
+      "label": "slot j",
+      "role": "ptrB"
+    },
+    {
+      "name": "last",
+      "label": "last index",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: delete index 1",
+    "value": {
+      "nums": [
+        7,
+        3,
+        9,
+        4,
+        1
+      ],
+      "index": 1
+    }
+  },
+  "result": [
+    7,
+    9,
+    4,
+    1
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          3,
+          9,
+          4,
+          1
+        ],
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 1,
+        "j": null,
+        "last": 4
+      },
+      "say": "Delete 3 at index 1. The last number is at index 4.",
+      "at": "init",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "how-many-shift",
+        "kind": "choice",
+        "prompt": "Deleting index 1 leaves a hole. How many numbers must slide left to close it?",
+        "options": [
+          "1",
+          "3",
+          "5"
+        ],
+        "answer": "3",
+        "why": "Every number after index 1 slides one slot left: 3 numbers.",
+        "hint": "Count the numbers that sit after the deleted one."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          9,
+          null,
+          4,
+          1
+        ],
+        "window": {
+          "start": 3,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:1",
+            "text": "3 numbers to slide"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 1,
+        "j": 1,
+        "last": 4
+      },
+      "say": "Slide 9 from index 2 into index 1, covering the 3 we are deleting.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "which-moves-next",
+        "kind": "cell",
+        "prompt": "Slot 2 is free. Which number slides into it next?",
+        "answer": 3,
+        "why": "The number just right of the gap slides in. Working from the front means nothing is overwritten.",
+        "hint": "Which neighbour of the empty slot has not moved yet?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          9,
+          4,
+          null,
+          1
+        ],
+        "window": {
+          "start": 4,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:2",
+            "text": "2 of 3 moved"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 1,
+        "j": 2,
+        "last": 4
+      },
+      "say": "Slide 4 from index 3 into index 2. Slot 3 is free now.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Slots in use"
+      },
+      "predict": {
+        "tag": "which-moves-next",
+        "kind": "cell",
+        "prompt": "Slot 3 is free. Which number slides into it next?",
+        "answer": 4,
+        "why": "The number just right of the gap slides in. Working from the front means nothing is overwritten.",
+        "hint": "Which neighbour of the empty slot has not moved yet?"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          9,
+          4,
+          1,
+          null
+        ],
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "j",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "cell:3",
+            "text": "3 of 3 moved"
+          }
+        ]
+      },
+      "vars": {
+        "size": 5,
+        "i": 1,
+        "j": 3,
+        "last": 4
+      },
+      "say": "Slide 1 from index 4 into index 3. Slot 4 is free now.",
+      "at": "shift",
+      "gauge": {
+        "value": 5,
+        "max": 5,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          9,
+          4,
+          1,
+          null
+        ],
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "i": 1,
+        "j": null,
+        "last": 4
+      },
+      "say": "The last slot is spare now, so the size drops from 5 to 4.",
+      "at": "clear",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Slots in use"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          7,
+          9,
+          4,
+          1,
+          null
+        ],
+        "window": null,
+        "pointers": [
+          {
+            "name": "i",
+            "index": 1,
+            "role": "ptrA"
+          }
+        ]
+      },
+      "vars": {
+        "size": 4,
+        "i": 1,
+        "j": null,
+        "last": 4
+      },
+      "say": "Done. 3 is gone, the array holds 4 numbers, and 3 numbers slid left.",
+      "at": "done",
+      "gauge": {
+        "value": 4,
+        "max": 5,
+        "label": "Slots in use"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Find the last index",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "shift",
+      "rule": "Slide nums[j + 1] one slot left, first number first",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "at": "clear",
+      "rule": "Clear the last slot",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "done",
+      "rule": "The size shrinks by one",
+      "from": 5,
+      "to": 5
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "how-many-shift",
+      "kind": "choice",
+      "prompt": "Deleting index 1 leaves a hole. How many numbers must slide left to close it?",
+      "options": [
+        "1",
+        "3",
+        "5"
+      ],
+      "answer": "3",
+      "why": "Every number after index 1 slides one slot left: 3 numbers.",
+      "hint": "Count the numbers that sit after the deleted one."
+    },
+    {
+      "frame": 1,
+      "tag": "which-moves-next",
+      "kind": "cell",
+      "prompt": "Slot 2 is free. Which number slides into it next?",
+      "answer": 3,
+      "why": "The number just right of the gap slides in. Working from the front means nothing is overwritten.",
+      "hint": "Which neighbour of the empty slot has not moved yet?"
+    },
+    {
+      "frame": 2,
+      "tag": "which-moves-next",
+      "kind": "cell",
+      "prompt": "Slot 3 is free. Which number slides into it next?",
+      "answer": 4,
+      "why": "The number just right of the gap slides in. Working from the front means nothing is overwritten.",
+      "hint": "Which neighbour of the empty slot has not moved yet?"
+    }
+  ]
+}

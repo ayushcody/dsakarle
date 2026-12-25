@@ -1,0 +1,4081 @@
+{
+  "tracer": "strings/char-frequency",
+  "title": "Anagram check",
+  "label": "Anagram",
+  "lesson": "strings",
+  "anchors": {
+    "lengths": "Different lengths? Then it cannot be an anagram",
+    "init": "Start with an empty count table",
+    "count": "For each letter of s, add one to its count",
+    "check": "For each letter of t, does it still have a count left?",
+    "spend": "It does: subtract one",
+    "done": "Return false when a count runs out, true if every letter was spent"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "ch",
+      "label": "letter",
+      "role": "focus"
+    },
+    {
+      "name": "bucket",
+      "label": "bucket = code % 5",
+      "role": "value"
+    },
+    {
+      "name": "count",
+      "label": "count of letter",
+      "role": "value"
+    },
+    {
+      "name": "result",
+      "label": "anagram?",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Anagram: anagram / nagaram",
+    "value": {
+      "s": "anagram",
+      "t": "nagaram"
+    }
+  },
+  "result": true,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "ch": null,
+        "bucket": null,
+        "count": null,
+        "result": null
+      },
+      "say": "Both words have 7 letters, so they could be anagrams. Next: count the letters of s.",
+      "at": "lengths",
+      "gauge": {
+        "value": 0,
+        "max": 7,
+        "label": "Counts still to spend"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "hashing": null
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "ch": null,
+        "bucket": null,
+        "count": null,
+        "result": null
+      },
+      "say": "Start with an empty table of 5 buckets. A letter goes in bucket (its code) % 5, so a is 97 % 5 = 2.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 2",
+        "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 97 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "ch": "a",
+        "bucket": 2,
+        "count": 1,
+        "result": null
+      },
+      "say": "'a' is code 97: 97 % 5 = 2, so bucket 2. New letter: count 1.",
+      "at": "count",
+      "gauge": {
+        "value": 1,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'n', character code 110. Which bucket does 110 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 1",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 0",
+        "why": "110 % 5 = 0, so 'n' always lives in bucket 0. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 110 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": "n",
+                "hash": 110,
+                "bucket": 0
+              },
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "ch": "n",
+        "bucket": 0,
+        "count": 1,
+        "result": null
+      },
+      "say": "'n' is code 110: 110 % 5 = 0, so bucket 0. New letter: count 1.",
+      "at": "count",
+      "gauge": {
+        "value": 2,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 2",
+        "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 97 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 2
+                  }
+                ],
+                [],
+                []
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "ch": "a",
+        "bucket": 2,
+        "count": 2,
+        "result": null
+      },
+      "say": "'a' is code 97: 97 % 5 = 2, so bucket 2. Count 1 → 2.",
+      "at": "count",
+      "gauge": {
+        "value": 3,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'g', character code 103. Which bucket does 103 % 5 pick?",
+        "options": [
+          "Bucket 1",
+          "Bucket 3",
+          "Bucket 4"
+        ],
+        "answer": "Bucket 3",
+        "why": "103 % 5 = 3, so 'g' always lives in bucket 3. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 103 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                []
+              ],
+              "hashing": {
+                "key": "g",
+                "hash": 103,
+                "bucket": 3
+              },
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "ch": "g",
+        "bucket": 3,
+        "count": 1,
+        "result": null
+      },
+      "say": "'g' is code 103: 103 % 5 = 3, so bucket 3. New letter: count 1.",
+      "at": "count",
+      "gauge": {
+        "value": 4,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'r', character code 114. Which bucket does 114 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 4"
+        ],
+        "answer": "Bucket 4",
+        "why": "114 % 5 = 4, so 'r' always lives in bucket 4. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 114 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "r",
+                "hash": 114,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "ch": "r",
+        "bucket": 4,
+        "count": 1,
+        "result": null
+      },
+      "say": "'r' is code 114: 114 % 5 = 4, so bucket 4. New letter: count 1.",
+      "at": "count",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 2",
+        "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 97 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 3
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "ch": "a",
+        "bucket": 2,
+        "count": 3,
+        "result": null
+      },
+      "say": "'a' is code 97: 97 % 5 = 2, so bucket 2. Count 2 → 3.",
+      "at": "count",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'm', character code 109. Which bucket does 109 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 4"
+        ],
+        "answer": "Bucket 4",
+        "why": "109 % 5 = 4, so 'm' always lives in bucket 4. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 109 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 3
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "m",
+                "hash": 109,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ],
+              "annotations": [
+                {
+                  "target": "bucket:4",
+                  "text": "chained"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "ch": "m",
+        "bucket": 4,
+        "count": 1,
+        "result": null
+      },
+      "say": "'m' is code 109: 109 % 5 = 4, so bucket 4. New letter, chained after r: count 1.",
+      "at": "count",
+      "gauge": {
+        "value": 7,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'n', character code 110. Which bucket does 110 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 1",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 0",
+        "why": "110 % 5 = 0, so 'n' always lives in bucket 0. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 110 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 1
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 3
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "n",
+                "hash": 110,
+                "bucket": 0
+              },
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "ch": "n",
+        "bucket": 0,
+        "count": 1,
+        "result": null
+      },
+      "say": "Next letter of t is 'n' (code 110): bucket 0. Does 'n' have a count left?",
+      "at": "check",
+      "gauge": {
+        "value": 7,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "anagram-yet",
+        "kind": "choice",
+        "prompt": "Now t offers 'n'. Is there still a count of 'n' to spend?",
+        "options": [
+          "Yes, spend one",
+          "No, give up"
+        ],
+        "answer": "Yes, spend one",
+        "why": "Bucket 0 holds 'n' with count 1, so one can be spent.",
+        "hint": "Look in bucket 0 for 'n' and see whether its count is above zero."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 3
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "n",
+                "hash": 110,
+                "bucket": 0
+              },
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 0,
+        "ch": "n",
+        "bucket": 0,
+        "count": 0,
+        "result": null
+      },
+      "say": "Spend one 'n': its count goes from 1 to 0.",
+      "at": "spend",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 2",
+        "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 97 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 3
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "ch": "a",
+        "bucket": 2,
+        "count": 3,
+        "result": null
+      },
+      "say": "Next letter of t is 'a' (code 97): bucket 2. Does 'a' have a count left?",
+      "at": "check",
+      "gauge": {
+        "value": 6,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "anagram-yet",
+        "kind": "choice",
+        "prompt": "Now t offers 'a'. Is there still a count of 'a' to spend?",
+        "options": [
+          "No, give up",
+          "Yes, spend one"
+        ],
+        "answer": "Yes, spend one",
+        "why": "Bucket 2 holds 'a' with count 3, so one can be spent.",
+        "hint": "Look in bucket 2 for 'a' and see whether its count is above zero."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "ch": "a",
+        "bucket": 2,
+        "count": 2,
+        "result": null
+      },
+      "say": "Spend one 'a': its count goes from 3 to 2.",
+      "at": "spend",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'g', character code 103. Which bucket does 103 % 5 pick?",
+        "options": [
+          "Bucket 1",
+          "Bucket 3",
+          "Bucket 4"
+        ],
+        "answer": "Bucket 3",
+        "why": "103 % 5 = 3, so 'g' always lives in bucket 3. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 103 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "g",
+                "hash": 103,
+                "bucket": 3
+              },
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "ch": "g",
+        "bucket": 3,
+        "count": 1,
+        "result": null
+      },
+      "say": "Next letter of t is 'g' (code 103): bucket 3. Does 'g' have a count left?",
+      "at": "check",
+      "gauge": {
+        "value": 5,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "anagram-yet",
+        "kind": "choice",
+        "prompt": "Now t offers 'g'. Is there still a count of 'g' to spend?",
+        "options": [
+          "No, give up",
+          "Yes, spend one"
+        ],
+        "answer": "Yes, spend one",
+        "why": "Bucket 3 holds 'g' with count 1, so one can be spent.",
+        "hint": "Look in bucket 3 for 'g' and see whether its count is above zero."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "g",
+                "hash": 103,
+                "bucket": 3
+              },
+              "marks": [
+                {
+                  "bucket": 3,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "ch": "g",
+        "bucket": 3,
+        "count": 0,
+        "result": null
+      },
+      "say": "Spend one 'g': its count goes from 1 to 0.",
+      "at": "spend",
+      "gauge": {
+        "value": 4,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 2",
+        "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 97 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 2
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "ch": "a",
+        "bucket": 2,
+        "count": 2,
+        "result": null
+      },
+      "say": "Next letter of t is 'a' (code 97): bucket 2. Does 'a' have a count left?",
+      "at": "check",
+      "gauge": {
+        "value": 4,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "anagram-yet",
+        "kind": "choice",
+        "prompt": "Now t offers 'a'. Is there still a count of 'a' to spend?",
+        "options": [
+          "No, give up",
+          "Yes, spend one"
+        ],
+        "answer": "Yes, spend one",
+        "why": "Bucket 2 holds 'a' with count 2, so one can be spent.",
+        "hint": "Look in bucket 2 for 'a' and see whether its count is above zero."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "ch": "a",
+        "bucket": 2,
+        "count": 1,
+        "result": null
+      },
+      "say": "Spend one 'a': its count goes from 2 to 1.",
+      "at": "spend",
+      "gauge": {
+        "value": 3,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'r', character code 114. Which bucket does 114 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 4"
+        ],
+        "answer": "Bucket 4",
+        "why": "114 % 5 = 4, so 'r' always lives in bucket 4. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 114 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 1
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "r",
+                "hash": 114,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "ch": "r",
+        "bucket": 4,
+        "count": 1,
+        "result": null
+      },
+      "say": "Next letter of t is 'r' (code 114): bucket 4. Does 'r' have a count left?",
+      "at": "check",
+      "gauge": {
+        "value": 3,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "anagram-yet",
+        "kind": "choice",
+        "prompt": "Now t offers 'r'. Is there still a count of 'r' to spend?",
+        "options": [
+          "Yes, spend one",
+          "No, give up"
+        ],
+        "answer": "Yes, spend one",
+        "why": "Bucket 4 holds 'r' with count 1, so one can be spent.",
+        "hint": "Look in bucket 4 for 'r' and see whether its count is above zero."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 0
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "r",
+                "hash": 114,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "ch": "r",
+        "bucket": 4,
+        "count": 0,
+        "result": null
+      },
+      "say": "Spend one 'r': its count goes from 1 to 0.",
+      "at": "spend",
+      "gauge": {
+        "value": 2,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 3"
+        ],
+        "answer": "Bucket 2",
+        "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 97 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 1
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 0
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "ch": "a",
+        "bucket": 2,
+        "count": 1,
+        "result": null
+      },
+      "say": "Next letter of t is 'a' (code 97): bucket 2. Does 'a' have a count left?",
+      "at": "check",
+      "gauge": {
+        "value": 2,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "anagram-yet",
+        "kind": "choice",
+        "prompt": "Now t offers 'a'. Is there still a count of 'a' to spend?",
+        "options": [
+          "No, give up",
+          "Yes, spend one"
+        ],
+        "answer": "Yes, spend one",
+        "why": "Bucket 2 holds 'a' with count 1, so one can be spent.",
+        "hint": "Look in bucket 2 for 'a' and see whether its count is above zero."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 0
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "a",
+                "hash": 97,
+                "bucket": 2
+              },
+              "marks": [
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "ch": "a",
+        "bucket": 2,
+        "count": 0,
+        "result": null
+      },
+      "say": "Spend one 'a': its count goes from 1 to 0.",
+      "at": "spend",
+      "gauge": {
+        "value": 1,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "choice",
+        "prompt": "Next letter is 'm', character code 109. Which bucket does 109 % 5 pick?",
+        "options": [
+          "Bucket 0",
+          "Bucket 2",
+          "Bucket 4"
+        ],
+        "answer": "Bucket 4",
+        "why": "109 % 5 = 4, so 'm' always lives in bucket 4. Counting and spending both look there.",
+        "hint": "The bucket is the remainder when you divide 109 by 5."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 0
+                  },
+                  {
+                    "key": "m",
+                    "value": 1
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "m",
+                "hash": 109,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 1,
+                  "role": "compare"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "ch": "m",
+        "bucket": 4,
+        "count": 1,
+        "result": null
+      },
+      "say": "Next letter of t is 'm' (code 109): bucket 4. Does 'm' have a count left?",
+      "at": "check",
+      "gauge": {
+        "value": 1,
+        "max": 7,
+        "label": "Counts still to spend"
+      },
+      "predict": {
+        "tag": "anagram-yet",
+        "kind": "choice",
+        "prompt": "Now t offers 'm'. Is there still a count of 'm' to spend?",
+        "options": [
+          "No, give up",
+          "Yes, spend one"
+        ],
+        "answer": "Yes, spend one",
+        "why": "Bucket 4 holds 'm' with count 1, so one can be spent.",
+        "hint": "Look in bucket 4 for 'm' and see whether its count is above zero."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 6,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "visited"
+                },
+                {
+                  "index": 1,
+                  "role": "visited"
+                },
+                {
+                  "index": 2,
+                  "role": "visited"
+                },
+                {
+                  "index": 3,
+                  "role": "visited"
+                },
+                {
+                  "index": 4,
+                  "role": "visited"
+                },
+                {
+                  "index": 5,
+                  "role": "visited"
+                },
+                {
+                  "index": 6,
+                  "role": "visited"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 0
+                  },
+                  {
+                    "key": "m",
+                    "value": 0
+                  }
+                ]
+              ],
+              "hashing": {
+                "key": "m",
+                "hash": 109,
+                "bucket": 4
+              },
+              "marks": [
+                {
+                  "bucket": 4,
+                  "slot": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 6,
+        "ch": "m",
+        "bucket": 4,
+        "count": 0,
+        "result": null
+      },
+      "say": "Spend one 'm': its count goes from 1 to 0.",
+      "at": "spend",
+      "gauge": {
+        "value": 0,
+        "max": 7,
+        "label": "Counts still to spend"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "s",
+            "scene": {
+              "kind": "array",
+              "label": "s",
+              "cells": [
+                "a",
+                "n",
+                "a",
+                "g",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "t",
+            "scene": {
+              "kind": "array",
+              "label": "t",
+              "cells": [
+                "n",
+                "a",
+                "g",
+                "a",
+                "r",
+                "a",
+                "m"
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "found"
+                },
+                {
+                  "index": 1,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                },
+                {
+                  "index": 3,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 6,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "counts: letter → how many",
+            "scene": {
+              "kind": "hash-map",
+              "buckets": [
+                [
+                  {
+                    "key": "n",
+                    "value": 0
+                  }
+                ],
+                [],
+                [
+                  {
+                    "key": "a",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "g",
+                    "value": 0
+                  }
+                ],
+                [
+                  {
+                    "key": "r",
+                    "value": 0
+                  },
+                  {
+                    "key": "m",
+                    "value": 0
+                  }
+                ]
+              ],
+              "hashing": null,
+              "marks": [
+                {
+                  "bucket": 0,
+                  "slot": 0,
+                  "role": "found"
+                },
+                {
+                  "bucket": 2,
+                  "slot": 0,
+                  "role": "found"
+                },
+                {
+                  "bucket": 3,
+                  "slot": 0,
+                  "role": "found"
+                },
+                {
+                  "bucket": 4,
+                  "slot": 0,
+                  "role": "found"
+                },
+                {
+                  "bucket": 4,
+                  "slot": 1,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "ch": null,
+        "bucket": null,
+        "count": null,
+        "result": true
+      },
+      "say": "Every letter of t was spent and every count is 0, so \"anagram\" and \"nagaram\" are anagrams: true.",
+      "at": "done",
+      "gauge": {
+        "value": 0,
+        "max": 7,
+        "label": "Counts still to spend"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "lengths",
+      "rule": "Different lengths? Then it cannot be an anagram",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "init",
+      "rule": "Start with an empty count table",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "count",
+      "rule": "For each letter of s, add one to its count",
+      "from": 2,
+      "to": 8
+    },
+    {
+      "at": "check",
+      "rule": "For each letter of t, does it still have a count left?",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "spend",
+      "rule": "It does: subtract one",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "check",
+      "rule": "For each letter of t, does it still have a count left?",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "spend",
+      "rule": "It does: subtract one",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "check",
+      "rule": "For each letter of t, does it still have a count left?",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "spend",
+      "rule": "It does: subtract one",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "check",
+      "rule": "For each letter of t, does it still have a count left?",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "spend",
+      "rule": "It does: subtract one",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "check",
+      "rule": "For each letter of t, does it still have a count left?",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "spend",
+      "rule": "It does: subtract one",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "check",
+      "rule": "For each letter of t, does it still have a count left?",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "spend",
+      "rule": "It does: subtract one",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "check",
+      "rule": "For each letter of t, does it still have a count left?",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "spend",
+      "rule": "It does: subtract one",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "done",
+      "rule": "Return false when a count runs out, true if every letter was spent",
+      "from": 23,
+      "to": 23
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 2",
+      "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 97 by 5."
+    },
+    {
+      "frame": 2,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'n', character code 110. Which bucket does 110 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 1",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 0",
+      "why": "110 % 5 = 0, so 'n' always lives in bucket 0. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 110 by 5."
+    },
+    {
+      "frame": 3,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 2",
+      "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 97 by 5."
+    },
+    {
+      "frame": 4,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'g', character code 103. Which bucket does 103 % 5 pick?",
+      "options": [
+        "Bucket 1",
+        "Bucket 3",
+        "Bucket 4"
+      ],
+      "answer": "Bucket 3",
+      "why": "103 % 5 = 3, so 'g' always lives in bucket 3. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 103 by 5."
+    },
+    {
+      "frame": 5,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'r', character code 114. Which bucket does 114 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 4"
+      ],
+      "answer": "Bucket 4",
+      "why": "114 % 5 = 4, so 'r' always lives in bucket 4. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 114 by 5."
+    },
+    {
+      "frame": 6,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 2",
+      "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 97 by 5."
+    },
+    {
+      "frame": 7,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'm', character code 109. Which bucket does 109 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 4"
+      ],
+      "answer": "Bucket 4",
+      "why": "109 % 5 = 4, so 'm' always lives in bucket 4. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 109 by 5."
+    },
+    {
+      "frame": 8,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'n', character code 110. Which bucket does 110 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 1",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 0",
+      "why": "110 % 5 = 0, so 'n' always lives in bucket 0. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 110 by 5."
+    },
+    {
+      "frame": 9,
+      "tag": "anagram-yet",
+      "kind": "choice",
+      "prompt": "Now t offers 'n'. Is there still a count of 'n' to spend?",
+      "options": [
+        "Yes, spend one",
+        "No, give up"
+      ],
+      "answer": "Yes, spend one",
+      "why": "Bucket 0 holds 'n' with count 1, so one can be spent.",
+      "hint": "Look in bucket 0 for 'n' and see whether its count is above zero."
+    },
+    {
+      "frame": 10,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 2",
+      "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 97 by 5."
+    },
+    {
+      "frame": 11,
+      "tag": "anagram-yet",
+      "kind": "choice",
+      "prompt": "Now t offers 'a'. Is there still a count of 'a' to spend?",
+      "options": [
+        "No, give up",
+        "Yes, spend one"
+      ],
+      "answer": "Yes, spend one",
+      "why": "Bucket 2 holds 'a' with count 3, so one can be spent.",
+      "hint": "Look in bucket 2 for 'a' and see whether its count is above zero."
+    },
+    {
+      "frame": 12,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'g', character code 103. Which bucket does 103 % 5 pick?",
+      "options": [
+        "Bucket 1",
+        "Bucket 3",
+        "Bucket 4"
+      ],
+      "answer": "Bucket 3",
+      "why": "103 % 5 = 3, so 'g' always lives in bucket 3. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 103 by 5."
+    },
+    {
+      "frame": 13,
+      "tag": "anagram-yet",
+      "kind": "choice",
+      "prompt": "Now t offers 'g'. Is there still a count of 'g' to spend?",
+      "options": [
+        "No, give up",
+        "Yes, spend one"
+      ],
+      "answer": "Yes, spend one",
+      "why": "Bucket 3 holds 'g' with count 1, so one can be spent.",
+      "hint": "Look in bucket 3 for 'g' and see whether its count is above zero."
+    },
+    {
+      "frame": 14,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 2",
+      "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 97 by 5."
+    },
+    {
+      "frame": 15,
+      "tag": "anagram-yet",
+      "kind": "choice",
+      "prompt": "Now t offers 'a'. Is there still a count of 'a' to spend?",
+      "options": [
+        "No, give up",
+        "Yes, spend one"
+      ],
+      "answer": "Yes, spend one",
+      "why": "Bucket 2 holds 'a' with count 2, so one can be spent.",
+      "hint": "Look in bucket 2 for 'a' and see whether its count is above zero."
+    },
+    {
+      "frame": 16,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'r', character code 114. Which bucket does 114 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 4"
+      ],
+      "answer": "Bucket 4",
+      "why": "114 % 5 = 4, so 'r' always lives in bucket 4. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 114 by 5."
+    },
+    {
+      "frame": 17,
+      "tag": "anagram-yet",
+      "kind": "choice",
+      "prompt": "Now t offers 'r'. Is there still a count of 'r' to spend?",
+      "options": [
+        "Yes, spend one",
+        "No, give up"
+      ],
+      "answer": "Yes, spend one",
+      "why": "Bucket 4 holds 'r' with count 1, so one can be spent.",
+      "hint": "Look in bucket 4 for 'r' and see whether its count is above zero."
+    },
+    {
+      "frame": 18,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'a', character code 97. Which bucket does 97 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 3"
+      ],
+      "answer": "Bucket 2",
+      "why": "97 % 5 = 2, so 'a' always lives in bucket 2. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 97 by 5."
+    },
+    {
+      "frame": 19,
+      "tag": "anagram-yet",
+      "kind": "choice",
+      "prompt": "Now t offers 'a'. Is there still a count of 'a' to spend?",
+      "options": [
+        "No, give up",
+        "Yes, spend one"
+      ],
+      "answer": "Yes, spend one",
+      "why": "Bucket 2 holds 'a' with count 1, so one can be spent.",
+      "hint": "Look in bucket 2 for 'a' and see whether its count is above zero."
+    },
+    {
+      "frame": 20,
+      "tag": "which-bucket",
+      "kind": "choice",
+      "prompt": "Next letter is 'm', character code 109. Which bucket does 109 % 5 pick?",
+      "options": [
+        "Bucket 0",
+        "Bucket 2",
+        "Bucket 4"
+      ],
+      "answer": "Bucket 4",
+      "why": "109 % 5 = 4, so 'm' always lives in bucket 4. Counting and spending both look there.",
+      "hint": "The bucket is the remainder when you divide 109 by 5."
+    },
+    {
+      "frame": 21,
+      "tag": "anagram-yet",
+      "kind": "choice",
+      "prompt": "Now t offers 'm'. Is there still a count of 'm' to spend?",
+      "options": [
+        "No, give up",
+        "Yes, spend one"
+      ],
+      "answer": "Yes, spend one",
+      "why": "Bucket 4 holds 'm' with count 1, so one can be spent.",
+      "hint": "Look in bucket 4 for 'm' and see whether its count is above zero."
+    }
+  ]
+}

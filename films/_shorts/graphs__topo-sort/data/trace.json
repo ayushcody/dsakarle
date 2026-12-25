@@ -1,0 +1,4503 @@
+{
+  "tracer": "graphs/topo-sort",
+  "title": "Topological order",
+  "label": "Course order",
+  "lesson": "graphs",
+  "anchors": {
+    "indegree": "Count the incoming edges of every node (indegree)",
+    "seed": "Queue every node whose indegree is 0",
+    "pop": "Take a node off the front and add it to the order",
+    "drop": "Remove its outgoing edges: lower each neighbour’s indegree",
+    "ready": "A neighbour that reaches indegree 0 joins the queue",
+    "finish": "All n nodes taken: that is the order. Fewer: a cycle"
+  },
+  "vars": [
+    {
+      "name": "u",
+      "label": "node taken",
+      "role": "focus"
+    },
+    {
+      "name": "v",
+      "label": "neighbour",
+      "role": "ptrB"
+    },
+    {
+      "name": "queue",
+      "role": "value"
+    },
+    {
+      "name": "order",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Course plan (a valid order)",
+    "value": {
+      "n": 6,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  },
+  "result": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "possible": true
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n4",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 6
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": null,
+        "v": null,
+        "queue": [],
+        "order": []
+      },
+      "say": "Count each node's incoming edges (its indegree). Node 4 has 2, so it must wait for 2 others.",
+      "at": "indegree",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                0
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": null,
+        "v": null,
+        "queue": [
+          0
+        ],
+        "order": []
+      },
+      "say": "Nodes with indegree 0 wait on nobody, so they start in the queue: 0.",
+      "at": "seed",
+      "gauge": {
+        "value": 0,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 6
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": null,
+        "queue": [],
+        "order": [
+          0
+        ]
+      },
+      "say": "Take 0 from the front of the queue and add it to the order, which is now 0.",
+      "at": "pop",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "joins-queue",
+        "kind": "choice",
+        "prompt": "Next: remove the edge 0→1. Node 1 has indegree 1. Does it join the queue now?",
+        "options": [
+          "Yes, it joins the queue",
+          "No, it still waits"
+        ],
+        "answer": "Yes, it joins the queue",
+        "why": "Its indegree goes from 1 to 0: 0 was the last thing node 1 was waiting for.",
+        "hint": "A node is ready only when no incoming edges are left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "changed"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n1",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 6
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 1,
+        "queue": [],
+        "order": [
+          0
+        ]
+      },
+      "say": "Remove edge 0→1: node 1's indegree drops from 1 to 0. Nothing holds it back now.",
+      "at": "drop",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n1",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                1
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 1,
+        "queue": [
+          1
+        ],
+        "order": [
+          0
+        ]
+      },
+      "say": "Node 1 has indegree 0, so it joins the back of the queue: 1.",
+      "at": "ready",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "joins-queue",
+        "kind": "choice",
+        "prompt": "Next: remove the edge 0→2. Node 2 has indegree 1. Does it join the queue now?",
+        "options": [
+          "No, it still waits",
+          "Yes, it joins the queue"
+        ],
+        "answer": "Yes, it joins the queue",
+        "why": "Its indegree goes from 1 to 0: 0 was the last thing node 2 was waiting for.",
+        "hint": "A node is ready only when no incoming edges are left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "changed"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n1",
+                  "role": "compare"
+                },
+                {
+                  "id": "n2",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                1
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 2,
+        "queue": [
+          1
+        ],
+        "order": [
+          0
+        ]
+      },
+      "say": "Remove edge 0→2: node 2's indegree drops from 1 to 0. Nothing holds it back now.",
+      "at": "drop",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "focus"
+                },
+                {
+                  "id": "n1",
+                  "role": "compare"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                1,
+                2
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 0,
+        "v": 2,
+        "queue": [
+          1,
+          2
+        ],
+        "order": [
+          0
+        ]
+      },
+      "say": "Node 2 has indegree 0, so it joins the back of the queue: 1, 2.",
+      "at": "ready",
+      "gauge": {
+        "value": 1,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "next-ready",
+        "kind": "cell",
+        "prompt": "The queue holds 1, 2. Which node comes off the front next?",
+        "answer": "n1",
+        "why": "A queue is first in, first out. Node 1 has waited longest, so it is taken next.",
+        "hint": "The front of the queue is the oldest arrival."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                2
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": null,
+        "queue": [
+          2
+        ],
+        "order": [
+          0,
+          1
+        ]
+      },
+      "say": "Take 1 from the front of the queue and add it to the order, which is now 0, 1.",
+      "at": "pop",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "joins-queue",
+        "kind": "choice",
+        "prompt": "Next: remove the edge 1→3. Node 3 has indegree 1. Does it join the queue now?",
+        "options": [
+          "No, it still waits",
+          "Yes, it joins the queue"
+        ],
+        "answer": "Yes, it joins the queue",
+        "why": "Its indegree goes from 1 to 0: 1 was the last thing node 3 was waiting for.",
+        "hint": "A node is ready only when no incoming edges are left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "changed"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                },
+                {
+                  "id": "n3",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                2
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": 3,
+        "queue": [
+          2
+        ],
+        "order": [
+          0,
+          1
+        ]
+      },
+      "say": "Remove edge 1→3: node 3's indegree drops from 1 to 0. Nothing holds it back now.",
+      "at": "drop",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 2"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                2,
+                3
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": 3,
+        "queue": [
+          2,
+          3
+        ],
+        "order": [
+          0,
+          1
+        ]
+      },
+      "say": "Node 3 has indegree 0, so it joins the back of the queue: 2, 3.",
+      "at": "ready",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "joins-queue",
+        "kind": "choice",
+        "prompt": "Next: remove the edge 1→4. Node 4 has indegree 2. Does it join the queue now?",
+        "options": [
+          "Yes, it joins the queue",
+          "No, it still waits"
+        ],
+        "answer": "No, it still waits",
+        "why": "Its indegree goes from 2 to 1, which is still above 0. It waits for 1 more.",
+        "hint": "A node is ready only when no incoming edges are left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "changed"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "focus"
+                },
+                {
+                  "id": "n2",
+                  "role": "compare"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                2,
+                3
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 1,
+        "v": 4,
+        "queue": [
+          2,
+          3
+        ],
+        "order": [
+          0,
+          1
+        ]
+      },
+      "say": "Remove edge 1→4: node 4's indegree drops from 2 to 1. It still waits on 1 more.",
+      "at": "drop",
+      "gauge": {
+        "value": 2,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "next-ready",
+        "kind": "cell",
+        "prompt": "The queue holds 2, 3. Which node comes off the front next?",
+        "answer": "n2",
+        "why": "A queue is first in, first out. Node 2 has waited longest, so it is taken next.",
+        "hint": "The front of the queue is the oldest arrival."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 1"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                3
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": null,
+        "queue": [
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ]
+      },
+      "say": "Take 2 from the front of the queue and add it to the order, which is now 0, 1, 2.",
+      "at": "pop",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "joins-queue",
+        "kind": "choice",
+        "prompt": "Next: remove the edge 2→4. Node 4 has indegree 1. Does it join the queue now?",
+        "options": [
+          "Yes, it joins the queue",
+          "No, it still waits"
+        ],
+        "answer": "Yes, it joins the queue",
+        "why": "Its indegree goes from 1 to 0: 2 was the last thing node 4 was waiting for.",
+        "hint": "A node is ready only when no incoming edges are left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "changed"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                },
+                {
+                  "id": "n4",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                3
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": 4,
+        "queue": [
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ]
+      },
+      "say": "Remove edge 2→4: node 4's indegree drops from 1 to 0. Nothing holds it back now.",
+      "at": "drop",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "focus"
+                },
+                {
+                  "id": "n3",
+                  "role": "compare"
+                },
+                {
+                  "id": "n4",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                3,
+                4
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 2,
+        "v": 4,
+        "queue": [
+          3,
+          4
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ]
+      },
+      "say": "Node 4 has indegree 0, so it joins the back of the queue: 3, 4.",
+      "at": "ready",
+      "gauge": {
+        "value": 3,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "next-ready",
+        "kind": "cell",
+        "prompt": "The queue holds 3, 4. Which node comes off the front next?",
+        "answer": "n3",
+        "why": "A queue is first in, first out. Node 3 has waited longest, so it is taken next.",
+        "hint": "The front of the queue is the oldest arrival."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                },
+                {
+                  "id": "n4",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 2"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                4
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 3,
+        "v": null,
+        "queue": [
+          4
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "say": "Take 3 from the front of the queue and add it to the order, which is now 0, 1, 2, 3.",
+      "at": "pop",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "joins-queue",
+        "kind": "choice",
+        "prompt": "Next: remove the edge 3→5. Node 5 has indegree 2. Does it join the queue now?",
+        "options": [
+          "No, it still waits",
+          "Yes, it joins the queue"
+        ],
+        "answer": "No, it still waits",
+        "why": "Its indegree goes from 2 to 1, which is still above 0. It waits for 1 more.",
+        "hint": "A node is ready only when no incoming edges are left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "role": "changed"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "focus"
+                },
+                {
+                  "id": "n4",
+                  "role": "compare"
+                },
+                {
+                  "id": "n5",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 1"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                4
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 3,
+        "v": 5,
+        "queue": [
+          4
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "say": "Remove edge 3→5: node 5's indegree drops from 2 to 1. It still waits on 1 more.",
+      "at": "drop",
+      "gauge": {
+        "value": 4,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 1"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 6
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 4,
+        "v": null,
+        "queue": [],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "say": "Take 4 from the front of the queue and add it to the order, which is now 0, 1, 2, 3, 4.",
+      "at": "pop",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "joins-queue",
+        "kind": "choice",
+        "prompt": "Next: remove the edge 4→5. Node 5 has indegree 1. Does it join the queue now?",
+        "options": [
+          "Yes, it joins the queue",
+          "No, it still waits"
+        ],
+        "answer": "Yes, it joins the queue",
+        "why": "Its indegree goes from 1 to 0: 4 was the last thing node 5 was waiting for.",
+        "hint": "A node is ready only when no incoming edges are left."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "role": "changed"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                },
+                {
+                  "id": "n5",
+                  "role": "changed"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 0"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 6
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 4,
+        "v": 5,
+        "queue": [],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "say": "Remove edge 4→5: node 5's indegree drops from 1 to 0. Nothing holds it back now.",
+      "at": "drop",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "focus"
+                },
+                {
+                  "id": "n5",
+                  "role": "compare"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 0"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [
+                5
+              ],
+              "capacity": 6,
+              "pointers": [
+                {
+                  "name": "front",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "back",
+                  "index": 0,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 4,
+        "v": 5,
+        "queue": [
+          5
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "say": "Node 5 has indegree 0, so it joins the back of the queue: 5.",
+      "at": "ready",
+      "gauge": {
+        "value": 5,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "visited"
+                },
+                {
+                  "id": "n1",
+                  "role": "visited"
+                },
+                {
+                  "id": "n2",
+                  "role": "visited"
+                },
+                {
+                  "id": "n3",
+                  "role": "visited"
+                },
+                {
+                  "id": "n4",
+                  "role": "visited"
+                },
+                {
+                  "id": "n5",
+                  "role": "focus"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 0"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 6
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "capacity": 6,
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": 5,
+        "v": null,
+        "queue": [],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "say": "Take 5 from the front of the queue and add it to the order, which is now 0, 1, 2, 3, 4, 5.",
+      "at": "pop",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes in the order"
+      },
+      "predict": {
+        "tag": "cycle-or-not",
+        "kind": "choice",
+        "prompt": "The queue is empty and the graph has 6 nodes. What does the order tell you?",
+        "options": [
+          "Every node is in the order",
+          "A cycle blocks some nodes"
+        ],
+        "answer": "Every node is in the order",
+        "why": "All 6 nodes were taken, so there is no cycle and the order is valid.",
+        "hint": "Count the nodes in the order and compare with 6."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "Prerequisites: an arrow A → B means A comes before B",
+            "scene": {
+              "kind": "graph",
+              "directed": true,
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "0",
+                  "at": {
+                    "col": 0,
+                    "row": 1
+                  }
+                },
+                {
+                  "id": "n1",
+                  "label": "1",
+                  "at": {
+                    "col": 1,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n2",
+                  "label": "2",
+                  "at": {
+                    "col": 1,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n3",
+                  "label": "3",
+                  "at": {
+                    "col": 3,
+                    "row": 0
+                  }
+                },
+                {
+                  "id": "n4",
+                  "label": "4",
+                  "at": {
+                    "col": 3,
+                    "row": 2
+                  }
+                },
+                {
+                  "id": "n5",
+                  "label": "5",
+                  "at": {
+                    "col": 4,
+                    "row": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": "n0",
+                  "to": "n1",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n0",
+                  "to": "n2",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n3",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n1",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n2",
+                  "to": "n4",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n3",
+                  "to": "n5",
+                  "role": "discarded"
+                },
+                {
+                  "from": "n4",
+                  "to": "n5",
+                  "role": "discarded"
+                }
+              ],
+              "marks": [
+                {
+                  "id": "n0",
+                  "role": "found"
+                },
+                {
+                  "id": "n1",
+                  "role": "found"
+                },
+                {
+                  "id": "n2",
+                  "role": "found"
+                },
+                {
+                  "id": "n3",
+                  "role": "found"
+                },
+                {
+                  "id": "n4",
+                  "role": "found"
+                },
+                {
+                  "id": "n5",
+                  "role": "found"
+                }
+              ],
+              "badges": [
+                {
+                  "id": "n0",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n1",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n2",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n3",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n4",
+                  "text": "in 0"
+                },
+                {
+                  "id": "n5",
+                  "text": "in 0"
+                }
+              ]
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "queue",
+              "cells": [],
+              "capacity": 6
+            }
+          },
+          {
+            "scene": {
+              "kind": "array",
+              "label": "order",
+              "cells": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "capacity": 6
+            }
+          }
+        ]
+      },
+      "vars": {
+        "u": null,
+        "v": null,
+        "queue": [],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "say": "All 6 nodes are in the order: 0, 1, 2, 3, 4, 5. Every prerequisite comes before the node that needs it.",
+      "at": "finish",
+      "gauge": {
+        "value": 6,
+        "max": 6,
+        "label": "Nodes in the order"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "indegree",
+      "rule": "Count the incoming edges of every node (indegree)",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "seed",
+      "rule": "Queue every node whose indegree is 0",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "pop",
+      "rule": "Take a node off the front and add it to the order",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "drop",
+      "rule": "Remove its outgoing edges: lower each neighbour’s indegree",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "ready",
+      "rule": "A neighbour that reaches indegree 0 joins the queue",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "drop",
+      "rule": "Remove its outgoing edges: lower each neighbour’s indegree",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "ready",
+      "rule": "A neighbour that reaches indegree 0 joins the queue",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "pop",
+      "rule": "Take a node off the front and add it to the order",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "drop",
+      "rule": "Remove its outgoing edges: lower each neighbour’s indegree",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "ready",
+      "rule": "A neighbour that reaches indegree 0 joins the queue",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "drop",
+      "rule": "Remove its outgoing edges: lower each neighbour’s indegree",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "pop",
+      "rule": "Take a node off the front and add it to the order",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "drop",
+      "rule": "Remove its outgoing edges: lower each neighbour’s indegree",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "ready",
+      "rule": "A neighbour that reaches indegree 0 joins the queue",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "pop",
+      "rule": "Take a node off the front and add it to the order",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "drop",
+      "rule": "Remove its outgoing edges: lower each neighbour’s indegree",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "pop",
+      "rule": "Take a node off the front and add it to the order",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "drop",
+      "rule": "Remove its outgoing edges: lower each neighbour’s indegree",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "ready",
+      "rule": "A neighbour that reaches indegree 0 joins the queue",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "pop",
+      "rule": "Take a node off the front and add it to the order",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "finish",
+      "rule": "All n nodes taken: that is the order. Fewer: a cycle",
+      "from": 20,
+      "to": 20
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 2,
+      "tag": "joins-queue",
+      "kind": "choice",
+      "prompt": "Next: remove the edge 0→1. Node 1 has indegree 1. Does it join the queue now?",
+      "options": [
+        "Yes, it joins the queue",
+        "No, it still waits"
+      ],
+      "answer": "Yes, it joins the queue",
+      "why": "Its indegree goes from 1 to 0: 0 was the last thing node 1 was waiting for.",
+      "hint": "A node is ready only when no incoming edges are left."
+    },
+    {
+      "frame": 4,
+      "tag": "joins-queue",
+      "kind": "choice",
+      "prompt": "Next: remove the edge 0→2. Node 2 has indegree 1. Does it join the queue now?",
+      "options": [
+        "No, it still waits",
+        "Yes, it joins the queue"
+      ],
+      "answer": "Yes, it joins the queue",
+      "why": "Its indegree goes from 1 to 0: 0 was the last thing node 2 was waiting for.",
+      "hint": "A node is ready only when no incoming edges are left."
+    },
+    {
+      "frame": 6,
+      "tag": "next-ready",
+      "kind": "cell",
+      "prompt": "The queue holds 1, 2. Which node comes off the front next?",
+      "answer": "n1",
+      "why": "A queue is first in, first out. Node 1 has waited longest, so it is taken next.",
+      "hint": "The front of the queue is the oldest arrival."
+    },
+    {
+      "frame": 7,
+      "tag": "joins-queue",
+      "kind": "choice",
+      "prompt": "Next: remove the edge 1→3. Node 3 has indegree 1. Does it join the queue now?",
+      "options": [
+        "No, it still waits",
+        "Yes, it joins the queue"
+      ],
+      "answer": "Yes, it joins the queue",
+      "why": "Its indegree goes from 1 to 0: 1 was the last thing node 3 was waiting for.",
+      "hint": "A node is ready only when no incoming edges are left."
+    },
+    {
+      "frame": 9,
+      "tag": "joins-queue",
+      "kind": "choice",
+      "prompt": "Next: remove the edge 1→4. Node 4 has indegree 2. Does it join the queue now?",
+      "options": [
+        "Yes, it joins the queue",
+        "No, it still waits"
+      ],
+      "answer": "No, it still waits",
+      "why": "Its indegree goes from 2 to 1, which is still above 0. It waits for 1 more.",
+      "hint": "A node is ready only when no incoming edges are left."
+    },
+    {
+      "frame": 10,
+      "tag": "next-ready",
+      "kind": "cell",
+      "prompt": "The queue holds 2, 3. Which node comes off the front next?",
+      "answer": "n2",
+      "why": "A queue is first in, first out. Node 2 has waited longest, so it is taken next.",
+      "hint": "The front of the queue is the oldest arrival."
+    },
+    {
+      "frame": 11,
+      "tag": "joins-queue",
+      "kind": "choice",
+      "prompt": "Next: remove the edge 2→4. Node 4 has indegree 1. Does it join the queue now?",
+      "options": [
+        "Yes, it joins the queue",
+        "No, it still waits"
+      ],
+      "answer": "Yes, it joins the queue",
+      "why": "Its indegree goes from 1 to 0: 2 was the last thing node 4 was waiting for.",
+      "hint": "A node is ready only when no incoming edges are left."
+    },
+    {
+      "frame": 13,
+      "tag": "next-ready",
+      "kind": "cell",
+      "prompt": "The queue holds 3, 4. Which node comes off the front next?",
+      "answer": "n3",
+      "why": "A queue is first in, first out. Node 3 has waited longest, so it is taken next.",
+      "hint": "The front of the queue is the oldest arrival."
+    },
+    {
+      "frame": 14,
+      "tag": "joins-queue",
+      "kind": "choice",
+      "prompt": "Next: remove the edge 3→5. Node 5 has indegree 2. Does it join the queue now?",
+      "options": [
+        "No, it still waits",
+        "Yes, it joins the queue"
+      ],
+      "answer": "No, it still waits",
+      "why": "Its indegree goes from 2 to 1, which is still above 0. It waits for 1 more.",
+      "hint": "A node is ready only when no incoming edges are left."
+    },
+    {
+      "frame": 16,
+      "tag": "joins-queue",
+      "kind": "choice",
+      "prompt": "Next: remove the edge 4→5. Node 5 has indegree 1. Does it join the queue now?",
+      "options": [
+        "Yes, it joins the queue",
+        "No, it still waits"
+      ],
+      "answer": "Yes, it joins the queue",
+      "why": "Its indegree goes from 1 to 0: 4 was the last thing node 5 was waiting for.",
+      "hint": "A node is ready only when no incoming edges are left."
+    }
+  ]
+}

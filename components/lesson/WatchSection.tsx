@@ -2,6 +2,7 @@
 
 import { Stage } from '@/components/stage/Stage'
 import type { RenderedCodeProp } from '@/components/stage/contracts'
+import type { Film } from '@/lib/content-schema'
 import type { TracerId } from '@/lib/engine/types'
 import type { LessonV2 } from '@/types/learning'
 
@@ -11,10 +12,12 @@ import { SectionFrame } from './SectionFrame'
 interface WatchSectionProps {
   stage: LessonV2['stage']
   code: Partial<Record<TracerId, RenderedCodeProp>>
+  /** Algorithm shorts for this lesson's tracks (tracks without one get no Film tab). */
+  films?: Partial<Record<TracerId, Film>>
 }
 
 /** The interactive Stage in the wide column: guided run, predict prompts, and "your input". */
-export function WatchSection({ stage, code }: WatchSectionProps) {
+export function WatchSection({ stage, code, films }: WatchSectionProps) {
   const { markRead } = useLessonReading()
   return (
     <SectionFrame id="watch" width="wide">
@@ -30,7 +33,14 @@ export function WatchSection({ stage, code }: WatchSectionProps) {
           </>
         ) : null}
       </p>
-      <Stage tracks={stage.tracks} playground={stage.playground} code={code} onGuidedFinish={() => markRead('watch')} />
+      <Stage
+        tracks={stage.tracks}
+        playground={stage.playground}
+        code={code}
+        films={films}
+        listen
+        onGuidedFinish={() => markRead('watch')}
+      />
     </SectionFrame>
   )
 }

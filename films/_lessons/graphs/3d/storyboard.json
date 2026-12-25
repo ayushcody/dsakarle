@@ -1,0 +1,276 @@
+{
+  "id": "graphs",
+  "kind": "lesson",
+  "title": "Graphs",
+  "lesson": "graphs",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "trace": {
+    "lists": "../data/lists/trace.json",
+    "order": "../data/order/trace.json",
+    "cycle": "../data/cycle/trace.json",
+    "dijkstra": "../data/dijkstra/trace.json",
+    "union-find": "../data/union-find/trace.json",
+    "kruskal": "../data/kruskal/trace.json"
+  },
+  "main_track": "order",
+  "story": "The Course Map. Morning in the valley: six villages each teach one summer course, numbered 0 to 5, and some courses say 'take this one first' (course 4 needs 1 and 2, course 5 needs 3 and 4). Tara loses track of what is unlocked; the harder question is what happens if two courses each demand the other. After two tools (the library's one-shelf-per-key from Hash Maps, the ticket counter from Queues), roads draw themselves between the villages: two-way, one-way, a toll road, a loop. Arjun sees that a rule is a one-way road. The valley becomes the lesson page's picture (nodes, edges, degree, one list per node), the lists track builds the lists, and the main track orders the six courses with locks on the village gates for indegree, a queue and an order row, with a predict pause on node 4. Three roads turn into a loop and the run stalls with three of six taken: the cycle glows red. Trying every order (720, 5 valid) races Kahn's 13 steps; three traps fail red then green; examples sort into trays; at dusk the map is done and Tara sets the self-test.",
+  "running_example": "Stage track order (data/order/trace.json, 21 frames): 6 nodes, edges 0-1 0-2 1-3 1-4 2-4 3-5 4-5; indegrees 0 1 1 1 2 2; order 0 1 2 3 4 5; predict pause on frame 9 (edge 1->4, node 4 at indegree 2: it still waits). Lists track: 5 edges -> 10 entries, node 3's list 1 2 4. Cycle track: 3->4->5->3, only 3 of 6 taken. Naive: 720 orders, 5 valid, 10 courses 3,628,800; Kahn 6 + 7 = 13 steps. Self-test: Course Schedule II, indegrees 0 1 1 2, orders 0 1 2 3 and 0 2 1 3. All in code/examples.json.",
+  "signature": "Roads draw themselves across the valley between the six villages (s03); later three roads close into a loop and the loop glows error red while a pulse of red light runs round it, the stuck villages 3, 4, 5 turning red beside the impossible pair (s07).",
+  "look": "A green valley of six small paper villages under a big sky, one-way roads as warm stone paths with arrowheads. Mood arc: clear morning (s01-s05), bright midday for the run (s06), evening clouds for the cycle (s07), a clear golden dusk for the recap with lanterns lit (s11). Role colours: coral the node being taken, indigo a node waiting in the queue, amber the road being erased and the gate locks, found green the order, error red the cycle and the traps. Tara teal, Arjun indigo.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Which course first?",
+      "visual": "Morning in the valley. Six small villages (round plazas with paper houses and a lantern), numbered 0-5 on the word, no roads yet. A sticky note 'take this one first'; village 4 glows amber with 'needs 1, 2' (1 and 2 tinted), village 5 with 'needs 3, 4'. Tara at the near edge; docked question 'Which course first?'. Then the impossible pair: two '?' villages with red arrows both ways, 'Two courses that need each other?'. Title 'Graphs'.",
+      "beats": [
+        {
+          "id": "s01a",
+          "narration": "Morning in the valley. This summer, six villages each teach one course, numbered zero to five. But some courses come with a rule: take this one first. Course four needs courses one and two... and course five needs three and four.",
+          "delivery": "Warm storyteller, unhurried; a small lift on 'take this one first'; a thinking pause at the ellipsis; stress 'four' and 'five'."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Tara",
+          "narration": "So which course do I take first? I keep losing track of what's unlocked!",
+          "delivery": "Tara, curious and excited, a little overwhelmed; a rising question on 'first'; quick and bright on 'losing track'."
+        },
+        {
+          "id": "s01c",
+          "narration": "A fair question. And here's a harder one... what if two courses each demand the other? By the end of this film, you'll answer both. The tool you need is called a graph.",
+          "delivery": "Gentle and encouraging; slow down and drop a little on 'each demand the other'; land 'a graph' warmly, as the title."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "visual": "Tool 1: the library from the Hash Maps film: a shelf per key (teal key blocks 0, 1, 2), each shelf holding that village's neighbours as books; pill 'a list per village'. Card 'Hash map: one list per key' drops into Tara's satchel. Tool 2: the ticket counter from the Queues film: four people in line, one joins at the back, the front one leaves; pills 'back' and 'front'. Card 'Queue: first in, first out' drops into the satchel.",
+      "beats": [
+        {
+          "id": "s02a",
+          "narration": "You'll need two tools from earlier films. Remember the library, where every key had its own shelf? Here, every village gets its own list: a hash map, from a village to the places its roads lead.",
+          "delivery": "Friendly recap pace; a lift on 'Remember the library'; stress 'its own list'; light and clear on the last clause."
+        },
+        {
+          "id": "s02b",
+          "narration": "And remember the ticket counter? People join at the back and leave from the front, first in, first out. That's a queue, and it will decide which course goes next.",
+          "delivery": "Same easy pace; a smile on 'ticket counter'; even rhythm on 'first in, first out'; stress 'decide'."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Roads between villages",
+      "visual": "SIGNATURE (part 1): roads draw themselves across the valley between the six villages: two-way roads, one-way roads with arrowheads, an amber road 'costs more'; 'no top village'; a teal bead runs round a loop. Arjun at the crossroads asks; the one-way road 1 -> 4 glows coral, '1 before 4'. Click card 'A graph: things + the links between them', then 'One list per node' with village 1's signpost '1 -> 0, 3, 4'.",
+      "beats": [
+        {
+          "id": "s03a",
+          "narration": "Now picture the valley as villages joined by roads. Some roads go both ways. Some are one-way streets, and a few cost more to travel. Unlike a tree, there's no top village... roads can loop back, and you can start anywhere.",
+          "delivery": "Calm and visual, like pointing at a map; stress 'both ways', 'one-way' and 'cost more'; a thinking pause at the ellipsis; open and easy on 'start anywhere'."
+        },
+        {
+          "id": "s03b",
+          "speaker": "Arjun",
+          "narration": "So a take-this-first rule is just a one-way road, right?",
+          "delivery": "Arjun, steady and a bit playful; working it out aloud; stress 'one-way road'; a light rise on 'right'."
+        },
+        {
+          "id": "s03c",
+          "narration": "Exactly. A road from course one to course four means, one comes before four. And that's the whole idea: a graph is things, plus the links between them. We usually store it as one list per node, of the nodes it links to.",
+          "delivery": "Warm agreement on 'Exactly'; slow and clear on 'one comes before four'; a small pause before 'a graph is things'; stress 'links'; relaxed on the last line."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it: nodes and edges",
+      "visual": "The valley becomes the lesson page's picture (shape): houses sink away, leaving five nodes 0-4 and five edges. Pills 'node', 'an edge: one road'; node 3 coral with 'degree 3: three neighbours' and the page's 'deg' badges. Then 'neighbour lists' docks right (row 3 coral: 1, 2, 4) and 'space: O(V + E)' docks bottom.",
+      "beats": [
+        {
+          "id": "s04a",
+          "narration": "Here's the picture from the lesson page. Each circle is a node, also called a vertex. Each line is an edge, one road between two nodes. Node three touches three edges, so its degree is three.",
+          "delivery": "Clear naming tone; a small pause before 'node' and before 'edge'; stress 'three edges'; land 'degree is three' slowly."
+        },
+        {
+          "id": "s04b",
+          "narration": "Below it, the same graph as lists. Each row holds the neighbours of one node, so node three's row reads one, two, four. With V nodes and E edges, these lists take space for V plus E... and no more.",
+          "delivery": "Steady and clear; read 'one, two, four' slowly, one number per beat; say 'V plus E' carefully; a small pause at the ellipsis, then settle on 'no more'."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Build the lists",
+      "visual": "The Stage's lists track (data/lists/trace.json): the five-node graph above, five empty list rows below. Edge 0-1 glows coral; 1 drops into row 0; then 0 drops into row 1 ('both ways'). Then the rest at speed, two entries per edge; counters 'edges stored' and 'list entries' climb to 5 and 10. Row 3 ends 1, 2, 4.",
+      "beats": [
+        {
+          "id": "s05a",
+          "narration": "Let's build those lists, one edge at a time. Every node starts with an empty list. The first edge joins zero and one, so one goes into zero's list. But this road runs both ways, so zero goes into one's list too.",
+          "delivery": "Calm demo pace; stress 'empty'; clear on 'one goes into zero's list'; a small turn on 'But'; stress 'both ways'."
+        },
+        {
+          "id": "s05b",
+          "narration": "Every edge works the same way, stored once from each end. Five edges become ten list entries, and node three ends up with the longest list: one, two, four.",
+          "delivery": "A little quicker, like a time-lapse; stress 'once from each end'; land 'ten' clearly; slow down for 'one, two, four'."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Watch it run: course order",
+      "visual": "The Stage's main track, order (data/order/trace.json, all 21 frames): the six villages as a directed graph, arrows for the hook's rules. Locks on each village gate count its indegree, with the page's badge 'in 2'. A queue (ticket-counter row) and the order row dock at the bottom. Taking a node lights it coral, its roads glow amber and are erased, locks fall, freed nodes join the queue. Predict pause on frame 9: 'Does 4 join the queue now?' Ends on found green: order 0 1 2 3 4 5.",
+      "beats": [
+        {
+          "id": "s06a",
+          "narration": "Back to Tara's six courses, now as a directed graph. First, count the arrows pointing into each node. That count is its indegree, shown here as locks on the village gate. Node four has two locks, so it waits for two courses.",
+          "delivery": "Clear and patient; stress 'into'; a small pause before 'indegree'; stress 'two locks' and 'two courses'."
+        },
+        {
+          "id": "s06b",
+          "narration": "Only node zero has no locks, so it starts in the queue. Take it off the front, and add it to the order. Then erase its roads. The road to one drops node one to zero locks, so one joins the queue... and two follows, the same way.",
+          "delivery": "Calm demo pace, one action per sentence; stress 'no locks'; brisk on 'erase its roads'; a beat at the ellipsis, then lighter on 'two follows'."
+        },
+        {
+          "id": "s06c",
+          "narration": "Take one next. Its road to three frees node three, so three joins the back of the queue, behind two. Now comes the road from one to four.",
+          "delivery": "Even pace; stress 'frees'; clear on 'behind two'; slow down and lower the voice on 'Now comes the road from one to four'."
+        },
+        {
+          "id": "s06d",
+          "narration": "Pause here... node four has two locks. When this road is erased, does four join the queue?",
+          "delivery": "Drop almost to a hush on 'Pause here'; stress 'two locks'; let the question hang at the end."
+        },
+        {
+          "id": "s06e",
+          "gap_before": 2.5,
+          "narration": "No, it still waits. Four drops from two locks to one, because course two isn't done yet. Take two, erase its road, and four is finally free. The queue now holds three, then four.",
+          "delivery": "Answer with quiet confidence on 'No'; stress 'still waits' and 'isn't done yet'; a small lift of relief on 'finally free'."
+        },
+        {
+          "id": "s06f",
+          "speaker": "Tara",
+          "narration": "And five is last? It's still waiting on three and four!",
+          "delivery": "Tara, excited and quick, connecting the dots; a rise on 'last'; stress 'three and four'."
+        },
+        {
+          "id": "s06g",
+          "narration": "Right. Take three, and five drops to one lock. Take four, and five reaches zero, so it joins the queue. Take five. All six nodes are in the order: zero, one, two, three, four, five. Every course comes after everything it needs.",
+          "delivery": "Building like a little climb; short pauses between the takes; read the order slowly, one number per beat; warm and certain on the last line."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Spot the cycle",
+      "visual": "Evening clouds roll in. The cycle track (data/cycle/trace.json): three roads change to 3 -> 4 -> 5 -> 3. Kahn runs at speed: 0, 1, 2 come out; the queue empties. SIGNATURE: the loop of three roads glows error red and a pulse of red light circles it; villages 3, 4, 5 turn red with 'in 1' badges; '3 of 6 taken'. The impossible pair (two nodes, arrows both ways) glows red beside it. Then three quick shots of the other tracks: Dijkstra (cheapest routes green, weights on roads), Union-Find (one group), Kruskal (cheapest edges, total 13).",
+      "beats": [
+        {
+          "id": "s07a",
+          "narration": "Now change three roads. Three leads to four, four leads to five, and five leads back to three. Run the same steps. Zero, one and two come out... and then the queue is empty.",
+          "delivery": "A little mysterious; stress 'back to three'; brisk through the steps; slow on the ellipsis and drop on 'the queue is empty'."
+        },
+        {
+          "id": "s07b",
+          "narration": "Only three of six nodes are taken. Three, four and five each wait on another one that is also waiting. That loop is a cycle, and no valid order exists. Two courses that each demand the other make the smallest cycle of all.",
+          "delivery": "Serious but calm; stress 'also waiting'; a pause before 'That loop is a cycle'; a small smile of recognition on the last line."
+        },
+        {
+          "id": "s07c",
+          "narration": "The Stage has three more tracks, each with its own short. Dijkstra finds the cheapest route first. Union-Find tells you who is connected. And Kruskal links everything with the cheapest edges, and no cycles.",
+          "delivery": "Brisk tour-guide energy; say each name clearly, like a title; even rhythm across the three."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Try every order?",
+      "visual": "Left: a flicker of orders of the six courses, each checked (red x or green tick), counters 'orders to try 720', 'valid 5', '10 courses 3,628,800'. Right: the six villages in one tidy pass, each node taken once (green) and each road erased once; 'steps 13 = 6 + 7'. 'time O(V + E) · space O(V + E)' docks bottom; a pale 'matrix: V × V cells' grid for the last line.",
+      "beats": [
+        {
+          "id": "s08a",
+          "narration": "Why not just try every order? Six courses can line up in seven hundred and twenty ways, and only five of them work. With ten courses, that's more than three and a half million orders to check.",
+          "delivery": "Playful challenge on 'Why not'; stress 'seven hundred and twenty' and 'only five'; a little awe on 'three and a half million'."
+        },
+        {
+          "id": "s08b",
+          "narration": "Kahn's algorithm, the method we just ran, takes each node once and erases each edge once. Six nodes plus seven edges, that's thirteen steps. So the time is order V plus E, and the lists need the same space. A full table of every pair would need V squared cells.",
+          "delivery": "Calm and certain; stress 'once' both times; land 'thirteen'; say 'order V plus E' slowly and clearly; light on the last line, stress 'V squared'."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Three traps",
+      "visual": "Three vignettes, each failing in error red, then fixed in found green. (1) LeetCode pairs [1,0] [2,0] [3,1] [3,2] on cards; unflipped arrows give order 3 1 2 0 (red, 'backwards'); flipped arrows give 0 1 2 3 (green). (2) A two-way road stored once: node 3's list shows only 4 (red 'can't find 1, 2'); fixed: 1, 2, 4 (green). (3) Seven courses, course 6 has no rules: built from the pairs only, 6 of 7 come out and a false 'cycle?' flashes red; with a list for every node, 7 of 7 (green).",
+      "beats": [
+        {
+          "id": "s09a",
+          "narration": "Three traps to watch for. First, LeetCode writes a rule as a pair, a comma b, meaning take b first. That's the arrow from b to a. Forget to flip it, and your order comes out backwards.",
+          "delivery": "Friendly warning tone; slow and careful on 'a comma b'; stress 'take b first' and 'from b to a'; a knowing turn on 'backwards'."
+        },
+        {
+          "id": "s09b",
+          "narration": "Second, a two-way road needs both lists. Store it once, and the far end can never find its way back. Third, a course with no rules is still a course. Give every node a list, even an empty one... or it goes missing, and a lonely course looks like a cycle.",
+          "delivery": "Clear pause before 'Second' and 'Third'; stress 'both lists'; gentle on 'still a course'; a small pause at the ellipsis; a hint of surprise on 'looks like a cycle'."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Spot it",
+      "visual": "Two framed panels over the valley: 'reach for it' (found green) takes Course Schedule, Course Schedule II, Find the Town Judge; 'not this' (error red) takes 'one parent each: a tree', 'only look up by key: hash map', 'count islands: BFS & DFS'. Tara and Arjun at the sides.",
+      "beats": [
+        {
+          "id": "s10a",
+          "narration": "So when do you reach for a graph? Course Schedule, Course Schedule Two, and Find the Town Judge are all things, plus rules between them. But if every item has exactly one parent, that's a tree. If you only look things up by key, use a hash map. And if walking the graph is the whole job, like counting islands, that's the next lesson: breadth-first and depth-first search.",
+          "delivery": "Brisk and practical; say the problem names clearly, like titles; a small turn of voice on 'But'; even rhythm through the three 'not this' cases; a lift on 'the next lesson'."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "The map is done",
+      "visual": "Golden dusk; lanterns glow, the order 0 1 2 3 4 5 lights green village by village; three recap lines and both tool cards. Tara's self-test: four courses (0->1, 0->2, 1->3, 2->3) with locks and badges 0 1 1 2; held pause; answer rows '0 1 2 3' and 'also valid 0 2 1 3'. End card 'Step through it yourself · Course order'.",
+      "beats": [
+        {
+          "id": "s11a",
+          "narration": "Let's recap. A graph is nodes, plus edges between them, stored as one list per node. To order it, take a node with no locks, erase its roads, and repeat. If every node comes out, that's your order. If not, a cycle blocks the rest.",
+          "delivery": "Gentle, winding down; a breath between the three lessons; stress 'one list per node', 'no locks' and 'a cycle'."
+        },
+        {
+          "id": "s11b",
+          "speaker": "Tara",
+          "narration": "My turn! Four courses: zero first, then one and two, and three needs both. What's the order?",
+          "delivery": "Tara, excited and quick; real lift on 'My turn!'; clear on the numbers; a curious rise on the question."
+        },
+        {
+          "id": "s11c",
+          "gap_before": 2.0,
+          "narration": "Zero, one, two, three. And zero, two, one, three works too... a graph can have more than one valid order.",
+          "delivery": "Bright reveal; count calmly; a small pause at the ellipsis; warm and pleased on 'more than one'."
+        },
+        {
+          "id": "s11d",
+          "narration": "Now step through the course order yourself, then try your own graph.",
+          "delivery": "Quiet and inviting; slow; a gentle smile in the voice."
+        }
+      ]
+    }
+  ]
+}

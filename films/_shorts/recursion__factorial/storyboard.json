@@ -1,0 +1,162 @@
+{
+ "title": "Factorial: the call stack",
+ "lesson": "recursion",
+ "short": "recursion/factorial",
+ "track": "factorial",
+ "trace": "data/trace.json",
+ "format": "cinematic short v1",
+ "voice": "Charon",
+ "narrator": {
+  "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+  "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+ },
+ "characters": {
+  "Tara": {
+   "voice": "Leda",
+   "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+   "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+  },
+  "Arjun": {
+   "voice": "Puck",
+   "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+   "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+  }
+ },
+ "story": "Fair day at Arjun's toy stall (the Recursion film's world). Tara wants fact(4) = 4 × 3 × 2 × 1, but each call knows one trick: ask a smaller call. Calls go down the call tree while a sticky note goes on the call stack for each one, four deep; the base case fact(1) returns 1; the predict pause on frame 8 (what does fact(2) return?); then the answers climb back 2, 6, 24 and the stack empties.",
+ "running_example": "The Stage's Factorial preset 'Classic: fact(4)' (data/trace.json, 12 frames): calls fact(4) -> fact(1), stack depth 1..4 (the trace's gauge), base case returns 1, combines 2 × 1 = 2, 3 × 2 = 6, 4 × 6 = 24; result 24.",
+ "signature": "s04: the answer drops down the stack. A found-green answer chip falls from each note that tears off onto the note below it, growing 1 → 2 → 6 → 24, while the camera glides down to a low angle beside the pile; on 24 the last note turns found-green, tears away, and the chip lands big on the empty crate.",
+ "look": "The fair at the forest's edge: the toy stall with striped awning behind; left, the site's call tree (call boxes fact(4) .. fact(1), active coral, returned found-green with its value); right, the call stack as sticky notes on a wooden crate, newest on top (coral strip on the top note). Rule card top centre in the Stage's words, 'stack depth' counter top right, Tara left (teal), Arjun right (indigo), name pills on the ground.",
+ "cost_source": "The Recursion template runs recursion/subsets, so factorial's cost is the lesson's own text: conceptQuiz[4].explanation 'fact(n) makes n calls' (O(n) time), and the stack is n deep (the trace's gauge reaches 4 for fact(4); template.notes[1]: the call stack 'at most n deep: O(n)'). Asserted in code/make_data.py.",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Ask a smaller call",
+   "chapter": "The problem",
+   "visual": "Fair day at the toy stall; Tara and Arjun; the card 'fact(4) = 4 × 3 × 2 × 1' appears on 'fact of four'; on 'ask a smaller call' the first note fact(4) drops onto the crate with a dotted fact(3) beside it.",
+   "beats": [
+    {
+     "id": "s01a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Fair day at Arjun's stall. Tara wants fact of four: four times three times two times one. But each call knows one trick: ask a smaller call.",
+     "delivery": "Warm and bright; slow on the four numbers; a small smile on 'one trick'."
+    },
+    {
+     "id": "s01b",
+     "speaker": "Tara",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "So which call finishes first?",
+     "delivery": "Curious, a real question."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Check, call, combine",
+   "visual": "The camera settles on the site's picture: the call tree on the left, the empty call stack crate on the right; the Stage's rules appear as named: Base case? Is n <= 1 / Base case: return 1 / Recursive call: ask fact(n - 1) / Combine: return n × smaller.",
+   "beats": [
+    {
+     "id": "s02a",
+     "frames": [
+      0,
+      0
+     ],
+     "narration": "Every call runs the same rules. Base case: is n one or less? Then return one. If not, the recursive call: ask fact of n minus one. Then combine: n times the smaller answer. Each waiting call is a note on the call stack.",
+     "delivery": "Clear and steady; a small beat before each rule."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Down the stack",
+   "chapter": "Going down",
+   "visual": "Full pace, frames 0-8: fact(4) called (note 1), check 4 <= 1 no, fact(3) (note 2), check, fact(2) (note 3), check, fact(1) (note 4, depth 4), check 1 <= 1 yes, base returns 1 and its note tears off. The predict card on frame 8: fact(2) gets 1 back: what does it return?",
+   "beats": [
+    {
+     "id": "s03a",
+     "frames": [
+      0,
+      5
+     ],
+     "narration": "Fact of four is called: one note. Is four one or less? No, so it calls fact of three: a second note. Three isn't the base case, so fact of two is called. Two isn't either.",
+     "delivery": "Unhurried, one step per sentence."
+    },
+    {
+     "id": "s03b",
+     "frames": [
+      6,
+      8
+     ],
+     "narration": "Fact of one: four notes deep. One is one or less: the base case! It returns one, and its note comes off. Pause. Fact of two gets one back. What does it return?",
+     "delivery": "Building, a lift on 'the base case!', then slow for the question."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Climbing back",
+   "chapter": "Climbing back",
+   "visual": "SIGNATURE: the answer (frame 9: 2 × 1 = 2), then 3 × 2 = 6 (10) and 4 × 6 = 24 (11): each note tears off and the found-green answer chip drops onto the note below, growing 1 → 2 → 6 → 24, while the camera glides down to a low angle beside the pile; the last note turns green and the stack is empty. Arjun answers Tara's question.",
+   "beats": [
+    {
+     "id": "s04a",
+     "frames": [
+      9,
+      11
+     ],
+     "gap_before": 2.5,
+     "narration": "Two times one: two. Fact of three returns three times two, six. Fact of four returns four times six: twenty-four. The stack is empty.",
+     "delivery": "Pleased, a rising rhythm; warm landing on 'twenty-four'."
+    },
+    {
+     "id": "s04b",
+     "speaker": "Arjun",
+     "frames": [
+      11,
+      11
+     ],
+     "narration": "The smallest call finished first!",
+     "delivery": "Playful, a little proud."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "n calls, n deep",
+   "chapter": "The cost",
+   "visual": "The call tree all found-green with its values; beside it a growth picture: piles of notes for fact(1) .. fact(4), one note taller each time (a straight line). Cost card: O(n) time · O(n) stack space.",
+   "beats": [
+    {
+     "id": "s05a",
+     "frames": [
+      11,
+      11
+     ],
+     "narration": "Four calls, four notes deep. For fact of n, that's n calls and n notes: O of n time, and O of n stack space.",
+     "delivery": "Calm and clear; a small beat before each O."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Your turn",
+   "visual": "End card over the stall at golden hour: 'Step through it yourself' with the Stage track name 'Factorial: the call stack'.",
+   "beats": [
+    {
+     "id": "s06a",
+     "frames": [
+      11,
+      11
+     ],
+     "narration": "Your turn. Open the Stage, pick Factorial: the call stack, and step through it yourself.",
+     "delivery": "Inviting, warm."
+    }
+   ]
+  }
+ ]
+}

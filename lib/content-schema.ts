@@ -940,3 +940,155 @@ export function validateAll(input: ValidateInput): ValidateResult {
   }
   return { errors, warnings };
 }
+
+// ---------------------------------------------------------------------------
+// Films (content/films/<id>.json) — see .claude/skills/dsakarle-films
+// ---------------------------------------------------------------------------
+
+/** An https URL (the CDN) or a root-relative path served by the site. */
+const mediaUrl = z.string().regex(/^(https:\/\/\S+|\/[^\s/]\S*)$/, 'Expected an https URL or a root-relative path');
+const seconds = z.number().finite().nonnegative();
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2})?)?$/;
+
+const filmLoopSchema = z.object({ light: mediaUrl, dark: mediaUrl, poster: mediaUrl.optional() }).strict();
+const themedSources = z.object({ '1080': mediaUrl, '720': mediaUrl }).strict();
+
+export const filmSchema = z.object({
+  /** Tracer id (`topic/algo`) for a short, lesson slug for a lesson film. */
+  id: text,
+  kind: z.enum(['short', 'lesson']),
+  lesson: text,
+  /** Track id in the lesson. Shorts: the track that uses this tracer. Lesson films: the main track `sync` refers to. */
+  track: text.optional(),
+  duration: z.number().finite().positive(),
+  voice: text,
+  updated: z.string().regex(ISO_DATE_RE, 'Expected an ISO date, e.g. 2026-12-03'),
+  sources: z.object({ light: themedSources, dark: themedSources }).strict(),
+  poster: z.object({ light: mediaUrl, dark: mediaUrl }).strict(),
+  captions: z.object({ en: mediaUrl }).strict(),
+  transcript: z.array(z.object({ t: seconds, chapter: z.number().int().nonnegative(), text }).strict()).min(1),
+  chapters: z.array(z.object({ title: text, t: seconds }).strict()).min(1),
+  sync: z.array(z.object({ t: seconds, frame: z.number().int().nonnegative() }).strict()).optional(),
+  predicts: z.array(z.object({ t: seconds, frame: z.number().int().nonnegative(), tag: text }).strict()).optional(),
+  loops: z.object({
+    gallery: filmLoopSchema.optional(),
+    picture: z.record(filmLoopSchema).optional(),
+  }).strict().optional(),
+  picture: z.array(z.object({
+    target: text,
+    title: text,
+    body: text,
+    loop: filmLoopSchema.optional(),
+    film: z.object({ chapter: z.number().int().nonnegative() }).strict().optional(),
+    stage: z.object({ track: text, frame: z.number().int().nonnegative() }).strict().optional(),
+  }).strict()).optional(),
+}).strict();
+
+export type Film = z.infer<typeof filmSchema>;
+export type FilmLoop = z.infer<typeof filmLoopSchema>;
+
+/** What the film rules need to know about the rest of the site. */
+export interface FilmContext {
+  /** Parsed v2 lesson for a slug, or null when there is none. */
+  lesson(slug: string): LessonV2 | null
+  /** Frames of the guided run (the track's preset) of a tracer, or null when it cannot be run. */
+  guidedRun(tracer: TracerId, preset: number): Array<{ predict?: { tag: string } }> | null
+}
+
+function ascending(list: ReadonlyArray<{ t: number }>): boolean {
+  return list.every((item, i) => i === 0 || item.t >= list[i - 1].t);
+}
+
+/**
+ * Every rule for one film manifest. `file` is the file name without `.json` (ids use `__` for `/`).
+ * Schema problems stop here; otherwise checks times against `duration`, the lesson and track,
+ * that sync frames exist in the tracer's guided run, and that predict tags are the track's tags.
+ */
+export function checkFilm(file: string, raw: unknown, ctx: FilmContext): Issue[] {
+  const slug = `film:${file}`;
+  if (raw instanceof JsonParseError) {
+    return [{ slug, path: '', rule: 'json', message: `${file}.json is not valid JSON: ${raw.message}` }];
+  }
+  const parsed = filmSchema.safeParse(raw);
+  if (!parsed.success) return zodToIssues(slug, parsed.error, 'film-schema');
+  const film = parsed.data;
+  const issues: Issue[] = [];
+  const add = (path: string, rule: string, message: string) => issues.push({ slug, path, rule, message });
+
+  const expectedFile = film.id.replace(/\//g, '__');
+  if (file !== expectedFile) add('id', 'film-id', `File name must be ${expectedFile}.json for id "${film.id}"`);
+  if (film.kind === 'short' && !REF_RE.test(film.id)) add('id', 'film-id', 'A short\'s id is its tracer id, e.g. sliding-window/max-sum-k');
+  if (film.kind === 'lesson' && film.id !== film.lesson) add('id', 'film-id', 'A lesson film\'s id is its lesson slug');
+
+  // Times
+  film.chapters.forEach((c, i) => {
+    if (c.t >= film.duration) add(`chapters[${i}].t`, 'film-time', `Chapter "${c.title}" starts at ${c.t}s, at or after the end (${film.duration}s)`);
+  });
+  if (!ascending(film.chapters)) add('chapters', 'film-time', 'Chapters must be in time order');
+  film.transcript.forEach((line, i) => {
+    if (line.t >= film.duration) add(`transcript[${i}].t`, 'film-time', `Line at ${line.t}s is after the end (${film.duration}s)`);
+    if (line.chapter >= film.chapters.length) add(`transcript[${i}].chapter`, 'film-chapter', `No chapter ${line.chapter} (the film has ${film.chapters.length})`);
+  });
+  if (!ascending(film.transcript)) add('transcript', 'film-time', 'Transcript lines must be in time order');
+  (film.sync ?? []).forEach((s, i) => {
+    if (s.t >= film.duration) add(`sync[${i}].t`, 'film-time', `Sync point at ${s.t}s is after the end (${film.duration}s)`);
+  });
+  if (film.sync && !ascending(film.sync)) add('sync', 'film-time', 'Sync points must be in time order');
+  (film.predicts ?? []).forEach((p, i) => {
+    if (p.t >= film.duration) add(`predicts[${i}].t`, 'film-time', `Predict pause at ${p.t}s is after the end (${film.duration}s)`);
+  });
+
+  // Lesson and track
+  const lesson = ctx.lesson(film.lesson);
+  if (!lesson) {
+    add('lesson', 'film-lesson', `No v2 lesson "${film.lesson}"`);
+    return issues;
+  }
+  const tracks = lesson.stage.tracks;
+  let track: (typeof tracks)[number] | undefined;
+  if (film.kind === 'short') {
+    track = film.track ? tracks.find((t) => t.id === film.track) : tracks.find((t) => t.tracer === film.id);
+    if (!track) add('track', 'film-track', `Lesson "${film.lesson}" has no track for ${film.id}`);
+    else if (track.tracer !== film.id) add('track', 'film-track', `Track "${track.id}" runs ${track.tracer}, not ${film.id}`);
+  } else if (film.track) {
+    track = tracks.find((t) => t.id === film.track);
+    if (!track) add('track', 'film-track', `Lesson "${film.lesson}" has no track "${film.track}"`);
+  } else if (film.sync || film.predicts) {
+    add('track', 'film-track', 'A lesson film with sync or predicts must name its main track');
+  }
+
+  if (track && (film.sync || film.predicts)) {
+    const frames = ctx.guidedRun(track.tracer, track.preset ?? 0);
+    if (!frames) {
+      add('track', 'film-trace', `Could not run ${track.tracer} on preset ${track.preset ?? 0}`);
+    } else {
+      (film.sync ?? []).forEach((s, i) => {
+        if (s.frame >= frames.length) add(`sync[${i}].frame`, 'film-sync', `Frame ${s.frame} is not in the guided run of ${track!.tracer} (${frames.length} frames)`);
+      });
+      const tags = new Set(track.predict?.tags ?? []);
+      (film.predicts ?? []).forEach((p, i) => {
+        if (!tags.has(p.tag)) add(`predicts[${i}].tag`, 'film-predict', `"${p.tag}" is not one of track "${track!.id}"'s predict tags (${Array.from(tags).join(', ') || 'none'})`);
+        const frame = frames[p.frame];
+        if (!frame) add(`predicts[${i}].frame`, 'film-predict', `Frame ${p.frame} is not in the guided run of ${track!.tracer} (${frames.length} frames)`);
+        else if (frame.predict?.tag !== p.tag) add(`predicts[${i}].frame`, 'film-predict', `Frame ${p.frame} has no "${p.tag}" question in the guided run`);
+      });
+    }
+  }
+
+  // Explorable picture
+  const targets = new Set(lesson.shape.callouts.map((c) => c.target));
+  (film.picture ?? []).forEach((spot, i) => {
+    if (!targets.has(spot.target)) add(`picture[${i}].target`, 'film-picture', `"${spot.target}" is not a callout target of the lesson picture`);
+    if (spot.film && spot.film.chapter >= film.chapters.length) add(`picture[${i}].film.chapter`, 'film-picture', `No chapter ${spot.film.chapter}`);
+    if (spot.stage) {
+      const t = tracks.find((x) => x.id === spot.stage!.track);
+      if (!t) add(`picture[${i}].stage.track`, 'film-picture', `Lesson "${film.lesson}" has no track "${spot.stage.track}"`);
+      else {
+        const frames = ctx.guidedRun(t.tracer, t.preset ?? 0);
+        if (frames && spot.stage.frame >= frames.length) add(`picture[${i}].stage.frame`, 'film-picture', `Frame ${spot.stage.frame} is not in the guided run of ${t.tracer}`);
+      }
+    }
+  });
+
+  return issues;
+}

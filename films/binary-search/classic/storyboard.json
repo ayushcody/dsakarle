@@ -1,0 +1,62 @@
+{
+  "id": "binary-search/classic",
+  "kind": "short",
+  "title": "Find a value",
+  "lesson": "binary-search",
+  "voice": "Charon",
+  "trace": "data/trace.json",
+  "scenes": [
+    {
+      "id": "s01", "title": "The problem", "chapter": "The problem", "layout": "stage",
+      "beats": [
+        { "id": "s01a", "speaker": "narrator",
+          "narration": "Here is a sorted list of 9 numbers: 2, 5, 8, 12, 16, 23, 38, 56, 72. Your job is to find 23. Two pointers mark where 23 could still be. Lo is at 0 and hi is at 8, so right now all 9 cells are still possible.",
+          "frames": [0, 0],
+          "on_screen": "Title card fades to the stage; nine cells rise into place; lo tag on cell 0, hi tag on cell 8; the window bracket spans the whole row; gauge 'Candidates left' reads 9 of 9.",
+          "cues": { "f0": "Lo is at 0 and hi is at 8" } }
+      ]
+    },
+    {
+      "id": "s02", "title": "Look at the middle", "chapter": "Look at the middle", "layout": "stage",
+      "beats": [
+        { "id": "s02a", "speaker": "narrator",
+          "narration": "First, look at the middle. Mid is the halfway point: index 4, and it holds 16. Now compare nums of mid with the target. 16 is smaller than 23. The list is sorted, so everything to the left of 16 is smaller still. Pause and guess: where can 23 still be, the left half or the right half?",
+          "frames": [1, 2],
+          "predict": { "frame": 2, "tag": "which-half" },
+          "on_screen": "mid tag drops onto cell 4; the compare rule lights; cell 4 gets a compare mark with the note '16 < 23'. Film holds; the site overlays the predict card.",
+          "cues": { "f1": "index 4, and it holds 16", "r_check": "compare nums of mid with the target", "f2": "16 is smaller than 23" } }
+      ]
+    },
+    {
+      "id": "s03", "title": "Drop half", "chapter": "Drop half", "layout": "stage",
+      "beats": [
+        { "id": "s03a", "speaker": "narrator",
+          "narration": "The right half. So drop the left half: lo moves to 5, and indexes 0 to 4 are out of play. That one look cut the list from 9 cells to 4. Now take the middle of indexes 5 to 8. Mid is 6, and it holds 38.",
+          "frames": [3, 4],
+          "on_screen": "lo steps to 5; cells 0 to 4 fade to discarded; the window bracket shrinks to 5 to 8; gauge 9 to 4; mid tag moves to cell 6.",
+          "cues": { "f3": "lo moves to 5", "f4": "Mid is 6, and it holds 38" } },
+        { "id": "s03b", "speaker": "narrator",
+          "narration": "38 is bigger than 23, so 23 can't be at 6 or anywhere to its right. Drop the right half: hi moves to 5, and indexes 6 to 8 are out. It is the same rule, mirrored. Now only 1 cell is left.",
+          "frames": [5, 6],
+          "on_screen": "cell 6 compare mark with note '38 > 23'; hi steps to 5; cells 6 to 8 go discarded; gauge 4 to 1.",
+          "cues": { "f5": "38 is bigger than 23", "f6": "hi moves to 5" } }
+      ]
+    },
+    {
+      "id": "s04", "title": "Found it", "chapter": "Found it", "layout": "stage",
+      "beats": [
+        { "id": "s04a", "speaker": "narrator",
+          "narration": "Mid lands on 5, the only cell left, and it holds 23. Compare: 23 equals 23. Found it. Return 5. That took 3 looks for 9 numbers. Each look throws away half of what is left, so the cost is big O of log n, and the space is big O of 1. A thousand numbers take about 10 looks, and a million take 20. Your turn: step through it yourself.",
+          "frames": [7, 9],
+          "on_screen": "mid tag on cell 5; compare note '23 = 23'; cell 5 turns found with a check, everything else discarded; the Return rule lights. A complexity bar: time O(log n), space O(1). End card: 'Your turn.'",
+          "cues": { "f7": "Mid lands on 5", "f8": "23 equals 23", "f9": "Return 5" },
+          "numbers_ok": {
+            "1000": { "why": "template note 1: 1,000 numbers take 10 looks", "from": "lesson:template.notes.0" },
+            "10": { "why": "template note 1", "from": "lesson:template.notes.0" },
+            "20": { "why": "template note 1: a million take 20", "from": "lesson:template.notes.0" },
+            "1": { "why": "space O(1)", "from": "lesson:template.space" }
+          } }
+      ]
+    }
+  ]
+}

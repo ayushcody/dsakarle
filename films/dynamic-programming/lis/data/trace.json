@@ -1,0 +1,3282 @@
+{
+  "tracer": "dynamic-programming/lis",
+  "title": "Longest increasing subsequence",
+  "label": "LIS: the longest climb",
+  "lesson": "dynamic-programming",
+  "anchors": {
+    "init": "Start with dp[i] = 1: each number alone is a run",
+    "check": "Compare a[j] with a[i] for each earlier j",
+    "extend": "Smaller: dp[i] = max(dp[i], dp[j] + 1)",
+    "skip": "Not smaller: a[i] cannot extend that run",
+    "trace": "Walk back from the best dp to read out one run",
+    "done": "The largest dp value is the length"
+  },
+  "vars": [
+    {
+      "name": "i",
+      "role": "ptrB"
+    },
+    {
+      "name": "j",
+      "role": "ptrA"
+    },
+    {
+      "name": "best",
+      "role": "best"
+    },
+    {
+      "name": "seq",
+      "role": "value"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "10, 9, 2, 5, 3, 7",
+    "value": {
+      "a": [
+        10,
+        9,
+        2,
+        5,
+        3,
+        7
+      ]
+    }
+  },
+  "result": 3,
+  "frames": [
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [],
+              "marks": []
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": []
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "best": null,
+        "seq": []
+      },
+      "say": "Every number alone is a run of length 1, so dp starts as all 1s. dp[i] = longest run ending at index i.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[0] = 10 with a[1] = 9.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[1] = 9 extend the run ending at j = 0 (a[0] = 10)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "10 is not smaller than 9, so 9 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 1,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 1,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "10 is not smaller than 9, so 9 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[0] = 10 with a[2] = 2.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[2] = 2 extend the run ending at j = 0 (a[0] = 10)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "10 is not smaller than 2, so 2 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "10 is not smaller than 2, so 2 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[1] = 9 with a[2] = 2.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[2] = 2 extend the run ending at j = 1 (a[1] = 9)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "9 is not smaller than 2, so 2 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "9 is not smaller than 2, so 2 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[0] = 10 with a[3] = 5.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[3] = 5 extend the run ending at j = 0 (a[0] = 10)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "10 is not smaller than 5, so 5 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "10 is not smaller than 5, so 5 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[1] = 9 with a[3] = 5.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[3] = 5 extend the run ending at j = 1 (a[1] = 9)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "9 is not smaller than 5, so 5 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "9 is not smaller than 5, so 5 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[2] = 2 with a[3] = 5.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[3] = 5 extend the run ending at j = 2 (a[2] = 2)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "2 < 5, so 5 can follow 2: that run of 1 grows to 2.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 3,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 3,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 3,
+        "j": 2,
+        "best": null,
+        "seq": []
+      },
+      "say": "2 < 5: dp[3] = max(1, 1 + 1) = 2.",
+      "at": "extend"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[0] = 10 with a[4] = 3.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[4] = 3 extend the run ending at j = 0 (a[0] = 10)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "10 is not smaller than 3, so 3 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "10 is not smaller than 3, so 3 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[1] = 9 with a[4] = 3.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[4] = 3 extend the run ending at j = 1 (a[1] = 9)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "9 is not smaller than 3, so 3 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "9 is not smaller than 3, so 3 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[2] = 2 with a[4] = 3.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[4] = 3 extend the run ending at j = 2 (a[2] = 2)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "2 < 3, so 3 can follow 2: that run of 1 grows to 2.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 2,
+        "best": null,
+        "seq": []
+      },
+      "say": "2 < 3: dp[4] = max(1, 1 + 1) = 2.",
+      "at": "extend"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[3] = 5 with a[4] = 3.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[4] = 3 extend the run ending at j = 3 (a[3] = 5)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "5 is not smaller than 3, so 3 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "discarded"
+                },
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": 3,
+        "best": null,
+        "seq": []
+      },
+      "say": "5 is not smaller than 3, so 3 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[0] = 10 with a[5] = 7.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[5] = 7 extend the run ending at j = 0 (a[0] = 10)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "10 is not smaller than 7, so 7 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 0,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 0,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 0,
+        "best": null,
+        "seq": []
+      },
+      "say": "10 is not smaller than 7, so 7 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[1] = 9 with a[5] = 7.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[5] = 7 extend the run ending at j = 1 (a[1] = 9)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "9 is not smaller than 7, so 7 cannot follow it in a strictly increasing run.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 1,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 1,
+                  "role": "discarded"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 1,
+        "best": null,
+        "seq": []
+      },
+      "say": "9 is not smaller than 7, so 7 can't extend that run. Skip it.",
+      "at": "skip"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 2,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[2] = 2 with a[5] = 7.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[5] = 7 extend the run ending at j = 2 (a[2] = 2)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "2 < 7, so 7 can follow 2: that run of 1 grows to 2.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 2,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                2
+              ],
+              "marks": [
+                {
+                  "index": 2,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 2,
+        "best": null,
+        "seq": []
+      },
+      "say": "2 < 7: dp[5] = max(1, 1 + 1) = 2.",
+      "at": "extend"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                2
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 3,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[3] = 5 with a[5] = 7.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[5] = 7 extend the run ending at j = 3 (a[3] = 5)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "5 < 7, so 7 can follow 5: that run of 2 grows to 3.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 3,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 3,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "changed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 3,
+        "best": null,
+        "seq": []
+      },
+      "say": "5 < 7: dp[5] = max(2, 2 + 1) = 3.",
+      "at": "extend"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 4,
+        "best": null,
+        "seq": []
+      },
+      "say": "Compare a[4] = 3 with a[5] = 7.",
+      "at": "check",
+      "predict": {
+        "tag": "can-extend",
+        "kind": "choice",
+        "prompt": "Can a[5] = 7 extend the run ending at j = 4 (a[4] = 3)?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "3 < 7, so 7 can follow 3: that run of 2 grows to 3.",
+        "hint": "Strictly increasing: the earlier number must be smaller."
+      }
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "j",
+                  "index": 4,
+                  "role": "ptrA"
+                },
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 4,
+                  "role": "compare"
+                },
+                {
+                  "index": 5,
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": 4,
+        "best": null,
+        "seq": []
+      },
+      "say": "3 < 7, but dp[4] + 1 = 3 doesn't beat 3, so dp[5] stays 3.",
+      "at": "extend"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 5,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 5,
+        "j": null,
+        "best": 3,
+        "seq": [
+          7
+        ]
+      },
+      "say": "The largest dp value is 3, at index 5. Walk back from there to read out one longest run.",
+      "at": "trace"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 4,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 4,
+        "j": null,
+        "best": 3,
+        "seq": [
+          3,
+          7
+        ]
+      },
+      "say": "a[4] = 3 is smaller and ends a run of 2, so it comes before. Run so far: 3, 7.",
+      "at": "trace"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [
+                {
+                  "name": "i",
+                  "index": 2,
+                  "role": "ptrB"
+                }
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": 2,
+        "j": null,
+        "best": 3,
+        "seq": [
+          2,
+          3,
+          7
+        ]
+      },
+      "say": "a[2] = 2 is smaller and ends a run of 1, so it comes before. Run so far: 2, 3, 7.",
+      "at": "trace"
+    },
+    {
+      "scene": {
+        "kind": "composite",
+        "layout": "column",
+        "parts": [
+          {
+            "title": "numbers",
+            "scene": {
+              "kind": "array",
+              "label": "a",
+              "cells": [
+                10,
+                9,
+                2,
+                5,
+                3,
+                7
+              ],
+              "pointers": [],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          },
+          {
+            "title": "dp[i] = longest run ending at i",
+            "scene": {
+              "kind": "array",
+              "label": "dp",
+              "cells": [
+                1,
+                1,
+                1,
+                2,
+                2,
+                3
+              ],
+              "marks": [
+                {
+                  "index": 5,
+                  "role": "found"
+                },
+                {
+                  "index": 4,
+                  "role": "found"
+                },
+                {
+                  "index": 2,
+                  "role": "found"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "vars": {
+        "i": null,
+        "j": null,
+        "best": 3,
+        "seq": [
+          2,
+          3,
+          7
+        ]
+      },
+      "say": "The longest strictly increasing run has length 3: 2, 3, 7.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with dp[i] = 1: each number alone is a run",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "extend",
+      "rule": "Smaller: dp[i] = max(dp[i], dp[j] + 1)",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 16,
+      "to": 16
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 17,
+      "to": 17
+    },
+    {
+      "at": "extend",
+      "rule": "Smaller: dp[i] = max(dp[i], dp[j] + 1)",
+      "from": 18,
+      "to": 18
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 20,
+      "to": 20
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 21,
+      "to": 21
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 22,
+      "to": 22
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 23,
+      "to": 23
+    },
+    {
+      "at": "skip",
+      "rule": "Not smaller: a[i] cannot extend that run",
+      "from": 24,
+      "to": 24
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 25,
+      "to": 25
+    },
+    {
+      "at": "extend",
+      "rule": "Smaller: dp[i] = max(dp[i], dp[j] + 1)",
+      "from": 26,
+      "to": 26
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 27,
+      "to": 27
+    },
+    {
+      "at": "extend",
+      "rule": "Smaller: dp[i] = max(dp[i], dp[j] + 1)",
+      "from": 28,
+      "to": 28
+    },
+    {
+      "at": "check",
+      "rule": "Compare a[j] with a[i] for each earlier j",
+      "from": 29,
+      "to": 29
+    },
+    {
+      "at": "extend",
+      "rule": "Smaller: dp[i] = max(dp[i], dp[j] + 1)",
+      "from": 30,
+      "to": 30
+    },
+    {
+      "at": "trace",
+      "rule": "Walk back from the best dp to read out one run",
+      "from": 31,
+      "to": 33
+    },
+    {
+      "at": "done",
+      "rule": "The largest dp value is the length",
+      "from": 34,
+      "to": 34
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[1] = 9 extend the run ending at j = 0 (a[0] = 10)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "10 is not smaller than 9, so 9 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 3,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[2] = 2 extend the run ending at j = 0 (a[0] = 10)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "10 is not smaller than 2, so 2 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 5,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[2] = 2 extend the run ending at j = 1 (a[1] = 9)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "9 is not smaller than 2, so 2 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 7,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[3] = 5 extend the run ending at j = 0 (a[0] = 10)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "10 is not smaller than 5, so 5 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 9,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[3] = 5 extend the run ending at j = 1 (a[1] = 9)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "9 is not smaller than 5, so 5 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 11,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[3] = 5 extend the run ending at j = 2 (a[2] = 2)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "2 < 5, so 5 can follow 2: that run of 1 grows to 2.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 13,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[4] = 3 extend the run ending at j = 0 (a[0] = 10)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "10 is not smaller than 3, so 3 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 15,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[4] = 3 extend the run ending at j = 1 (a[1] = 9)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "9 is not smaller than 3, so 3 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 17,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[4] = 3 extend the run ending at j = 2 (a[2] = 2)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "2 < 3, so 3 can follow 2: that run of 1 grows to 2.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 19,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[4] = 3 extend the run ending at j = 3 (a[3] = 5)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "5 is not smaller than 3, so 3 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 21,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[5] = 7 extend the run ending at j = 0 (a[0] = 10)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "10 is not smaller than 7, so 7 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 23,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[5] = 7 extend the run ending at j = 1 (a[1] = 9)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "9 is not smaller than 7, so 7 cannot follow it in a strictly increasing run.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 25,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[5] = 7 extend the run ending at j = 2 (a[2] = 2)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "2 < 7, so 7 can follow 2: that run of 1 grows to 2.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 27,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[5] = 7 extend the run ending at j = 3 (a[3] = 5)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "5 < 7, so 7 can follow 5: that run of 2 grows to 3.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    },
+    {
+      "frame": 29,
+      "tag": "can-extend",
+      "kind": "choice",
+      "prompt": "Can a[5] = 7 extend the run ending at j = 4 (a[4] = 3)?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "3 < 7, so 7 can follow 3: that run of 2 grows to 3.",
+      "hint": "Strictly increasing: the earlier number must be smaller."
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "id": "heaps",
+  "kind": "lesson",
+  "title": "Heaps",
+  "lesson": "heaps",
+  "voice": "Charon",
+  "trace": {
+    "push": "data/push/trace.json",
+    "pop": "data/pop/trace.json",
+    "kth-largest": "data/kth-largest/trace.json"
+  },
+  "main_track": "push",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Hook",
+      "chapter": "Hook",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "An emergency room has 40 people waiting, and new patients keep arriving. The nurse must always call the most urgent patient next. First come, first served is the wrong rule. Sorting the whole waiting room after every arrival works, but it redoes almost all of its work each time.",
+          "numbers_ok": {
+            "40": {
+              "why": "the hook question",
+              "from": "lesson:hook.question"
+            }
+          },
+          "on_screen": "Hero line (Fraunces): 'Who is called next?' A row of patient cards, each with an urgency number, drifts in on graph paper (slow push); a new card arrives at the end and the sort arrows redraw across the whole row.",
+          "cues": {
+            "hook": "emergency room has 40 people",
+            "slow": "redoes almost all of its work",
+            "fcfs": "First come, first served"
+          },
+          "page": {
+            "title": "Who is called next?",
+            "hero": true,
+            "lines": [
+              {
+                "text": "40 waiting, more arriving",
+                "cue": "hook"
+              },
+              {
+                "text": "First come, first served fails",
+                "cue": "fcfs"
+              },
+              {
+                "text": "Re-sorting redoes the work",
+                "cue": "slow"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01b",
+          "speaker": "narrator",
+          "narration": "The nurse doesn't need a fully ordered list, just the most urgent patient right now. So keep the waiting room only partly sorted, enough that the most urgent patient is always on top. A heap does exactly that. An arrival or a departure fixes a short path, about log n spots, not everyone.",
+          "on_screen": "The row collapses into a small tree with the most urgent patient at the top; a short path from a leaf to the top lights up; the rest stays still. Margin note: 'only partly sorted'.",
+          "cues": {
+            "need": "doesn't need a fully ordered list",
+            "aha": "only partly sorted",
+            "path": "a short path"
+          },
+          "page": {
+            "title": "Only partly sorted",
+            "lines": [
+              {
+                "text": "Most urgent always on top",
+                "cue": "aha"
+              },
+              {
+                "text": "Fix one short path",
+                "cue": "path"
+              },
+              {
+                "text": "not a full order, not everyone",
+                "cue": "need",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s01c",
+          "speaker": "narrator",
+          "narration": "Heaps show up wherever the next thing to handle depends on priority. The usual name for that job is a priority queue, and a heap is the standard way to build it. Dijkstra's shortest-path algorithm often uses it to pick the nearest place next, and heapsort uses a heap to sort.",
+          "on_screen": "Simple line drawings side by side: a waiting room with ranked cards ('priority queue'), a small map with the nearest dot highlighted ('shortest path'), and a heap beside a sorted row ('heapsort'). No logos.",
+          "cues": {
+            "pq": "priority queue",
+            "dij": "Dijkstra's shortest-path algorithm",
+            "hs": "heapsort"
+          },
+          "page": {
+            "title": "Where heaps show up",
+            "lines": [
+              {
+                "text": "Priority queues",
+                "cue": "pq"
+              },
+              {
+                "text": "Dijkstra: nearest place next",
+                "cue": "dij"
+              },
+              {
+                "text": "Heapsort",
+                "cue": "hs"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Mental model and picture",
+      "chapter": "Mental model and picture",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Picture a company where every boss is better than their reports, and better means a smaller number. The CEO is the best of everyone, found at the top without looking. A new hire starts at the bottom and swaps upward past any boss they beat. When the CEO leaves, the newest hire takes the empty seat and sinks until the order is right again.",
+          "on_screen": "Line-art org chart on graph paper: CEO box at the top, bosses below, numbers in the boxes; a new hire box appears at the bottom and hops up past a boss; a second drawing shows the CEO leaving and a box sinking down. The click sentence lands on screen: 'every parent is no bigger than its children'.",
+          "cues": {
+            "company": "a company",
+            "hire": "swaps upward",
+            "sink": "sinks until the order is right again"
+          },
+          "page": {
+            "title": "A company of bosses",
+            "lines": [
+              {
+                "text": "Every boss beats their reports",
+                "cue": "company"
+              },
+              {
+                "text": "A new hire swaps upward",
+                "cue": "hire"
+              },
+              {
+                "text": "The CEO leaves: sink down",
+                "cue": "sink",
+                "hand": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Now draw that company as a tree, and the same heap as an array: 2, 4, 3, 9, 5, 8, 6. The smallest is always the root. Every parent is no bigger than both children. And in the array, the children of cell 1 are cells 3 and 4. No pointers, only arithmetic.",
+          "still": "lesson:shape.scene",
+          "numbers_ok": {
+            "2": {
+              "why": "array cells",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "4": {
+              "why": "array cells",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "3": {
+              "why": "array cells",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "9": {
+              "why": "array cells",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "5": {
+              "why": "array cells",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "8": {
+              "why": "array cells",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "6": {
+              "why": "array cells",
+              "from": "lesson:shape.scene.parts.1.scene.cells"
+            },
+            "1": {
+              "why": "callout 'cell:1'",
+              "from": "lesson:shape.callouts.2.target"
+            }
+          },
+          "on_screen": "The lesson's shape scene builds part by part: tree on top, array below; the three callouts write on as named: 'smallest is always the root' on the root, 'parent <= both children' on the node holding 3, 'its children: cells 3 and 4' on cell 1.",
+          "cues": {
+            "h0": "The smallest is always the root",
+            "h2": "Every parent is no bigger than both children",
+            "1": "the children of cell 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Watch it run",
+      "chapter": "Watch it run",
+      "layout": "stage",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "Let's run push on six numbers: 5, 3, 8, 6, 2, 4. Start with an empty min-heap. Push 5. A heap of one is always valid. Push 3 next, into the slot at index 1. Compare 3 with its parent 5. Does 3 swap, or stay? Pause and guess.",
+          "frames": [
+            0,
+            4
+          ],
+          "predict": {
+            "frame": 4,
+            "tag": "swap-or-stop"
+          },
+          "on_screen": "Title of the run 'Push (sift up)'; empty tree and array; 5 rises into the root; 3 appears in cell 1 with the compare link to its parent 5 lit. On the last frame of the beat the film holds; the site overlays the predict card.",
+          "cues": {
+            "f0": "Start with an empty min-heap",
+            "r_init": "Start with an empty min-heap",
+            "f1": "Push 5",
+            "f2": "A heap of one is always valid",
+            "f3": "Push 3 next",
+            "f4": "Compare 3 with its parent 5"
+          }
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "It swaps. 3 is smaller than 5, so 3 rises to the root and 5 drops down. The climb is over. That's sift up: the new value climbs while its parent is bigger. Skipping ahead, the next pushes stop at once.",
+          "frames": [
+            5,
+            6
+          ],
+          "on_screen": "3 and 5 swap by identity; the root is 3; a fast-forward mark appears in the corner: 'fast-forward'.",
+          "cues": {
+            "f5": "It swaps",
+            "f6": "The climb is over",
+            "skip": "Skipping ahead"
+          }
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "Then push 2, and it's different. Compare 2 with its parent 5. It swaps up to index 1, and then compares with its parent 3. Another swap, and 2 reaches the root. Two swaps, one per level. That's the longest climb in this run, and still only one path.",
+          "frames": [
+            13,
+            18
+          ],
+          "on_screen": "2 lands at index 4, climbs past 5 and then past 3 along one lit path; the other nodes stay still.",
+          "cues": {
+            "f13": "Then push 2",
+            "f14": "Compare 2 with its parent 5",
+            "f15": "It swaps up to index 1",
+            "f16": "compares with its parent 3",
+            "f17": "Another swap",
+            "f18": "2 reaches the root"
+          }
+        },
+        {
+          "id": "s03d",
+          "speaker": "narrator",
+          "narration": "Skip to the end. All six are pushed, and the heap array is 2, 3, 4, 6, 5, 8, with the smallest, 2, at the root. Push climbs. Its mirror is pop, which takes the root and sinks the last value down. That has its own short. So does the k-th largest, which keeps a heap of size k.",
+          "frames": [
+            24,
+            24
+          ],
+          "on_screen": "Root cell found with a check; the array reads 2 3 4 6 5 8; two small cards appear: 'Pop (sift down)' and 'K-th largest' with a link to each short.",
+          "cues": {
+            "f24": "the heap array is 2, 3, 4, 6, 5, 8",
+            "pop": "pop, which takes the root",
+            "kth": "the k-th largest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Recognise it",
+      "chapter": "Recognise it",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "When do you reach for a heap? Listen for top K, k-th largest, or k closest, or a changing collection where you keep needing the smallest or largest. Not this: if you need everything sorted once, just sort. To search for a value, use a binary search tree. And if items leave in arrival order, that's a plain queue.",
+          "on_screen": "Page layout: problem cards sort into piles. 'Reach for it': 'top K', 'k-th largest', 'k closest', 'running answer'. 'Not this': 'sorted once' to sorting, 'find a value' to binary search tree, 'arrival order' to queue.",
+          "cues": {
+            "use": "Listen for top K",
+            "not": "Not this",
+            "chg": "a changing collection",
+            "once": "everything sorted once",
+            "srch": "To search for a value",
+            "fifo": "plain queue"
+          },
+          "page": {
+            "title": "Reach for it",
+            "lines": [
+              {
+                "text": "Top K, k-th largest, k closest",
+                "cue": "use"
+              },
+              {
+                "text": "A collection that keeps changing",
+                "cue": "chg"
+              },
+              {
+                "text": "Not this",
+                "heading": true,
+                "cue": "not",
+                "hand": true
+              },
+              {
+                "text": "Sorted once: just sort",
+                "cue": "once"
+              },
+              {
+                "text": "Search a value: binary search tree",
+                "cue": "srch"
+              },
+              {
+                "text": "Arrival order: plain queue",
+                "cue": "fifo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Traps",
+      "chapter": "Traps",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "A couple of traps. First, a heap isn't sorted. Loop over its array and you won't get order. Pop to get order. Second, top K wants the opposite heap. For the K largest, keep a min-heap of size K, so the weakest is on top, ready to be evicted. A max-heap would evict the wrong ones.",
+          "on_screen": "Page layout. First trap: an array read in index order, marked with the error role as 'not in order'; fixed by popping values in a row. Second trap: a max-heap evicting the biggest value (error role), then a min-heap evicting the smallest (found role).",
+          "cues": {
+            "neg": "a heap isn't sorted",
+            "top": "top K wants the opposite heap",
+            "popo": "Pop to get order",
+            "mh": "keep a min-heap of size K"
+          },
+          "page": {
+            "title": "Two traps",
+            "lines": [
+              {
+                "text": "A heap isn't sorted",
+                "cue": "neg"
+              },
+              {
+                "text": "Pop to get order",
+                "cue": "popo",
+                "hand": true
+              },
+              {
+                "text": "Top K: the opposite heap",
+                "cue": "top"
+              },
+              {
+                "text": "K largest: min-heap of size K",
+                "cue": "mh",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cost",
+      "chapter": "Cost",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "What does it cost? Push and pop are each big O of log n, because they walk a path between a leaf and the root. Peeking at the best is big O of 1. Double the data, and the tree gets about a level deeper. Space is big O of n for the heap. Building it from n numbers in one go is also big O of n.",
+          "numbers_ok": {
+            "1": {
+              "why": "peek is O(1)",
+              "from": "lesson:template.time"
+            }
+          },
+          "on_screen": "Page layout: a tree, then twice the nodes, an extra level lit; bars: 'push O(log n)', 'pop O(log n)', 'peek O(1)', 'space O(n)'.",
+          "cues": {
+            "time": "big O of log n",
+            "space": "big O of n for the heap",
+            "cost": "What does it cost",
+            "walk": "they walk a path between a leaf and the root",
+            "dbl": "Double the data",
+            "peek": "Peeking at the best"
+          },
+          "page": {
+            "title": "Cost",
+            "lines": [
+              {
+                "text": "Push and pop: O(log n)",
+                "cue": "time"
+              },
+              {
+                "text": "Peek at the best: O(1)",
+                "cue": "peek"
+              },
+              {
+                "text": "Double the data: one level deeper",
+                "cue": "dbl",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Recap",
+      "chapter": "Recap",
+      "layout": "page",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Let's recap. A heap keeps the best item at the root. Push climbs a value up, pop sinks a value, and each costs big O of log n. Self-test: in a min-heap stored in an array, where are the children of the value at index 3? Think, then try it on the Stage. Your turn.",
+          "numbers_ok": {
+            "3": {
+              "why": "self-test index",
+              "from": "lesson:conceptQuiz.0.question"
+            }
+          },
+          "on_screen": "Page layout: three recap lines write on; the self-test question appears with a small array; end card: 'Your turn.' / 'Step through push, pop and k-th largest, then try your own numbers.'",
+          "cues": {
+            "recap": "Let's recap",
+            "test": "Self-test",
+            "end": "Your turn",
+            "pc": "Push climbs a value up",
+            "ea": "each costs big O of log n",
+            "q": "where are the children of the value at index 3"
+          },
+          "page": {
+            "title": "Recap",
+            "lines": [
+              {
+                "text": "Best item at the root",
+                "cue": "recap"
+              },
+              {
+                "text": "Push climbs, pop sinks",
+                "cue": "pc"
+              },
+              {
+                "text": "Each costs O(log n)",
+                "cue": "ea"
+              },
+              {
+                "text": "Children of index 3?",
+                "cue": "q",
+                "hand": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

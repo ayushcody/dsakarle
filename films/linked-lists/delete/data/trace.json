@@ -1,0 +1,767 @@
+{
+  "tracer": "linked-lists/delete",
+  "title": "Delete",
+  "label": "Delete",
+  "lesson": "linked-lists",
+  "anchors": {
+    "init": "Add a dummy before the head; prev = dummy, curr = head",
+    "search": "Stop when curr holds the value (or is null)",
+    "advance": "Move both on: prev = curr, curr = curr.next",
+    "bypass": "Skip the node: prev.next = curr.next",
+    "done": "Return dummy.next"
+  },
+  "vars": [
+    {
+      "name": "prev",
+      "label": "prev value",
+      "role": "ptrA"
+    },
+    {
+      "name": "curr",
+      "label": "curr value",
+      "role": "ptrB"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: delete from the middle",
+    "value": {
+      "values": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "target": 30
+    }
+  },
+  "result": [
+    10,
+    20,
+    40
+  ],
+  "frames": [
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "dummy",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "node:dummy",
+            "text": "stand-in, holds no data"
+          }
+        ]
+      },
+      "vars": {
+        "prev": "dummy",
+        "curr": 10
+      },
+      "say": "Put a dummy node in front of the head. prev starts on the dummy, curr on the head (10). We delete 30.",
+      "at": "init"
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "dummy",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n0",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "prev": "dummy",
+        "curr": 10
+      },
+      "say": "curr is 10, not 30. Keep looking, with prev trailing one node behind.",
+      "at": "search",
+      "predict": {
+        "tag": "prev-trails",
+        "kind": "choice",
+        "prompt": "curr is 10, not 30. What moves next?",
+        "options": [
+          "Only curr moves",
+          "prev and curr both move"
+        ],
+        "answer": "prev and curr both move",
+        "why": "prev has to stay right behind curr, so it steps onto the node curr is leaving.",
+        "hint": "We will need the node just before the one we delete."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 10,
+        "curr": 20
+      },
+      "say": "prev steps onto 10, and curr steps on to 20.",
+      "at": "advance"
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n0",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n1",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 10,
+        "curr": 20
+      },
+      "say": "curr is 20, not 30. Keep looking, with prev trailing one node behind.",
+      "at": "search",
+      "predict": {
+        "tag": "prev-trails",
+        "kind": "choice",
+        "prompt": "curr is 20, not 30. What moves next?",
+        "options": [
+          "Only curr moves",
+          "prev and curr both move"
+        ],
+        "answer": "prev and curr both move",
+        "why": "prev has to stay right behind curr, so it steps onto the node curr is leaving.",
+        "hint": "We will need the node just before the one we delete."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 20,
+        "curr": 30
+      },
+      "say": "prev steps onto 20, and curr steps on to 30.",
+      "at": "advance"
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n2",
+            "value": 30
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n2",
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 20,
+        "curr": 30
+      },
+      "say": "curr is 30: that's the one to delete. prev is the node just before it (20).",
+      "at": "search",
+      "predict": {
+        "tag": "where-prev-points",
+        "kind": "cell",
+        "prompt": "We're deleting 30. After the bypass, which node should prev.next point to? Click it.",
+        "answer": "n3",
+        "why": "prev.next = curr.next skips over 30 and lands on the node after it, 40.",
+        "hint": "Skip over the node being deleted."
+      }
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n3",
+            "value": 40
+          },
+          {
+            "id": "n2",
+            "value": 30
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "role": "changed"
+          },
+          {
+            "from": "n3",
+            "to": null
+          },
+          {
+            "from": "n2",
+            "to": "n3"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "prev",
+            "target": "n1",
+            "role": "ptrA"
+          },
+          {
+            "name": "curr",
+            "target": "n2",
+            "role": "ptrB"
+          }
+        ],
+        "floating": [
+          "n2"
+        ],
+        "marks": [
+          {
+            "id": "n0",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "visited"
+          },
+          {
+            "id": "n1",
+            "role": "changed"
+          },
+          {
+            "id": "n2",
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 20,
+        "curr": 30
+      },
+      "say": "prev.next = curr.next: 20 now points straight at 40, skipping 30.",
+      "at": "bypass"
+    },
+    {
+      "scene": {
+        "kind": "linked-list",
+        "nodes": [
+          {
+            "id": "dummy",
+            "value": "D"
+          },
+          {
+            "id": "n0",
+            "value": 10
+          },
+          {
+            "id": "n1",
+            "value": 20
+          },
+          {
+            "id": "n3",
+            "value": 40
+          }
+        ],
+        "links": [
+          {
+            "from": "dummy",
+            "to": "n0"
+          },
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n3"
+          },
+          {
+            "from": "n3",
+            "to": null
+          }
+        ],
+        "pointers": [
+          {
+            "name": "head",
+            "target": "n0",
+            "role": "ptrA"
+          }
+        ],
+        "marks": [
+          {
+            "id": "dummy",
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "prev": 20,
+        "curr": 30
+      },
+      "say": "Done: 30 is gone. dummy.next is the head of 10 → 20 → 40.",
+      "at": "done"
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Add a dummy before the head; prev = dummy, curr = head",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "search",
+      "rule": "Stop when curr holds the value (or is null)",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "advance",
+      "rule": "Move both on: prev = curr, curr = curr.next",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "search",
+      "rule": "Stop when curr holds the value (or is null)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "advance",
+      "rule": "Move both on: prev = curr, curr = curr.next",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "search",
+      "rule": "Stop when curr holds the value (or is null)",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "bypass",
+      "rule": "Skip the node: prev.next = curr.next",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "done",
+      "rule": "Return dummy.next",
+      "from": 7,
+      "to": 7
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 1,
+      "tag": "prev-trails",
+      "kind": "choice",
+      "prompt": "curr is 10, not 30. What moves next?",
+      "options": [
+        "Only curr moves",
+        "prev and curr both move"
+      ],
+      "answer": "prev and curr both move",
+      "why": "prev has to stay right behind curr, so it steps onto the node curr is leaving.",
+      "hint": "We will need the node just before the one we delete."
+    },
+    {
+      "frame": 3,
+      "tag": "prev-trails",
+      "kind": "choice",
+      "prompt": "curr is 20, not 30. What moves next?",
+      "options": [
+        "Only curr moves",
+        "prev and curr both move"
+      ],
+      "answer": "prev and curr both move",
+      "why": "prev has to stay right behind curr, so it steps onto the node curr is leaving.",
+      "hint": "We will need the node just before the one we delete."
+    },
+    {
+      "frame": 5,
+      "tag": "where-prev-points",
+      "kind": "cell",
+      "prompt": "We're deleting 30. After the bypass, which node should prev.next point to? Click it.",
+      "answer": "n3",
+      "why": "prev.next = curr.next skips over 30 and lands on the node after it, 40.",
+      "hint": "Skip over the node being deleted."
+    }
+  ]
+}

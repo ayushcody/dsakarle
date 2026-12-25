@@ -1,0 +1,310 @@
+{
+  "title": "Binary Search",
+  "lesson": "binary-search",
+  "voice": "Charon",
+  "narrator": {
+    "profile": "A calm, friendly computer science teacher from Bengaluru, India.",
+    "notes": "Accent: natural Indian English, clear and neutral, crisp consonants.\nStyle: warm and encouraging, explaining to a complete beginner; smile in the voice.\nPace: unhurried, about 150 words per minute, short pauses at commas and full stops."
+  },
+  "characters": {
+    "Tara": {
+      "voice": "Leda",
+      "profile": "Tara, a bright, curious eleven-year-old girl from Pune, India, learning this for the first time and not afraid to ask simple questions.",
+      "notes": "Accent: natural Indian English.\nStyle: warm, curious, a little excited; plain everyday speech; short sentences.\nPace: natural, unhurried."
+    },
+    "Arjun": {
+      "voice": "Puck",
+      "profile": "Arjun, Tara's thoughtful fourteen-year-old brother from Pune, India, who likes to try things out.",
+      "notes": "Accent: natural Indian English.\nStyle: friendly, steady, a little playful; plain everyday speech.\nPace: natural."
+    }
+  },
+  "story": "The evening train is late at the valley station, so Arjun thinks of a number from 1 to 100 and Tara may only ask yes/no questions. Two tools come first (arrays from the locker corridor, and sorted order as a staircase). At the bookstall a dictionary opened in the middle shows the idea, then the board's numbers become the site's picture (nums, lo, hi, mid), the Find track runs for 23 with a predict pause, and the game is won in seven folds of the 100 cards (secret 78). A race shows one-by-one vs halving, the Boundary track gets one shot, three traps fail and are fixed, problems are sorted, and as the train pulls in Tara tests the viewer: a thousand numbers take ten looks.",
+  "running_example": "find: nums=[2,5,8,12,16,23,38,56,72], target 23 -> index 5 in 3 looks (data/find/trace.json; predict on frame 2). boundary: [1,3,5,5,5,8,12,15,20], first >= 5 -> 2. Game secret 78: 100 50 25 13 7 4 2 1. Race 100/7, 1000/10, 1e6/20. Traps and self-test from code/examples.json.",
+  "signature": "s06: Tara lifts the 100 number cards off the departure board into the dusk air; on every answer the dead half folds over like a sheet of paper and tumbles to the platform, and the survivors spread out larger, until one card, 78, hangs glowing in front of the board. Seven folds.",
+  "look": "A small hill station in the valley: stone platform with a yellow edge line, iron canopy on posts, a dark split-flap departure board with amber digits, a bookstall, hanging lanterns, tracks curving off toward the hills. Mood arc: late golden afternoon (waiting) -> dusk as the game is played (signature) -> night with the train's headlamp for the recap. Dark theme: night throughout, lanterns lit. Role colours: lo/Tara teal, hi/Arjun indigo, mid coral, found green, mistakes red.",
+  "main_track": "find",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Guess my number",
+      "beat": "cold open",
+      "visual": "Dusk at the valley station; the departure board flips to 1 - 100; Arjun and Tara on the bench; the question unanswered.",
+      "beats": [
+        {
+          "id": "s01a",
+          "speaker": "narrator",
+          "narration": "The evening train is late, and the departure board has nothing new to say. So Arjun starts a game. He's thinking of a number from one to a hundred... and Tara may only ask yes-or-no questions.",
+          "delivery": "Warm storyteller, relaxed evening pace; a small pause before 'and Tara', stress 'yes-or-no'."
+        },
+        {
+          "id": "s01b",
+          "speaker": "Arjun",
+          "narration": "Something like, is it more than fifty? So, how few questions do you need to be sure?",
+          "delivery": "Steady and playful, a little teasing; lift on 'more than fifty', stress 'few'."
+        },
+        {
+          "id": "s01c",
+          "speaker": "Tara",
+          "narration": "Is it one? Is it two? Is it three... That could take a hundred questions!",
+          "delivery": "Curious and quick on the first two, slowing on 'three', then real surprise on 'a hundred'."
+        },
+        {
+          "id": "s01d",
+          "speaker": "narrator",
+          "narration": "It could. If Arjun picked a hundred, that's a hundred questions. There's a far faster way, and by the end, you'll know exactly how many questions it needs.",
+          "delivery": "Gentle and knowing; a turn on 'There's a far faster way', stress 'exactly'."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What you need first",
+      "beat": "prereqs",
+      "visual": "Tool 1: the locker row (callback to Arrays), a jump to the middle box. Tool 2: a staircase of sorted numbers; one step too low greys every step to its left. Cards drop into Tara's satchel.",
+      "beats": [
+        {
+          "id": "s02a",
+          "speaker": "narrator",
+          "narration": "Before the game, two tools. First, an array. Remember the locker corridor? Same-size boxes, side by side, numbered from zero... and you can jump to any box in one step. Today, we'll keep jumping straight to the middle.",
+          "delivery": "Friendly and clear; a smile on 'Remember the locker corridor?', small pause after 'from zero', stress 'straight to the middle'."
+        },
+        {
+          "id": "s02b",
+          "speaker": "narrator",
+          "narration": "Second, sorted order: smallest to largest, from left to right, like a staircase that only climbs. So if one step is too low... every step to its left is too low as well.",
+          "delivery": "Calm and visual; slow on 'only climbs', a thinking pause before 'every step', stress 'too low as well'."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Open it in the middle",
+      "beat": "idea",
+      "visual": "The station bookstall: Tara opens a fat dictionary in the middle (magnet), the front half flips away; again and again; the click line lands.",
+      "beats": [
+        {
+          "id": "s03a",
+          "speaker": "narrator",
+          "narration": "At the bookstall, Tara looks up 'monkey' in a fat paper dictionary. She doesn't start at page one. She opens it right in the middle... and lands on 'magnet'. 'Monkey' comes after 'magnet', so the whole front half is out.",
+          "delivery": "Light storytelling; a small pause before 'and lands on', stress 'middle' and 'whole front half'."
+        },
+        {
+          "id": "s03b",
+          "speaker": "narrator",
+          "narration": "Then she opens the middle of what's left, and again, and again. Each peek throws away half, so even a huge dictionary takes only a few peeks.",
+          "delivery": "Rhythmic, like flipping pages; even beats on 'and again, and again', stress 'only a few'."
+        },
+        {
+          "id": "s03c",
+          "speaker": "narrator",
+          "narration": "That's the whole idea. Look at the middle. Because the list is sorted, that one look tells you which half can't hold your target... so you throw that half away.",
+          "delivery": "Slow and certain, the key line; pause after 'Look at the middle', stress 'sorted' and 'throw that half away'."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Name it: binary search",
+      "beat": "name it",
+      "visual": "The board's numbers drop into nine sorted tiles, nums; lo, hi and mid markers; the coral range frame; the lesson page's picture with its callouts.",
+      "beats": [
+        {
+          "id": "s04a",
+          "speaker": "narrator",
+          "narration": "This is called binary search. Let's put nine sorted numbers in an array called nums: two, five, eight, twelve, sixteen, twenty-three, thirty-eight, fifty-six and seventy-two.",
+          "delivery": "Clear teacher voice; stress 'binary search', then an even, unhurried count through the nine numbers."
+        },
+        {
+          "id": "s04b",
+          "speaker": "narrator",
+          "narration": "Two markers hold the range where the target could still be: lo on the left edge, hi on the right. Mid is the one box we check, in the middle. Everything outside lo and hi is ruled out. That promise, true every round, is called the invariant.",
+          "delivery": "Patient and precise; say 'lo' as 'low' and 'hi' as 'high'; small pause after each marker name, land 'the invariant' softly."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Watch it run: find 23",
+      "beat": "watch it run",
+      "visual": "The Stage's Find track, trace frames 0-9: mid 4 (16 < 23), predict pause, lo = 5, mid 6 (38 > 23), hi = 5, mid 5 found; candidates 9 -> 4 -> 1.",
+      "beats": [
+        {
+          "id": "s05a",
+          "speaker": "narrator",
+          "narration": "Let's find twenty-three. At the start, nothing is ruled out, so lo is zero and hi is eight. The middle is lo, plus hi minus lo, over two. That's index four, which holds sixteen. And sixteen is smaller than twenty-three.",
+          "delivery": "Steady, walking through it; say 'lo' as 'low' and 'hi' as 'high'; a small pause before 'over two', stress 'smaller'."
+        },
+        {
+          "id": "s05b",
+          "speaker": "narrator",
+          "narration": "Now you try. Where can twenty-three still be... in the left half, or the right half? Pause, and pick one.",
+          "delivery": "Playful challenge; leave a pause after 'left half', slow and inviting on 'Pause, and pick one'."
+        },
+        {
+          "id": "s05c",
+          "speaker": "narrator",
+          "narration": "The right half. The list is sorted, so everything left of sixteen is even smaller. Drop it. Lo jumps to mid plus one, index five, and nine candidates become four. The new middle is index six, holding thirty-eight. That's too big, so this time the right half goes. Hi becomes mid minus one... index five.",
+          "delivery": "Pleased reveal, then brisk and clear; stress 'Drop it', a turn on 'this time', a small pause before the last 'index five'.",
+          "gap_before": 2.5
+        },
+        {
+          "id": "s05d",
+          "speaker": "narrator",
+          "narration": "Now lo and hi meet, and one candidate is left. Mid is five, it holds twenty-three, and twenty-three equals twenty-three. Found it, at index five, in three looks.",
+          "delivery": "Building to a quiet win; slow on 'twenty-three equals twenty-three', warm on 'Found it'."
+        },
+        {
+          "id": "s05e",
+          "speaker": "Tara",
+          "narration": "Only three looks? Checking from the left would have taken six!",
+          "delivery": "Excited, genuinely surprised; stress 'three', rising on 'six'."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Seven questions",
+      "beat": "signature (the hook answered)",
+      "visual": "SIGNATURE: the 100 number cards lift off the board into the dusk air; each answer folds the dead half over like paper and drops it; the rest spreads out bigger; 7 folds to 78.",
+      "beats": [
+        {
+          "id": "s06a",
+          "speaker": "narrator",
+          "narration": "Back to Arjun's game. Tara lifts all one hundred numbers into the air, and asks about the middle. Is it more than fifty? Yes. Half the cards fold away. More than seventy-five? Yes. Fold. More than eighty-eight? No. Fold again.",
+          "delivery": "Lively and rhythmic, like a game show; snappy 'Yes' and 'No', a beat before each 'Fold'."
+        },
+        {
+          "id": "s06b",
+          "speaker": "narrator",
+          "narration": "More than eighty-two? No. More than seventy-nine? No. More than seventy-seven? Yes. And more than seventy-eight? No. One card is left.",
+          "delivery": "Quickening through the questions, then slowing for the last one; a held breath before 'One card is left'."
+        },
+        {
+          "id": "s06c",
+          "speaker": "Arjun",
+          "narration": "Seventy-eight! You got it in seven questions.",
+          "delivery": "Impressed, a little defeated, playful; stress 'seven'."
+        },
+        {
+          "id": "s06d",
+          "speaker": "narrator",
+          "narration": "A hundred, fifty, twenty-five, thirteen, seven, four, two, one. That's seven halvings, so seven questions are always enough for a hundred numbers, whatever Arjun picks.",
+          "delivery": "Slow, counting down with wonder; even beats through the numbers, stress 'always enough'."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "One by one vs halving",
+      "beat": "slow vs smart",
+      "visual": "Two lanes: Arjun's one-by-one counter vs Tara's halving counter, for 100, 1,000 and 1,000,000; then O(log n) and O(1) in plain words.",
+      "beats": [
+        {
+          "id": "s07a",
+          "speaker": "narrator",
+          "narration": "Now let's race. Arjun checks the numbers one by one, and Tara halves. For a hundred numbers, one by one can take a hundred checks, while halving takes seven. For a thousand, it's a thousand checks against just ten. And for a million... a million checks, against only twenty.",
+          "delivery": "Race commentary, building energy; stress each big number, then a pause before the final 'only twenty'."
+        },
+        {
+          "id": "s07b",
+          "speaker": "narrator",
+          "narration": "Each look halves what's left, so doubling the list adds only one more look. That's logarithmic time: O of log n. And it only remembers lo, hi and mid, so the extra space is O of one.",
+          "delivery": "Calm and clear after the race; stress 'only one more look', slow on 'O of log n'; 'lo' as 'low', 'hi' as 'high'."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The other track: first position",
+      "beat": "other tracks",
+      "visual": "The Boundary track: 1 3 5 5 5 8 12 15 20, target 5; a no/no/yes... strip under the row; hi = mid keeps mid; lo and hi meet at index 2.",
+      "beats": [
+        {
+          "id": "s08a",
+          "speaker": "narrator",
+          "narration": "The Stage has a second track. It finds a boundary: the first position whose number is at least the target. Here, the first five sits at index two, even with three fives in a row. The trick is to keep mid when it's big enough... because mid itself might be the answer.",
+          "delivery": "Curious and inviting; stress 'boundary', a small pause before 'because', stress 'might be the answer'."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Three traps",
+      "beat": "traps",
+      "visual": "Each trap fails in error red, then is fixed in found green: unsorted list (not found), lo = mid (stuck forever), (lo + hi) / 2 overflow (negative).",
+      "beats": [
+        {
+          "id": "s09a",
+          "speaker": "narrator",
+          "narration": "Now, three traps. First, an unsorted list. Binary search trusts the order, so here it sees sixteen in the middle, drops the left half, the half that holds twenty-three, and says not found. Sort first, or don't binary search.",
+          "delivery": "Warning but warm; a small pause before 'the half that holds', stress 'not found'."
+        },
+        {
+          "id": "s09b",
+          "speaker": "narrator",
+          "narration": "Second, a loop that never ends. In a boundary search, write lo equals mid instead of mid plus one, and when lo and hi sit side by side, mid lands on lo... and lo never moves. Write mid plus one.",
+          "delivery": "Puzzled, then knowing; 'lo' as 'low', 'hi' as 'high'; slow on 'lo never moves', relieved on 'Write mid plus one'."
+        },
+        {
+          "id": "s09c",
+          "speaker": "narrator",
+          "narration": "Third, the middle itself. In Java or C plus plus, lo plus hi can pass the biggest int, about two point one billion, and Java wraps it round to a negative number. Lo, plus hi minus lo, over two, never overflows.",
+          "delivery": "Lower, like sharing a secret bug; pause after 'two point one billion', stress 'negative', reassuring on 'never overflows'."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Spot it",
+      "beat": "spot it",
+      "visual": "Problem cards sort into 'reach for it' (Binary Search, Search Insert Position, Koko Eating Bananas) and 'not this' (unsorted, one lookup; a test that flips back and forth; a linked list).",
+      "beats": [
+        {
+          "id": "s10a",
+          "speaker": "narrator",
+          "narration": "So when do you reach for binary search? When the data is sorted and you need a value, or the spot where one belongs, like Search Insert Position. Or when you want the smallest answer that works, and the test flips only once, from no to yes, like Koko Eating Bananas.",
+          "delivery": "Upbeat and clear; small pause before each problem name, stress 'flips only once'."
+        },
+        {
+          "id": "s10b",
+          "speaker": "narrator",
+          "narration": "Not when the data is unsorted and you look only once, because a plain scan is cheaper. Not when the test flips back and forth. And not on a linked list... you can't jump to its middle.",
+          "delivery": "Brisk and friendly; stress 'once', 'back and forth' and 'can't jump'."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "Recap and your turn",
+      "beat": "recap + self-test + end",
+      "visual": "Night falls and the train's headlamp sweeps in; three recap lines with the two tool cards; Tara's self-test (1,000 numbers), held pause, 1000 -> ... -> 1 in 10 halvings; end card 'Find a value'.",
+      "beats": [
+        {
+          "id": "s11a",
+          "speaker": "narrator",
+          "narration": "The train pulls in at last. Here's what Tara learned. Look at the middle. Use the sorted order to throw away the half that can't hold your target. And repeat, so a hundred numbers take seven looks, and a million take twenty.",
+          "delivery": "Warm and satisfied, unhurried; pause after 'Here's what Tara learned', stress 'seven' and 'twenty'."
+        },
+        {
+          "id": "s11b",
+          "speaker": "Tara",
+          "narration": "My turn to test you! A thousand sorted numbers. At most, how many looks?",
+          "delivery": "Excited and cheeky; quick on 'My turn', slow and teasing on 'how many looks?'."
+        },
+        {
+          "id": "s11c",
+          "speaker": "narrator",
+          "narration": "Pause the video, and work it out.",
+          "delivery": "Gentle and encouraging; slow, with a small pause after 'video'."
+        },
+        {
+          "id": "s11d",
+          "speaker": "narrator",
+          "narration": "Ten. A thousand halves to five hundred, two hundred and fifty, and on down to one, in ten steps, because two to the power of ten is one thousand and twenty-four. Now step through it yourself, on the Find a value track.",
+          "delivery": "Pleased reveal, then a warm send-off; stress 'Ten', slow and inviting on 'step through it yourself'.",
+          "gap_before": 2.2
+        }
+      ]
+    }
+  ]
+}

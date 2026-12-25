@@ -1,0 +1,1243 @@
+{
+  "tracer": "hash-maps/put-get",
+  "title": "Put & get",
+  "label": "Put & get",
+  "lesson": "hash-maps",
+  "anchors": {
+    "init": "Start with 5 empty buckets",
+    "hash": "Hash the key to pick a bucket (key % 5)",
+    "walk": "Walk that bucket’s chain, comparing keys",
+    "insert": "put, key not found: add a new entry at the end",
+    "update": "put, key found: replace its value",
+    "found": "get, key found: return its value",
+    "missing": "get, key not found: return nothing"
+  },
+  "vars": [
+    {
+      "name": "key",
+      "role": "focus"
+    },
+    {
+      "name": "bucket",
+      "label": "bucket = key % 5",
+      "role": "value"
+    },
+    {
+      "name": "size",
+      "label": "entries stored",
+      "role": "value"
+    },
+    {
+      "name": "result",
+      "label": "last get",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Collisions and lookups",
+    "value": {
+      "ops": [
+        {
+          "op": "put",
+          "key": 12,
+          "value": "a"
+        },
+        {
+          "op": "put",
+          "key": 8,
+          "value": "b"
+        },
+        {
+          "op": "put",
+          "key": 17,
+          "value": "c"
+        },
+        {
+          "op": "put",
+          "key": 12,
+          "value": "d"
+        },
+        {
+          "op": "get",
+          "key": 17
+        },
+        {
+          "op": "get",
+          "key": 22
+        }
+      ]
+    }
+  },
+  "result": {
+    "gets": [
+      "c",
+      null
+    ],
+    "table": [
+      [],
+      [],
+      [
+        [
+          12,
+          "d"
+        ],
+        [
+          17,
+          "c"
+        ]
+      ],
+      [
+        [
+          8,
+          "b"
+        ]
+      ],
+      []
+    ]
+  },
+  "frames": [
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "hashing": null
+      },
+      "vars": {
+        "key": null,
+        "bucket": null,
+        "size": 0,
+        "result": null
+      },
+      "say": "Five empty buckets, numbered 0 to 4. Our hash function is simply key % 5. It names the bucket.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "cell",
+        "prompt": "Next is put 12. With 5 buckets, which one does key 12 belong in?",
+        "answer": 2,
+        "why": "12 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+        "hint": "Divide 12 by 5. The remainder is the bucket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "hashing": {
+          "key": 12,
+          "hash": 12,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 12,
+        "bucket": 2,
+        "size": 0,
+        "result": null
+      },
+      "say": "put 12: 12 % 5 = 2, so go to bucket 2. It is empty.",
+      "at": "hash",
+      "gauge": {
+        "value": 0,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            }
+          ],
+          [],
+          []
+        ],
+        "hashing": {
+          "key": 12,
+          "hash": 12,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "key": 12,
+        "bucket": 2,
+        "size": 1,
+        "result": null
+      },
+      "say": "Bucket 2 is empty, so the new entry (12, a) goes straight in.",
+      "at": "insert",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "cell",
+        "prompt": "Next is put 8. With 5 buckets, which one does key 8 belong in?",
+        "answer": 3,
+        "why": "8 % 5 = 3. The remainder is the bucket number, so put and get both go straight to bucket 3.",
+        "hint": "Divide 8 by 5. The remainder is the bucket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            }
+          ],
+          [],
+          []
+        ],
+        "hashing": {
+          "key": 8,
+          "hash": 8,
+          "bucket": 3
+        },
+        "marks": [
+          {
+            "bucket": 3,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 8,
+        "bucket": 3,
+        "size": 1,
+        "result": null
+      },
+      "say": "put 8: 8 % 5 = 3, so go to bucket 3. It is empty.",
+      "at": "hash",
+      "gauge": {
+        "value": 1,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 8,
+          "hash": 8,
+          "bucket": 3
+        },
+        "marks": [
+          {
+            "bucket": 3,
+            "slot": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "key": 8,
+        "bucket": 3,
+        "size": 2,
+        "result": null
+      },
+      "say": "Bucket 3 is empty, so the new entry (8, b) goes straight in.",
+      "at": "insert",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "cell",
+        "prompt": "Next is put 17. With 5 buckets, which one does key 17 belong in?",
+        "answer": 2,
+        "why": "17 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+        "hint": "Divide 17 by 5. The remainder is the bucket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 17,
+          "hash": 17,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 17,
+        "bucket": 2,
+        "size": 2,
+        "result": null
+      },
+      "say": "put 17: 17 % 5 = 2, so go to bucket 2. It holds 1 entry.",
+      "at": "hash",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      },
+      "predict": {
+        "tag": "collision",
+        "kind": "choice",
+        "prompt": "17 lands in bucket 2, where 12 already lives. What happens?",
+        "options": [
+          "Chain it after 12",
+          "Overwrite 12"
+        ],
+        "answer": "Chain it after 12",
+        "why": "Different keys can share a bucket. 17 is a new key, so it is added to the chain and nothing is overwritten.",
+        "hint": "Overwriting only happens when the key is the same, not just the bucket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 17,
+          "hash": 17,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "key": 17,
+        "bucket": 2,
+        "size": 2,
+        "result": null
+      },
+      "say": "Compare 12 with 17: different. That was the last entry in the chain.",
+      "at": "walk",
+      "gauge": {
+        "value": 2,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 17,
+          "hash": 17,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 1,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "bucket:2",
+            "text": "chained"
+          }
+        ]
+      },
+      "vars": {
+        "key": 17,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "17 isn't in the chain, so add (17, c) at the end. Bucket 2 now chains 2 entries.",
+      "at": "insert",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "cell",
+        "prompt": "Next is put 12. With 5 buckets, which one does key 12 belong in?",
+        "answer": 2,
+        "why": "12 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+        "hint": "Divide 12 by 5. The remainder is the bucket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 12,
+          "hash": 12,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 12,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "put 12: 12 % 5 = 2, so go to bucket 2. It holds 2 entries.",
+      "at": "hash",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "a"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 12,
+          "hash": 12,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "key": 12,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "Compare 12 with 12: same key, this is the entry.",
+      "at": "walk",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 12,
+          "hash": 12,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "key": 12,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "Key 12 is already here, so replace its value: a becomes d.",
+      "at": "update",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "cell",
+        "prompt": "Next is get 17. With 5 buckets, which one does key 17 belong in?",
+        "answer": 2,
+        "why": "17 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+        "hint": "Divide 17 by 5. The remainder is the bucket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 17,
+          "hash": 17,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 17,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "get 17: 17 % 5 = 2, so go to bucket 2. It holds 2 entries.",
+      "at": "hash",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 17,
+          "hash": 17,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "key": 17,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "Compare 12 with 17: different keys, so move on to the next entry.",
+      "at": "walk",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 17,
+          "hash": 17,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "visited"
+          },
+          {
+            "bucket": 2,
+            "slot": 1,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "key": 17,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "Compare 17 with 17: same key, this is the entry.",
+      "at": "walk",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 17,
+          "hash": 17,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 1,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "key": 17,
+        "bucket": 2,
+        "size": 3,
+        "result": "c"
+      },
+      "say": "Found it: key 17 holds c. Only bucket 2 was searched.",
+      "at": "found",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      },
+      "predict": {
+        "tag": "which-bucket",
+        "kind": "cell",
+        "prompt": "Next is get 22. With 5 buckets, which one does key 22 belong in?",
+        "answer": 2,
+        "why": "22 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+        "hint": "Divide 22 by 5. The remainder is the bucket."
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 22,
+          "hash": 22,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "role": "focus"
+          }
+        ]
+      },
+      "vars": {
+        "key": 22,
+        "bucket": 2,
+        "size": 3,
+        "result": "c"
+      },
+      "say": "get 22: 22 % 5 = 2, so go to bucket 2. It holds 2 entries.",
+      "at": "hash",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 22,
+          "hash": 22,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "key": 22,
+        "bucket": 2,
+        "size": 3,
+        "result": "c"
+      },
+      "say": "Compare 12 with 22: different keys, so move on to the next entry.",
+      "at": "walk",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 22,
+          "hash": 22,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "slot": 0,
+            "role": "visited"
+          },
+          {
+            "bucket": 2,
+            "slot": 1,
+            "role": "compare"
+          }
+        ]
+      },
+      "vars": {
+        "key": 22,
+        "bucket": 2,
+        "size": 3,
+        "result": "c"
+      },
+      "say": "Compare 17 with 22: different. That was the last entry in the chain.",
+      "at": "walk",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    },
+    {
+      "scene": {
+        "kind": "hash-map",
+        "buckets": [
+          [],
+          [],
+          [
+            {
+              "key": 12,
+              "value": "d"
+            },
+            {
+              "key": 17,
+              "value": "c"
+            }
+          ],
+          [
+            {
+              "key": 8,
+              "value": "b"
+            }
+          ],
+          []
+        ],
+        "hashing": {
+          "key": 22,
+          "hash": 22,
+          "bucket": 2
+        },
+        "marks": [
+          {
+            "bucket": 2,
+            "role": "error"
+          }
+        ]
+      },
+      "vars": {
+        "key": 22,
+        "bucket": 2,
+        "size": 3,
+        "result": null
+      },
+      "say": "The chain ends with no 22, so get returns nothing. The key isn't stored.",
+      "at": "missing",
+      "gauge": {
+        "value": 3,
+        "max": 5,
+        "label": "Entries vs 5 buckets"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with 5 empty buckets",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "hash",
+      "rule": "Hash the key to pick a bucket (key % 5)",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "at": "insert",
+      "rule": "put, key not found: add a new entry at the end",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "at": "hash",
+      "rule": "Hash the key to pick a bucket (key % 5)",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "at": "insert",
+      "rule": "put, key not found: add a new entry at the end",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "hash",
+      "rule": "Hash the key to pick a bucket (key % 5)",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "walk",
+      "rule": "Walk that bucket’s chain, comparing keys",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "insert",
+      "rule": "put, key not found: add a new entry at the end",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "hash",
+      "rule": "Hash the key to pick a bucket (key % 5)",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "walk",
+      "rule": "Walk that bucket’s chain, comparing keys",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "update",
+      "rule": "put, key found: replace its value",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "hash",
+      "rule": "Hash the key to pick a bucket (key % 5)",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "walk",
+      "rule": "Walk that bucket’s chain, comparing keys",
+      "from": 12,
+      "to": 13
+    },
+    {
+      "at": "found",
+      "rule": "get, key found: return its value",
+      "from": 14,
+      "to": 14
+    },
+    {
+      "at": "hash",
+      "rule": "Hash the key to pick a bucket (key % 5)",
+      "from": 15,
+      "to": 15
+    },
+    {
+      "at": "walk",
+      "rule": "Walk that bucket’s chain, comparing keys",
+      "from": 16,
+      "to": 17
+    },
+    {
+      "at": "missing",
+      "rule": "get, key not found: return nothing",
+      "from": 18,
+      "to": 18
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "which-bucket",
+      "kind": "cell",
+      "prompt": "Next is put 12. With 5 buckets, which one does key 12 belong in?",
+      "answer": 2,
+      "why": "12 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+      "hint": "Divide 12 by 5. The remainder is the bucket."
+    },
+    {
+      "frame": 2,
+      "tag": "which-bucket",
+      "kind": "cell",
+      "prompt": "Next is put 8. With 5 buckets, which one does key 8 belong in?",
+      "answer": 3,
+      "why": "8 % 5 = 3. The remainder is the bucket number, so put and get both go straight to bucket 3.",
+      "hint": "Divide 8 by 5. The remainder is the bucket."
+    },
+    {
+      "frame": 4,
+      "tag": "which-bucket",
+      "kind": "cell",
+      "prompt": "Next is put 17. With 5 buckets, which one does key 17 belong in?",
+      "answer": 2,
+      "why": "17 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+      "hint": "Divide 17 by 5. The remainder is the bucket."
+    },
+    {
+      "frame": 5,
+      "tag": "collision",
+      "kind": "choice",
+      "prompt": "17 lands in bucket 2, where 12 already lives. What happens?",
+      "options": [
+        "Chain it after 12",
+        "Overwrite 12"
+      ],
+      "answer": "Chain it after 12",
+      "why": "Different keys can share a bucket. 17 is a new key, so it is added to the chain and nothing is overwritten.",
+      "hint": "Overwriting only happens when the key is the same, not just the bucket."
+    },
+    {
+      "frame": 7,
+      "tag": "which-bucket",
+      "kind": "cell",
+      "prompt": "Next is put 12. With 5 buckets, which one does key 12 belong in?",
+      "answer": 2,
+      "why": "12 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+      "hint": "Divide 12 by 5. The remainder is the bucket."
+    },
+    {
+      "frame": 10,
+      "tag": "which-bucket",
+      "kind": "cell",
+      "prompt": "Next is get 17. With 5 buckets, which one does key 17 belong in?",
+      "answer": 2,
+      "why": "17 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+      "hint": "Divide 17 by 5. The remainder is the bucket."
+    },
+    {
+      "frame": 14,
+      "tag": "which-bucket",
+      "kind": "cell",
+      "prompt": "Next is get 22. With 5 buckets, which one does key 22 belong in?",
+      "answer": 2,
+      "why": "22 % 5 = 2. The remainder is the bucket number, so put and get both go straight to bucket 2.",
+      "hint": "Divide 22 by 5. The remainder is the bucket."
+    }
+  ]
+}

@@ -1,0 +1,1151 @@
+{
+  "tracer": "sliding-window/max-sum-k",
+  "title": "Fixed-size window",
+  "label": "Fixed size (k)",
+  "lesson": "sliding-window",
+  "anchors": {
+    "init": "Start with an empty window",
+    "expand": "Add nums[right] to the window",
+    "shrink": "Too big? Drop nums[left] and move left on",
+    "record": "Window is full — compare with the best",
+    "done": "Return the best sum"
+  },
+  "vars": [
+    {
+      "name": "right",
+      "role": "ptrB"
+    },
+    {
+      "name": "left",
+      "role": "ptrA"
+    },
+    {
+      "name": "window",
+      "label": "window sum",
+      "role": "value"
+    },
+    {
+      "name": "best",
+      "label": "best sum",
+      "role": "best"
+    }
+  ],
+  "preset": {
+    "index": 0,
+    "label": "Classic: best 3 in a row",
+    "value": {
+      "nums": [
+        2,
+        1,
+        5,
+        1,
+        3,
+        2
+      ],
+      "k": 3
+    }
+  },
+  "result": 9,
+  "frames": [
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": null,
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": -1,
+            "role": "ptrB"
+          }
+        ]
+      },
+      "vars": {
+        "right": -1,
+        "left": 0,
+        "window": 0,
+        "best": null
+      },
+      "say": "Start with an empty window and no best sum yet. The window will hold 3 numbers.",
+      "at": "init",
+      "gauge": {
+        "value": 0,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "The window holds 0 of 3 numbers. What happens next?",
+        "options": [
+          "Expand only",
+          "Expand, then shrink from the left"
+        ],
+        "answer": "Expand only",
+        "why": "The window has room for 3 more, so it just grows.",
+        "hint": "Compare the window size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 0
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 0,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "right": 0,
+        "left": 0,
+        "window": 2,
+        "best": null
+      },
+      "say": "Add 2 — window is now just 2.",
+      "at": "expand",
+      "gauge": {
+        "value": 1,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "The window holds 1 of 3 numbers. What happens next?",
+        "options": [
+          "Expand only",
+          "Expand, then shrink from the left"
+        ],
+        "answer": "Expand only",
+        "why": "The window has room for 2 more, so it just grows.",
+        "hint": "Compare the window size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 1
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 1,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "right": 1,
+        "left": 0,
+        "window": 3,
+        "best": null
+      },
+      "say": "Add 1 — window is now 2 + 1 = 3.",
+      "at": "expand",
+      "gauge": {
+        "value": 2,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "The window holds 2 of 3 numbers. What happens next?",
+        "options": [
+          "Expand only",
+          "Expand, then shrink from the left"
+        ],
+        "answer": "Expand only",
+        "why": "The window has room for 1 more, so it just grows.",
+        "hint": "Compare the window size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "changed"
+          }
+        ]
+      },
+      "vars": {
+        "right": 2,
+        "left": 0,
+        "window": 8,
+        "best": null
+      },
+      "say": "Add 5 — window is now 2 + 1 + 5 = 8.",
+      "at": "expand",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window sums to 8 and there is no best yet. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "There is nothing to beat yet, so the first full window becomes the best.",
+        "hint": "Compare the window sum with the best so far."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 2
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 2,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "found"
+          },
+          {
+            "index": 1,
+            "role": "found"
+          },
+          {
+            "index": 2,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "sum 8"
+          }
+        ]
+      },
+      "vars": {
+        "right": 2,
+        "left": 0,
+        "window": 8,
+        "best": 8
+      },
+      "say": "Window is full with sum 8 — that's the first best.",
+      "at": "record",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "The window holds 3 of 3 numbers. What happens next?",
+        "options": [
+          "Expand only",
+          "Expand, then shrink from the left"
+        ],
+        "answer": "Expand, then shrink from the left",
+        "why": "Adding one more makes 4 numbers, one too many, so the oldest number on the left has to go.",
+        "hint": "Compare the window size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 0,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 0,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 3,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 numbers, one too many"
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 0,
+        "window": 9,
+        "best": 8
+      },
+      "say": "Add 1 — window is now 2 + 1 + 5 + 1 = 9, one too many.",
+      "at": "expand",
+      "gauge": {
+        "value": 4,
+        "max": 3,
+        "label": "Window size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 1,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 0,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 1,
+        "window": 7,
+        "best": 8
+      },
+      "say": "Drop 2 from the left — window is back to 1 + 5 + 1 = 7.",
+      "at": "shrink",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window sums to 7 and the best so far is 8. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "7 is smaller than 8, so the best stays.",
+        "hint": "Compare the window sum with the best so far."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 1,
+          "end": 3
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 3,
+            "role": "ptrB"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "sum 7"
+          }
+        ]
+      },
+      "vars": {
+        "right": 3,
+        "left": 1,
+        "window": 7,
+        "best": 8
+      },
+      "say": "Window sum is 7 — smaller than the best of 8, so the best stays.",
+      "at": "record",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "The window holds 3 of 3 numbers. What happens next?",
+        "options": [
+          "Expand only",
+          "Expand, then shrink from the left"
+        ],
+        "answer": "Expand, then shrink from the left",
+        "why": "Adding one more makes 4 numbers, one too many, so the oldest number on the left has to go.",
+        "hint": "Compare the window size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 1,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 1,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 4,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 numbers, one too many"
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 1,
+        "window": 10,
+        "best": 8
+      },
+      "say": "Add 3 — window is now 1 + 5 + 1 + 3 = 10, one too many.",
+      "at": "expand",
+      "gauge": {
+        "value": 4,
+        "max": 3,
+        "label": "Window size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 2,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 1,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 2,
+        "window": 9,
+        "best": 8
+      },
+      "say": "Drop 1 from the left — window is back to 5 + 1 + 3 = 9.",
+      "at": "shrink",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window sums to 9 and the best so far is 8. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "9 is bigger than 8, so it replaces the best.",
+        "hint": "Compare the window sum with the best so far."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 2,
+          "end": 4
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 4,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "sum 9"
+          }
+        ]
+      },
+      "vars": {
+        "right": 4,
+        "left": 2,
+        "window": 9,
+        "best": 9
+      },
+      "say": "Window sum is 9 — beats 8, so it's the new best.",
+      "at": "record",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "expand-or-shrink",
+        "kind": "choice",
+        "prompt": "The window holds 3 of 3 numbers. What happens next?",
+        "options": [
+          "Expand only",
+          "Expand, then shrink from the left"
+        ],
+        "answer": "Expand, then shrink from the left",
+        "why": "Adding one more makes 4 numbers, one too many, so the oldest number on the left has to go.",
+        "hint": "Compare the window size with k."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 2,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 2,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 5,
+            "role": "changed"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "4 numbers, one too many"
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 2,
+        "window": 11,
+        "best": 9
+      },
+      "say": "Add 2 — window is now 5 + 1 + 3 + 2 = 11, one too many.",
+      "at": "expand",
+      "gauge": {
+        "value": 4,
+        "max": 3,
+        "label": "Window size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 3,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "marks": [
+          {
+            "index": 2,
+            "role": "discarded"
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 3,
+        "window": 6,
+        "best": 9
+      },
+      "say": "Drop 5 from the left — window is back to 1 + 3 + 2 = 6.",
+      "at": "shrink",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      },
+      "predict": {
+        "tag": "new-best",
+        "kind": "choice",
+        "prompt": "The window sums to 6 and the best so far is 9. Is this a new best?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "6 is smaller than 9, so the best stays.",
+        "hint": "Compare the window sum with the best so far."
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 3,
+          "end": 5
+        },
+        "pointers": [
+          {
+            "name": "left",
+            "index": 3,
+            "role": "ptrA"
+          },
+          {
+            "name": "right",
+            "index": 5,
+            "role": "ptrB"
+          }
+        ],
+        "annotations": [
+          {
+            "target": "window",
+            "text": "sum 6"
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 3,
+        "window": 6,
+        "best": 9
+      },
+      "say": "Window sum is 6 — smaller than the best of 9, so the best stays.",
+      "at": "record",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      }
+    },
+    {
+      "scene": {
+        "kind": "array",
+        "label": "nums",
+        "cells": [
+          2,
+          1,
+          5,
+          1,
+          3,
+          2
+        ],
+        "window": {
+          "start": 2,
+          "end": 4
+        },
+        "marks": [
+          {
+            "index": 2,
+            "role": "found"
+          },
+          {
+            "index": 3,
+            "role": "found"
+          },
+          {
+            "index": 4,
+            "role": "found"
+          }
+        ]
+      },
+      "vars": {
+        "right": 5,
+        "left": 3,
+        "window": 6,
+        "best": 9
+      },
+      "say": "Done — the best window of 3 numbers is [5, 1, 3], summing to 9.",
+      "at": "done",
+      "gauge": {
+        "value": 3,
+        "max": 3,
+        "label": "Window size"
+      }
+    }
+  ],
+  "ruleRuns": [
+    {
+      "at": "init",
+      "rule": "Start with an empty window",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "at": "expand",
+      "rule": "Add nums[right] to the window",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "at": "record",
+      "rule": "Window is full — compare with the best",
+      "from": 4,
+      "to": 4
+    },
+    {
+      "at": "expand",
+      "rule": "Add nums[right] to the window",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "at": "shrink",
+      "rule": "Too big? Drop nums[left] and move left on",
+      "from": 6,
+      "to": 6
+    },
+    {
+      "at": "record",
+      "rule": "Window is full — compare with the best",
+      "from": 7,
+      "to": 7
+    },
+    {
+      "at": "expand",
+      "rule": "Add nums[right] to the window",
+      "from": 8,
+      "to": 8
+    },
+    {
+      "at": "shrink",
+      "rule": "Too big? Drop nums[left] and move left on",
+      "from": 9,
+      "to": 9
+    },
+    {
+      "at": "record",
+      "rule": "Window is full — compare with the best",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "at": "expand",
+      "rule": "Add nums[right] to the window",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "at": "shrink",
+      "rule": "Too big? Drop nums[left] and move left on",
+      "from": 12,
+      "to": 12
+    },
+    {
+      "at": "record",
+      "rule": "Window is full — compare with the best",
+      "from": 13,
+      "to": 13
+    },
+    {
+      "at": "done",
+      "rule": "Return the best sum",
+      "from": 14,
+      "to": 14
+    }
+  ],
+  "predicts": [
+    {
+      "frame": 0,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "The window holds 0 of 3 numbers. What happens next?",
+      "options": [
+        "Expand only",
+        "Expand, then shrink from the left"
+      ],
+      "answer": "Expand only",
+      "why": "The window has room for 3 more, so it just grows.",
+      "hint": "Compare the window size with k."
+    },
+    {
+      "frame": 1,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "The window holds 1 of 3 numbers. What happens next?",
+      "options": [
+        "Expand only",
+        "Expand, then shrink from the left"
+      ],
+      "answer": "Expand only",
+      "why": "The window has room for 2 more, so it just grows.",
+      "hint": "Compare the window size with k."
+    },
+    {
+      "frame": 2,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "The window holds 2 of 3 numbers. What happens next?",
+      "options": [
+        "Expand only",
+        "Expand, then shrink from the left"
+      ],
+      "answer": "Expand only",
+      "why": "The window has room for 1 more, so it just grows.",
+      "hint": "Compare the window size with k."
+    },
+    {
+      "frame": 3,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window sums to 8 and there is no best yet. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "There is nothing to beat yet, so the first full window becomes the best.",
+      "hint": "Compare the window sum with the best so far."
+    },
+    {
+      "frame": 4,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "The window holds 3 of 3 numbers. What happens next?",
+      "options": [
+        "Expand only",
+        "Expand, then shrink from the left"
+      ],
+      "answer": "Expand, then shrink from the left",
+      "why": "Adding one more makes 4 numbers, one too many, so the oldest number on the left has to go.",
+      "hint": "Compare the window size with k."
+    },
+    {
+      "frame": 6,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window sums to 7 and the best so far is 8. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "7 is smaller than 8, so the best stays.",
+      "hint": "Compare the window sum with the best so far."
+    },
+    {
+      "frame": 7,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "The window holds 3 of 3 numbers. What happens next?",
+      "options": [
+        "Expand only",
+        "Expand, then shrink from the left"
+      ],
+      "answer": "Expand, then shrink from the left",
+      "why": "Adding one more makes 4 numbers, one too many, so the oldest number on the left has to go.",
+      "hint": "Compare the window size with k."
+    },
+    {
+      "frame": 9,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window sums to 9 and the best so far is 8. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes",
+      "why": "9 is bigger than 8, so it replaces the best.",
+      "hint": "Compare the window sum with the best so far."
+    },
+    {
+      "frame": 10,
+      "tag": "expand-or-shrink",
+      "kind": "choice",
+      "prompt": "The window holds 3 of 3 numbers. What happens next?",
+      "options": [
+        "Expand only",
+        "Expand, then shrink from the left"
+      ],
+      "answer": "Expand, then shrink from the left",
+      "why": "Adding one more makes 4 numbers, one too many, so the oldest number on the left has to go.",
+      "hint": "Compare the window size with k."
+    },
+    {
+      "frame": 12,
+      "tag": "new-best",
+      "kind": "choice",
+      "prompt": "The window sums to 6 and the best so far is 9. Is this a new best?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "why": "6 is smaller than 9, so the best stays.",
+      "hint": "Compare the window sum with the best so far."
+    }
+  ]
+}
